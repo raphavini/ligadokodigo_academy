@@ -60,6 +60,14 @@ As marcações ficam no navegador. Para compartilhar o progresso entre páginas 
 use o site hospedado ou um servidor local. Ao abrir arquivos diretamente, o armazenamento depende do navegador.
 Exporte seu progresso antes de trocar de navegador, dispositivo ou endereço.
 
+## Google Analytics
+
+As páginas on-line incluem GA4 com o ID `G-J98Q2GDFSX`, reutilizando o fluxo do site principal.
+A tag só é ativada em `https://academy.ligadokodigo.com.br`. Ambientes locais, cópias em outros domínios
+e o HTML único para download não coletam dados por esta integração.
+Para analisar apenas o Academy, filtre a dimensão **Nome do host** por `academy.ligadokodigo.com.br`.
+Consulte o [roteiro de validação e ativação](desenvolvimento/ga4.md), incluindo a confirmação após o upload na hospedagem.
+
 ## Manutenção
 
 Quem deseja apenas estudar ou hospedar pode usar diretamente as páginas prontas.

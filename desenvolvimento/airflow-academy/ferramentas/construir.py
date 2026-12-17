@@ -260,6 +260,7 @@ def build(output, plataforma=None):
     output.mkdir(parents=True, exist_ok=True)
     (output / ".nojekyll").write_text("", encoding="utf-8")
     shutil.copytree(ROOT / "portal/assets", output / "assets", dirs_exist_ok=True)
+    shutil.copy2(ROOT.parent / "assets/analytics.js", output / "assets/analytics.js")
     if (ROOT / "laboratorios").exists():
         shutil.copytree(ROOT / "laboratorios", output / "laboratorios", dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
 
@@ -272,6 +273,7 @@ def build(output, plataforma=None):
             title=esc(page["titulo"]), sidebar=nav, body=body,
             styles=f'<style>{css}</style>' if book else f'<link rel="stylesheet" href="{prefix}assets/original.css"><link rel="stylesheet" href="{prefix}assets/portal.css"><link rel="stylesheet" href="{prefix}assets/brand.css">',
             script=f'<script>{js}</script>' if book else f'<script src="{prefix}assets/app.js" defer></script>',
+            analytics="" if book else f'  <script src="{prefix}assets/analytics.js" defer></script>\n',
             data=json_script(data), home="#pagina-inicio" if book else prefix + "index.html",
             breadcrumb=esc(page["titulo"]), body_class="book" if book else "", page_id=esc(page["id"]),
             platform_link=(f'<a class="academy-home" href="{esc(prefix + plataforma + "index.html")}">← Liga do Kódigo Academy</a>' if plataforma and not book else ""),

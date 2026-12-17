@@ -20,6 +20,9 @@ O comando de atualização escreve os arquivos finais diretamente em `cursos/air
 Inclua as páginas atualizadas no commit, junto com as fontes. Quem clonar já receberá essas páginas.
 O catálogo principal é editado no `index.html` da raiz.
 
+O loader GA4 compartilhado é mantido em `assets/analytics.js` neste diretório e copiado pelo gerador
+para os assets públicos da plataforma e do curso. Consulte [GA4: configuração e ativação](ga4.md).
+
 ## Validar sem gerar
 
 ```sh
