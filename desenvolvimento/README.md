@@ -24,6 +24,10 @@ O podcast complementar da aula 01 é mantido em `airflow-academy/portal/assets/p
 para os assets públicos do curso. A aula inclui player sem reprodução automática e download do M4A.
 O HTML único oferece o link de download on-line, sem incorporar o áudio ao arquivo de leitura.
 
+O vídeo complementar da aula 01 é mantido em `airflow-academy/portal/assets/videos/` e copiado
+para os assets públicos do curso. A aula oferece player responsivo sem reprodução automática e download do MP4.
+O HTML único oferece o link de download on-line, sem incorporar o vídeo ao arquivo de leitura.
+
 O loader GA4 compartilhado é mantido em `assets/analytics.js` neste diretório e copiado pelo gerador
 para os assets públicos da plataforma e do curso. Consulte [GA4: configuração e ativação](ga4.md).
 

@@ -192,9 +192,12 @@ def interactive_markup(body):
 
 def rewrite_links(body, current_url, anchors, page_routes, book=False):
     if book:
-        # O livro mantém a leitura offline sem incorporar o arquivo de áudio.
+        # O livro mantém a leitura offline sem incorporar arquivos de mídia.
         body = re.sub(r'<audio\b[^>]*class="lesson-podcast-player"[^>]*>.*?</audio>',
                       '<p class="small">Para ouvir este complemento, use o link de download abaixo. O áudio não está incorporado ao HTML único; o download exige conexão.</p>',
+                      body, flags=re.S)
+        body = re.sub(r'<video\b[^>]*class="lesson-video-player"[^>]*>.*?</video>',
+                      '<p class="small">Para assistir a este complemento, use o link de download abaixo. O vídeo não está incorporado ao HTML único; o download exige conexão.</p>',
                       body, flags=re.S)
     def replace(match):
         target = html.unescape(match[2])
@@ -207,7 +210,7 @@ def rewrite_links(body, current_url, anchors, page_routes, book=False):
                 raise ValueError(f"Âncora desconhecida em {current_url}: {target}")
         elif book and target.startswith("laboratorios/"):
             target = "../" + target
-        elif book and target.startswith("assets/podcasts/"):
+        elif book and target.startswith(("assets/podcasts/", "assets/videos/")):
             target = "https://academy.ligadokodigo.com.br/cursos/airflow-academy/" + target
         elif target.split("#", 1)[0] in page_routes:
             path, _, fragment = target.partition("#")
@@ -217,7 +220,7 @@ def rewrite_links(body, current_url, anchors, page_routes, book=False):
             path, sep, fragment = target.partition("#")
             target = posixpath.relpath(path, posixpath.dirname(current_url) or ".") + (sep + fragment if sep else "")
         return f'{match[1]}{esc(target)}{match[3]}'
-    return re.sub(r'(<(?:a|audio|source)\b[^>]*?\b(?:href|src)=")([^"]*)(")', replace, body)
+    return re.sub(r'(<(?:a|audio|video|source)\b[^>]*?\b(?:href|src)=")([^"]*)(")', replace, body)
 
 
 def sidebar(catalog, pages, current):

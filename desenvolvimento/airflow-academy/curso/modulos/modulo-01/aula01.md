@@ -158,3 +158,16 @@ validar_resultado</div>
  <p><a class="btn alt" href="assets/podcasts/aula01-a-verdadeira-funcao-do-apache-airflow.m4a" download>Baixar podcast da aula 01 (.m4a)</a></p>
  <p class="small">O áudio é um arquivo complementar separado do texto. Baixe o podcast para ouvi-lo sem conexão.</p>
 </section>
+
+<section class="panel lesson-complement" id="aula01-video" aria-labelledby="aula01-video-titulo">
+ <div class="eyebrow">Material complementar · Aula 01</div>
+ <h2 id="aula01-video-titulo">Vídeo: Orquestração e Airflow</h2>
+ <p>Assista ao vídeo como complemento ao estudo da aula 01. Você pode pausar e rever os trechos no seu ritmo.</p>
+ <p class="small">Duração aproximada: 6 min 23 s · Formato MP4 · 31 MB</p>
+ <video class="lesson-video-player" controls preload="none" playsinline aria-label="Vídeo complementar da aula 01: Orquestração e Airflow">
+  <source src="assets/videos/aula01-orquestracao-airflow.mp4" type="video/mp4">
+  Seu navegador não oferece reprodução de vídeo. Use o link abaixo para baixar o arquivo.
+ </video>
+ <p><a class="btn alt" href="assets/videos/aula01-orquestracao-airflow.mp4" download>Baixar vídeo da aula 01 (.mp4)</a></p>
+ <p class="small">O vídeo é um arquivo complementar separado do texto. Baixe o arquivo para assistir sem conexão.</p>
+</section>
