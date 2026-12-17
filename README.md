@@ -15,7 +15,7 @@ Os cursos estão dentro de `cursos/`, com uma página independente por aula e po
 
 | Curso | Situação |
 | --- | --- |
-| [Airflow Academy](cursos/airflow-academy/index.html) | Em desenvolvimento: 26 aulas disponíveis |
+| [Airflow Academy](cursos/airflow-academy/index.html) | 51 aulas disponíveis em 8 módulos |
 | Python Academy | Planejado, ainda sem aulas |
 | SQL Academy | Planejado, ainda sem aulas |
 | GCP Academy | Planejado, ainda sem aulas |
@@ -35,6 +35,7 @@ ligadokodigo_academy/
 │   │   │   └── ...
 │   │   ├── modulos/
 │   │   ├── assets/
+│   │   ├── laboratorios/          # Exemplos para download nas aulas
 │   │   └── downloads/
 │   ├── python-academy/
 │   ├── sql-academy/
@@ -64,4 +65,4 @@ Exporte seu progresso antes de trocar de navegador, dispositivo ou endereço.
 Quem deseja apenas estudar ou hospedar pode usar diretamente as páginas prontas.
 As fontes e as ferramentas opcionais para atualizar o conteúdo estão em [desenvolvimento/](desenvolvimento/README.md).
 
-Os laboratórios não foram executados em Airflow ou GCP nesta integração. A licença ainda será definida pelo responsável.
+Os testes puros e as verificações estáticas estão registrados no [relatório da edição](desenvolvimento/airflow-academy/planejamento/validacao-edicao-completa.md). Integrações Airflow/Composer/GCP precisam ser executadas no ambiente de laboratório indicado. A licença ainda será definida pelo responsável.

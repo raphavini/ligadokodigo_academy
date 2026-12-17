@@ -1,0 +1,11 @@
+{
+  "origem": {"airflow": "PREENCHER", "python": "PREENCHER", "providers": {}},
+  "destino": {"airflow": "PREENCHER", "python": "PREENCHER", "providers": {}},
+  "artefato": "PREENCHER_COM_DIGEST",
+  "backup_restaurado_em_teste": false,
+  "execucoes_em_voo": "INVENTARIAR",
+  "jobs_externos": "INVENTARIAR",
+  "go_no_go": ["parsing sem erros", "smoke aprovado", "integracoes reconciliadas"],
+  "responsavel": "PREENCHER",
+  "reabertura_aprovada": false
+}

@@ -25,8 +25,24 @@ def json_script(value):
     return json.dumps(value, ensure_ascii=False).replace("<", "\\u003c")
 
 
-def read_markdown(relative):
-    return markdown.markdown((ROOT / relative).read_text(encoding="utf-8"), extensions=["tables", "fenced_code"])
+def read_markdown(relative, lab_id=None):
+    source = (ROOT / relative).read_text(encoding="utf-8")
+    if lab_id:
+        def example(match):
+            name = match[1]
+            folder = (ROOT / "laboratorios" / lab_id).resolve()
+            path = (folder / name).resolve()
+            if not path.is_relative_to(folder):
+                raise ValueError("Exemplo fora do diretório da aula")
+            languages = {".py": "python", ".sql": "sql", ".yml": "yaml", ".yaml": "yaml", ".sh": "bash", ".json": "json", ".toml": "toml"}
+            code = path.read_text(encoding="utf-8").rstrip("\n")
+            return f'\n\n**Arquivo: `{name}`**\n\n```{languages.get(path.suffix, "text")}\n{code}\n```\n\n<a class="btn alt" href="laboratorios/{lab_id}/{name}" download>Baixar {esc(name)}</a>\n\n'
+        source = re.sub(r"\{\{arquivo:([\w./-]+)\}\}", example, source)
+    return markdown.markdown(source, extensions=["tables", "fenced_code"])
+
+
+def label(lesson):
+    return lesson.get("rotulo", f"{lesson['numero']:02d}")
 
 
 def duration(lessons):
@@ -38,10 +54,16 @@ def duration(lessons):
     return labels[0] if totals[0] == totals[1] else "–".join(labels)
 
 
+def course_summary(catalog):
+    lessons = catalog["aulas"]
+    return {"aulas": len(lessons), "conteudo": duration([a for a in lessons if not a.get("projeto")]),
+            "projeto": duration([a for a in lessons if a.get("projeto")]), "total": duration(lessons)}
+
+
 def lesson_card(lesson):
     return f'''<a class="lesson-link" href="{lesson['url']}">
-      <span class="lesson-index">{lesson['numero']:02d}</span>
-      <span><strong>{esc(lesson['titulo'])}</strong><small>Aula disponível · conteúdo preservado</small></span>
+      <span class="lesson-index">{label(lesson)}</span>
+      <span><strong>{esc(lesson['titulo'])}</strong><small>Teoria, prática e exercícios</small></span>
       <span aria-hidden="true">→</span></a>'''
 
 
@@ -71,8 +93,8 @@ def module_body(module, catalog):
     return f'''<section id="{module['id']}">
       <div class="eyebrow">Módulo {module['numero']:02d}</div><h1>{esc(module['title'])}</h1>
       <p class="intro">{esc(module['desc'])}</p>{old_title}
-      <div class="page-note">{len(lessons)} aulas disponíveis · duração declarada das aulas disponíveis: {duration(lessons)}.
-      Estimativa inicial do módulo: {esc(module['hours'])}; carga total em revisão.</div>
+      <div class="page-note">{len(lessons)} aulas disponíveis · carga de estudo estimada: {duration(lessons)}.
+      A duração inclui leitura e prática; ajuste o ritmo ao seu ambiente e aos resultados dos exercícios.</div>
       <h2>Aulas</h2><div class="lesson-list">{available}</div>
       {('<div class="panel planned"><h2>Próximas aulas planejadas</h2><ul>' + pending + '</ul></div>') if pending else ''}
       <div class="panel module-program"><h2>Conteúdo programático</h2><ul class="topics">{topics}</ul>
@@ -84,37 +106,41 @@ def module_body(module, catalog):
 
 def create_pages(catalog):
     pages = []
+    summary = course_summary(catalog)
     for source in catalog["paginas"]:
         page = dict(source, tipo="pagina")
         body = read_markdown(page["fonte"])
+        for name, value in summary.items():
+            body = body.replace("{{resumo:" + name + "}}", str(value))
         if page["id"] == "inicio":
-            body += '''<div class="page-note">Portal reorganizado: cada aula e cada seção têm sua própria página.
-              As estimativas de 81 horas e 12 semanas são do planejamento inicial e estão em revisão.</div>
+            body += '''<div class="page-note">Conteúdo dos oito módulos disponível. Estude em sequência, execute os laboratórios no ambiente indicado e registre as evidências de aprendizagem.</div>
               <div class="quick-actions"><a class="btn" href="modulos.html">Explorar módulos</a>
               <a class="btn alt" href="aulas/aula01.html">Começar pela aula 01</a>
               <a class="btn alt" href="downloads.html">Baixar curso completo</a></div>'''
             body += '<h2>Seu caminho de aprendizagem</h2>' + module_cards(catalog)
         elif page["id"] == "trilha":
             body = body.replace('<div class="grid" id="moduleGrid"></div>', module_cards(catalog))
-            body += '<p class="page-note">26 aulas detalhadas disponíveis. As aulas 15–19 e os módulos sem aulas publicadas estão sinalizados no programa.</p>'
+            body += f'<p class="page-note">{len(catalog["aulas"])} aulas disponíveis, nos oito módulos. A identificação 4.1–4.6 preserva a numeração histórica das demais aulas.</p>'
         elif page["id"] == "cronograma":
-            body += '<p class="page-note">Cronograma original preservado. Algumas aulas ainda estão planejadas; avance conforme os pré-requisitos e os resultados obtidos nos exercícios.</p>'
+            body += f'<p class="page-note">Carga total estimada: {summary["total"]}, incluindo o projeto integrador. Reserve tempo adicional para preparar ambientes cloud; a execução depende de seus recursos e permissões.</p>'
         elif page["id"] == "aberto":
             body += '<p class="page-note">O texto acima foi preservado do v27. Esta edição oferece um site com páginas separadas e uma versão HTML única na página de downloads. A licença continua pendente de definição.</p>'
         page["body"] = body
         pages.append(page)
     for module in catalog["modulos"]:
         pages.append({"id": module["id"], "titulo": module["title"], "url": module["url"], "tipo": "modulo", "modulo": module["numero"], "body": module_body(module, catalog)})
-    lessons = sorted(catalog["aulas"], key=lambda a: a["numero"])
+    lessons = sorted(catalog["aulas"], key=lambda a: (a["modulo"], a["numero"]))
     for i, lesson in enumerate(lessons):
-        body = read_markdown(lesson["fonte"])
+        body = read_markdown(lesson["fonte"], lesson["id"])
+        if lesson.get("formato") == "markdown":
+            body = f'<section class="course-unit" id="{lesson["id"]}"><div class="lesson-hero"><div class="eyebrow">MÓDULO {lesson["modulo"]} · AULA {label(lesson)}</div><h2>{esc(lesson["titulo"])}</h2><div class="lesson-meta"><span>{duration([lesson])}</span><span>Airflow 3.4.1</span><span>Teoria + laboratório</span></div></div><article class="lesson-content">{body}</article></section>'
         previous = lessons[i - 1] if i else None
         following = lessons[i + 1] if i + 1 < len(lessons) else None
         navigation = '<nav class="lesson-pagination" aria-label="Navegação entre aulas">'
         if previous:
-            navigation += f'<a href="{previous["url"]}"><small>← Aula anterior disponível</small><strong>{previous["numero"]:02d} · {esc(previous["titulo"])}</strong></a>'
+            navigation += f'<a href="{previous["url"]}"><small>← Aula anterior</small><strong>{label(previous)} · {esc(previous["titulo"])}</strong></a>'
         if following:
-            navigation += f'<a href="{following["url"]}"><small>Próxima aula disponível →</small><strong>{following["numero"]:02d} · {esc(following["titulo"])}</strong></a>'
+            navigation += f'<a href="{following["url"]}"><small>Próxima aula →</small><strong>{label(following)} · {esc(following["titulo"])}</strong></a>'
         navigation += '</nav>'
         body = f'<div class="lesson-toolbar"><a href="modulos/modulo{lesson["modulo"]:02d}.html">← Voltar ao módulo {lesson["modulo"]:02d}</a><button type="button" class="btn alt" data-action="print">Imprimir aula</button></div>' + body
         body += f'''<div class="completion panel"><label for="concluida-{lesson['id']}">
@@ -140,7 +166,9 @@ def create_pages(catalog):
       Estilos e scripts incorporados; leitura sem conexão após salvar o arquivo. Referências externas exigem internet.</p>
       <a class="btn" href="downloads/airflow-academy-completo.html" download>Baixar HTML único</a>
       <p><a href="downloads/airflow-academy-completo.html">Abrir a versão completa</a></p></section>
-      <p class="page-note">O download e o site são gerados das mesmas fontes. Laboratórios não foram executados nesta migração.</p>'''})
+      <p class="page-note">O download e o site são gerados das mesmas fontes. Os exemplos passaram por verificações estáticas e testes de regras isoladas; a execução dos laboratórios em Airflow e GCP ainda precisa ser validada.</p>'''})
+    for page in pages:
+        page["body"] = page["body"].replace('0 / 26', '0 / ' + str(len(lessons)))
     return pages
 
 
@@ -172,6 +200,8 @@ def rewrite_links(body, current_url, anchors, page_routes, book=False):
                 target = "#" + anchor if book or owner == current_url else owner + "#" + anchor
             elif target not in ("",):
                 raise ValueError(f"Âncora desconhecida em {current_url}: {target}")
+        elif book and target.startswith("laboratorios/"):
+            target = "../" + target
         elif target.split("#", 1)[0] in page_routes:
             path, _, fragment = target.partition("#")
             if book:
@@ -199,7 +229,7 @@ def sidebar(catalog, pages, current):
         result += f'<a href="{module["url"]}"{active}>Plano e aulas do módulo</a>'
         for lesson in lessons:
             active = ' class="active" aria-current="page"' if current["id"] == lesson["id"] else ""
-            result += f'<a href="{lesson["url"]}"{active}><span class="n">{lesson["numero"]:02d}</span>{esc(lesson["titulo"])}</a>'
+            result += f'<a href="{lesson["url"]}"{active}><span class="n">{label(lesson)}</span>{esc(lesson["titulo"])}</a>'
         result += '</nav></details>'
     result += '<div class="sidebox"><b>Seu progresso</b><p><span data-progress-text>0%</span> dos tópicos marcados</p><div class="track"><i data-progress-bar></i></div><a href="progresso.html">Gerenciar e exportar →</a></div>'
     return result
@@ -230,6 +260,8 @@ def build(output, plataforma=None):
     output.mkdir(parents=True, exist_ok=True)
     (output / ".nojekyll").write_text("", encoding="utf-8")
     shutil.copytree(ROOT / "portal/assets", output / "assets", dirs_exist_ok=True)
+    if (ROOT / "laboratorios").exists():
+        shutil.copytree(ROOT / "laboratorios", output / "laboratorios", dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
 
     def render(page, body, book=False):
         nav = rewrite_links(sidebar(catalog, pages, page), page["url"], anchors, routes, book)

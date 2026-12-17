@@ -1,0 +1,47 @@
+# Validação da edição completa
+
+Data: 17/12/2026.
+
+## Escopo entregue
+
+O curso contém 51 aulas em oito módulos: 26 aulas históricas e 25 novas aulas. O módulo 4 usa os rótulos 4.1–4.6 para preservar os números e URLs históricos das demais aulas. Cada aula permanece em sua própria página HTML; a edição em HTML único também foi atualizada.
+
+As novas aulas incluem objetivos, pré-requisitos, conceitos, laboratório guiado, exercícios com gabarito, três quizzes com explicações, critérios de conclusão e referências oficiais. Os exemplos estão disponíveis individualmente para download. O projeto final inclui DAG, biblioteca de normalização, SQL e testes.
+
+A estimativa editorial soma 95h40–100h50, incluindo 20 horas de projeto final. Essa duração ainda precisa ser calibrada com uma turma piloto.
+
+## Verificações automatizadas
+
+Comandos executados na raiz do repositório:
+
+```sh
+python desenvolvimento/ferramentas/construir.py
+python desenvolvimento/ferramentas/verificar.py
+git diff --check
+```
+
+- 69 páginas HTML públicas, incluindo a página inicial da plataforma e o livro único.
+- Links, arquivos de download, âncoras e IDs das páginas conferidos.
+- Texto e 172 blocos de código das 26 aulas históricas comparados ao HTML v27 original.
+- Conteúdo das 25 novas aulas comparado entre fontes, páginas e edição única.
+- Sintaxe de 29 arquivos Python dos laboratórios verificada por AST, sem executar suas dependências.
+- Arquivos JSON dos exemplos decodificados; cópias públicas dos laboratórios comparadas byte a byte às fontes.
+- Cinco testes Node do progresso local.
+- Oito testes unitários da normalização de vendas, janelas e política de atualização.
+- Quatro testes unitários da paginação HTTP com respostas simuladas.
+
+O verificador pode ser executado sem instalar Airflow. Os 17 testes acima exercitam progresso e regras isoladas; não são testes de integração cloud.
+
+## Limites da validação
+
+Não foram executados nesta edição: parsing das DAGs com Airflow e providers instalados, tarefas em scheduler/worker/Triggerer, containers, SQL no BigQuery, Terraform, Composer, Dataproc, autenticação, IAM ou rede GCP. Os arquivos `test_dags.py` foram fornecidos para execução com pytest no ambiente Airflow e não integram a contagem dos testes executados aqui.
+
+As referências usam Airflow 3.4.1 para o laboratório local. A imagem Composer deve ser escolhida entre as versões efetivamente disponíveis na região, com sua própria matriz de compatibilidade. Os identificadores de recursos e parâmetros de exemplo precisam ser ajustados ao laboratório do aluno.
+
+Os resultados apresentados nos roteiros são expectativas a verificar durante a prática. A entrega do conteúdo não representa certificação de funcionamento em produção.
+
+## Publicação
+
+As páginas finais estão versionadas em `cursos/airflow-academy/`. Quem clonar o repositório já recebe o site. As fontes e ferramentas em `desenvolvimento/` servem à manutenção do conteúdo; o visitante e a hospedagem estática não precisam executá-las.
+
+O ZIP de hospedagem contém a página inicial, assets, cursos e exemplos para download. Atualizar o GitHub não altera automaticamente uma hospedagem externa mantida por upload manual.

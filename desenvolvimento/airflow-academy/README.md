@@ -3,7 +3,7 @@
 Curso em português, organizado em páginas independentes e gerado de fontes Markdown.
 Este diretório é independente e também é integrado à plataforma Liga do Kódigo Academy.
 Para estudar pela plataforma completa, siga o [README principal](../../README.md).
-Esta entrega migra o conteúdo existente: **26 aulas, 8 módulos e páginas próprias para cada seção do menu**.
+Esta edição contém **51 aulas em 8 módulos**, com páginas independentes, exemplos para download, exercícios, gabaritos e projeto integrador. As 26 aulas do v27 original foram preservadas.
 O arquivo `airflow_academy_modulo6_aula31_v27.html` continua intacto.
 
 ## Abrir para estudar
@@ -86,6 +86,6 @@ A escolha da licença permanece pendente; o texto original sobre licenciamento f
 
 ## Limites desta entrega
 
-As aulas 15–19 e 32–33 continuam planejadas. Os módulos 4, 7 e 8 ainda não têm aulas detalhadas.
-As estimativas originais de horas foram preservadas e sinalizadas; as páginas de módulo mostram também a soma das aulas disponíveis.
+As aulas 15–19 e 32–33 e os módulos 4, 7 e 8 foram completados. A numeração 4.1–4.6 preserva os identificadores históricos.
+A carga estimada atual é 95h40–100h50, incluindo 20h de projeto. O cronograma sugerido é de 16 semanas; as durações ainda precisam de medição com alunos.
 Não houve execução de Airflow, Docker, Kubernetes ou GCP. Os próximos trabalhos estão em [planejamento/proximas-etapas.md](planejamento/proximas-etapas.md).

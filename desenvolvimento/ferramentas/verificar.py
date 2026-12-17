@@ -2,6 +2,7 @@
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
+import json
 from urllib.parse import unquote, urlsplit
 import subprocess
 import sys
@@ -29,7 +30,10 @@ class Page(HTMLParser):
 def main():
     public_files = [SITE / "index.html", *(SITE / "cursos").rglob("*.html")]
     documents = {p.resolve(): Page(p.read_text(encoding="utf-8")) for p in public_files}
-    assert len(documents) == 44, f"Esperados 44 arquivos HTML; encontrados {len(documents)}"
+    catalog_path = ROOT / "desenvolvimento/airflow-academy/curso/curso.json"
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    expected_pages = len(catalog["aulas"]) + len(catalog["modulos"]) + len(catalog["paginas"]) + 4
+    assert len(documents) == expected_pages, (len(documents), expected_pages)
     for path, page in documents.items():
         assert all(n == 1 for n in Counter(page.ids).values()), (path, "IDs duplicados")
         for link in page.links:
@@ -46,11 +50,14 @@ def main():
                 assert unquote(parsed.fragment) in documents[target].ids, (path, "Âncora não existe", link)
     for path in (SITE / "cursos/airflow-academy").rglob("*"):
         if path.is_file():
-            assert path.suffix not in (".py", ".md", ".pyc"), (path, "Fonte no diretório público do curso")
+            if path.suffix in (".py", ".md", ".pyc"):
+                assert path.is_relative_to(SITE / "cursos/airflow-academy/laboratorios") and path.suffix != ".pyc", (path, "Fonte fora da área de exemplos para download")
     course = ROOT / "desenvolvimento/airflow-academy"
     subprocess.run([sys.executable, str(course / "verificacoes/verificar_site.py"), "--saida", str(SITE / "cursos/airflow-academy")], check=True)
     subprocess.run(["node", "--test", str(course / "verificacoes/progresso.test.cjs")], check=True)
-    print("OK: 44 HTMLs prontos, caminhos relativos e fontes separadas do curso público.")
+    for folder in (course / "laboratorios/aula45/tests", course / "laboratorios/m04-a02"):
+        subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", str(folder), "-p", "test_*.py"], check=True)
+    print(f"OK: {len(documents)} HTMLs prontos, caminhos relativos e exemplos para download.")
 
 
 if __name__ == "__main__":

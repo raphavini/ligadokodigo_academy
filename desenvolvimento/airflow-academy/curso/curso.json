@@ -1,6 +1,6 @@
 {
   "titulo": "Airflow Academy",
-  "versao": 1,
+  "versao": 2,
   "airflow": "3.4.1",
   "paginas": [
     {
@@ -43,13 +43,13 @@
   "modulos": [
     {
       "title": "Fundamentos, arquitetura e ambiente local",
-      "hours": "8h",
+      "hours": "8h10–8h25",
       "level": "Fundamentos",
       "desc": "Compreenda o papel do orquestrador, seus componentes e como iniciar um ambiente reproduzível.",
       "lab": "Subir o ambiente local com Docker Compose, executar uma DAG simples, provocar uma falha controlada e inspecionar estados e logs na interface.",
       "deliver": "Repositório inicial com ambiente local reproduzível, arquivo de dependências fixadas e primeira DAG documentada.",
       "refs": [
-        "https://airflow.apache.org/docs/apache-airflow/stable/",
+        "https://airflow.apache.org/docs/apache-airflow/3.4.1/",
         "https://docs.docker.com/compose/"
       ],
       "id": "mod1",
@@ -101,14 +101,14 @@
     },
     {
       "title": "DAGs, TaskFlow API e semântica de tempo",
-      "hours": "8h",
+      "hours": "8h00",
       "level": "Essencial",
       "desc": "Desenvolva DAGs claras e previsíveis, entendendo corretamente agendamento e intervalos de dados.",
       "lab": "Criar uma DAG incremental que processe uma janela temporal, usando data_interval_start/end, e comparar execução agendada, manual e backfill.",
       "deliver": "DAG parametrizada com TaskFlow API, documentação temporal e teste de diferentes intervalos.",
       "refs": [
-        "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html",
-        "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/timetable.html"
+        "https://airflow.apache.org/docs/apache-airflow/3.4.1/core-concepts/dag-run.html",
+        "https://airflow.apache.org/docs/apache-airflow/3.4.1/authoring-and-scheduling/timetable.html"
       ],
       "id": "mod2",
       "numero": 2,
@@ -169,14 +169,14 @@
     },
     {
       "title": "Workflows avançados e orquestração orientada a dados",
-      "hours": "8h",
+      "hours": "8h00",
       "level": "Intermediário",
       "desc": "Modele pipelines condicionais, dinâmicos e acionados pela atualização de dados.",
       "lab": "Construir DAGs produtoras e consumidoras: a conclusão da ingestão Bronze atualiza um Dataset/Asset e libera a DAG Silver sem depender de um horário fixo.",
       "deliver": "Workflow com branching, mapeamento dinâmico e dependência orientada a dados, com notas de compatibilidade entre versões.",
       "refs": [
         "https://airflow.apache.org/docs/apache-airflow/2.10.5/authoring-and-scheduling/datasets.html",
-        "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/assets.html"
+        "https://airflow.apache.org/docs/apache-airflow/3.4.1/authoring-and-scheduling/assets.html"
       ],
       "id": "mod3",
       "numero": 3,
@@ -233,40 +233,18 @@
           "chaveAntiga": "2-9"
         }
       ],
-      "planoOriginal": "curso/modulos/modulo-03/planejamento-original.md",
-      "aulasPlanejadas": [
-        {
-          "numero": 15,
-          "titulo": "Branching, Trigger Rules e Task Groups"
-        },
-        {
-          "numero": 16,
-          "titulo": "Dynamic Task Mapping"
-        },
-        {
-          "numero": 17,
-          "titulo": "Sensors, deferrable operators e espera eficiente"
-        },
-        {
-          "numero": 18,
-          "titulo": "Orquestração orientada a dados: Datasets 2.x e Assets 3.x"
-        },
-        {
-          "numero": 19,
-          "titulo": "Desenho de workflows resilientes e reutilizáveis"
-        }
-      ]
+      "planoOriginal": "curso/modulos/modulo-03/planejamento-original.md"
     },
     {
       "title": "Integrações, providers e ciclo de vida de recursos",
-      "hours": "9h",
+      "hours": "10h30",
       "level": "Intermediário",
       "desc": "Integre sistemas e serviços cloud, delegando transferência e processamento aos componentes adequados.",
       "lab": "Criar um fluxo que provisiona cluster Dataproc temporário, executa job PySpark e garante teardown; repetir com Dataproc Serverless usando DataprocCreateBatchOperator.",
       "deliver": "DAG integrada ao GCP com gerenciamento de ciclo de vida e comparação documentada entre cluster tradicional e Serverless.",
       "refs": [
         "https://airflow.apache.org/docs/apache-airflow-providers-google/stable/",
-        "https://airflow.apache.org/docs/apache-airflow/stable/howto/setup-and-teardown.html"
+        "https://airflow.apache.org/docs/apache-airflow/3.4.1/howto/setup-and-teardown.html"
       ],
       "id": "mod4",
       "numero": 4,
@@ -326,14 +304,14 @@
     },
     {
       "title": "Confiabilidade, idempotência e observabilidade",
-      "hours": "7h",
+      "hours": "10h55–13h40",
       "level": "Produção",
       "desc": "Prepare pipelines para falhas reais, reexecuções seguras e operação rastreável.",
       "lab": "Simular indisponibilidade de API e falha de processamento; implementar retry, alerta e reexecução idempotente sem duplicar registros.",
       "deliver": "Pipeline resiliente, runbook de incidentes e estratégia de recuperação testada.",
       "refs": [
-        "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
-        "https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/logging-monitoring/index.html"
+        "https://airflow.apache.org/docs/apache-airflow/3.4.1/best-practices.html",
+        "https://airflow.apache.org/docs/apache-airflow/3.4.1/administration-and-deployment/logging-monitoring/index.html"
       ],
       "id": "mod5",
       "numero": 5,
@@ -388,13 +366,13 @@
     },
     {
       "title": "Segurança, governança e ambientes",
-      "hours": "7h",
+      "hours": "12h50–15h00",
       "level": "Administração",
-      "desc": "Entenda como dimensionar, proteger e operar ambientes Airflow em diferentes topologias.",
-      "lab": "Evoluir o ambiente Docker local, configurar PostgreSQL como metadata database, revisar limites de concorrência e simular execução com múltiplos workers conforme o executor escolhido.",
-      "deliver": "Ambiente local administrável, configuração versionada sem segredos e documento de decisões de infraestrutura.",
+      "desc": "Proteja identidades, configuracao, codigo e ambientes; valide acesso permitido e negado em recursos de laboratorio.",
+      "lab": "Validar configuracoes por ambiente e executar testes de acesso positivo e negativo no GCP com identidades separadas.",
+      "deliver": "Matriz IAM, configuracao validada por ambiente e evidencias do laboratorio seguro.",
       "refs": [
-        "https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/index.html",
+        "https://airflow.apache.org/docs/apache-airflow/3.4.1/administration-and-deployment/index.html",
         "https://docs.docker.com/"
       ],
       "id": "mod6",
@@ -447,21 +425,11 @@
           "chaveAntiga": "5-8"
         }
       ],
-      "tituloOriginal": "Infraestrutura, executores e administração",
-      "aulasPlanejadas": [
-        {
-          "numero": 32,
-          "titulo": "Ambientes, configuração e segregação dev/homologação/produção"
-        },
-        {
-          "numero": 33,
-          "titulo": "Laboratório integrado — implantação segura no GCP"
-        }
-      ]
+      "tituloOriginal": "Infraestrutura, executores e administração"
     },
     {
       "title": "Airflow na Google Cloud: Composer e operação econômica",
-      "hours": "7h",
+      "hours": "9h45",
       "level": "Cloud",
       "desc": "Aplique os conceitos no GCP sem transformar o laboratório em uma conta cloud permanente.",
       "lab": "Primeiro integrar Airflow local ao GCS e BigQuery usando ADC. Depois, em exercício opcional e controlado, criar ambiente Composer, publicar DAG e destruir o ambiente ao concluir, validando custos e recursos remanescentes.",
@@ -529,13 +497,13 @@
     },
     {
       "title": "Arquitetura, qualidade, testes e preparação para produção",
-      "hours": "7h",
+      "hours": "27h30",
       "level": "Avançado",
       "desc": "Consolide padrões de engenharia, validação automatizada e entrega sustentável.",
       "lab": "Finalizar o projeto Lakehouse, automatizar testes e deploy, demonstrar reprocessamento, falha recuperável e dependência entre camadas.",
       "deliver": "Projeto integrador documentado, repositório público, diagrama, testes, CI/CD e demonstração final.",
       "refs": [
-        "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+        "https://airflow.apache.org/docs/apache-airflow/3.4.1/best-practices.html",
         "https://docs.github.com/actions"
       ],
       "id": "mod8",
@@ -788,6 +756,177 @@
       ]
     },
     {
+      "id": "aula15",
+      "numero": 15,
+      "modulo": 3,
+      "titulo": "Branching, Trigger Rules e Task Groups",
+      "fonte": "curso/modulos/modulo-03/aula15.md",
+      "url": "aulas/aula15.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        60,
+        60
+      ]
+    },
+    {
+      "id": "aula16",
+      "numero": 16,
+      "modulo": 3,
+      "titulo": "Dynamic Task Mapping e limites de cardinalidade",
+      "fonte": "curso/modulos/modulo-03/aula16.md",
+      "url": "aulas/aula16.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        75,
+        75
+      ]
+    },
+    {
+      "id": "aula17",
+      "numero": 17,
+      "modulo": 3,
+      "titulo": "Sensors, deferrable operators e espera eficiente",
+      "fonte": "curso/modulos/modulo-03/aula17.md",
+      "url": "aulas/aula17.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        75,
+        75
+      ]
+    },
+    {
+      "id": "aula18",
+      "numero": 18,
+      "modulo": 3,
+      "titulo": "Assets: produtores, consumidores e qualidade antes do evento",
+      "fonte": "curso/modulos/modulo-03/aula18.md",
+      "url": "aulas/aula18.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        75,
+        75
+      ]
+    },
+    {
+      "id": "aula19",
+      "numero": 19,
+      "modulo": 3,
+      "titulo": "Laboratório: workflow avançado, limitado e reutilizável",
+      "fonte": "curso/modulos/modulo-03/aula19.md",
+      "url": "aulas/aula19.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        105,
+        105
+      ]
+    },
+    {
+      "id": "m04-a01",
+      "numero": 1,
+      "modulo": 4,
+      "titulo": "Providers, Hooks, Connections e dependências reproduzíveis",
+      "fonte": "curso/modulos/modulo-04/m04-a01.md",
+      "url": "aulas/m04-a01.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        90,
+        90
+      ],
+      "rotulo": "4.1"
+    },
+    {
+      "id": "m04-a02",
+      "numero": 2,
+      "modulo": 4,
+      "titulo": "APIs REST: paginação, contratos, rate limit e falhas",
+      "fonte": "curso/modulos/modulo-04/m04-a02.md",
+      "url": "aulas/m04-a02.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        120,
+        120
+      ],
+      "rotulo": "4.2"
+    },
+    {
+      "id": "m04-a03",
+      "numero": 3,
+      "modulo": 4,
+      "titulo": "PostgreSQL: extração incremental e fronteiras de transação",
+      "fonte": "curso/modulos/modulo-04/m04-a03.md",
+      "url": "aulas/m04-a03.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        90,
+        90
+      ],
+      "rotulo": "4.3"
+    },
+    {
+      "id": "m04-a04",
+      "numero": 4,
+      "modulo": 4,
+      "titulo": "Cloud Storage: objetos Bronze, manifestos e publicação",
+      "fonte": "curso/modulos/modulo-04/m04-a04.md",
+      "url": "aulas/m04-a04.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        90,
+        90
+      ],
+      "rotulo": "4.4"
+    },
+    {
+      "id": "m04-a05",
+      "numero": 5,
+      "modulo": 4,
+      "titulo": "BigQuery: carga, staging e MERGE idempotente",
+      "fonte": "curso/modulos/modulo-04/m04-a05.md",
+      "url": "aulas/m04-a05.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        120,
+        120
+      ],
+      "rotulo": "4.5"
+    },
+    {
+      "id": "m04-a06",
+      "numero": 6,
+      "modulo": 4,
+      "titulo": "Dataproc temporário, Setup e Teardown Tasks",
+      "fonte": "curso/modulos/modulo-04/m04-a06.md",
+      "url": "aulas/m04-a06.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        120,
+        120
+      ],
+      "rotulo": "4.6"
+    },
+    {
       "id": "aula20",
       "numero": 20,
       "modulo": 5,
@@ -954,6 +1093,218 @@
         120,
         150
       ]
+    },
+    {
+      "id": "aula32",
+      "numero": 32,
+      "modulo": 6,
+      "titulo": "Ambientes, configuração e promoção dev/homologação/produção",
+      "fonte": "curso/modulos/modulo-06/aula32.md",
+      "url": "aulas/aula32.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        90,
+        90
+      ]
+    },
+    {
+      "id": "aula33",
+      "numero": 33,
+      "modulo": 6,
+      "titulo": "Laboratório integrado: Airflow com acesso seguro ao GCP",
+      "fonte": "curso/modulos/modulo-06/aula33.md",
+      "url": "aulas/aula33.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        150,
+        150
+      ]
+    },
+    {
+      "id": "aula34",
+      "numero": 34,
+      "modulo": 7,
+      "titulo": "Airflow local no GCP: ADC, projetos e diagnóstico de acesso",
+      "fonte": "curso/modulos/modulo-07/aula34.md",
+      "url": "aulas/aula34.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        90,
+        90
+      ]
+    },
+    {
+      "id": "aula35",
+      "numero": 35,
+      "modulo": 7,
+      "titulo": "Cloud Composer: arquitetura, versões e responsabilidades",
+      "fonte": "curso/modulos/modulo-07/aula35.md",
+      "url": "aulas/aula35.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        75,
+        75
+      ]
+    },
+    {
+      "id": "aula36",
+      "numero": 36,
+      "modulo": 7,
+      "titulo": "Provisionar e encerrar um Composer de laboratório",
+      "fonte": "curso/modulos/modulo-07/aula36.md",
+      "url": "aulas/aula36.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        120,
+        120
+      ]
+    },
+    {
+      "id": "aula37",
+      "numero": 37,
+      "modulo": 7,
+      "titulo": "Deploy de DAGs e dependências no Composer",
+      "fonte": "curso/modulos/modulo-07/aula37.md",
+      "url": "aulas/aula37.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        90,
+        90
+      ]
+    },
+    {
+      "id": "aula38",
+      "numero": 38,
+      "modulo": 7,
+      "titulo": "Dataproc Serverless: batches PySpark fora dos workers",
+      "fonte": "curso/modulos/modulo-07/aula38.md",
+      "url": "aulas/aula38.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        120,
+        120
+      ]
+    },
+    {
+      "id": "aula39",
+      "numero": 39,
+      "modulo": 7,
+      "titulo": "CI/CD sem chaves, infraestrutura e controle de custos",
+      "fonte": "curso/modulos/modulo-07/aula39.md",
+      "url": "aulas/aula39.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        90,
+        90
+      ]
+    },
+    {
+      "id": "aula40",
+      "numero": 40,
+      "modulo": 8,
+      "titulo": "Executores, filas, pools e planejamento de capacidade",
+      "fonte": "curso/modulos/modulo-08/aula40.md",
+      "url": "aulas/aula40.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        90,
+        90
+      ]
+    },
+    {
+      "id": "aula41",
+      "numero": 41,
+      "modulo": 8,
+      "titulo": "Metadata database, backups e recuperação de desastre",
+      "fonte": "curso/modulos/modulo-08/aula41.md",
+      "url": "aulas/aula41.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        90,
+        90
+      ]
+    },
+    {
+      "id": "aula42",
+      "numero": 42,
+      "modulo": 8,
+      "titulo": "Testes de contrato, parsing e integração na entrega",
+      "fonte": "curso/modulos/modulo-08/aula42.md",
+      "url": "aulas/aula42.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        90,
+        90
+      ]
+    },
+    {
+      "id": "aula43",
+      "numero": 43,
+      "modulo": 8,
+      "titulo": "SLOs, freshness, Deadline Alerts e resposta a incidentes",
+      "fonte": "curso/modulos/modulo-08/aula43.md",
+      "url": "aulas/aula43.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        90,
+        90
+      ]
+    },
+    {
+      "id": "aula44",
+      "numero": 44,
+      "modulo": 8,
+      "titulo": "Atualizações, DAG Bundles, rollout e reversão operacional",
+      "fonte": "curso/modulos/modulo-08/aula44.md",
+      "url": "aulas/aula44.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        90,
+        90
+      ]
+    },
+    {
+      "id": "aula45",
+      "numero": 45,
+      "modulo": 8,
+      "titulo": "Projeto integrador: API → Bronze → Silver → Gold",
+      "fonte": "curso/modulos/modulo-08/aula45.md",
+      "url": "aulas/aula45.html",
+      "status": "disponivel",
+      "formato": "markdown",
+      "validacao": "Material didático novo; confira o relatório de validação e execute o laboratório no ambiente indicado.",
+      "minutos": [
+        1200,
+        1200
+      ],
+      "projeto": true
     }
-  ]
+  ],
+  "edicao": "Conteudo completo dos oito modulos"
 }

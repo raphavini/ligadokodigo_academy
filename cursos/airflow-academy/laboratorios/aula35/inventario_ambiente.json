@@ -1,0 +1,11 @@
+{
+  "project": "PREENCHER",
+  "region": "us-central1",
+  "environment": "academy-lab-estudo",
+  "image": "PREENCHER_COM_IMAGEM_SUPORTADA",
+  "runtime_service_account": "PREENCHER",
+  "network_reviewed": false,
+  "package_matrix_reviewed": false,
+  "cost_owner": "PREENCHER",
+  "cleanup_deadline": "PREENCHER"
+}

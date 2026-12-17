@@ -27,7 +27,7 @@ python desenvolvimento/ferramentas/verificar.py
 ```
 
 Requer Python 3.10+ e Node.js para as verificações; não precisa instalar Markdown nem gerar páginas.
-Verifica links locais, quizzes, progresso e preservação das 26 aulas e dos 172 blocos de código.
+Verifica links locais, quizzes e progresso; preserva as 26 aulas originais e seus 172 blocos de código, e confere as 25 novas aulas e seus exemplos. Os testes puros de dados e paginação também são executados.
 
 ## Servidor opcional
 

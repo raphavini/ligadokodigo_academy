@@ -24,3 +24,5 @@ CONSUMO                       LOOKER / BI</div>
  <p class="archnote">Princípio arquitetural: o Airflow é o maestro, não o caminhão de carga. Evite trafegar grandes volumes pelo XCom ou processar dados pesados dentro do Scheduler/Worker de orquestração.</p>
  <p><b>Entregáveis:</b> repositório Git, DAGs versionadas, diagrama de arquitetura, código de ingestão e transformação, testes, estratégia de reprocessamento, observabilidade, CI/CD e documentação operacional.</p>
 </section>
+
+<div class="panel"><h3>Implementação e arquivos de referência</h3><p>O projeto completo, com DAG, biblioteca de contratos, SQL, testes e roteiro de execução, está na aula 45.</p><a class="btn" href="aulas/aula45.html">Abrir o projeto integrador</a></div>

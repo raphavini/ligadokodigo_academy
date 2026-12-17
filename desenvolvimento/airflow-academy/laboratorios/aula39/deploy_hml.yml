@@ -1,0 +1,36 @@
+name: Validar e publicar pipeline em homologacao
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: homologacao
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Instalar ambiente de validacao
+        run: >-
+          python -m pip install "apache-airflow==3.4.1"
+          apache-airflow-providers-google apache-airflow-providers-http
+          apache-airflow-providers-postgres apache-airflow-providers-standard pytest
+          --constraint https://raw.githubusercontent.com/apache/airflow/constraints-3.4.1/constraints-3.12.txt
+      - name: Testes antes de autenticar
+        run: python -m pytest tests
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: ${{ vars.DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Publicar DAGs em homologacao
+        env:
+          ACADEMY_PROJECT: ${{ vars.GCP_PROJECT }}
+          ACADEMY_REGION: ${{ vars.COMPOSER_REGION }}
+          ACADEMY_ENV: ${{ vars.COMPOSER_ENV }}
+        run: >-
+          gcloud composer environments storage dags import
+          --project="$ACADEMY_PROJECT" --location="$ACADEMY_REGION"
+          --environment="$ACADEMY_ENV" --source=dags

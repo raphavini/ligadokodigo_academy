@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import argparse
+import ast
 import json
 import re
 import subprocess
@@ -75,7 +76,9 @@ def main(output=None):
     originals = Sections(original.read_text(encoding="utf-8")).sections
     files = sorted(output.rglob("*.html"))
     docs = {path.resolve(): Document(path.read_text(encoding="utf-8")) for path in files}
-    assert len(files) == 43, f"Esperadas 42 páginas e um livro; encontradas {len(files)}"
+    expected_pages = len(catalog["aulas"]) + len(catalog["modulos"]) + len(catalog["paginas"]) + 3
+    assert len(files) == expected_pages, ("Quantidade de páginas incorreta", len(files), expected_pages)
+    lesson_ids = {a["id"] for a in catalog["aulas"]}
     for path, doc in docs.items():
         duplicates = [key for key, count in Counter(doc.ids).items() if count > 1]
         assert not duplicates, (path, "IDs duplicados", duplicates)
@@ -97,26 +100,42 @@ def main(output=None):
     book_source = book_path.read_text(encoding="utf-8")
     book_sections = Sections(book_source).sections
     preserved_code = 0
+    original_count = new_count = 0
     for lesson in catalog["aulas"]:
-        expected = Document(originals[lesson["id"]])
         source = (output / lesson["url"]).read_text(encoding="utf-8")
         sections = Sections(source).sections
         actual = Document(sections[lesson["id"]])
         standalone = Document(book_sections[lesson["id"]])
-        assert actual.normalized() == expected.normalized(), (lesson["id"], "Texto alterado")
-        assert actual.code == expected.code, (lesson["id"], "Código alterado")
-        assert standalone.normalized() == expected.normalized(), (lesson["id"], "Texto alterado no livro")
-        assert standalone.code == expected.code, (lesson["id"], "Código alterado no livro")
-        preserved_code += len(actual.code)
-        assert len(re.findall(r'<section[^>]*id="aula\d+"', source)) == 1, (lesson["id"], "Mais de uma aula na página")
-    assert len(re.findall(r'<section[^>]*id="aula\d+"', book_source)) == 26
+        assert actual.normalized() == standalone.normalized(), (lesson["id"], "Site e livro divergentes")
+        assert actual.code == standalone.code, (lesson["id"], "Exemplos divergentes no livro")
+        if lesson["id"] in originals:
+            expected = Document(originals[lesson["id"]])
+            assert actual.normalized() == expected.normalized(), (lesson["id"], "Texto original alterado")
+            assert actual.code == expected.code, (lesson["id"], "Código original alterado")
+            preserved_code += len(actual.code)
+            original_count += 1
+        else:
+            new_count += 1
+            markdown_source = (ROOT / lesson["fonte"]).read_text(encoding="utf-8")
+            expected_code = []
+            for match in re.finditer(r"\{\{arquivo:([\w./-]+)\}\}|```[^\n]*\n(.*?)```", markdown_source, re.S):
+                code = (ROOT / "laboratorios" / lesson["id"] / match[1]).read_text(encoding="utf-8") if match[1] else match[2]
+                expected_code.append(code.rstrip("\n"))
+            assert [code.rstrip("\n") for code in actual.code] == expected_code, (lesson["id"], "Exemplo não corresponde ao arquivo")
+            assert len(actual.quiz) >= 3, (lesson["id"], "Quiz incompleto")
+            for heading in ("Objetivos de aprendizagem", "Laboratório guiado", "Exercícios e gabarito", "Critérios de conclusão", "Referências oficiais"):
+                assert heading in actual.normalized(), (lesson["id"], heading)
+        assert len(set(sections) & lesson_ids) == 1, (lesson["id"], "Mais de uma aula na página")
+    assert len(set(book_sections) & lesson_ids) == len(lesson_ids)
     embedded = re.findall(r'<(?:script|link|img)\b[^>]*\b(?:src|href)="([^"]+)"', book_source)
     assert all(url.startswith("data:") for url in embedded), "Livro depende de recursos externos"
     # As páginas institucionais e os planos antigos também precisam sobreviver à geração.
     for page in catalog["paginas"]:
-        expected = Document((ROOT / page["fonte"]).read_text(encoding="utf-8")).normalized()
         actual = docs[(output / page["url"]).resolve()].normalized()
-        assert expected in actual, (page["id"], "Conteúdo do menu perdido")
+        assert "{{resumo:" not in actual, (page["id"], "Resumo não resolvido")
+        if page["id"] not in ("inicio", "cronograma"):
+            expected = Document((ROOT / page["fonte"]).read_text(encoding="utf-8")).normalized()
+            assert expected in actual, (page["id"], "Conteúdo do menu perdido")
     for module in catalog["modulos"]:
         if module.get("planoOriginal"):
             ident = f"modulo{module['numero']}-aulas"
@@ -124,8 +143,16 @@ def main(output=None):
             assert Document(module_sections[ident]).normalized() == Document(originals[ident]).normalized(), (ident, "Plano original perdido")
     for script in (ROOT / "portal/assets").glob("*.js"):
         subprocess.run(["node", "--check", str(script)], check=True)
+    python_files = list((ROOT / "laboratorios").rglob("*.py"))
+    for path in python_files:
+        ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        public = output / path.relative_to(ROOT)
+        assert public.read_bytes() == path.read_bytes(), (path, "Download divergente")
+    for path in (ROOT / "laboratorios").rglob("*.json"):
+        json.loads(path.read_text(encoding="utf-8"))
     print(f"OK: {len(files)} HTMLs, links/âncoras locais, IDs, quizzes e scripts.")
-    print(f"OK: 26 aulas e {preserved_code} blocos de código preservados no site e no livro.")
+    print(f"OK: {original_count} aulas originais e {preserved_code} blocos preservados; {new_count} aulas novas verificadas.")
+    print(f"OK: sintaxe de {len(python_files)} arquivos Python; downloads correspondem às fontes.")
     print("OK: hash do v27 original inalterado. Não foram executados laboratórios Airflow/GCP.")
 
 
