@@ -23,7 +23,7 @@ git diff --check
 - 69 páginas HTML públicas, incluindo a página inicial da plataforma e o livro único.
 - Links, arquivos de download, âncoras e IDs das páginas conferidos.
 - Texto e 172 blocos de código das 26 aulas históricas comparados ao HTML v27 original.
-- Atualização autorizada do item 6 da aula 01: diagrama textual substituído por ilustração com descrição acessível. O verificador aceita somente essa substituição e mantém a comparação do restante da aula e dos 172 blocos. A imagem é incorporada ao HTML único para leitura offline; o snapshot v27 permanece intacto.
+- Atualizações visuais autorizadas na aula 01: diagrama textual do item 6 substituído por ilustração e infográfico de revisão acrescentado ao item 11, após o resumo e antes das referências. Ambos têm descrição acessível. O verificador aceita somente essas mudanças e mantém a comparação do restante da aula e dos 172 blocos. As duas imagens são incorporadas ao HTML único para leitura offline; o snapshot v27 permanece intacto.
 - Conteúdo das 25 novas aulas comparado entre fontes, páginas e edição única.
 - Sintaxe de 29 arquivos Python dos laboratórios verificada por AST, sem executar suas dependências.
 - Arquivos JSON dos exemplos decodificados; cópias públicas dos laboratórios comparadas byte a byte às fontes.

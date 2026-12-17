@@ -31,7 +31,9 @@ O HTML único oferece o link de download on-line, sem incorporar o vídeo ao arq
 O item 6 da aula 01 utiliza a ilustração em `airflow-academy/portal/assets/ilustracoes/`, com rodapé corrigido,
 descrição textual e link para ampliar. No HTML único, a imagem é incorporada para leitura offline;
 o link de tamanho original aponta para a imagem hospedada e exige conexão.
-O verificador permite somente essa substituição do diagrama histórico, preservando o restante da aula e o snapshot v27.
+O item 11 inclui o infográfico de revisão após o resumo textual e antes das referências, com descrição acessível,
+ampliação e download. Foram corrigidos o conceito de DAG, os nomes das tarefas no grafo e os rótulos de código/banco.
+O verificador permite somente essas duas mudanças visuais, preservando o restante da aula e o snapshot v27.
 
 O loader GA4 compartilhado é mantido em `assets/analytics.js` neste diretório e copiado pelo gerador
 para os assets públicos da plataforma e do curso. Consulte [GA4: configuração e ativação](ga4.md).

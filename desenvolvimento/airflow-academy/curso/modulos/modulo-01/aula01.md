@@ -125,6 +125,27 @@
     <li>O desenho correto começa por entender o processo e suas dependências, não por criar uma DAG sem contexto.</li>
    </ul>
 
+   <figure class="lesson-figure" id="aula01-revisao-visual" aria-labelledby="aula01-revisao-visual-titulo">
+    <h4 id="aula01-revisao-visual-titulo">Revisão visual: orquestração de dados</h4>
+    <p>Use este guia para revisar os conceitos da aula e explicar, com suas palavras, o papel do Airflow em um pipeline.</p>
+    <a href="assets/ilustracoes/aula01-guia-visual-orquestracao.png" target="_blank" rel="noopener" aria-label="Ampliar o infográfico de revisão da aula 01 em nova aba">
+     <img src="assets/ilustracoes/aula01-guia-visual-orquestracao.png" width="1672" height="940" loading="lazy" decoding="async" alt="Guia visual de orquestração de dados: workflows conectam tarefas por dependências; agendamento define quando iniciar; o Airflow coordena a execução e delega operações a serviços especializados. Uma DAG representa tarefas e dependências sem ciclos. O guia também apresenta casos de uso e situações para avaliar alternativas.">
+    </a>
+    <figcaption>
+     <p><a href="assets/ilustracoes/aula01-guia-visual-orquestracao.png" target="_blank" rel="noopener">Ampliar infográfico (nova aba)</a> · <a href="assets/ilustracoes/aula01-guia-visual-orquestracao.png" download>Baixar infográfico (.png)</a></p>
+     <details><summary>Descrição textual do infográfico</summary>
+      <ul>
+       <li><b>Workflow:</b> tarefas conectadas por regras e dependências.</li>
+       <li><b>Agendamento e orquestração:</b> definir quando iniciar é uma parte do processo; coordenar dependências, estados e falhas envolve o fluxo completo.</li>
+       <li><b>DAG:</b> grafo direcionado sem ciclos. No exemplo, as tarefas seguem a sequência extrair → validar → transformar → publicar. Os nós representam tarefas, não estados de execução.</li>
+       <li><b>Airflow como maestro:</b> coordena a execução e delega o processamento pesado a serviços especializados.</li>
+       <li><b>Casos recomendados:</b> pipelines batch complexos, integração de múltiplos sistemas e workflows definidos como código.</li>
+       <li><b>Alternativas:</b> avalie soluções apropriadas para processamento contínuo em tempo real, scripts isolados e respostas síncronas de APIs.</li>
+      </ul>
+     </details>
+    </figcaption>
+   </figure>
+
    <h3>12. Referências para aprofundamento</h3>
    <ul>
     <li><a href="https://airflow.apache.org/docs/apache-airflow/stable/" target="_blank" rel="noopener">Documentação oficial do Apache Airflow</a>.</li>
