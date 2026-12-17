@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Airflow Academy: curso aberto de Apache Airflow, com aulas, exercícios e laboratórios em português.">
+  <meta name="theme-color" content="#101827">
+  <title>Operators tradicionais e composição · Airflow Academy</title>
+  <link rel="stylesheet" href="../assets/original.css"><link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="" data-page-id="aula10">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="shell">
+  <aside id="sidebar" aria-label="Navegação principal">
+    <a class="brand" href="../index.html"><span class="mark">A</span><span><b>AIRFLOW ACADEMY</b><small>ENGENHARIA DE DADOS</small></span></a>
+    <a class="academy-home" href="../../../index.html">← Liga do Kódigo Academy</a>
+    <nav class="nav primary-nav" aria-label="Curso"><a href="../index.html">Visão geral</a><a href="../modulos.html">Módulos e aulas</a><a href="../cronograma.html">Cronograma</a><a href="../projeto.html">Projeto integrador</a><a href="../referencias.html">Documentação e referências</a><a href="../curso-aberto.html">Sobre o curso aberto</a><a href="../progresso.html">Seu progresso</a><a href="../downloads.html">Downloads</a></nav><div class="navlabel">Programa</div><details class="nav-module"><summary>01 · Fundamentos, arquitetura e ambiente local</summary><nav class="nav" aria-label="Módulo 1"><a href="../modulos/modulo01.html">Plano e aulas do módulo</a><a href="aula01.html"><span class="n">01</span>O que é orquestração de dados e qual o papel do Apache Airflow?</a><a href="aula02.html"><span class="n">02</span>Conceitos fundamentais: DAGs, Tasks, DAG Runs e Task Instances</a><a href="aula03.html"><span class="n">03</span>Arquitetura do Apache Airflow 3.x</a><a href="aula04.html"><span class="n">04</span>O que mudou no Apache Airflow 3.x?</a><a href="aula05.html"><span class="n">05</span>Preparando o ambiente local com Docker Compose</a><a href="aula06.html"><span class="n">06</span>Construindo sua primeira DAG no Apache Airflow 3.x</a></nav></details><details class="nav-module" open><summary>02 · DAGs, TaskFlow API e semântica de tempo</summary><nav class="nav" aria-label="Módulo 2"><a href="../modulos/modulo02.html">Plano e aulas do módulo</a><a href="aula07.html"><span class="n">07</span>Estrutura de projetos e definição de DAGs</a><a href="aula08.html"><span class="n">08</span>TaskFlow API em profundidade</a><a href="aula09.html"><span class="n">09</span>Parâmetros, templates e contexto de execução</a><a href="aula10.html" class="active" aria-current="page"><span class="n">10</span>Operators tradicionais e composição</a><a href="aula11.html"><span class="n">11</span>Dependências, pools e controle de concorrência</a><a href="aula12.html"><span class="n">12</span>Tempo no Airflow: logical_date e data intervals</a><a href="aula13.html"><span class="n">13</span>Schedules, catchup, backfill e Custom Timetables</a></nav></details><details class="nav-module"><summary>03 · Workflows avançados e orquestração orientada a dados</summary><nav class="nav" aria-label="Módulo 3"><a href="../modulos/modulo03.html">Plano e aulas do módulo</a><a href="aula14.html"><span class="n">14</span>XCom em profundidade e padrões de comunicação entre tasks</a></nav></details><details class="nav-module"><summary>04 · Integrações, providers e ciclo de vida de recursos</summary><nav class="nav" aria-label="Módulo 4"><a href="../modulos/modulo04.html">Plano e aulas do módulo</a></nav></details><details class="nav-module"><summary>05 · Confiabilidade, idempotência e observabilidade</summary><nav class="nav" aria-label="Módulo 5"><a href="../modulos/modulo05.html">Plano e aulas do módulo</a><a href="aula20.html"><span class="n">20</span>Estratégias de retry e tratamento de falhas no Airflow 3.x</a><a href="aula21.html"><span class="n">21</span>Idempotência e execução segura no Airflow 3.x</a><a href="aula22.html"><span class="n">22</span>Logs e troubleshooting avançado no Apache Airflow 3.x</a><a href="aula23.html"><span class="n">23</span>Callbacks, alertas e notificações no Apache Airflow 3.x</a><a href="aula24.html"><span class="n">24</span>Métricas, monitoramento e observabilidade no Apache Airflow 3.x</a><a href="aula25.html"><span class="n">25</span>Testes, qualidade e validação de DAGs no Apache Airflow 3.x</a><a href="aula26.html"><span class="n">26</span>Confiabilidade, observabilidade e recuperação de pipelines</a></nav></details><details class="nav-module"><summary>06 · Segurança, governança e ambientes</summary><nav class="nav" aria-label="Módulo 6"><a href="../modulos/modulo06.html">Plano e aulas do módulo</a><a href="aula27.html"><span class="n">27</span>Arquitetura de Segurança do Apache Airflow 3.x</a><a href="aula28.html"><span class="n">28</span>Autenticação, autorização e controle de acesso (RBAC)</a><a href="aula29.html"><span class="n">29</span>Connections, Variables e gerenciamento de Secrets</a><a href="aula30.html"><span class="n">30</span>Segurança de Credenciais e Integração com Google Cloud IAM</a><a href="aula31.html"><span class="n">31</span>Segurança de DAGs, Workers e Execução de Código</a></nav></details><details class="nav-module"><summary>07 · Airflow na Google Cloud: Composer e operação econômica</summary><nav class="nav" aria-label="Módulo 7"><a href="../modulos/modulo07.html">Plano e aulas do módulo</a></nav></details><details class="nav-module"><summary>08 · Arquitetura, qualidade, testes e preparação para produção</summary><nav class="nav" aria-label="Módulo 8"><a href="../modulos/modulo08.html">Plano e aulas do módulo</a></nav></details><div class="sidebox"><b>Seu progresso</b><p><span data-progress-text>0%</span> dos tópicos marcados</p><div class="track"><i data-progress-bar></i></div><a href="../progresso.html">Gerenciar e exportar →</a></div>
+  </aside>
+  <div id="sidebarOverlay" aria-hidden="true"></div>
+  <main id="conteudo" tabindex="-1">
+    <header class="top"><div class="top-left"><button class="menu" id="menuBtn" aria-label="Abrir navegação" aria-controls="sidebar" aria-expanded="false">☰</button><span class="crumb">Operators tradicionais e composição</span></div><span class="pill">Curso aberto · Airflow 3.x</span></header>
+    <div class="content"><div class="lesson-toolbar"><a href="../modulos/modulo02.html">← Voltar ao módulo 02</a><button type="button" class="btn alt" data-action="print">Imprimir aula</button></div><!-- Fonte migrada do v27; HTML preservado para fidelidade. -->
+
+<section class="course-unit" id="aula10">
+ <div class="lesson-hero">
+  <div class="eyebrow">MÓDULO 2 • AULA 10</div>
+  <h2>Operators tradicionais e composição</h2>
+  <p>Entenda o modelo de Operators no Airflow 3.x, escolha a abstração adequada para cada etapa e combine tarefas tradicionais com TaskFlow sem misturar orquestração, lógica de negócio e execução de comandos externos.</p>
+  <div class="lesson-meta"><span>50 minutos</span><span>Nível: intermediário</span><span>Teoria + laboratório</span><span>Airflow 3.4.1</span></div>
+ </div>
+ <div class="lesson-layout">
+  <article class="lesson-content">
+   <h3>1. Objetivos de aprendizagem</h3>
+   <ul>
+    <li>Explicar o papel de um Operator e a diferença entre classe, instância e Task Instance.</li>
+    <li>Usar PythonOperator, BashOperator e EmptyOperator com os imports do provider Standard no Airflow 3.x.</li>
+    <li>Escolher entre TaskFlow e Operators tradicionais com base no tipo de integração e no contrato da tarefa.</li>
+    <li>Combinar tarefas decoradas com Operators por meio de dependências explícitas.</li>
+    <li>Reconhecer quando usar Hooks e Providers em vez de implementar chamadas de infraestrutura diretamente.</li>
+    <li>Evitar comandos shell inseguros, efeitos colaterais no parsing e acoplamento excessivo.</li>
+   </ul>
+
+   <h3>2. O que é um Operator?</h3>
+   <p>Um Operator é uma abstração reutilizável que descreve o trabalho de uma tarefa. Ao instanciar um Operator dentro de uma DAG, você declara uma task. Quando uma execução da DAG acontece, o Airflow cria uma Task Instance para aquela task e para aquele DAG Run. A instância de Operator descreve <em>o que</em> executar; o executor e os componentes do Airflow coordenam <em>quando e onde</em> executar.</p>
+   <table><thead><tr><th>Elemento</th><th>Significado</th><th>Exemplo</th></tr></thead><tbody>
+    <tr><td>Classe</td><td>Define o comportamento reutilizável.</td><td><code>BashOperator</code></td></tr>
+    <tr><td>Instância / task</td><td>Configuração concreta dentro da DAG.</td><td><code>extract = BashOperator(...)</code></td></tr>
+    <tr><td>Task Instance</td><td>Execução daquela task em um DAG Run específico.</td><td>Task <code>extract</code> na execução de 2026-12-01.</td></tr>
+   </tbody></table>
+   <div class="keybox"><b>Importante</b><p>Operator não é sinônimo de executor. O Operator define a unidade de trabalho; o executor é responsável por executar as tarefas conforme a configuração de infraestrutura do ambiente.</p></div>
+
+   <h3>3. Providers e imports no Airflow 3.x</h3>
+   <p>O Airflow mantém a instalação principal separada de integrações específicas. Operators e Hooks de serviços externos normalmente são distribuídos em pacotes de Providers. No Airflow 3.x, os Operators comuns de Python, Bash e Empty fazem parte do <code>apache-airflow-providers-standard</code>. Fixe e teste as versões do Airflow e dos Providers como um conjunto compatível; não presuma que instalar o core instala todas as integrações.</p>
+<pre class="codebox"><code># Airflow 3.4.1 — imports do provider Standard
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.providers.standard.operators.empty import EmptyOperator
+
+# TaskFlow SDK para DAGs e tasks decoradas
+from airflow.sdk import dag, task</code></pre>
+   <p>Em exemplos de Airflow 2.x, é comum encontrar imports em <code>airflow.operators...</code>. Para novos exemplos de autoria no Airflow 3.x, prefira os caminhos atuais dos Providers e o SDK de autoria. Em projetos que suportam mais de uma versão, documente a matriz de compatibilidade e mantenha testes específicos por versão.</p>
+
+   <h3>4. PythonOperator: integrar uma função Python existente</h3>
+   <p>Use PythonOperator quando a unidade de trabalho já existe como uma função Python e você precisa conectá-la ao ciclo de vida de uma task tradicional. A função deve ser importável pelo ambiente de execução e não deve depender de estado global mutável. Argumentos simples podem ser passados por <code>op_args</code> e <code>op_kwargs</code>; campos templated são renderizados antes da chamada.</p>
+<pre class="codebox"><code>from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import dag
+import pendulum
+
+def validar_lote(dataset: str, modo: str) -&gt; None:
+    # Implemente aqui validações leves e determinísticas.
+    print(f"Validando {dataset} no modo {modo}")
+
+@dag(
+    dag_id="academy_python_operator",
+    start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
+    schedule=None,
+    catchup=False,
+)
+def pipeline():
+    validar = PythonOperator(
+        task_id="validar_lote",
+        python_callable=validar_lote,
+        op_kwargs={
+            "dataset": "vendas",
+            "modo": "incremental",
+        },
+    )
+
+pipeline()</code></pre>
+   <p>Não coloque consultas pesadas, leitura de milhões de linhas ou transformações grandes dentro de uma função só porque ela pode ser chamada pelo PythonOperator. A tarefa deve coordenar ou disparar o processamento no sistema apropriado, por exemplo BigQuery ou Dataproc.</p>
+
+   <h3>5. BashOperator: executar um comando externo</h3>
+   <p>BashOperator é útil para ferramentas de linha de comando, scripts shell já existentes e utilitários do ambiente. O campo <code>bash_command</code> aceita template. O comando é executado no ambiente da task — não necessariamente na máquina onde o Scheduler está rodando.</p>
+<pre class="codebox"><code>from airflow.providers.standard.operators.bash import BashOperator
+from airflow.sdk import dag
+import pendulum
+
+@dag(
+    dag_id="academy_bash_operator",
+    start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
+    schedule=None,
+    catchup=False,
+)
+def pipeline():
+    verificar_ambiente = BashOperator(
+        task_id="verificar_ambiente",
+        bash_command="echo 'Executando validação do ambiente'",
+    )
+
+pipeline()</code></pre>
+   <div class="callout"><b>Segurança em comandos shell</b><p>Não concatene diretamente valores não confiáveis de Params, dados de usuários ou respostas de APIs em uma string de shell. Isso pode abrir espaço para command injection. Prefira argumentos controlados, validação por allowlist e scripts versionados. Se precisar passar valores dinâmicos, avalie cuidadosamente quoting, variáveis de ambiente e a forma como o shell interpreta o comando. Não use credenciais em texto literal nem imprima segredos nos logs.</p></div>
+
+   <h3>6. EmptyOperator: estrutura e pontos de junção</h3>
+   <p>EmptyOperator representa uma task sem trabalho operacional próprio. É útil para marcar início/fim lógico, criar pontos de junção e tornar o grafo mais legível. Não é uma forma de “pular” uma task com processamento; para decisões condicionais, use branching e configure corretamente a regra de trigger das tarefas posteriores.</p>
+<pre class="codebox"><code>from airflow.providers.standard.operators.empty import EmptyOperator
+
+inicio = EmptyOperator(task_id="inicio")
+fim = EmptyOperator(task_id="fim")
+
+inicio &gt;&gt; [extrair, validar] &gt;&gt; fim</code></pre>
+   <p>O trecho acima ilustra apenas a composição de dependências: <code>extrair</code> e <code>validar</code> devem ser tasks previamente declaradas no escopo da DAG.</p>
+
+   <h3>7. TaskFlow ou Operator tradicional?</h3>
+   <table><thead><tr><th>Critério</th><th>TaskFlow (<code>@task</code>)</th><th>Operator tradicional</th></tr></thead><tbody>
+    <tr><td>Função Python própria</td><td>Excelente opção para funções Python coesas.</td><td>PythonOperator é útil para integrar funções existentes ou padrões legados.</td></tr>
+    <tr><td>Integração com serviço</td><td>Pode chamar bibliotecas, Hooks ou APIs dentro da task.</td><td>Provider Operator costuma encapsular uma operação específica do serviço.</td></tr>
+    <tr><td>Comando de sistema</td><td>Geralmente não é a abstração mais clara.</td><td>BashOperator ou Operator especializado.</td></tr>
+    <tr><td>Task sem processamento</td><td>Não é necessário criar função vazia.</td><td>EmptyOperator comunica bem um ponto estrutural.</td></tr>
+    <tr><td>Passagem de valores</td><td>Argumentos/retornos criam dependências e usam XCom quando aplicável.</td><td>Use campos templated, XCom ou integração explícita conforme o contrato.</td></tr>
+   </tbody></table>
+   <p>Não existe obrigação de escolher uma única abordagem para toda a DAG. Uma DAG pode combinar TaskFlow e Operators tradicionais, desde que cada task tenha uma responsabilidade clara e as dependências estejam explícitas.</p>
+
+   <h3>8. Composição: TaskFlow com Operators</h3>
+   <p>Um retorno de uma task TaskFlow pode ser passado a um campo templated de um Operator. O valor é representado por um <code>XComArg</code> durante a construção da DAG; a dependência é registrada e o valor é resolvido em runtime. O Operator precisa oferecer um campo apropriado para template.</p>
+<pre class="codebox"><code>import pendulum
+from airflow.sdk import dag, task
+from airflow.providers.standard.operators.bash import BashOperator
+
+@dag(
+    dag_id="academy_taskflow_com_operator",
+    start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
+    schedule=None,
+    catchup=False,
+)
+def pipeline():
+    @task
+    def definir_nome_arquivo() -&gt; str:
+        return "vendas_2026_12_16.csv"
+
+    arquivo = definir_nome_arquivo()
+
+    # bash_command é um campo templated do BashOperator.
+    conferir = BashOperator(
+        task_id="conferir_arquivo",
+        bash_command="test -f '{{ params.base_dir }}/{{ ti.xcom_pull(task_ids='definir_nome_arquivo') }}'",
+        params={"base_dir": "/opt/airflow/data"},
+    )
+
+    # Dependência explícita para deixar o grafo e o contrato claros.
+    arquivo &gt;&gt; conferir
+
+pipeline()</code></pre>
+   <p>O exemplo demonstra a ligação entre os dois estilos, mas em um projeto real evite interpolar nomes de arquivo sem validação. Para cenários mais robustos, prefira transmitir um identificador validado e usar um script Python que faça a validação de caminho e existência. A dependência explícita <code>arquivo &gt;&gt; conferir</code> deixa claro que a task decorada deve terminar antes do Operator.</p>
+
+   <h3>9. Hooks, Providers e separação de responsabilidades</h3>
+   <ul>
+    <li><b>Operator:</b> representa uma unidade de trabalho orquestrada pelo Airflow.</li>
+    <li><b>Hook:</b> encapsula a conexão e a interação com um sistema externo, normalmente usando uma Connection.</li>
+    <li><b>Provider:</b> pacote que reúne integrações, incluindo Operators, Hooks, sensores e outros componentes para um serviço ou ecossistema.</li>
+   </ul>
+   <p>Para BigQuery, por exemplo, um Operator do provider Google pode submeter um job e aguardar sua conclusão. Um Hook pode ser usado dentro de uma task Python quando a lógica precisa de uma interação mais customizada. Em ambos os casos, a credencial deve vir de Connection, identidade gerenciada ou mecanismo de secrets — nunca de uma chave embutida no código.</p>
+   <div class="keybox"><b>Princípio de arquitetura</b><p>Airflow coordena o trabalho. Para grandes volumes, deixe a transferência e o processamento com GCS, BigQuery, Dataproc ou outro serviço especializado. XCom deve carregar pequenos metadados, como URI, nome de tabela, partição, contagem ou identificador de lote.</p></div>
+
+   <h3>10. Erros comuns e como evitá-los</h3>
+   <table><thead><tr><th>Problema</th><th>Consequência</th><th>Boa prática</th></tr></thead><tbody>
+    <tr><td>Importar Providers não instalados</td><td>DAG não importa ou task falha no ambiente.</td><td>Fixar dependências e validar imports no mesmo ambiente de execução.</td></tr>
+    <tr><td>Executar chamadas externas durante o parsing</td><td>Parsing lento, indisponibilidade e carga no Scheduler/DAG Processor.</td><td>Fazer chamadas dentro de tasks, em runtime.</td></tr>
+    <tr><td>Colocar lógica de negócio extensa no DAG file</td><td>Acoplamento, dificuldade de teste e reuso.</td><td>Extrair funções para módulos Python e manter a DAG declarativa.</td></tr>
+    <tr><td>Montar shell com entrada não confiável</td><td>Risco de command injection.</td><td>Validar allowlists e evitar concatenação de strings.</td></tr>
+    <tr><td>Usar XCom para arquivos ou DataFrames grandes</td><td>Metadata DB sobrecarregado e serialização custosa.</td><td>Armazenar payload em GCS/BigQuery e transmitir apenas referências.</td></tr>
+    <tr><td>Usar Operator para processamento pesado local</td><td>Worker consome recursos e escala mal.</td><td>Disparar job remoto e monitorar seu estado.</td></tr>
+   </tbody></table>
+
+   <h3>11. Laboratório prático — pipeline híbrido</h3>
+   <p><b>Cenário:</b> uma rotina de ingestão precisa validar uma configuração, executar uma verificação simples no ambiente e então acionar uma etapa de processamento. O objetivo é compor diferentes abstrações sem colocar processamento pesado no worker.</p>
+   <ol>
+    <li>Crie um arquivo <code>dags/academy_operators_lab.py</code>.</li>
+    <li>Defina uma task TaskFlow que retorne um pequeno dicionário de metadados (por exemplo, nome do dataset e modo de carga).</li>
+    <li>Crie um PythonOperator para executar uma função de validação legada com argumentos explícitos.</li>
+    <li>Crie um BashOperator para executar uma verificação inofensiva e estática do ambiente. Não passe entradas livres para o shell.</li>
+    <li>Use EmptyOperator como início e conclusão lógica do fluxo.</li>
+    <li>Organize as dependências para que a validação aconteça antes da etapa de verificação e do fechamento.</li>
+    <li>Em uma extensão GCP, substitua a etapa local por um Operator do provider Google para submeter um job BigQuery ou Dataproc; transmita apenas metadados e referências.</li>
+   </ol>
+<pre class="codebox"><code>import pendulum
+from airflow.sdk import dag, task
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.providers.standard.operators.empty import EmptyOperator
+
+def validar_configuracao(modo: str) -&gt; None:
+    if modo not in {"incremental", "full"}:
+        raise ValueError("Modo de carga inválido")
+
+@dag(
+    dag_id="academy_operators_lab",
+    start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
+    schedule=None,
+    catchup=False,
+)
+def pipeline():
+    inicio = EmptyOperator(task_id="inicio")
+
+    @task(multiple_outputs=True)
+    def obter_configuracao() -&gt; dict:
+        return {"dataset": "vendas", "modo": "incremental"}
+
+    config = obter_configuracao()
+    validar = PythonOperator(
+        task_id="validar_configuracao",
+        python_callable=validar_configuracao,
+        # op_kwargs é um campo templated do PythonOperator.
+        op_kwargs={"modo": config["modo"]},
+    )
+    checar = BashOperator(
+        task_id="checar_ambiente",
+        bash_command="python --version",
+    )
+    fim = EmptyOperator(task_id="fim")
+
+    inicio &gt;&gt; config &gt;&gt; validar &gt;&gt; checar &gt;&gt; fim
+
+pipeline()</code></pre>
+   <p><b>Observação do laboratório:</b> <code>multiple_outputs=True</code> expõe as chaves do dicionário como saídas individuais; <code>config["modo"]</code> é um XComArg e alimenta o campo templated <code>op_kwargs</code> do PythonOperator. Assim, a dependência é inferida pelo valor passado e também fica explícita no encadeamento. Não faça uma chamada ao GCP no parsing da DAG.</p>
+
+   <h3>12. Exercícios de fixação</h3>
+   <ol>
+    <li>Qual é a diferença entre Operator e Task Instance?</li>
+    <li>Em qual situação PythonOperator pode ser preferível a uma task decorada?</li>
+    <li>Por que BashOperator exige cuidado especial com valores fornecidos por usuários?</li>
+    <li>Qual é a responsabilidade de um Hook em comparação com um Operator?</li>
+    <li>Como um retorno de TaskFlow pode alimentar um Operator tradicional?</li>
+    <li>Por que um job PySpark grande deve ser executado no Dataproc em vez de dentro de um PythonOperator?</li>
+   </ol>
+   <details><summary>Gabarito comentado</summary>
+    <ol>
+     <li>Operator é a definição/configuração da unidade de trabalho; Task Instance é uma execução concreta daquela task em um DAG Run.</li>
+     <li>Quando já existe uma função Python compatível com o contrato do PythonOperator, ou quando a equipe precisa manter um padrão tradicional. Para código novo e coeso, TaskFlow costuma ser mais direto.</li>
+     <li>Porque interpolação insegura pode permitir que texto seja interpretado como sintaxe do shell, causando command injection.</li>
+     <li>Hook encapsula conexão e interação com o sistema externo; Operator representa a unidade de trabalho agendada e monitorada pelo Airflow.</li>
+     <li>Por meio de um XComArg passado a um campo templated ou por dependência explícita, respeitando o contrato de dados da task.</li>
+     <li>Dataproc escala e executa o processamento distribuído; o Airflow deve coordenar a submissão, o monitoramento e a sequência do job.</li>
+    </ol>
+   </details>
+
+   <h3>13. Checklist de conclusão</h3>
+   <ul class="checklist">
+    <li>Consigo explicar classe Operator, task e Task Instance.</li>
+    <li>Sei importar PythonOperator, BashOperator e EmptyOperator do provider Standard no Airflow 3.x.</li>
+    <li>Sei decidir entre TaskFlow e Operator tradicional.</li>
+    <li>Consigo compor uma DAG híbrida e explicitar suas dependências.</li>
+    <li>Sei distinguir Operator, Hook e Provider.</li>
+    <li>Evito chamadas externas no parsing, segredos em código e entradas não confiáveis no shell.</li>
+    <li>Delego processamento pesado a serviços como BigQuery e Dataproc.</li>
+   </ul>
+
+   <h3>14. Referências oficiais</h3>
+   <ul>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/core-concepts/operators.html" target="_blank" rel="noopener">Operators — Airflow 3.4.1</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow-providers-standard/stable/operators/python.html" target="_blank" rel="noopener">PythonOperator e operadores Python — Standard Provider</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow-providers-standard/stable/operators/bash.html" target="_blank" rel="noopener">BashOperator — Standard Provider</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow-providers-standard/stable/operators/empty.html" target="_blank" rel="noopener">EmptyOperator — Standard Provider</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/core-concepts/connections.html" target="_blank" rel="noopener">Connections — Airflow 3.4.1</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow-providers-google/stable/operators/cloud/bigquery.html" target="_blank" rel="noopener">Google Cloud BigQuery Operators</a></li>
+   </ul>
+  </article>
+  <aside class="lesson-aside">
+   <div class="aside-card"><b>Roteiro sugerido</b><p>5 min: conceito de Operator e Providers.</p><p>10 min: PythonOperator, BashOperator e EmptyOperator.</p><p>8 min: TaskFlow versus Operators.</p><p>7 min: Hooks, segurança e composição.</p><p>15 min: laboratório híbrido.</p><p>5 min: exercícios e revisão.</p></div>
+   <div class="aside-card"><b>Artefato principal</b><p>DAG híbrida que combina TaskFlow, PythonOperator, BashOperator e EmptyOperator.</p></div>
+   <div class="aside-card"><b>Conexão com GCP</b><p>Use Operators do provider Google para submeter e monitorar jobs BigQuery/Dataproc; mantenha os dados no serviço e passe somente referências entre tasks.</p></div>
+   <div class="aside-card"><b>Critério de conclusão</b><p>Você consegue selecionar a abstração correta, compor tasks de estilos diferentes e justificar como evitar riscos de segurança e gargalos de execução.</p></div>
+  </aside>
+ </div>
+</section><div class="completion panel"><label for="concluida-aula10">
+          <input id="concluida-aula10" type="checkbox" data-lesson="aula10"> Marcar esta aula como estudada</label>
+          <p class="small">Autoavaliação pessoal. Conteúdo migrado; laboratório não executado nesta entrega.</p></div><nav class="lesson-pagination" aria-label="Navegação entre aulas"><a href="aula09.html"><small>← Aula anterior disponível</small><strong>09 · Parâmetros, templates e contexto de execução</strong></a><a href="aula11.html"><small>Próxima aula disponível →</small><strong>11 · Dependências, pools e controle de concorrência</strong></a></nav></div>
+    <footer><span>Airflow Academy · Curso aberto em desenvolvimento</span><span>Português (Brasil) · Conteúdo migrado do v27</span></footer>
+  </main>
+</div>
+<p id="appStatus" class="app-status" role="status" aria-live="polite" hidden></p>
+<script id="course-data" type="application/json">{"topics": [{"id": "m01-t01", "texto": "Orquestração: workflows, ETL, ELT, batch e event-driven", "chaveAntiga": "0-0", "module": 1}, {"id": "m01-t02", "texto": "Quando usar Airflow — e quando não usar", "chaveAntiga": "0-1", "module": 1}, {"id": "m01-t03", "texto": "Arquitetura do Airflow 2.x: Scheduler, Webserver, Executor, Workers e Metadata DB", "chaveAntiga": "0-2", "module": 1}, {"id": "m01-t04", "texto": "Visão da arquitetura Airflow 3.x e principais mudanças conceituais", "chaveAntiga": "0-3", "module": 1}, {"id": "m01-t05", "texto": "DAG, DAG Run, Task Instance, Operator e estados de execução", "chaveAntiga": "0-4", "module": 1}, {"id": "m01-t06", "texto": "Instalação reproduzível com Docker Compose desde o primeiro laboratório", "chaveAntiga": "0-5", "module": 1}, {"id": "m01-t07", "texto": "Visão geral do Astro CLI como alternativa de ambiente de desenvolvimento", "chaveAntiga": "0-6", "module": 1}, {"id": "m01-t08", "texto": "Primeira DAG: executar, inspecionar logs e entender o ciclo de vida", "chaveAntiga": "0-7", "module": 1}, {"id": "m02-t01", "texto": "Estrutura de projeto e definição de DAGs", "chaveAntiga": "1-0", "module": 2}, {"id": "m02-t02", "texto": "TaskFlow API: decorators @dag e @task como abordagem principal", "chaveAntiga": "1-1", "module": 2}, {"id": "m02-t03", "texto": "Passagem de parâmetros e contexto de execução", "chaveAntiga": "1-2", "module": 2}, {"id": "m02-t04", "texto": "Operators tradicionais: PythonOperator, BashOperator e EmptyOperator — quando usar", "chaveAntiga": "1-3", "module": 2}, {"id": "m02-t05", "texto": "Dependências, tasks, pools e configurações básicas", "chaveAntiga": "1-4", "module": 2}, {"id": "m02-t06", "texto": "logical_date: significado e diferenças em relação ao antigo execution_date", "chaveAntiga": "1-5", "module": 2}, {"id": "m02-t07", "texto": "data_interval_start e data_interval_end: janelas de dados e processamento", "chaveAntiga": "1-6", "module": 2}, {"id": "m02-t08", "texto": "Schedule, cron expressions, presets e data intervals", "chaveAntiga": "1-7", "module": 2}, {"id": "m02-t09", "texto": "Catchup, Backfill, execução manual e reprocessamento", "chaveAntiga": "1-8", "module": 2}, {"id": "m02-t10", "texto": "Custom Timetables: cenários de calendários e janelas específicas", "chaveAntiga": "1-9", "module": 2}, {"id": "m03-t01", "texto": "XCom: comunicação entre tasks, serialização e limites de payload", "chaveAntiga": "2-0", "module": 3}, {"id": "m03-t02", "texto": "Templates Jinja e contexto de execução", "chaveAntiga": "2-1", "module": 3}, {"id": "m03-t03", "texto": "Branching, ShortCircuit e Trigger Rules", "chaveAntiga": "2-2", "module": 3}, {"id": "m03-t04", "texto": "Task Groups e organização de DAGs complexas", "chaveAntiga": "2-3", "module": 3}, {"id": "m03-t05", "texto": "Dynamic Task Mapping para listas de trabalho variáveis", "chaveAntiga": "2-4", "module": 3}, {"id": "m03-t06", "texto": "Sensors tradicionais, timeouts, modos poke/reschedule e deferrable operators", "chaveAntiga": "2-5", "module": 3}, {"id": "m03-t07", "texto": "Data-Aware Scheduling: conceito e eventos de atualização de dados", "chaveAntiga": "2-6", "module": 3}, {"id": "m03-t08", "texto": "Datasets no Airflow 2.x: produtores, consumidores e dependências", "chaveAntiga": "2-7", "module": 3}, {"id": "m03-t09", "texto": "Assets no Airflow 3.x: definição, atualização e agendamento orientado a assets", "chaveAntiga": "2-8", "module": 3}, {"id": "m03-t10", "texto": "Comparação prática de compatibilidade entre Datasets 2.x e Assets 3.x", "chaveAntiga": "2-9", "module": 3}, {"id": "m04-t01", "texto": "Providers, Hooks, Operators e Connections", "chaveAntiga": "3-0", "module": 4}, {"id": "m04-t02", "texto": "Consumo de APIs REST: paginação, autenticação, rate limit e retries", "chaveAntiga": "3-1", "module": 4}, {"id": "m04-t03", "texto": "Integração com PostgreSQL e bancos relacionais", "chaveAntiga": "3-2", "module": 4}, {"id": "m04-t04", "texto": "Google Cloud Storage: upload, download, objetos e organização de zonas", "chaveAntiga": "3-3", "module": 4}, {"id": "m04-t05", "texto": "BigQuery: jobs, consultas, carga e operadores do provider Google", "chaveAntiga": "3-4", "module": 4}, {"id": "m04-t06", "texto": "Dataproc tradicional: criação, execução de jobs e ciclo de vida de cluster", "chaveAntiga": "3-5", "module": 4}, {"id": "m04-t07", "texto": "Dataproc Serverless: batches PySpark e DataprocCreateBatchOperator", "chaveAntiga": "3-6", "module": 4}, {"id": "m04-t08", "texto": "Setup e Teardown Tasks: provisionar e liberar recursos temporários", "chaveAntiga": "3-7", "module": 4}, {"id": "m04-t09", "texto": "Garantia de limpeza em falhas e regras de trigger para teardown", "chaveAntiga": "3-8", "module": 4}, {"id": "m04-t10", "texto": "Segredos, credenciais e separação entre lógica de negócio e orquestração", "chaveAntiga": "3-9", "module": 4}, {"id": "m05-t01", "texto": "Retries, retry_delay, execution_timeout e timeouts de sensores", "chaveAntiga": "4-0", "module": 5}, {"id": "m05-t02", "texto": "Tratamento de exceções e falhas esperadas", "chaveAntiga": "4-1", "module": 5}, {"id": "m05-t03", "texto": "Callbacks de sucesso, falha e notificações", "chaveAntiga": "4-2", "module": 5}, {"id": "m05-t04", "texto": "Idempotência: chaves, partições, MERGE e escrita segura", "chaveAntiga": "4-3", "module": 5}, {"id": "m05-t05", "texto": "Reprocessamento, backfill e recuperação sem duplicidade", "chaveAntiga": "4-4", "module": 5}, {"id": "m05-t06", "texto": "Logs de tasks, contexto e correlação de execuções", "chaveAntiga": "4-5", "module": 5}, {"id": "m05-t07", "texto": "Métricas, alertas e monitoramento operacional", "chaveAntiga": "4-6", "module": 5}, {"id": "m05-t08", "texto": "SLAs, deadlines e expectativas de conclusão", "chaveAntiga": "4-7", "module": 5}, {"id": "m05-t09", "texto": "Pools, limites de concorrência e proteção de sistemas externos", "chaveAntiga": "4-8", "module": 5}, {"id": "m06-t01", "texto": "Topologias de implantação e componentes operacionais", "chaveAntiga": "5-0", "module": 6}, {"id": "m06-t02", "texto": "LocalExecutor, CeleryExecutor e KubernetesExecutor: diferenças e trade-offs", "chaveAntiga": "5-1", "module": 6}, {"id": "m06-t03", "texto": "Workers, filas, paralelismo, pools e capacidade", "chaveAntiga": "5-2", "module": 6}, {"id": "m06-t04", "texto": "Metadata Database: papel, conexão, backup e manutenção", "chaveAntiga": "5-3", "module": 6}, {"id": "m06-t05", "texto": "Docker Compose: volumes, redes, variáveis, health checks e tuning", "chaveAntiga": "5-4", "module": 6}, {"id": "m06-t06", "texto": "Separação de ambientes e configuração por variáveis", "chaveAntiga": "5-5", "module": 6}, {"id": "m06-t07", "texto": "Autenticação, autorização, RBAC e princípio do menor privilégio", "chaveAntiga": "5-6", "module": 6}, {"id": "m06-t08", "texto": "Segurança de conexões, secrets backend e gestão de credenciais", "chaveAntiga": "5-7", "module": 6}, {"id": "m06-t09", "texto": "Introdução a Kubernetes e padrões de execução distribuída", "chaveAntiga": "5-8", "module": 6}, {"id": "m07-t01", "texto": "Cloud Composer: arquitetura gerenciada e responsabilidades operacionais", "chaveAntiga": "6-0", "module": 7}, {"id": "m07-t02", "texto": "Composer 2 e Composer 3: diferenças de arquitetura e disponibilidade", "chaveAntiga": "6-1", "module": 7}, {"id": "m07-t03", "texto": "Deploy de DAGs e providers no Composer", "chaveAntiga": "6-2", "module": 7}, {"id": "m07-t04", "texto": "Airflow local com Application Default Credentials (ADC)", "chaveAntiga": "6-3", "module": 7}, {"id": "m07-t05", "texto": "Acesso do ambiente local a buckets GCS e datasets BigQuery", "chaveAntiga": "6-4", "module": 7}, {"id": "m07-t06", "texto": "Service Accounts, IAM e princípio do menor privilégio", "chaveAntiga": "6-5", "module": 7}, {"id": "m07-t07", "texto": "Secret Manager e gerenciamento de credenciais", "chaveAntiga": "6-6", "module": 7}, {"id": "m07-t08", "texto": "Terraform ou CLI para criar, atualizar e destruir ambientes de laboratório", "chaveAntiga": "6-7", "module": 7}, {"id": "m07-t09", "texto": "Estratégia de desligamento/destruição após testes e controle de custos", "chaveAntiga": "6-8", "module": 7}, {"id": "m07-t10", "texto": "CI/CD de DAGs com GitHub Actions e validações automatizadas", "chaveAntiga": "6-9", "module": 7}, {"id": "m08-t01", "texto": "Estrutura de repositório e organização de DAGs por domínio", "chaveAntiga": "7-0", "module": 8}, {"id": "m08-t02", "texto": "Separação de lógica de negócio, bibliotecas e código de orquestração", "chaveAntiga": "7-1", "module": 8}, {"id": "m08-t03", "texto": "Configuração por ambiente e reutilização segura", "chaveAntiga": "7-2", "module": 8}, {"id": "m08-t04", "texto": "Testes unitários de funções e validação de importação de DAGs", "chaveAntiga": "7-3", "module": 8}, {"id": "m08-t05", "texto": "Testes de integração e estratégia de ambientes", "chaveAntiga": "7-4", "module": 8}, {"id": "m08-t06", "texto": "CI/CD com GitHub Actions: lint, testes e publicação", "chaveAntiga": "7-5", "module": 8}, {"id": "m08-t07", "texto": "Observabilidade, documentação e runbooks", "chaveAntiga": "7-6", "module": 8}, {"id": "m08-t08", "texto": "Revisão de arquitetura, segurança, custos e escalabilidade", "chaveAntiga": "7-7", "module": 8}, {"id": "m08-t09", "texto": "Checklist de prontidão para produção e apresentação técnica", "chaveAntiga": "7-8", "module": 8}], "lessons": ["aula01", "aula02", "aula03", "aula04", "aula05", "aula06", "aula07", "aula08", "aula09", "aula10", "aula11", "aula12", "aula13", "aula14", "aula20", "aula21", "aula22", "aula23", "aula24", "aula25", "aula26", "aula27", "aula28", "aula29", "aula30", "aula31"], "modules": [{"id": 1, "title": "Fundamentos, arquitetura e ambiente local", "url": "modulos/modulo01.html"}, {"id": 2, "title": "DAGs, TaskFlow API e semântica de tempo", "url": "modulos/modulo02.html"}, {"id": 3, "title": "Workflows avançados e orquestração orientada a dados", "url": "modulos/modulo03.html"}, {"id": 4, "title": "Integrações, providers e ciclo de vida de recursos", "url": "modulos/modulo04.html"}, {"id": 5, "title": "Confiabilidade, idempotência e observabilidade", "url": "modulos/modulo05.html"}, {"id": 6, "title": "Segurança, governança e ambientes", "url": "modulos/modulo06.html"}, {"id": 7, "title": "Airflow na Google Cloud: Composer e operação econômica", "url": "modulos/modulo07.html"}, {"id": 8, "title": "Arquitetura, qualidade, testes e preparação para produção", "url": "modulos/modulo08.html"}], "anchors": {"inicio": "index.html", "progressText": "index.html", "progressBar": "index.html", "trilha": "modulos.html", "cronograma": "cronograma.html", "projeto": "projeto.html", "recursos": "referencias.html", "resourceList": "referencias.html", "aberto": "curso-aberto.html", "mod1": "modulos/modulo01.html", "m01-t01": "modulos/modulo01.html", "m01-t02": "modulos/modulo01.html", "m01-t03": "modulos/modulo01.html", "m01-t04": "modulos/modulo01.html", "m01-t05": "modulos/modulo01.html", "m01-t06": "modulos/modulo01.html", "m01-t07": "modulos/modulo01.html", "m01-t08": "modulos/modulo01.html", "modulo1-aulas": "modulos/modulo01.html", "mod2": "modulos/modulo02.html", "m02-t01": "modulos/modulo02.html", "m02-t02": "modulos/modulo02.html", "m02-t03": "modulos/modulo02.html", "m02-t04": "modulos/modulo02.html", "m02-t05": "modulos/modulo02.html", "m02-t06": "modulos/modulo02.html", "m02-t07": "modulos/modulo02.html", "m02-t08": "modulos/modulo02.html", "m02-t09": "modulos/modulo02.html", "m02-t10": "modulos/modulo02.html", "modulo2-aulas": "modulos/modulo02.html", "mod3": "modulos/modulo03.html", "m03-t01": "modulos/modulo03.html", "m03-t02": "modulos/modulo03.html", "m03-t03": "modulos/modulo03.html", "m03-t04": "modulos/modulo03.html", "m03-t05": "modulos/modulo03.html", "m03-t06": "modulos/modulo03.html", "m03-t07": "modulos/modulo03.html", "m03-t08": "modulos/modulo03.html", "m03-t09": "modulos/modulo03.html", "m03-t10": "modulos/modulo03.html", "modulo3-aulas": "modulos/modulo03.html", "mod4": "modulos/modulo04.html", "m04-t01": "modulos/modulo04.html", "m04-t02": "modulos/modulo04.html", "m04-t03": "modulos/modulo04.html", "m04-t04": "modulos/modulo04.html", "m04-t05": "modulos/modulo04.html", "m04-t06": "modulos/modulo04.html", "m04-t07": "modulos/modulo04.html", "m04-t08": "modulos/modulo04.html", "m04-t09": "modulos/modulo04.html", "m04-t10": "modulos/modulo04.html", "mod5": "modulos/modulo05.html", "m05-t01": "modulos/modulo05.html", "m05-t02": "modulos/modulo05.html", "m05-t03": "modulos/modulo05.html", "m05-t04": "modulos/modulo05.html", "m05-t05": "modulos/modulo05.html", "m05-t06": "modulos/modulo05.html", "m05-t07": "modulos/modulo05.html", "m05-t08": "modulos/modulo05.html", "m05-t09": "modulos/modulo05.html", "mod6": "modulos/modulo06.html", "m06-t01": "modulos/modulo06.html", "m06-t02": "modulos/modulo06.html", "m06-t03": "modulos/modulo06.html", "m06-t04": "modulos/modulo06.html", "m06-t05": "modulos/modulo06.html", "m06-t06": "modulos/modulo06.html", "m06-t07": "modulos/modulo06.html", "m06-t08": "modulos/modulo06.html", "m06-t09": "modulos/modulo06.html", "mod7": "modulos/modulo07.html", "m07-t01": "modulos/modulo07.html", "m07-t02": "modulos/modulo07.html", "m07-t03": "modulos/modulo07.html", "m07-t04": "modulos/modulo07.html", "m07-t05": "modulos/modulo07.html", "m07-t06": "modulos/modulo07.html", "m07-t07": "modulos/modulo07.html", "m07-t08": "modulos/modulo07.html", "m07-t09": "modulos/modulo07.html", "m07-t10": "modulos/modulo07.html", "mod8": "modulos/modulo08.html", "m08-t01": "modulos/modulo08.html", "m08-t02": "modulos/modulo08.html", "m08-t03": "modulos/modulo08.html", "m08-t04": "modulos/modulo08.html", "m08-t05": "modulos/modulo08.html", "m08-t06": "modulos/modulo08.html", "m08-t07": "modulos/modulo08.html", "m08-t08": "modulos/modulo08.html", "m08-t09": "modulos/modulo08.html", "aula01": "aulas/aula01.html", "f1": "aulas/aula01.html", "f2": "aulas/aula01.html", "f3": "aulas/aula01.html", "concluida-aula01": "aulas/aula01.html", "aula02": "aulas/aula02.html", "a2f1": "aulas/aula02.html", "a2f2": "aulas/aula02.html", "a2f3": "aulas/aula02.html", "a2f4": "aulas/aula02.html", "a2f5": "aulas/aula02.html", "concluida-aula02": "aulas/aula02.html", "aula03": "aulas/aula03.html", "a3f1": "aulas/aula03.html", "a3f2": "aulas/aula03.html", "a3f3": "aulas/aula03.html", "a3f4": "aulas/aula03.html", "a3f5": "aulas/aula03.html", "concluida-aula03": "aulas/aula03.html", "aula04": "aulas/aula04.html", "concluida-aula04": "aulas/aula04.html", "aula05": "aulas/aula05.html", "concluida-aula05": "aulas/aula05.html", "aula06": "aulas/aula06.html", "concluida-aula06": "aulas/aula06.html", "aula07": "aulas/aula07.html", "concluida-aula07": "aulas/aula07.html", "aula08": "aulas/aula08.html", "concluida-aula08": "aulas/aula08.html", "aula09": "aulas/aula09.html", "concluida-aula09": "aulas/aula09.html", "aula10": "aulas/aula10.html", "concluida-aula10": "aulas/aula10.html", "aula11": "aulas/aula11.html", "concluida-aula11": "aulas/aula11.html", "aula12": "aulas/aula12.html", "concluida-aula12": "aulas/aula12.html", "aula13": "aulas/aula13.html", "concluida-aula13": "aulas/aula13.html", "aula14": "aulas/aula14.html", "concluida-aula14": "aulas/aula14.html", "aula20": "aulas/aula20.html", "q20af": "aulas/aula20.html", "q20bf": "aulas/aula20.html", "concluida-aula20": "aulas/aula20.html", "aula21": "aulas/aula21.html", "q21af": "aulas/aula21.html", "q21bf": "aulas/aula21.html", "q21cf": "aulas/aula21.html", "concluida-aula21": "aulas/aula21.html", "aula22": "aulas/aula22.html", "q22af": "aulas/aula22.html", "q22bf": "aulas/aula22.html", "q22cf": "aulas/aula22.html", "concluida-aula22": "aulas/aula22.html", "aula23": "aulas/aula23.html", "a23r1": "aulas/aula23.html", "a23r2": "aulas/aula23.html", "concluida-aula23": "aulas/aula23.html", "aula24": "aulas/aula24.html", "a24r1": "aulas/aula24.html", "a24r2": "aulas/aula24.html", "a24r3": "aulas/aula24.html", "concluida-aula24": "aulas/aula24.html", "aula25": "aulas/aula25.html", "a25r1": "aulas/aula25.html", "a25r2": "aulas/aula25.html", "a25r3": "aulas/aula25.html", "concluida-aula25": "aulas/aula25.html", "aula26": "aulas/aula26.html", "r26a": "aulas/aula26.html", "r26b": "aulas/aula26.html", "r26c": "aulas/aula26.html", "r26d": "aulas/aula26.html", "r26e": "aulas/aula26.html", "concluida-aula26": "aulas/aula26.html", "aula27": "aulas/aula27.html", "r27a": "aulas/aula27.html", "r27b": "aulas/aula27.html", "r27c": "aulas/aula27.html", "r27d": "aulas/aula27.html", "r27e": "aulas/aula27.html", "concluida-aula27": "aulas/aula27.html", "aula28": "aulas/aula28.html", "r28a": "aulas/aula28.html", "r28b": "aulas/aula28.html", "r28c": "aulas/aula28.html", "r28d": "aulas/aula28.html", "r28e": "aulas/aula28.html", "concluida-aula28": "aulas/aula28.html", "aula29": "aulas/aula29.html", "r29a": "aulas/aula29.html", "r29b": "aulas/aula29.html", "r29c": "aulas/aula29.html", "r29d": "aulas/aula29.html", "r29e": "aulas/aula29.html", "concluida-aula29": "aulas/aula29.html", "aula30": "aulas/aula30.html", "r30a": "aulas/aula30.html", "r30b": "aulas/aula30.html", "r30c": "aulas/aula30.html", "r30d": "aulas/aula30.html", "r30e": "aulas/aula30.html", "r30f": "aulas/aula30.html", "r30g": "aulas/aula30.html", "concluida-aula30": "aulas/aula30.html", "aula31": "aulas/aula31.html", "r31a": "aulas/aula31.html", "r31b": "aulas/aula31.html", "r31c": "aulas/aula31.html", "r31d": "aulas/aula31.html", "r31e": "aulas/aula31.html", "r31f": "aulas/aula31.html", "r31g": "aulas/aula31.html", "concluida-aula31": "aulas/aula31.html", "progressFile": "progresso.html", "progressModules": "progresso.html", "moduleGrid": "modulos.html", "moduleDetails": "modulos.html"}, "pageId": "aula10", "book": false}</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

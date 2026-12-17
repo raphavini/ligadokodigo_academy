@@ -1,4 +1,4 @@
-"""Valida o site montado e o conteúdo do Airflow dentro da plataforma."""
+"""Valida as páginas prontas do repositório, sem gerar o site."""
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
@@ -6,8 +6,8 @@ from urllib.parse import unquote, urlsplit
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-SITE = ROOT / "_site"
+ROOT = Path(__file__).resolve().parents[2]
+SITE = ROOT
 
 
 class Page(HTMLParser):
@@ -27,7 +27,8 @@ class Page(HTMLParser):
 
 
 def main():
-    documents = {p.resolve(): Page(p.read_text(encoding="utf-8")) for p in SITE.rglob("*.html")}
+    public_files = [SITE / "index.html", *(SITE / "cursos").rglob("*.html")]
+    documents = {p.resolve(): Page(p.read_text(encoding="utf-8")) for p in public_files}
     assert len(documents) == 44, f"Esperados 44 arquivos HTML; encontrados {len(documents)}"
     for path, page in documents.items():
         assert all(n == 1 for n in Counter(page.ids).values()), (path, "IDs duplicados")
@@ -43,13 +44,13 @@ def main():
             assert target.is_file(), (path, "Destino não existe", link)
             if parsed.fragment and target in documents:
                 assert unquote(parsed.fragment) in documents[target].ids, (path, "Âncora não existe", link)
-    for path in SITE.rglob("*"):
+    for path in (SITE / "cursos/airflow-academy").rglob("*"):
         if path.is_file():
-            assert path.suffix not in (".py", ".md", ".pyc"), (path, "Fonte incluída no artefato")
-    course = ROOT / "cursos/airflow-academy"
+            assert path.suffix not in (".py", ".md", ".pyc"), (path, "Fonte no diretório público do curso")
+    course = ROOT / "desenvolvimento/airflow-academy"
     subprocess.run([sys.executable, str(course / "verificacoes/verificar_site.py"), "--saida", str(SITE / "cursos/airflow-academy")], check=True)
     subprocess.run(["node", "--test", str(course / "verificacoes/progresso.test.cjs")], check=True)
-    print("OK: plataforma, 44 HTMLs, caminhos relativos e isolamento das fontes.")
+    print("OK: 44 HTMLs prontos, caminhos relativos e fontes separadas do curso público.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Airflow Academy: curso aberto de Apache Airflow, com aulas, exercícios e laboratórios em português.">
+  <meta name="theme-color" content="#101827">
+  <title>Métricas, monitoramento e observabilidade no Apache Airflow 3.x · Airflow Academy</title>
+  <link rel="stylesheet" href="../assets/original.css"><link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="" data-page-id="aula24">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="shell">
+  <aside id="sidebar" aria-label="Navegação principal">
+    <a class="brand" href="../index.html"><span class="mark">A</span><span><b>AIRFLOW ACADEMY</b><small>ENGENHARIA DE DADOS</small></span></a>
+    <a class="academy-home" href="../../../index.html">← Liga do Kódigo Academy</a>
+    <nav class="nav primary-nav" aria-label="Curso"><a href="../index.html">Visão geral</a><a href="../modulos.html">Módulos e aulas</a><a href="../cronograma.html">Cronograma</a><a href="../projeto.html">Projeto integrador</a><a href="../referencias.html">Documentação e referências</a><a href="../curso-aberto.html">Sobre o curso aberto</a><a href="../progresso.html">Seu progresso</a><a href="../downloads.html">Downloads</a></nav><div class="navlabel">Programa</div><details class="nav-module"><summary>01 · Fundamentos, arquitetura e ambiente local</summary><nav class="nav" aria-label="Módulo 1"><a href="../modulos/modulo01.html">Plano e aulas do módulo</a><a href="aula01.html"><span class="n">01</span>O que é orquestração de dados e qual o papel do Apache Airflow?</a><a href="aula02.html"><span class="n">02</span>Conceitos fundamentais: DAGs, Tasks, DAG Runs e Task Instances</a><a href="aula03.html"><span class="n">03</span>Arquitetura do Apache Airflow 3.x</a><a href="aula04.html"><span class="n">04</span>O que mudou no Apache Airflow 3.x?</a><a href="aula05.html"><span class="n">05</span>Preparando o ambiente local com Docker Compose</a><a href="aula06.html"><span class="n">06</span>Construindo sua primeira DAG no Apache Airflow 3.x</a></nav></details><details class="nav-module"><summary>02 · DAGs, TaskFlow API e semântica de tempo</summary><nav class="nav" aria-label="Módulo 2"><a href="../modulos/modulo02.html">Plano e aulas do módulo</a><a href="aula07.html"><span class="n">07</span>Estrutura de projetos e definição de DAGs</a><a href="aula08.html"><span class="n">08</span>TaskFlow API em profundidade</a><a href="aula09.html"><span class="n">09</span>Parâmetros, templates e contexto de execução</a><a href="aula10.html"><span class="n">10</span>Operators tradicionais e composição</a><a href="aula11.html"><span class="n">11</span>Dependências, pools e controle de concorrência</a><a href="aula12.html"><span class="n">12</span>Tempo no Airflow: logical_date e data intervals</a><a href="aula13.html"><span class="n">13</span>Schedules, catchup, backfill e Custom Timetables</a></nav></details><details class="nav-module"><summary>03 · Workflows avançados e orquestração orientada a dados</summary><nav class="nav" aria-label="Módulo 3"><a href="../modulos/modulo03.html">Plano e aulas do módulo</a><a href="aula14.html"><span class="n">14</span>XCom em profundidade e padrões de comunicação entre tasks</a></nav></details><details class="nav-module"><summary>04 · Integrações, providers e ciclo de vida de recursos</summary><nav class="nav" aria-label="Módulo 4"><a href="../modulos/modulo04.html">Plano e aulas do módulo</a></nav></details><details class="nav-module" open><summary>05 · Confiabilidade, idempotência e observabilidade</summary><nav class="nav" aria-label="Módulo 5"><a href="../modulos/modulo05.html">Plano e aulas do módulo</a><a href="aula20.html"><span class="n">20</span>Estratégias de retry e tratamento de falhas no Airflow 3.x</a><a href="aula21.html"><span class="n">21</span>Idempotência e execução segura no Airflow 3.x</a><a href="aula22.html"><span class="n">22</span>Logs e troubleshooting avançado no Apache Airflow 3.x</a><a href="aula23.html"><span class="n">23</span>Callbacks, alertas e notificações no Apache Airflow 3.x</a><a href="aula24.html" class="active" aria-current="page"><span class="n">24</span>Métricas, monitoramento e observabilidade no Apache Airflow 3.x</a><a href="aula25.html"><span class="n">25</span>Testes, qualidade e validação de DAGs no Apache Airflow 3.x</a><a href="aula26.html"><span class="n">26</span>Confiabilidade, observabilidade e recuperação de pipelines</a></nav></details><details class="nav-module"><summary>06 · Segurança, governança e ambientes</summary><nav class="nav" aria-label="Módulo 6"><a href="../modulos/modulo06.html">Plano e aulas do módulo</a><a href="aula27.html"><span class="n">27</span>Arquitetura de Segurança do Apache Airflow 3.x</a><a href="aula28.html"><span class="n">28</span>Autenticação, autorização e controle de acesso (RBAC)</a><a href="aula29.html"><span class="n">29</span>Connections, Variables e gerenciamento de Secrets</a><a href="aula30.html"><span class="n">30</span>Segurança de Credenciais e Integração com Google Cloud IAM</a><a href="aula31.html"><span class="n">31</span>Segurança de DAGs, Workers e Execução de Código</a></nav></details><details class="nav-module"><summary>07 · Airflow na Google Cloud: Composer e operação econômica</summary><nav class="nav" aria-label="Módulo 7"><a href="../modulos/modulo07.html">Plano e aulas do módulo</a></nav></details><details class="nav-module"><summary>08 · Arquitetura, qualidade, testes e preparação para produção</summary><nav class="nav" aria-label="Módulo 8"><a href="../modulos/modulo08.html">Plano e aulas do módulo</a></nav></details><div class="sidebox"><b>Seu progresso</b><p><span data-progress-text>0%</span> dos tópicos marcados</p><div class="track"><i data-progress-bar></i></div><a href="../progresso.html">Gerenciar e exportar →</a></div>
+  </aside>
+  <div id="sidebarOverlay" aria-hidden="true"></div>
+  <main id="conteudo" tabindex="-1">
+    <header class="top"><div class="top-left"><button class="menu" id="menuBtn" aria-label="Abrir navegação" aria-controls="sidebar" aria-expanded="false">☰</button><span class="crumb">Métricas, monitoramento e observabilidade no Apache Airflow 3.x</span></div><span class="pill">Curso aberto · Airflow 3.x</span></header>
+    <div class="content"><div class="lesson-toolbar"><a href="../modulos/modulo05.html">← Voltar ao módulo 05</a><button type="button" class="btn alt" data-action="print">Imprimir aula</button></div><!-- Fonte migrada do v27; HTML preservado para fidelidade. -->
+
+<section class="course-unit" id="aula24">
+ <div class="lesson-hero">
+  <div class="eyebrow">MÓDULO 5 • AULA 24</div>
+  <h2>Métricas, monitoramento e observabilidade no Apache Airflow 3.x</h2>
+  <p>Transforme sinais operacionais em decisões: acompanhe saúde dos componentes, filas, duração, falhas, atrasos e capacidade. Integre métricas do Airflow a uma plataforma de observabilidade e construa alertas que indiquem impacto, não apenas atividade.</p>
+  <div class="lesson-meta"><span>90–120 minutos</span><span>Nível: produção</span><span>Airflow 3.4.1</span><span>Teoria + laboratório</span></div>
+ </div>
+ <div class="panel">
+  <h3>Objetivos de aprendizagem</h3>
+  <ul>
+   <li>Diferenciar métricas, logs, traces, eventos e checks de saúde.</li>
+   <li>Entender quais sinais acompanhar em Scheduler, DAG Processor, API Server, Executor, Workers e Triggerer.</li>
+   <li>Configurar a emissão de métricas via StatsD ou OpenTelemetry.</li>
+   <li>Selecionar indicadores úteis para DAGs, tasks, filas, pools e capacidade.</li>
+   <li>Construir SLIs, SLOs e alertas orientados ao impacto do negócio.</li>
+   <li>Evitar cardinalidade excessiva, alertas ruidosos e painéis sem ação operacional.</li>
+   <li>Relacionar Airflow, Google Cloud Monitoring, Prometheus e Grafana.</li>
+  </ul>
+ </div>
+ <div class="lesson-section">
+  <h3>1. Observabilidade: não é apenas olhar o dashboard</h3>
+  <p>Monitoramento verifica sinais conhecidos e condições esperadas. Observabilidade é a capacidade de investigar estados internos a partir dos sinais que o sistema produz. Em produção, os sinais se complementam:</p>
+  <div class="table-wrap"><table><thead><tr><th>Sinal</th><th>Responde principalmente</th><th>Exemplo no Airflow</th></tr></thead><tbody>
+   <tr><td>Métricas</td><td>Quanto? Com que frequência? Está piorando?</td><td>Tasks em execução, duração, retries, tamanho de filas e heartbeat.</td></tr>
+   <tr><td>Logs</td><td>O que aconteceu e qual mensagem foi registrada?</td><td>Traceback de uma task, erro de conexão ou falha de parsing de DAG.</td></tr>
+   <tr><td>Traces</td><td>Por quais componentes e dependências uma operação passou?</td><td>Latência distribuída entre API, serviço externo e banco.</td></tr>
+   <tr><td>Eventos</td><td>Qual mudança relevante ocorreu?</td><td>Task falhou, DAG Run atrasou ou deployment foi realizado.</td></tr>
+   <tr><td>Health checks</td><td>O componente responde e está operacional?</td><td>Endpoint de saúde do ambiente ou heartbeat do Scheduler.</td></tr>
+  </tbody></table></div>
+  <div class="keybox"><b>Regra prática</b><p>Métrica aponta onde investigar; log explica o que ocorreu; trace ajuda a localizar latência entre serviços; evento registra uma transição; health check informa disponibilidade, mas não garante que os pipelines estejam entregando dados corretos.</p></div>
+ </div>
+ <div class="lesson-section">
+  <h3>2. O que observar em cada componente</h3>
+  <div class="table-wrap"><table><thead><tr><th>Componente</th><th>Sinais importantes</th><th>Sintoma de degradação</th></tr></thead><tbody>
+   <tr><td>Scheduler</td><td>Heartbeat, tempo de ciclo, DAG Runs agendadas, filas e atraso de agendamento.</td><td>Tasks elegíveis permanecem sem ser enviadas para execução.</td></tr>
+   <tr><td>DAG Processor</td><td>Tempo de parsing, erros de importação, quantidade de arquivos processados.</td><td>DAGs não aparecem, ficam desatualizadas ou demoram a refletir alterações.</td></tr>
+   <tr><td>Executor / Workers</td><td>Tasks queued/running, capacidade, falhas de worker, uso de CPU e memória.</td><td>Fila cresce sem vazão proporcional ou workers reiniciam.</td></tr>
+   <tr><td>Triggerer</td><td>Triggers em execução, falhas, capacidade e heartbeat.</td><td>Tasks deferrable demoram a retomar ou triggers acumulam.</td></tr>
+   <tr><td>API Server</td><td>Disponibilidade, latência, taxa de erro e saturação.</td><td>UI e clientes recebem timeouts ou erros HTTP.</td></tr>
+   <tr><td>Metadata DB</td><td>Conexões, latência, locks, CPU, armazenamento e crescimento.</td><td>Scheduler e API ficam lentos mesmo com workers ociosos.</td></tr>
+  </tbody></table></div>
+  <p>O Airflow possui métricas próprias, mas a saúde do ambiente também depende de infraestrutura, banco de metadados, broker quando aplicável, rede, storage e serviços externos. Não interprete um único heartbeat como prova de que todo o sistema está saudável.</p>
+ </div>
+ <div class="lesson-section">
+  <h3>3. Métricas de negócio e de execução</h3>
+  <p>Organize indicadores em quatro grupos. Os nomes exatos e tags disponíveis variam por versão e configuração; consulte a referência da versão implantada antes de fixar consultas e dashboards.</p>
+  <ul>
+   <li><b>Agendamento:</b> atraso entre o horário esperado e o início real, DAG Runs aguardando, duração do ciclo do Scheduler e tempo de parsing.</li>
+   <li><b>Execução:</b> tasks queued/running/failed/success, duração por task, retries, timeouts e taxa de conclusão.</li>
+   <li><b>Capacidade:</b> ocupação de pools, slots disponíveis, fila por executor, CPU, memória e conexões do metadata DB.</li>
+   <li><b>Entrega de dados:</b> freshness, volume processado, partições esperadas, atraso de publicação e resultado de validações de qualidade.</li>
+  </ul>
+  <p>Airflow sabe orquestrar e reportar o estado das execuções. Para freshness e qualidade do dado, instrumente também a própria pipeline: por exemplo, publique o timestamp máximo de negócio, quantidade de registros, checksum e resultado das regras de validação.</p>
+ </div>
+ <div class="lesson-section">
+  <h3>4. Exportação de métricas: StatsD e OpenTelemetry</h3>
+  <p>O Airflow 3.4.1 pode enviar métricas para StatsD ou OpenTelemetry. O backend precisa estar habilitado; caso contrário, métricas podem não ser exportadas. Em uma arquitetura com Prometheus, é comum usar um StatsD Exporter para converter o protocolo StatsD em métricas coletáveis pelo Prometheus.</p>
+  <h4>Opção A — StatsD</h4>
+<pre><code># Instalar a dependência no ambiente Airflow:
+pip install "apache-airflow[statsd]"
+
+# airflow.cfg
+[metrics]
+statsd_on = True
+statsd_host = statsd-exporter
+statsd_port = 8125
+statsd_prefix = airflow
+</code></pre>
+  <p>Em Docker Compose ou Kubernetes, <code>statsd-exporter</code> deve ser um hostname alcançável a partir dos componentes Airflow que emitem métricas. A porta e o protocolo precisam corresponder à configuração do exporter. Não presuma que o exporter está incluído na instalação do Airflow.</p>
+  <h4>Opção B — OpenTelemetry</h4>
+<pre><code># Instalar a dependência no ambiente Airflow:
+pip install "apache-airflow[otel]"
+
+# Exemplo conceitual de configuração de exportação:
+[metrics]
+otel_on = True
+otel_prefix = airflow
+
+# Configuração padrão do OpenTelemetry SDK:
+OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+OTEL_SERVICE_NAME=airflow
+</code></pre>
+  <p>O Collector precisa aceitar o protocolo e endpoint configurados e encaminhar os dados ao backend. No Airflow 3.4.1, opções antigas específicas do Airflow para host, porta, intervalo, serviço e SSL do exporter estão depreciadas em favor das variáveis padrão do OpenTelemetry. Prefira a configuração padrão do SDK para novos ambientes.</p>
+  <div class="callout"><b>Escolha de arquitetura:</b> StatsD é simples e amplamente suportado; OpenTelemetry facilita padronizar a telemetria com outros serviços. A escolha depende do stack já operado pela equipe, da capacidade do Collector e dos requisitos de correlação e retenção.</div>
+ </div>
+ <div class="lesson-section">
+  <h3>5. Filtragem, tags e cardinalidade</h3>
+  <p>Mais métricas não significam automaticamente mais observabilidade. Tags com valores quase únicos podem gerar milhares de séries temporais, elevando custo e dificultando consultas.</p>
+  <ul>
+   <li>Use tags estáveis, como ambiente, domínio e tipo de workload.</li>
+   <li>Evite adicionar IDs de execução, timestamps, payloads ou identificadores únicos como labels globais.</li>
+   <li>Use <code>metrics_allow_list</code> para permitir famílias necessárias e reduzir ruído.</li>
+   <li>Use <code>metrics_block_list</code> para excluir famílias específicas quando apropriado; se allow list e block list estiverem ambas definidas, a allow list prevalece e a block list é ignorada.</li>
+   <li>Na versão 3.4, <code>dag_tags_in_metrics</code> pode incluir tags de DAG nas métricas de DAG Run e Task Instance; habilite somente se controlar a cardinalidade.</li>
+  </ul>
+<pre><code># Exemplo de filtro: valide as expressões para seu ambiente.
+[metrics]
+metrics_allow_list = scheduler,executor,dagrun,pool,triggerer
+</code></pre>
+  <p>As expressões são padrões de correspondência. Comece com poucas famílias, confira o que chega ao backend e amplie de forma deliberada. Uma allow list muito restritiva pode fazer métricas customizadas desaparecerem silenciosamente.</p>
+ </div>
+ <div class="lesson-section">
+  <h3>6. Dashboards: perguntas operacionais antes dos gráficos</h3>
+  <p>Um painel útil responde perguntas específicas e permite navegar do sintoma ao diagnóstico. Uma proposta inicial:</p>
+  <ol>
+   <li><b>Visão executiva:</b> taxa de sucesso, DAG Runs atrasadas, freshness dos produtos críticos e incidentes abertos.</li>
+   <li><b>Agendamento:</b> backlog de DAG Runs, atraso de início, parsing e heartbeat do Scheduler.</li>
+   <li><b>Execução:</b> tasks por estado, duração p50/p95, retries, falhas e timeouts.</li>
+   <li><b>Capacidade:</b> pools saturados, filas por executor, workers ativos e recursos do metadata DB.</li>
+   <li><b>Entrega:</b> última partição publicada, volume processado e resultado de data quality por domínio.</li>
+  </ol>
+  <p>Inclua filtros por ambiente e domínio. Faça drill-down para DAG, task, run e logs, mas evite transformar cada identificador único em uma série temporal permanente.</p>
+ </div>
+ <div class="lesson-section">
+  <h3>7. SLIs, SLOs e alertas acionáveis</h3>
+  <p>Um SLI é uma medida de serviço; um SLO é o objetivo definido para essa medida. O SLA é um compromisso externo ou formal, quando existir. Não confunda “Scheduler está ativo” com “dados foram entregues dentro da janela”.</p>
+  <div class="table-wrap"><table><thead><tr><th>SLI</th><th>Exemplo de cálculo</th><th>Uso</th></tr></thead><tbody>
+   <tr><td>Freshness</td><td>Agora menos o timestamp da última partição válida.</td><td>Detectar atraso de dados de negócio.</td></tr>
+   <tr><td>Sucesso de execução</td><td>DAG Runs válidas concluídas / DAG Runs elegíveis no período.</td><td>Medir confiabilidade do workflow.</td></tr>
+   <tr><td>Timeliness</td><td>Execuções concluídas antes do deadline / execuções elegíveis.</td><td>Medir cumprimento da janela.</td></tr>
+   <tr><td>Disponibilidade do serviço</td><td>Probes bem-sucedidos / probes realizados.</td><td>Medir disponibilidade de API ou interface.</td></tr>
+  </tbody></table></div>
+  <p>Defina o denominador com cuidado: execuções manuais, pausas planejadas e DAGs sem agenda podem distorcer a taxa. Registre quais workloads são críticos e qual atraso é realmente relevante para o consumidor.</p>
+  <h4>Exemplo de política de alertas</h4>
+  <ul>
+   <li><b>Warning:</b> backlog crescendo por vários ciclos, mas ainda dentro da janela de entrega.</li>
+   <li><b>Critical:</b> pipeline crítico ultrapassou seu deadline ou freshness SLO.</li>
+   <li><b>Capacity:</b> pool essencial saturado de forma persistente e bloqueando workloads prioritários.</li>
+   <li><b>Platform:</b> Scheduler sem heartbeat ou API indisponível segundo probes independentes.</li>
+  </ul>
+  <p>Use janelas de avaliação, persistência mínima e agrupamento. Um alerta deve conter impacto, início, ambiente, serviço afetado, link para dashboard/run e instrução de resposta.</p>
+ </div>
+ <div class="lesson-section">
+  <h3>8. Integração com Google Cloud</h3>
+  <p>Em ambientes Google Cloud, combine os sinais do Airflow com a telemetria da infraestrutura e dos serviços de dados. O Cloud Monitoring pode receber métricas por integrações e pipelines de ingestão compatíveis; o Cloud Logging centraliza logs de componentes e workloads quando a plataforma os encaminha.</p>
+  <ul>
+   <li><b>Cloud Composer:</b> use as métricas e logs disponibilizados pelo ambiente gerenciado e diferencie métricas do Composer, do Airflow e dos serviços chamados pelas DAGs.</li>
+   <li><b>BigQuery:</b> acompanhe duração e estado dos jobs, bytes processados, erros, slots e custo; correlacione com <code>dag_id</code>, <code>run_id</code> e identificador do job registrados pela DAG.</li>
+   <li><b>Dataproc:</b> monitore criação de cluster/batch, estado do job, duração, falhas e recursos; registre o identificador do batch ou job no log e em metadados da execução.</li>
+   <li><b>Cloud Storage:</b> monitore erros de acesso, latência, volume e disponibilidade dos objetos esperados.</li>
+   <li><b>IAM e credenciais:</b> acompanhe erros de autorização e expiração/rotação de credenciais sem expor segredos em métricas ou logs.</li>
+  </ul>
+  <div class="keybox"><b>Correlação ponta a ponta</b><p>Propague identificadores de negócio e execução nos logs: ambiente, dag_id, run_id, task_id e job_id externo. Use labels de baixa cardinalidade nas métricas e deixe os IDs detalhados para logs e traces.</p></div>
+ </div>
+ <div class="lesson-section">
+  <h3>9. Instrumentação customizada para pipelines</h3>
+  <p>As métricas internas do Airflow não conhecem automaticamente a qualidade do dado. Para isso, publique indicadores do domínio em um sistema de métricas apropriado ou registre eventos estruturados. Evite depender de APIs internas não estáveis do Airflow.</p>
+<pre><code>import logging
+from datetime import datetime, timezone
+
+logger = logging.getLogger("airflow.task")
+
+
+def registrar_resultado(
+    dag_id: str,
+    run_id: str,
+    linhas: int,
+    particao: str,
+) -> None:
+    if linhas < 0:
+        raise ValueError("Quantidade de linhas inválida")
+
+    logger.info(
+        "data_pipeline_result",
+        extra={
+            "event": "data_pipeline_result",
+            "dag_id": dag_id,
+            "run_id": run_id,
+            "rows_processed": linhas,
+            "partition": particao,
+            "observed_at": datetime.now(timezone.utc).isoformat(),
+        },
+    )
+</code></pre>
+  <p>Esse exemplo produz um registro estruturado apenas se o formatter/handler do ambiente preservar os campos extras. Para métricas de produção, use um cliente/exporter suportado e defina unidades, agregações e labels. Não envie <code>run_id</code> ou partição de alta cardinalidade como label indiscriminadamente.</p>
+ </div>
+ <div class="lesson-section">
+  <h3>10. Laboratório — métricas e alertas de saúde</h3>
+  <p>Objetivo: instrumentar um ambiente Airflow de laboratório e criar uma visão operacional que permita identificar atraso de agendamento, fila acumulada e falhas de execução.</p>
+  <ol>
+   <li>Escolha StatsD ou OpenTelemetry e habilite a dependência correspondente na imagem do Airflow.</li>
+   <li>Suba um StatsD Exporter ou OpenTelemetry Collector e confirme conectividade a partir dos componentes que emitem métricas.</li>
+   <li>Habilite a exportação na configuração e reinicie os componentes conforme a topologia do ambiente.</li>
+   <li>Execute uma DAG curta com tasks de sucesso, retry, falha e espera controlada.</li>
+   <li>Confirme que as métricas chegam ao backend e identifique as famílias de scheduler, executor, dagrun e pool.</li>
+   <li>Monte um dashboard com backlog, tasks por estado, duração e falhas.</li>
+   <li>Provoque saturação de um pool e observe o efeito na fila.</li>
+   <li>Configure um alerta de teste para backlog persistente ou deadline excedido.</li>
+   <li>Adicione uma métrica de freshness ou volume de dados da sua pipeline e valide seu significado.</li>
+  </ol>
+  <p><b>Critério de aceite:</b> demonstrar um sintoma reproduzível, localizar o componente responsável, abrir os logs correlacionados e explicar se o impacto é de plataforma, capacidade ou entrega de dados.</p>
+ </div>
+ <div class="lesson-section">
+  <h3>11. Troubleshooting de métricas ausentes ou incorretas</h3>
+  <table class="compare"><thead><tr><th>Sintoma</th><th>Verificações</th></tr></thead><tbody>
+   <tr><td>Nenhuma métrica chega</td><td>Backend habilitado? Dependência instalada? DNS, porta, firewall e Collector acessíveis? Componentes reiniciados com a configuração?</td></tr>
+   <tr><td>Somente algumas métricas aparecem</td><td>Revisar allow/block list, filtros do exporter, protocolo e mapeamentos de nomes.</td></tr>
+   <tr><td>Tags não aparecem</td><td>Verificar formato StatsD e configuração de tags; StatsD básico não preserva tags como atributos nativos.</td></tr>
+   <tr><td>Séries demais e custo alto</td><td>Inspecionar cardinalidade; remover IDs únicos e rever inclusão de tags livres de DAG.</td></tr>
+   <tr><td>Dashboard contradiz a UI</td><td>Conferir agregação, janela, unidade, estados incluídos, atraso de coleta e nomes legados/novos.</td></tr>
+   <tr><td>Alerta dispara sem impacto</td><td>Rever janela de avaliação, threshold, workloads excluídos e relação com o SLO de negócio.</td></tr>
+  </tbody></table>
+ </div>
+ <div class="lesson-section">
+  <h3>12. Checklist de produção</h3>
+  <ul>
+   <li>Há métricas de Scheduler, DAG Processor, Executor/Workers, Triggerer, API Server e metadata DB.</li>
+   <li>Logs e métricas têm retenção, acesso e proteção de dados definidos.</li>
+   <li>Dashboards separam saúde da plataforma e saúde da entrega de dados.</li>
+   <li>SLIs e SLOs têm denominador, janela e workloads elegíveis documentados.</li>
+   <li>Alertas têm severidade, responsável, instrução e link de investigação.</li>
+   <li>Cardinalidade e custo do backend são revisados regularmente.</li>
+   <li>Há teste periódico de alertas e do próprio caminho de telemetria.</li>
+   <li>Identificadores detalhados ficam nos logs; labels de métricas são controladas.</li>
+  </ul>
+ </div>
+ <div class="lesson-section">
+  <h3>13. Exercícios de fixação</h3>
+  <ol>
+   <li>Explique por que um Scheduler com heartbeat saudável não garante que os dados estejam chegando no prazo.</li>
+   <li>Compare StatsD e OpenTelemetry para um ambiente que já possui Collector centralizado.</li>
+   <li>Por que <code>run_id</code> pode ser uma label problemática em um backend de métricas?</li>
+   <li>Defina um SLI de freshness para uma tabela BigQuery consumida diariamente.</li>
+   <li>Quais sinais você correlacionaria para distinguir saturação de pool de lentidão no metadata DB?</li>
+  </ol>
+  <details><summary><b>Ver respostas esperadas</b></summary>
+   <ol>
+    <li>Heartbeat indica atividade do componente, não conclusão dentro do deadline nem validade do dado publicado.</li>
+    <li>StatsD é simples e pode integrar com exporter; OpenTelemetry padroniza atributos e exportação via Collector. A decisão depende da infraestrutura e operação existentes.</li>
+    <li>run_id é praticamente único por execução, criando alta cardinalidade e custo de séries temporais. É mais adequado em logs/traces.</li>
+    <li>Exemplo: diferença entre o horário atual e o timestamp da última partição válida, comparada ao limite acordado com consumidores.</li>
+    <li>Pool slots ocupados e tasks queued, junto com métricas de conexões, locks, latência e CPU do metadata DB, além da saúde dos workers.</li>
+   </ol>
+  </details>
+ </div>
+ <div class="lesson-section">
+  <h3>14. Quiz</h3>
+  <div class="quiz-question"><p><b>1. Qual sinal é mais apropriado para medir se os dados de uma tabela foram publicados dentro do prazo?</b></p>
+   <label><input type="radio" name="a24q1" value="a"> Heartbeat do Scheduler.</label><br>
+   <label><input type="radio" name="a24q1" value="b"> SLI de freshness baseado na última partição válida.</label><br>
+   <label><input type="radio" name="a24q1" value="c"> Quantidade de workers instalados.</label><br>
+   <button type="button" data-quiz-name="a24q1" data-answer="b" data-feedback="a24r1">Verificar</button><p id="a24r1" class="quiz-result" aria-live="polite"></p>
+  </div>
+  <div class="quiz-question"><p><b>2. Qual é o principal risco de usar run_id como label em todas as métricas?</b></p>
+   <label><input type="radio" name="a24q2" value="a"> Reduzir a frequência de coleta.</label><br>
+   <label><input type="radio" name="a24q2" value="b"> Alta cardinalidade e aumento de custo.</label><br>
+   <label><input type="radio" name="a24q2" value="c"> Impedir a criação de DAGs.</label><br>
+   <button type="button" data-quiz-name="a24q2" data-answer="b" data-feedback="a24r2">Verificar</button><p id="a24r2" class="quiz-result" aria-live="polite"></p>
+  </div>
+  <div class="quiz-question"><p><b>3. Quais são os dois caminhos de exportação de métricas documentados pelo Airflow?</b></p>
+   <label><input type="radio" name="a24q3" value="a"> StatsD e OpenTelemetry.</label><br>
+   <label><input type="radio" name="a24q3" value="b"> XCom e Variables.</label><br>
+   <label><input type="radio" name="a24q3" value="c"> GCS e BigQuery.</label><br>
+   <button type="button" data-quiz-name="a24q3" data-answer="a" data-feedback="a24r3">Verificar</button><p id="a24r3" class="quiz-result" aria-live="polite"></p>
+  </div>
+ </div>
+ <div class="lesson-section">
+  <h3>Referências oficiais</h3>
+  <ul>
+   <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/administration-and-deployment/logging-monitoring/metrics.html" target="_blank" rel="noopener">Metrics Configuration — Apache Airflow 3.4.1</a></li>
+   <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/configurations-ref.html" target="_blank" rel="noopener">Configuration Reference — Apache Airflow 3.4.1</a></li>
+   <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/administration-and-deployment/logging-monitoring/logging-architecture.html" target="_blank" rel="noopener">Logging and Monitoring Architecture — Apache Airflow 3.4.1</a></li>
+   <li><a href="https://opentelemetry.io/docs/specs/otel/protocol/" target="_blank" rel="noopener">OpenTelemetry Protocol Specification</a></li>
+   <li><a href="https://cloud.google.com/monitoring/docs" target="_blank" rel="noopener">Google Cloud Monitoring Documentation</a></li>
+  </ul>
+  <p class="muted">Validação desta entrega: HTML, IDs, JavaScript e sintaxe dos exemplos Python foram verificados. A configuração de exportação é um exemplo de arquitetura; o Collector, exporter e backend precisam ser provisionados e testados no ambiente real.</p>
+ </div>
+</section><div class="completion panel"><label for="concluida-aula24">
+          <input id="concluida-aula24" type="checkbox" data-lesson="aula24"> Marcar esta aula como estudada</label>
+          <p class="small">Autoavaliação pessoal. Conteúdo migrado; laboratório não executado nesta entrega.</p></div><nav class="lesson-pagination" aria-label="Navegação entre aulas"><a href="aula23.html"><small>← Aula anterior disponível</small><strong>23 · Callbacks, alertas e notificações no Apache Airflow 3.x</strong></a><a href="aula25.html"><small>Próxima aula disponível →</small><strong>25 · Testes, qualidade e validação de DAGs no Apache Airflow 3.x</strong></a></nav></div>
+    <footer><span>Airflow Academy · Curso aberto em desenvolvimento</span><span>Português (Brasil) · Conteúdo migrado do v27</span></footer>
+  </main>
+</div>
+<p id="appStatus" class="app-status" role="status" aria-live="polite" hidden></p>
+<script id="course-data" type="application/json">{"topics": [{"id": "m01-t01", "texto": "Orquestração: workflows, ETL, ELT, batch e event-driven", "chaveAntiga": "0-0", "module": 1}, {"id": "m01-t02", "texto": "Quando usar Airflow — e quando não usar", "chaveAntiga": "0-1", "module": 1}, {"id": "m01-t03", "texto": "Arquitetura do Airflow 2.x: Scheduler, Webserver, Executor, Workers e Metadata DB", "chaveAntiga": "0-2", "module": 1}, {"id": "m01-t04", "texto": "Visão da arquitetura Airflow 3.x e principais mudanças conceituais", "chaveAntiga": "0-3", "module": 1}, {"id": "m01-t05", "texto": "DAG, DAG Run, Task Instance, Operator e estados de execução", "chaveAntiga": "0-4", "module": 1}, {"id": "m01-t06", "texto": "Instalação reproduzível com Docker Compose desde o primeiro laboratório", "chaveAntiga": "0-5", "module": 1}, {"id": "m01-t07", "texto": "Visão geral do Astro CLI como alternativa de ambiente de desenvolvimento", "chaveAntiga": "0-6", "module": 1}, {"id": "m01-t08", "texto": "Primeira DAG: executar, inspecionar logs e entender o ciclo de vida", "chaveAntiga": "0-7", "module": 1}, {"id": "m02-t01", "texto": "Estrutura de projeto e definição de DAGs", "chaveAntiga": "1-0", "module": 2}, {"id": "m02-t02", "texto": "TaskFlow API: decorators @dag e @task como abordagem principal", "chaveAntiga": "1-1", "module": 2}, {"id": "m02-t03", "texto": "Passagem de parâmetros e contexto de execução", "chaveAntiga": "1-2", "module": 2}, {"id": "m02-t04", "texto": "Operators tradicionais: PythonOperator, BashOperator e EmptyOperator — quando usar", "chaveAntiga": "1-3", "module": 2}, {"id": "m02-t05", "texto": "Dependências, tasks, pools e configurações básicas", "chaveAntiga": "1-4", "module": 2}, {"id": "m02-t06", "texto": "logical_date: significado e diferenças em relação ao antigo execution_date", "chaveAntiga": "1-5", "module": 2}, {"id": "m02-t07", "texto": "data_interval_start e data_interval_end: janelas de dados e processamento", "chaveAntiga": "1-6", "module": 2}, {"id": "m02-t08", "texto": "Schedule, cron expressions, presets e data intervals", "chaveAntiga": "1-7", "module": 2}, {"id": "m02-t09", "texto": "Catchup, Backfill, execução manual e reprocessamento", "chaveAntiga": "1-8", "module": 2}, {"id": "m02-t10", "texto": "Custom Timetables: cenários de calendários e janelas específicas", "chaveAntiga": "1-9", "module": 2}, {"id": "m03-t01", "texto": "XCom: comunicação entre tasks, serialização e limites de payload", "chaveAntiga": "2-0", "module": 3}, {"id": "m03-t02", "texto": "Templates Jinja e contexto de execução", "chaveAntiga": "2-1", "module": 3}, {"id": "m03-t03", "texto": "Branching, ShortCircuit e Trigger Rules", "chaveAntiga": "2-2", "module": 3}, {"id": "m03-t04", "texto": "Task Groups e organização de DAGs complexas", "chaveAntiga": "2-3", "module": 3}, {"id": "m03-t05", "texto": "Dynamic Task Mapping para listas de trabalho variáveis", "chaveAntiga": "2-4", "module": 3}, {"id": "m03-t06", "texto": "Sensors tradicionais, timeouts, modos poke/reschedule e deferrable operators", "chaveAntiga": "2-5", "module": 3}, {"id": "m03-t07", "texto": "Data-Aware Scheduling: conceito e eventos de atualização de dados", "chaveAntiga": "2-6", "module": 3}, {"id": "m03-t08", "texto": "Datasets no Airflow 2.x: produtores, consumidores e dependências", "chaveAntiga": "2-7", "module": 3}, {"id": "m03-t09", "texto": "Assets no Airflow 3.x: definição, atualização e agendamento orientado a assets", "chaveAntiga": "2-8", "module": 3}, {"id": "m03-t10", "texto": "Comparação prática de compatibilidade entre Datasets 2.x e Assets 3.x", "chaveAntiga": "2-9", "module": 3}, {"id": "m04-t01", "texto": "Providers, Hooks, Operators e Connections", "chaveAntiga": "3-0", "module": 4}, {"id": "m04-t02", "texto": "Consumo de APIs REST: paginação, autenticação, rate limit e retries", "chaveAntiga": "3-1", "module": 4}, {"id": "m04-t03", "texto": "Integração com PostgreSQL e bancos relacionais", "chaveAntiga": "3-2", "module": 4}, {"id": "m04-t04", "texto": "Google Cloud Storage: upload, download, objetos e organização de zonas", "chaveAntiga": "3-3", "module": 4}, {"id": "m04-t05", "texto": "BigQuery: jobs, consultas, carga e operadores do provider Google", "chaveAntiga": "3-4", "module": 4}, {"id": "m04-t06", "texto": "Dataproc tradicional: criação, execução de jobs e ciclo de vida de cluster", "chaveAntiga": "3-5", "module": 4}, {"id": "m04-t07", "texto": "Dataproc Serverless: batches PySpark e DataprocCreateBatchOperator", "chaveAntiga": "3-6", "module": 4}, {"id": "m04-t08", "texto": "Setup e Teardown Tasks: provisionar e liberar recursos temporários", "chaveAntiga": "3-7", "module": 4}, {"id": "m04-t09", "texto": "Garantia de limpeza em falhas e regras de trigger para teardown", "chaveAntiga": "3-8", "module": 4}, {"id": "m04-t10", "texto": "Segredos, credenciais e separação entre lógica de negócio e orquestração", "chaveAntiga": "3-9", "module": 4}, {"id": "m05-t01", "texto": "Retries, retry_delay, execution_timeout e timeouts de sensores", "chaveAntiga": "4-0", "module": 5}, {"id": "m05-t02", "texto": "Tratamento de exceções e falhas esperadas", "chaveAntiga": "4-1", "module": 5}, {"id": "m05-t03", "texto": "Callbacks de sucesso, falha e notificações", "chaveAntiga": "4-2", "module": 5}, {"id": "m05-t04", "texto": "Idempotência: chaves, partições, MERGE e escrita segura", "chaveAntiga": "4-3", "module": 5}, {"id": "m05-t05", "texto": "Reprocessamento, backfill e recuperação sem duplicidade", "chaveAntiga": "4-4", "module": 5}, {"id": "m05-t06", "texto": "Logs de tasks, contexto e correlação de execuções", "chaveAntiga": "4-5", "module": 5}, {"id": "m05-t07", "texto": "Métricas, alertas e monitoramento operacional", "chaveAntiga": "4-6", "module": 5}, {"id": "m05-t08", "texto": "SLAs, deadlines e expectativas de conclusão", "chaveAntiga": "4-7", "module": 5}, {"id": "m05-t09", "texto": "Pools, limites de concorrência e proteção de sistemas externos", "chaveAntiga": "4-8", "module": 5}, {"id": "m06-t01", "texto": "Topologias de implantação e componentes operacionais", "chaveAntiga": "5-0", "module": 6}, {"id": "m06-t02", "texto": "LocalExecutor, CeleryExecutor e KubernetesExecutor: diferenças e trade-offs", "chaveAntiga": "5-1", "module": 6}, {"id": "m06-t03", "texto": "Workers, filas, paralelismo, pools e capacidade", "chaveAntiga": "5-2", "module": 6}, {"id": "m06-t04", "texto": "Metadata Database: papel, conexão, backup e manutenção", "chaveAntiga": "5-3", "module": 6}, {"id": "m06-t05", "texto": "Docker Compose: volumes, redes, variáveis, health checks e tuning", "chaveAntiga": "5-4", "module": 6}, {"id": "m06-t06", "texto": "Separação de ambientes e configuração por variáveis", "chaveAntiga": "5-5", "module": 6}, {"id": "m06-t07", "texto": "Autenticação, autorização, RBAC e princípio do menor privilégio", "chaveAntiga": "5-6", "module": 6}, {"id": "m06-t08", "texto": "Segurança de conexões, secrets backend e gestão de credenciais", "chaveAntiga": "5-7", "module": 6}, {"id": "m06-t09", "texto": "Introdução a Kubernetes e padrões de execução distribuída", "chaveAntiga": "5-8", "module": 6}, {"id": "m07-t01", "texto": "Cloud Composer: arquitetura gerenciada e responsabilidades operacionais", "chaveAntiga": "6-0", "module": 7}, {"id": "m07-t02", "texto": "Composer 2 e Composer 3: diferenças de arquitetura e disponibilidade", "chaveAntiga": "6-1", "module": 7}, {"id": "m07-t03", "texto": "Deploy de DAGs e providers no Composer", "chaveAntiga": "6-2", "module": 7}, {"id": "m07-t04", "texto": "Airflow local com Application Default Credentials (ADC)", "chaveAntiga": "6-3", "module": 7}, {"id": "m07-t05", "texto": "Acesso do ambiente local a buckets GCS e datasets BigQuery", "chaveAntiga": "6-4", "module": 7}, {"id": "m07-t06", "texto": "Service Accounts, IAM e princípio do menor privilégio", "chaveAntiga": "6-5", "module": 7}, {"id": "m07-t07", "texto": "Secret Manager e gerenciamento de credenciais", "chaveAntiga": "6-6", "module": 7}, {"id": "m07-t08", "texto": "Terraform ou CLI para criar, atualizar e destruir ambientes de laboratório", "chaveAntiga": "6-7", "module": 7}, {"id": "m07-t09", "texto": "Estratégia de desligamento/destruição após testes e controle de custos", "chaveAntiga": "6-8", "module": 7}, {"id": "m07-t10", "texto": "CI/CD de DAGs com GitHub Actions e validações automatizadas", "chaveAntiga": "6-9", "module": 7}, {"id": "m08-t01", "texto": "Estrutura de repositório e organização de DAGs por domínio", "chaveAntiga": "7-0", "module": 8}, {"id": "m08-t02", "texto": "Separação de lógica de negócio, bibliotecas e código de orquestração", "chaveAntiga": "7-1", "module": 8}, {"id": "m08-t03", "texto": "Configuração por ambiente e reutilização segura", "chaveAntiga": "7-2", "module": 8}, {"id": "m08-t04", "texto": "Testes unitários de funções e validação de importação de DAGs", "chaveAntiga": "7-3", "module": 8}, {"id": "m08-t05", "texto": "Testes de integração e estratégia de ambientes", "chaveAntiga": "7-4", "module": 8}, {"id": "m08-t06", "texto": "CI/CD com GitHub Actions: lint, testes e publicação", "chaveAntiga": "7-5", "module": 8}, {"id": "m08-t07", "texto": "Observabilidade, documentação e runbooks", "chaveAntiga": "7-6", "module": 8}, {"id": "m08-t08", "texto": "Revisão de arquitetura, segurança, custos e escalabilidade", "chaveAntiga": "7-7", "module": 8}, {"id": "m08-t09", "texto": "Checklist de prontidão para produção e apresentação técnica", "chaveAntiga": "7-8", "module": 8}], "lessons": ["aula01", "aula02", "aula03", "aula04", "aula05", "aula06", "aula07", "aula08", "aula09", "aula10", "aula11", "aula12", "aula13", "aula14", "aula20", "aula21", "aula22", "aula23", "aula24", "aula25", "aula26", "aula27", "aula28", "aula29", "aula30", "aula31"], "modules": [{"id": 1, "title": "Fundamentos, arquitetura e ambiente local", "url": "modulos/modulo01.html"}, {"id": 2, "title": "DAGs, TaskFlow API e semântica de tempo", "url": "modulos/modulo02.html"}, {"id": 3, "title": "Workflows avançados e orquestração orientada a dados", "url": "modulos/modulo03.html"}, {"id": 4, "title": "Integrações, providers e ciclo de vida de recursos", "url": "modulos/modulo04.html"}, {"id": 5, "title": "Confiabilidade, idempotência e observabilidade", "url": "modulos/modulo05.html"}, {"id": 6, "title": "Segurança, governança e ambientes", "url": "modulos/modulo06.html"}, {"id": 7, "title": "Airflow na Google Cloud: Composer e operação econômica", "url": "modulos/modulo07.html"}, {"id": 8, "title": "Arquitetura, qualidade, testes e preparação para produção", "url": "modulos/modulo08.html"}], "anchors": {"inicio": "index.html", "progressText": "index.html", "progressBar": "index.html", "trilha": "modulos.html", "cronograma": "cronograma.html", "projeto": "projeto.html", "recursos": "referencias.html", "resourceList": "referencias.html", "aberto": "curso-aberto.html", "mod1": "modulos/modulo01.html", "m01-t01": "modulos/modulo01.html", "m01-t02": "modulos/modulo01.html", "m01-t03": "modulos/modulo01.html", "m01-t04": "modulos/modulo01.html", "m01-t05": "modulos/modulo01.html", "m01-t06": "modulos/modulo01.html", "m01-t07": "modulos/modulo01.html", "m01-t08": "modulos/modulo01.html", "modulo1-aulas": "modulos/modulo01.html", "mod2": "modulos/modulo02.html", "m02-t01": "modulos/modulo02.html", "m02-t02": "modulos/modulo02.html", "m02-t03": "modulos/modulo02.html", "m02-t04": "modulos/modulo02.html", "m02-t05": "modulos/modulo02.html", "m02-t06": "modulos/modulo02.html", "m02-t07": "modulos/modulo02.html", "m02-t08": "modulos/modulo02.html", "m02-t09": "modulos/modulo02.html", "m02-t10": "modulos/modulo02.html", "modulo2-aulas": "modulos/modulo02.html", "mod3": "modulos/modulo03.html", "m03-t01": "modulos/modulo03.html", "m03-t02": "modulos/modulo03.html", "m03-t03": "modulos/modulo03.html", "m03-t04": "modulos/modulo03.html", "m03-t05": "modulos/modulo03.html", "m03-t06": "modulos/modulo03.html", "m03-t07": "modulos/modulo03.html", "m03-t08": "modulos/modulo03.html", "m03-t09": "modulos/modulo03.html", "m03-t10": "modulos/modulo03.html", "modulo3-aulas": "modulos/modulo03.html", "mod4": "modulos/modulo04.html", "m04-t01": "modulos/modulo04.html", "m04-t02": "modulos/modulo04.html", "m04-t03": "modulos/modulo04.html", "m04-t04": "modulos/modulo04.html", "m04-t05": "modulos/modulo04.html", "m04-t06": "modulos/modulo04.html", "m04-t07": "modulos/modulo04.html", "m04-t08": "modulos/modulo04.html", "m04-t09": "modulos/modulo04.html", "m04-t10": "modulos/modulo04.html", "mod5": "modulos/modulo05.html", "m05-t01": "modulos/modulo05.html", "m05-t02": "modulos/modulo05.html", "m05-t03": "modulos/modulo05.html", "m05-t04": "modulos/modulo05.html", "m05-t05": "modulos/modulo05.html", "m05-t06": "modulos/modulo05.html", "m05-t07": "modulos/modulo05.html", "m05-t08": "modulos/modulo05.html", "m05-t09": "modulos/modulo05.html", "mod6": "modulos/modulo06.html", "m06-t01": "modulos/modulo06.html", "m06-t02": "modulos/modulo06.html", "m06-t03": "modulos/modulo06.html", "m06-t04": "modulos/modulo06.html", "m06-t05": "modulos/modulo06.html", "m06-t06": "modulos/modulo06.html", "m06-t07": "modulos/modulo06.html", "m06-t08": "modulos/modulo06.html", "m06-t09": "modulos/modulo06.html", "mod7": "modulos/modulo07.html", "m07-t01": "modulos/modulo07.html", "m07-t02": "modulos/modulo07.html", "m07-t03": "modulos/modulo07.html", "m07-t04": "modulos/modulo07.html", "m07-t05": "modulos/modulo07.html", "m07-t06": "modulos/modulo07.html", "m07-t07": "modulos/modulo07.html", "m07-t08": "modulos/modulo07.html", "m07-t09": "modulos/modulo07.html", "m07-t10": "modulos/modulo07.html", "mod8": "modulos/modulo08.html", "m08-t01": "modulos/modulo08.html", "m08-t02": "modulos/modulo08.html", "m08-t03": "modulos/modulo08.html", "m08-t04": "modulos/modulo08.html", "m08-t05": "modulos/modulo08.html", "m08-t06": "modulos/modulo08.html", "m08-t07": "modulos/modulo08.html", "m08-t08": "modulos/modulo08.html", "m08-t09": "modulos/modulo08.html", "aula01": "aulas/aula01.html", "f1": "aulas/aula01.html", "f2": "aulas/aula01.html", "f3": "aulas/aula01.html", "concluida-aula01": "aulas/aula01.html", "aula02": "aulas/aula02.html", "a2f1": "aulas/aula02.html", "a2f2": "aulas/aula02.html", "a2f3": "aulas/aula02.html", "a2f4": "aulas/aula02.html", "a2f5": "aulas/aula02.html", "concluida-aula02": "aulas/aula02.html", "aula03": "aulas/aula03.html", "a3f1": "aulas/aula03.html", "a3f2": "aulas/aula03.html", "a3f3": "aulas/aula03.html", "a3f4": "aulas/aula03.html", "a3f5": "aulas/aula03.html", "concluida-aula03": "aulas/aula03.html", "aula04": "aulas/aula04.html", "concluida-aula04": "aulas/aula04.html", "aula05": "aulas/aula05.html", "concluida-aula05": "aulas/aula05.html", "aula06": "aulas/aula06.html", "concluida-aula06": "aulas/aula06.html", "aula07": "aulas/aula07.html", "concluida-aula07": "aulas/aula07.html", "aula08": "aulas/aula08.html", "concluida-aula08": "aulas/aula08.html", "aula09": "aulas/aula09.html", "concluida-aula09": "aulas/aula09.html", "aula10": "aulas/aula10.html", "concluida-aula10": "aulas/aula10.html", "aula11": "aulas/aula11.html", "concluida-aula11": "aulas/aula11.html", "aula12": "aulas/aula12.html", "concluida-aula12": "aulas/aula12.html", "aula13": "aulas/aula13.html", "concluida-aula13": "aulas/aula13.html", "aula14": "aulas/aula14.html", "concluida-aula14": "aulas/aula14.html", "aula20": "aulas/aula20.html", "q20af": "aulas/aula20.html", "q20bf": "aulas/aula20.html", "concluida-aula20": "aulas/aula20.html", "aula21": "aulas/aula21.html", "q21af": "aulas/aula21.html", "q21bf": "aulas/aula21.html", "q21cf": "aulas/aula21.html", "concluida-aula21": "aulas/aula21.html", "aula22": "aulas/aula22.html", "q22af": "aulas/aula22.html", "q22bf": "aulas/aula22.html", "q22cf": "aulas/aula22.html", "concluida-aula22": "aulas/aula22.html", "aula23": "aulas/aula23.html", "a23r1": "aulas/aula23.html", "a23r2": "aulas/aula23.html", "concluida-aula23": "aulas/aula23.html", "aula24": "aulas/aula24.html", "a24r1": "aulas/aula24.html", "a24r2": "aulas/aula24.html", "a24r3": "aulas/aula24.html", "concluida-aula24": "aulas/aula24.html", "aula25": "aulas/aula25.html", "a25r1": "aulas/aula25.html", "a25r2": "aulas/aula25.html", "a25r3": "aulas/aula25.html", "concluida-aula25": "aulas/aula25.html", "aula26": "aulas/aula26.html", "r26a": "aulas/aula26.html", "r26b": "aulas/aula26.html", "r26c": "aulas/aula26.html", "r26d": "aulas/aula26.html", "r26e": "aulas/aula26.html", "concluida-aula26": "aulas/aula26.html", "aula27": "aulas/aula27.html", "r27a": "aulas/aula27.html", "r27b": "aulas/aula27.html", "r27c": "aulas/aula27.html", "r27d": "aulas/aula27.html", "r27e": "aulas/aula27.html", "concluida-aula27": "aulas/aula27.html", "aula28": "aulas/aula28.html", "r28a": "aulas/aula28.html", "r28b": "aulas/aula28.html", "r28c": "aulas/aula28.html", "r28d": "aulas/aula28.html", "r28e": "aulas/aula28.html", "concluida-aula28": "aulas/aula28.html", "aula29": "aulas/aula29.html", "r29a": "aulas/aula29.html", "r29b": "aulas/aula29.html", "r29c": "aulas/aula29.html", "r29d": "aulas/aula29.html", "r29e": "aulas/aula29.html", "concluida-aula29": "aulas/aula29.html", "aula30": "aulas/aula30.html", "r30a": "aulas/aula30.html", "r30b": "aulas/aula30.html", "r30c": "aulas/aula30.html", "r30d": "aulas/aula30.html", "r30e": "aulas/aula30.html", "r30f": "aulas/aula30.html", "r30g": "aulas/aula30.html", "concluida-aula30": "aulas/aula30.html", "aula31": "aulas/aula31.html", "r31a": "aulas/aula31.html", "r31b": "aulas/aula31.html", "r31c": "aulas/aula31.html", "r31d": "aulas/aula31.html", "r31e": "aulas/aula31.html", "r31f": "aulas/aula31.html", "r31g": "aulas/aula31.html", "concluida-aula31": "aulas/aula31.html", "progressFile": "progresso.html", "progressModules": "progresso.html", "moduleGrid": "modulos.html", "moduleDetails": "modulos.html"}, "pageId": "aula24", "book": false}</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

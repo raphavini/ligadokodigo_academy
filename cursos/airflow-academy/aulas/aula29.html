@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Airflow Academy: curso aberto de Apache Airflow, com aulas, exercícios e laboratórios em português.">
+  <meta name="theme-color" content="#101827">
+  <title>Connections, Variables e gerenciamento de Secrets · Airflow Academy</title>
+  <link rel="stylesheet" href="../assets/original.css"><link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="" data-page-id="aula29">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="shell">
+  <aside id="sidebar" aria-label="Navegação principal">
+    <a class="brand" href="../index.html"><span class="mark">A</span><span><b>AIRFLOW ACADEMY</b><small>ENGENHARIA DE DADOS</small></span></a>
+    <a class="academy-home" href="../../../index.html">← Liga do Kódigo Academy</a>
+    <nav class="nav primary-nav" aria-label="Curso"><a href="../index.html">Visão geral</a><a href="../modulos.html">Módulos e aulas</a><a href="../cronograma.html">Cronograma</a><a href="../projeto.html">Projeto integrador</a><a href="../referencias.html">Documentação e referências</a><a href="../curso-aberto.html">Sobre o curso aberto</a><a href="../progresso.html">Seu progresso</a><a href="../downloads.html">Downloads</a></nav><div class="navlabel">Programa</div><details class="nav-module"><summary>01 · Fundamentos, arquitetura e ambiente local</summary><nav class="nav" aria-label="Módulo 1"><a href="../modulos/modulo01.html">Plano e aulas do módulo</a><a href="aula01.html"><span class="n">01</span>O que é orquestração de dados e qual o papel do Apache Airflow?</a><a href="aula02.html"><span class="n">02</span>Conceitos fundamentais: DAGs, Tasks, DAG Runs e Task Instances</a><a href="aula03.html"><span class="n">03</span>Arquitetura do Apache Airflow 3.x</a><a href="aula04.html"><span class="n">04</span>O que mudou no Apache Airflow 3.x?</a><a href="aula05.html"><span class="n">05</span>Preparando o ambiente local com Docker Compose</a><a href="aula06.html"><span class="n">06</span>Construindo sua primeira DAG no Apache Airflow 3.x</a></nav></details><details class="nav-module"><summary>02 · DAGs, TaskFlow API e semântica de tempo</summary><nav class="nav" aria-label="Módulo 2"><a href="../modulos/modulo02.html">Plano e aulas do módulo</a><a href="aula07.html"><span class="n">07</span>Estrutura de projetos e definição de DAGs</a><a href="aula08.html"><span class="n">08</span>TaskFlow API em profundidade</a><a href="aula09.html"><span class="n">09</span>Parâmetros, templates e contexto de execução</a><a href="aula10.html"><span class="n">10</span>Operators tradicionais e composição</a><a href="aula11.html"><span class="n">11</span>Dependências, pools e controle de concorrência</a><a href="aula12.html"><span class="n">12</span>Tempo no Airflow: logical_date e data intervals</a><a href="aula13.html"><span class="n">13</span>Schedules, catchup, backfill e Custom Timetables</a></nav></details><details class="nav-module"><summary>03 · Workflows avançados e orquestração orientada a dados</summary><nav class="nav" aria-label="Módulo 3"><a href="../modulos/modulo03.html">Plano e aulas do módulo</a><a href="aula14.html"><span class="n">14</span>XCom em profundidade e padrões de comunicação entre tasks</a></nav></details><details class="nav-module"><summary>04 · Integrações, providers e ciclo de vida de recursos</summary><nav class="nav" aria-label="Módulo 4"><a href="../modulos/modulo04.html">Plano e aulas do módulo</a></nav></details><details class="nav-module"><summary>05 · Confiabilidade, idempotência e observabilidade</summary><nav class="nav" aria-label="Módulo 5"><a href="../modulos/modulo05.html">Plano e aulas do módulo</a><a href="aula20.html"><span class="n">20</span>Estratégias de retry e tratamento de falhas no Airflow 3.x</a><a href="aula21.html"><span class="n">21</span>Idempotência e execução segura no Airflow 3.x</a><a href="aula22.html"><span class="n">22</span>Logs e troubleshooting avançado no Apache Airflow 3.x</a><a href="aula23.html"><span class="n">23</span>Callbacks, alertas e notificações no Apache Airflow 3.x</a><a href="aula24.html"><span class="n">24</span>Métricas, monitoramento e observabilidade no Apache Airflow 3.x</a><a href="aula25.html"><span class="n">25</span>Testes, qualidade e validação de DAGs no Apache Airflow 3.x</a><a href="aula26.html"><span class="n">26</span>Confiabilidade, observabilidade e recuperação de pipelines</a></nav></details><details class="nav-module" open><summary>06 · Segurança, governança e ambientes</summary><nav class="nav" aria-label="Módulo 6"><a href="../modulos/modulo06.html">Plano e aulas do módulo</a><a href="aula27.html"><span class="n">27</span>Arquitetura de Segurança do Apache Airflow 3.x</a><a href="aula28.html"><span class="n">28</span>Autenticação, autorização e controle de acesso (RBAC)</a><a href="aula29.html" class="active" aria-current="page"><span class="n">29</span>Connections, Variables e gerenciamento de Secrets</a><a href="aula30.html"><span class="n">30</span>Segurança de Credenciais e Integração com Google Cloud IAM</a><a href="aula31.html"><span class="n">31</span>Segurança de DAGs, Workers e Execução de Código</a></nav></details><details class="nav-module"><summary>07 · Airflow na Google Cloud: Composer e operação econômica</summary><nav class="nav" aria-label="Módulo 7"><a href="../modulos/modulo07.html">Plano e aulas do módulo</a></nav></details><details class="nav-module"><summary>08 · Arquitetura, qualidade, testes e preparação para produção</summary><nav class="nav" aria-label="Módulo 8"><a href="../modulos/modulo08.html">Plano e aulas do módulo</a></nav></details><div class="sidebox"><b>Seu progresso</b><p><span data-progress-text>0%</span> dos tópicos marcados</p><div class="track"><i data-progress-bar></i></div><a href="../progresso.html">Gerenciar e exportar →</a></div>
+  </aside>
+  <div id="sidebarOverlay" aria-hidden="true"></div>
+  <main id="conteudo" tabindex="-1">
+    <header class="top"><div class="top-left"><button class="menu" id="menuBtn" aria-label="Abrir navegação" aria-controls="sidebar" aria-expanded="false">☰</button><span class="crumb">Connections, Variables e gerenciamento de Secrets</span></div><span class="pill">Curso aberto · Airflow 3.x</span></header>
+    <div class="content"><div class="lesson-toolbar"><a href="../modulos/modulo06.html">← Voltar ao módulo 06</a><button type="button" class="btn alt" data-action="print">Imprimir aula</button></div><!-- Fonte migrada do v27; HTML preservado para fidelidade. -->
+
+<section class="course-unit" id="aula29">
+ <div class="lesson-hero">
+  <div class="eyebrow">MÓDULO 6 • AULA 29 • SEGREDOS E CONFIGURAÇÃO</div>
+  <h2>Connections, Variables e gerenciamento de Secrets</h2>
+  <p>Aprenda a separar configuração de credenciais, entender a resolução de Connections e Variables, integrar um Secrets Backend e proteger segredos usados por DAGs e serviços externos. O objetivo é que nenhum token, senha ou chave precise ficar no código-fonte, em imagens ou em arquivos versionados.</p>
+  <div class="lesson-meta"><span>100–120 minutos</span><span>Nível: intermediário/avançado</span><span>Airflow 3.4.1</span><span>Laboratório GCP</span></div>
+ </div>
+
+ <div class="panel">
+  <h3>Objetivos de aprendizagem</h3>
+  <ul>
+   <li>Diferenciar Connections, Variables, environment variables e Secrets Backends.</li>
+   <li>Entender a ordem de resolução e os riscos de nomes duplicados entre backends.</li>
+   <li>Armazenar credenciais fora do metadata database e do código.</li>
+   <li>Configurar um Secrets Backend e compreender prefixos e separadores de nomes.</li>
+   <li>Integrar Airflow ao Google Cloud Secret Manager com identidade de workload.</li>
+   <li>Evitar exposição de segredos em logs, templates, XCom, exceções e interfaces.</li>
+   <li>Planejar rotação, versionamento, auditoria e recuperação de credenciais.</li>
+   <li>Testar a resolução de segredos com permissões mínimas.</li>
+  </ul>
+ </div>
+
+ <div class="panel">
+  <h3>1. Configuração não é segredo</h3>
+  <p>Um pipeline precisa de parâmetros operacionais e de credenciais. Misturar essas duas categorias dificulta governança e aumenta o risco de vazamento.</p>
+  <table>
+   <thead><tr><th>Categoria</th><th>Exemplos</th><th>Armazenamento indicado</th></tr></thead>
+   <tbody>
+    <tr><td>Configuração não sensível</td><td>Nome do dataset, região, tamanho de lote, feature flag.</td><td>Airflow Variable, configuração da implantação ou arquivo de configuração não secreto.</td></tr>
+    <tr><td>Credencial</td><td>Senha, token, API key, certificado, chave privada.</td><td>Secrets Backend ou serviço de secrets externo.</td></tr>
+    <tr><td>Identidade de workload</td><td>Identidade que permite acessar GCS ou BigQuery.</td><td>IAM / Workload Identity, sem chave persistente sempre que possível.</td></tr>
+    <tr><td>Metadado de execução</td><td>URI de arquivo, job_id, checksum, contagem.</td><td>XCom ou armazenamento operacional adequado, sem segredos.</td></tr>
+   </tbody>
+  </table>
+  <div class="callout"><b>Regra prática:</b> Variables são parâmetros de configuração, não um cofre de segredos. Connections organizam informações de conexão, mas a credencial armazenada nelas precisa estar protegida. Para segredos críticos, prefira um Secrets Backend com política de acesso própria.</div>
+ </div>
+
+ <div class="panel">
+  <h3>2. Connections: representar integrações</h3>
+  <p>Uma Connection representa os dados necessários para um hook ou integração acessar um sistema externo. Dependendo do provider, pode conter conn_id, tipo, host, schema, login, senha, porta e campos extras.</p>
+  <h4>Exemplo conceitual de Connection</h4>
+<pre><code>Connection ID: warehouse_gcp
+Connection Type: Google Cloud
+Project ID: analytics-prod
+Location: southamerica-east1
+Authentication: Application Default Credentials
+Keyfile JSON: (não armazenar chave persistente se ADC/Workload Identity estiver disponível)</code></pre>
+  <p>O formato e os campos reais dependem do provider. Para GCP, prefira Application Default Credentials e identidade de workload gerenciada em vez de uma chave JSON de service account armazenada em uma Connection.</p>
+  <h4>Uso a partir de um hook</h4>
+<pre><code>from airflow.providers.google.cloud.hooks.bigquery import BigQueryHook
+
+def run_query():
+    hook = BigQueryHook(
+        gcp_conn_id="google_cloud_default",
+        use_legacy_sql=False,
+    )
+    client = hook.get_client()
+    query_job = client.query(
+        "SELECT CURRENT_DATE() AS execution_date"
+    )
+    rows = list(query_job.result())
+    return len(rows)</code></pre>
+  <p class="note">O exemplo é ilustrativo e requer o provider Google instalado e uma Connection/identidade válida. O hook resolve a autenticação segundo a configuração da Connection e do ambiente. Em produção, valide o projeto, localização, escopos e permissões IAM.</p>
+  <h4>Boas práticas</h4>
+  <ul>
+   <li>Use IDs estáveis e descritivos, como <code>sales_api</code> ou <code>google_cloud_default</code>.</li>
+   <li>Não crie uma Connection diferente por execução ou por registro processado.</li>
+   <li>Não imprima objetos Connection nem seus campos em logs.</li>
+   <li>Não coloque tokens no campo <code>extra</code> se puder usar um Secrets Backend.</li>
+   <li>Limite quem pode criar, alterar, testar e visualizar Connections.</li>
+  </ul>
+ </div>
+
+ <div class="panel">
+  <h3>3. Variables: parâmetros operacionais</h3>
+  <p>Variables armazenam valores globais ou compartilhados que podem ser lidos por tasks e templates. São úteis para configuração dinâmica, mas não devem virar um substituto informal de Secret Manager.</p>
+  <h4>Leitura dentro de uma task</h4>
+<pre><code>from airflow.sdk import Variable
+
+def load_configuration():
+    batch_size = int(
+        Variable.get("sales_batch_size", default="5000")
+    )
+    target_dataset = Variable.get("sales_target_dataset")
+    return {
+        "batch_size": batch_size,
+        "target_dataset": target_dataset,
+    }</code></pre>
+  <p>Faça leituras durante a execução da task, não no topo do arquivo da DAG. Ler Variables durante o parsing pode aumentar chamadas ao metadata database ou ao backend externo e tornar o Scheduler/DAG Processor dependente de serviços de configuração.</p>
+  <h4>Quando usar Variable e quando não usar</h4>
+  <table>
+   <thead><tr><th>Use Variable</th><th>Evite Variable</th></tr></thead>
+   <tbody>
+    <tr><td>Parâmetros pequenos e não sensíveis.</td><td>Senhas, tokens, API keys ou private keys.</td></tr>
+    <tr><td>Configuração compartilhada entre DAGs.</td><td>Dados de negócio volumosos ou tabelas de referência extensas.</td></tr>
+    <tr><td>Valores operacionais que precisam mudar sem alterar o código.</td><td>Estado de processamento, checkpoints complexos ou payloads de execução.</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="panel">
+  <h3>4. Como o Airflow resolve Connections e Variables</h3>
+  <p>O Airflow pode consultar um Secrets Backend customizado, variáveis de ambiente e o metadata database. A ordem importa porque fontes com o mesmo identificador podem produzir valores diferentes.</p>
+  <div class="diagram">
+   <div class="diagram-row"><span class="node">Consulta por conn_id / key</span><span class="arrow">→</span><span class="node">Custom Secrets Backend</span></div>
+   <div class="diagram-row"><span class="arrow">↓ não encontrado</span></div>
+   <div class="diagram-row"><span class="node">Environment Variables</span><span class="arrow">→</span><span class="node">Metadata DB</span></div>
+  </div>
+  <p>Para Connections e Variables, a busca começa no backend customizado, depois considera o backend de variáveis de ambiente e, por fim, o metastore. O backend de ambiente é uma fonte de leitura; não é um mecanismo geral para gravar valores pela UI.</p>
+  <div class="callout"><b>Perigo de shadowing:</b> se a mesma Connection ou Variable existir no Secrets Backend e no metadata database, a fonte de maior prioridade vence na leitura. Um operador pode alterar o valor na UI e continuar vendo o valor antigo vindo do backend externo. Evite duplicidade de nomes e documente a fonte autoritativa.</div>
+  <h4>Convenções de environment variables</h4>
+<pre><code># Connection ID: sales_api
+AIRFLOW_CONN_SALES_API='{"conn_type":"http","host":"https://api.example.com"}'
+
+# Variable key: sales_batch_size
+AIRFLOW_VAR_SALES_BATCH_SIZE=5000</code></pre>
+  <p class="note">Os exemplos ilustram a convenção de nomes. Proteja os ambientes de execução e evite passar segredos em argumentos de processos, manifests ou logs. Environment variables podem ser expostas por ferramentas de diagnóstico, dumps de processo ou configuração de container.</p>
+ </div>
+
+ <div class="panel">
+  <h3>5. Secrets Backend: separar o cofre do Airflow</h3>
+  <p>Um Secrets Backend permite que o Airflow consulte credenciais em um sistema externo. Isso reduz a necessidade de armazenar segredos no metadata database e permite aproveitar IAM, auditoria, versionamento e rotação oferecidos pelo serviço de secrets.</p>
+  <h4>Fluxo de resolução</h4>
+  <ol>
+   <li>A task solicita uma Connection ou Variable pelo identificador.</li>
+   <li>O Airflow consulta o backend configurado.</li>
+   <li>O backend usa a identidade e a configuração disponíveis ao processo.</li>
+   <li>O serviço externo retorna o valor autorizado.</li>
+   <li>O hook utiliza a credencial sem que o código precise conhecer o mecanismo de armazenamento.</li>
+  </ol>
+  <h4>Configuração geral</h4>
+<pre><code>[secrets]
+backend = caminho.completo.para.SecretsBackend
+backend_kwargs = {"parametro": "valor"}</code></pre>
+  <p>O caminho e os parâmetros dependem do backend. A configuração deve ser distribuída de forma consistente a todos os componentes que precisam resolver Connections ou Variables. Não inclua valores secretos diretamente em <code>backend_kwargs</code>; coloque referências, prefixos, projetos e parâmetros não sensíveis.</p>
+  <h4>Prefixos e nomes</h4>
+  <p>Backends costumam usar prefixos diferentes para Connections, Variables e Configurations. Defina convenções estáveis, por exemplo:</p>
+<pre><code>connections_prefix = "airflow/connections"
+variables_prefix   = "airflow/variables"
+config_prefix      = "airflow/config"</code></pre>
+  <p>O nome final do segredo depende do backend e de seu separador. Antes de criar os secrets, consulte a documentação do backend escolhido e valide exatamente como <code>conn_id</code> e chave de Variable são convertidos em nomes externos.</p>
+ </div>
+
+ <div class="panel">
+  <h3>6. Google Cloud Secret Manager com Airflow</h3>
+  <p>Para workloads no Google Cloud, o provider Google oferece integração com Secret Manager. A identidade do processo Airflow precisa ter permissão para acessar apenas os secrets necessários. Em ambientes gerenciados, como Cloud Composer, confirme as instruções específicas do serviço e a identidade usada pelos componentes.</p>
+  <h4>Provider e classe de backend</h4>
+<pre><code># Instale uma versão do provider Google
+# compatível com a versão do Airflow em uso.
+pip install apache-airflow-providers-google
+
+# Backend fornecido pelo provider Google:
+airflow.providers.google.cloud.secrets.secret_manager.CloudSecretManagerBackend</code></pre>
+  <p class="note">Não instale providers sem constraints ou sem validar compatibilidade com Airflow 3.4.1. Em produção, fixe a versão testada do provider no arquivo de dependências e use o constraints file recomendado para a versão do Airflow.</p>
+  <h4>Exemplo de configuração</h4>
+<pre><code>[secrets]
+backend = airflow.providers.google.cloud.secrets.secret_manager.CloudSecretManagerBackend
+backend_kwargs = {
+  "project_id": "meu-projeto-seguranca",
+  "connections_prefix": "airflow-connections",
+  "variables_prefix": "airflow-variables",
+  "config_prefix": "airflow-config",
+  " sep": "-"
+}</code></pre>
+  <p class="note">Revise a grafia e os nomes dos argumentos na documentação da versão instalada do provider. O exemplo acima é um modelo de configuração didático; não o copie sem validar a assinatura do backend. A configuração real pode ser fornecida por variável de ambiente e deve usar JSON válido em <code>AIRFLOW__SECRETS__BACKEND_KWARGS</code>.</p>
+  <h4>Princípio de IAM</h4>
+  <ul>
+   <li>Conceda <code>roles/secretmanager.secretAccessor</code> somente às identidades que precisam ler secrets.</li>
+   <li>Evite conceder o papel no projeto inteiro quando for possível conceder acesso no recurso individual.</li>
+   <li>Separe secrets de desenvolvimento, homologação e produção.</li>
+   <li>Não conceda permissão de administração de secrets ao Worker apenas porque ele precisa ler um token específico.</li>
+   <li>Use auditoria de acesso e monitore leituras inesperadas.</li>
+  </ul>
+ </div>
+
+ <div class="panel">
+  <h3>7. Identidade de workload: prefira credenciais gerenciadas</h3>
+  <p>Nem todo acesso GCP precisa de um segredo. Quando o workload roda em infraestrutura Google Cloud, ADC e Workload Identity podem fornecer credenciais temporárias associadas à identidade do serviço. Isso evita distribuir arquivos JSON de service account com chaves de longa duração.</p>
+  <table>
+   <thead><tr><th>Abordagem</th><th>Risco / benefício</th><th>Recomendação</th></tr></thead>
+   <tbody>
+    <tr><td>Chave JSON persistente</td><td>Material copiável, difícil de controlar e com risco de vazamento.</td><td>Evitar sempre que houver alternativa gerenciada.</td></tr>
+    <tr><td>ADC em ambiente Google Cloud</td><td>Usa credenciais disponíveis ao ambiente e identidade vinculada.</td><td>Preferir para workloads suportados.</td></tr>
+    <tr><td>Workload Identity Federation</td><td>Troca identidade externa por credenciais temporárias no Google Cloud.</td><td>Preferir em cenários compatíveis fora do GCP ou entre plataformas.</td></tr>
+    <tr><td>Secret Manager</td><td>Armazena segredos que realmente precisam existir, como token de API externa.</td><td>Usar com IAM mínimo, auditoria e rotação.</td></tr>
+   </tbody>
+  </table>
+  <div class="callout"><b>Distinção essencial:</b> Secret Manager armazena segredos; Workload Identity/ADC fornece identidade para autenticação. Não crie um secret contendo uma chave de service account se a aplicação pode obter credenciais temporárias por identidade de workload.</div>
+ </div>
+
+ <div class="panel">
+  <h3>8. Proteção contra vazamentos</h3>
+  <p>O segredo pode escapar mesmo quando o armazenamento é correto. Considere o caminho completo: leitura, uso, erro, log, XCom, template, UI, observabilidade e suporte operacional.</p>
+  <ul>
+   <li><b>Logs:</b> não imprima Connection, Variable sensível, token, cabeçalho Authorization ou resposta completa de autenticação.</li>
+   <li><b>Exceções:</b> sanitize mensagens de bibliotecas que podem incluir URL com usuário/senha ou headers.</li>
+   <li><b>XCom:</b> nunca transporte credenciais; passe apenas metadados e referências.</li>
+   <li><b>Templates:</b> não renderize tokens em campos visíveis ou argumentos que apareçam na UI.</li>
+   <li><b>Repositórios:</b> habilite secret scanning e bloqueie commits com padrões de credenciais.</li>
+   <li><b>Imagens:</b> não use <code>ARG</code>, <code>ENV</code> ou arquivos copiados para embutir chaves permanentes em imagens.</li>
+   <li><b>Diagnóstico:</b> evite dumps de ambiente e comandos que imprimam todas as configurações.</li>
+   <li><b>Suporte:</b> remova segredos de screenshots, tickets, traces e relatórios de incidentes.</li>
+  </ul>
+  <h4>Exemplo de log seguro</h4>
+<pre><code>logger.info(
+    "external_api_request_completed",
+    extra={
+        "connection_id": "sales_api",
+        "http_status": 200,
+        "request_id": request_id,
+        "record_count": len(records),
+    },
+)</code></pre>
+  <p>Registre o identificador da Connection, o status e um request_id de correlação; não registre o token nem o objeto de autenticação.</p>
+ </div>
+
+ <div class="panel">
+  <h3>9. Rotação, versionamento e continuidade</h3>
+  <p>Segredos não são permanentes. Cada credencial precisa de proprietário, finalidade, escopo, prazo, mecanismo de rotação e plano de resposta em caso de vazamento.</p>
+  <ol>
+   <li>Inventarie credenciais e identifique quem as utiliza.</li>
+   <li>Prefira credenciais temporárias e identidades gerenciadas.</li>
+   <li>Defina versões e política de ativação do secret no serviço externo.</li>
+   <li>Planeje a troca no sistema de origem e no consumidor, evitando janela de indisponibilidade.</li>
+   <li>Teste a nova versão com workload de homologação e permissões mínimas.</li>
+   <li>Ative a nova credencial e monitore erros de autenticação.</li>
+   <li>Revogue a versão antiga após confirmar a migração.</li>
+   <li>Em vazamento, revogue imediatamente, investigue uso e avalie impacto nos dados e serviços.</li>
+  </ol>
+  <p class="note">Rotação de secret no cofre não atualiza automaticamente uma sessão já aberta ou uma conexão que manteve credenciais em memória. Entenda o ciclo de vida do processo, do provider e do cliente externo.</p>
+ </div>
+
+ <div class="panel">
+  <h3>10. Laboratório guiado — Secret Manager e uma API externa</h3>
+  <div class="lesson-meta"><span>Tempo sugerido: 55–70 min</span><span>Entrega: desenho + teste de leitura</span></div>
+  <h4>Cenário</h4>
+  <p>Uma DAG consulta uma API de vendas que exige token. O token não pode estar no código, em Variables, no repositório ou no log. O pipeline roda em GCP e precisa buscar a credencial de forma controlada.</p>
+  <h4>Parte A — preparar o secret</h4>
+  <ol>
+   <li>Crie um secret específico para o token da API, por exemplo <code>airflow-connections-sales_api</code>, de acordo com a convenção de nomes validada no backend.</li>
+   <li>Armazene o valor em uma versão do Secret Manager.</li>
+   <li>Não inclua o valor real em comandos de shell que possam ficar no histórico, em screenshots ou em logs de CI.</li>
+   <li>Registre o proprietário, finalidade, ambiente e política de rotação.</li>
+  </ol>
+  <h4>Parte B — configurar o backend</h4>
+  <ol>
+   <li>Instale o provider Google compatível com Airflow 3.4.1.</li>
+   <li>Configure a classe do Cloud Secret Manager Backend e os prefixos escolhidos.</li>
+   <li>Configure o projeto e a identidade de workload, sem chave JSON persistente.</li>
+   <li>Distribua a configuração aos componentes que precisam resolver a Connection.</li>
+   <li>Conceda acesso somente ao secret necessário.</li>
+  </ol>
+  <h4>Parte C — consumir sem revelar</h4>
+<pre><code>from airflow.providers.http.hooks.http import HttpHook
+
+def fetch_sales():
+    hook = HttpHook(
+        method="GET",
+        http_conn_id="sales_api",
+    )
+    response = hook.run(
+        endpoint="/v1/sales",
+        headers={"Accept": "application/json"},
+    )
+    response.raise_for_status()
+    return response.json()</code></pre>
+  <p class="note">O hook HTTP lê a Connection identificada por <code>sales_api</code>. O token e o formato de autenticação precisam estar definidos na Connection/secret de acordo com o provider e a API. O exemplo não define o esquema específico do header porque isso depende do contrato da API.</p>
+  <h4>Parte D — validar e auditar</h4>
+  <ol>
+   <li>Confirme que a task consegue acessar a API com a identidade esperada.</li>
+   <li>Confirme que a task não consegue ler secrets de outros ambientes ou aplicações.</li>
+   <li>Revise logs, exceções e XCom para verificar ausência de tokens.</li>
+   <li>Revogue temporariamente a permissão de leitura e confirme falha controlada, sem fallback silencioso para credencial antiga no metastore.</li>
+   <li>Restaure a permissão e documente a evidência.</li>
+  </ol>
+  <div class="callout"><b>Critério de sucesso:</b> a DAG acessa a API sem credencial no código e sem vazamento nos logs; a identidade tem acesso somente ao secret requerido; e a origem autoritativa do segredo está documentada.</div>
+ </div>
+
+ <div class="panel">
+  <h3>11. Exercícios de consolidação</h3>
+  <ol>
+   <li>Quando você escolheria Variable, Connection ou Secret Manager?</li>
+   <li>Uma Connection existe no Secret Manager e também no metadata database com o mesmo ID. Qual valor o Airflow tende a resolver e por quê?</li>
+   <li>Por que ler Variable no topo do arquivo da DAG é uma prática ruim?</li>
+   <li>Uma task precisa acessar BigQuery e GCS no GCP. Por que ADC/Workload Identity pode ser melhor que armazenar uma chave JSON?</li>
+   <li>Quais caminhos de vazamento precisam ser verificados além do código-fonte?</li>
+   <li>O que precisa acontecer depois que um token de API é comprometido?</li>
+  </ol>
+  <details><summary>Ver gabarito comentado</summary>
+   <ol>
+    <li>Variable para configuração não sensível; Connection para representar integração e seus parâmetros; Secret Manager para segredos que precisam de armazenamento e governança externos.</li>
+    <li>O backend customizado tem prioridade sobre o metastore; portanto, o valor externo tende a prevalecer. Isso pode causar shadowing e divergência com a UI.</li>
+    <li>Porque parsing ocorre com frequência e deve ser leve; chamadas ao backend durante parsing aumentam latência, carga e dependência externa do DAG Processor.</li>
+    <li>Porque credenciais temporárias e gerenciadas reduzem distribuição e rotação manual de chaves de longa duração.</li>
+    <li>Logs, exceptions, XCom, templates, UI, variáveis de ambiente, imagens, CI, tickets e ferramentas de diagnóstico.</li>
+    <li>Revogar/rotacionar o token, avaliar uso indevido, revisar logs e auditoria, atualizar consumidores e validar que a credencial antiga deixou de funcionar.</li>
+   </ol>
+  </details>
+ </div>
+
+ <div class="panel quiz">
+  <h3>12. Quiz — avaliação da aula 29</h3>
+  <p>Selecione uma alternativa por questão e confira seu entendimento.</p>
+  <div class="question"><b>1. Qual é o uso recomendado para Variables?</b>
+   <label><input type="radio" name="q29a" value="a"> Guardar tokens e senhas de produção.</label>
+   <label><input type="radio" name="q29a" value="b"> Armazenar parâmetros de configuração não sensíveis.</label>
+   <label><input type="radio" name="q29a" value="c"> Transportar grandes datasets entre tasks.</label>
+   <button class="btn" data-quiz-name="q29a" data-answer="b" data-feedback="r29a">Corrigir</button><p class="result" id="r29a"></p>
+  </div>
+  <div class="question"><b>2. Qual fonte tem prioridade de resolução antes do metadata database?</b>
+   <label><input type="radio" name="q29b" value="a"> Custom Secrets Backend configurado.</label>
+   <label><input type="radio" name="q29b" value="b"> O valor mais recente criado na UI.</label>
+   <label><input type="radio" name="q29b" value="c"> XCom da última execução.</label>
+   <button class="btn" data-quiz-name="q29b" data-answer="a" data-feedback="r29b">Corrigir</button><p class="result" id="r29b"></p>
+  </div>
+  <div class="question"><b>3. Qual abordagem é preferível para workloads GCP quando suportada?</b>
+   <label><input type="radio" name="q29c" value="a"> Chave JSON de service account em cada DAG.</label>
+   <label><input type="radio" name="q29c" value="b"> Token fixo em Variable.</label>
+   <label><input type="radio" name="q29c" value="c"> ADC / Workload Identity com IAM mínimo.</label>
+   <button class="btn" data-quiz-name="q29c" data-answer="c" data-feedback="r29c">Corrigir</button><p class="result" id="r29c"></p>
+  </div>
+  <div class="question"><b>4. Qual dado jamais deve ser enviado por XCom?</b>
+   <label><input type="radio" name="q29d" value="a"> URI de um objeto GCS.</label>
+   <label><input type="radio" name="q29d" value="b"> Token de autenticação de uma API.</label>
+   <label><input type="radio" name="q29d" value="c"> Contagem de registros.</label>
+   <button class="btn" data-quiz-name="q29d" data-answer="b" data-feedback="r29d">Corrigir</button><p class="result" id="r29d"></p>
+  </div>
+  <div class="question"><b>5. O que deve ser feito após comprometimento de um token?</b>
+   <label><input type="radio" name="q29e" value="a"> Apenas apagar o log local.</label>
+   <label><input type="radio" name="q29e" value="b"> Esperar a expiração natural sem investigar.</label>
+   <label><input type="radio" name="q29e" value="c"> Revogar/rotacionar, investigar uso e atualizar consumidores.</label>
+   <button class="btn" data-quiz-name="q29e" data-answer="c" data-feedback="r29e">Corrigir</button><p class="result" id="r29e"></p>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>13. Checklist de conclusão</h3>
+  <ul class="checklist">
+   <li>Sei diferenciar configuração, Connection, Variable e Secret.</li>
+   <li>Entendo a ordem de resolução de Connections e Variables.</li>
+   <li>Sei identificar e evitar shadowing entre backend e metastore.</li>
+   <li>Sei configurar conceitualmente um Secrets Backend e seus prefixos.</li>
+   <li>Entendo a integração com Google Cloud Secret Manager.</li>
+   <li>Sei quando usar ADC/Workload Identity em vez de chave JSON.</li>
+   <li>Consigo revisar logs, XCom, templates e imagens em busca de vazamentos.</li>
+   <li>Tenho um procedimento de rotação e revogação de credenciais.</li>
+  </ul>
+  <div class="callout"><b>Próxima aula:</b> Aula 30 — Segurança de credenciais e integração com Google Cloud IAM. Vamos aprofundar service accounts, Workload Identity, papéis IAM, impersonation e segregação de permissões para os componentes e DAGs.</div>
+ </div>
+
+ <div class="panel">
+  <h3>Referências oficiais</h3>
+  <ul>
+   <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/security/secrets/secrets-backend/index.html" target="_blank" rel="noopener">Airflow 3.4.1 — Secrets Backend</a></li>
+   <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/howto/connection.html" target="_blank" rel="noopener">Airflow 3.4.1 — Managing Connections</a></li>
+   <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/howto/variable.html" target="_blank" rel="noopener">Airflow 3.4.1 — Variables</a></li>
+   <li><a href="https://airflow.apache.org/docs/apache-airflow-providers-google/stable/secrets-backends/google-cloud-secret-manager-backend.html" target="_blank" rel="noopener">Google Provider — Cloud Secret Manager Backend</a></li>
+   <li><a href="https://cloud.google.com/secret-manager/docs" target="_blank" rel="noopener">Google Cloud — Secret Manager</a></li>
+   <li><a href="https://cloud.google.com/iam/docs/workload-identity-federation" target="_blank" rel="noopener">Google Cloud — Workload Identity Federation</a></li>
+   <li><a href="https://cloud.google.com/docs/authentication/application-default-credentials" target="_blank" rel="noopener">Google Cloud — Application Default Credentials</a></li>
+  </ul>
+  <p class="note">Os providers têm versões independentes do core do Airflow. Valide os parâmetros do backend, o mecanismo de autenticação e a matriz de compatibilidade antes de aplicar em produção.</p>
+ </div>
+</section><div class="completion panel"><label for="concluida-aula29">
+          <input id="concluida-aula29" type="checkbox" data-lesson="aula29"> Marcar esta aula como estudada</label>
+          <p class="small">Autoavaliação pessoal. Conteúdo migrado; laboratório não executado nesta entrega.</p></div><nav class="lesson-pagination" aria-label="Navegação entre aulas"><a href="aula28.html"><small>← Aula anterior disponível</small><strong>28 · Autenticação, autorização e controle de acesso (RBAC)</strong></a><a href="aula30.html"><small>Próxima aula disponível →</small><strong>30 · Segurança de Credenciais e Integração com Google Cloud IAM</strong></a></nav></div>
+    <footer><span>Airflow Academy · Curso aberto em desenvolvimento</span><span>Português (Brasil) · Conteúdo migrado do v27</span></footer>
+  </main>
+</div>
+<p id="appStatus" class="app-status" role="status" aria-live="polite" hidden></p>
+<script id="course-data" type="application/json">{"topics": [{"id": "m01-t01", "texto": "Orquestração: workflows, ETL, ELT, batch e event-driven", "chaveAntiga": "0-0", "module": 1}, {"id": "m01-t02", "texto": "Quando usar Airflow — e quando não usar", "chaveAntiga": "0-1", "module": 1}, {"id": "m01-t03", "texto": "Arquitetura do Airflow 2.x: Scheduler, Webserver, Executor, Workers e Metadata DB", "chaveAntiga": "0-2", "module": 1}, {"id": "m01-t04", "texto": "Visão da arquitetura Airflow 3.x e principais mudanças conceituais", "chaveAntiga": "0-3", "module": 1}, {"id": "m01-t05", "texto": "DAG, DAG Run, Task Instance, Operator e estados de execução", "chaveAntiga": "0-4", "module": 1}, {"id": "m01-t06", "texto": "Instalação reproduzível com Docker Compose desde o primeiro laboratório", "chaveAntiga": "0-5", "module": 1}, {"id": "m01-t07", "texto": "Visão geral do Astro CLI como alternativa de ambiente de desenvolvimento", "chaveAntiga": "0-6", "module": 1}, {"id": "m01-t08", "texto": "Primeira DAG: executar, inspecionar logs e entender o ciclo de vida", "chaveAntiga": "0-7", "module": 1}, {"id": "m02-t01", "texto": "Estrutura de projeto e definição de DAGs", "chaveAntiga": "1-0", "module": 2}, {"id": "m02-t02", "texto": "TaskFlow API: decorators @dag e @task como abordagem principal", "chaveAntiga": "1-1", "module": 2}, {"id": "m02-t03", "texto": "Passagem de parâmetros e contexto de execução", "chaveAntiga": "1-2", "module": 2}, {"id": "m02-t04", "texto": "Operators tradicionais: PythonOperator, BashOperator e EmptyOperator — quando usar", "chaveAntiga": "1-3", "module": 2}, {"id": "m02-t05", "texto": "Dependências, tasks, pools e configurações básicas", "chaveAntiga": "1-4", "module": 2}, {"id": "m02-t06", "texto": "logical_date: significado e diferenças em relação ao antigo execution_date", "chaveAntiga": "1-5", "module": 2}, {"id": "m02-t07", "texto": "data_interval_start e data_interval_end: janelas de dados e processamento", "chaveAntiga": "1-6", "module": 2}, {"id": "m02-t08", "texto": "Schedule, cron expressions, presets e data intervals", "chaveAntiga": "1-7", "module": 2}, {"id": "m02-t09", "texto": "Catchup, Backfill, execução manual e reprocessamento", "chaveAntiga": "1-8", "module": 2}, {"id": "m02-t10", "texto": "Custom Timetables: cenários de calendários e janelas específicas", "chaveAntiga": "1-9", "module": 2}, {"id": "m03-t01", "texto": "XCom: comunicação entre tasks, serialização e limites de payload", "chaveAntiga": "2-0", "module": 3}, {"id": "m03-t02", "texto": "Templates Jinja e contexto de execução", "chaveAntiga": "2-1", "module": 3}, {"id": "m03-t03", "texto": "Branching, ShortCircuit e Trigger Rules", "chaveAntiga": "2-2", "module": 3}, {"id": "m03-t04", "texto": "Task Groups e organização de DAGs complexas", "chaveAntiga": "2-3", "module": 3}, {"id": "m03-t05", "texto": "Dynamic Task Mapping para listas de trabalho variáveis", "chaveAntiga": "2-4", "module": 3}, {"id": "m03-t06", "texto": "Sensors tradicionais, timeouts, modos poke/reschedule e deferrable operators", "chaveAntiga": "2-5", "module": 3}, {"id": "m03-t07", "texto": "Data-Aware Scheduling: conceito e eventos de atualização de dados", "chaveAntiga": "2-6", "module": 3}, {"id": "m03-t08", "texto": "Datasets no Airflow 2.x: produtores, consumidores e dependências", "chaveAntiga": "2-7", "module": 3}, {"id": "m03-t09", "texto": "Assets no Airflow 3.x: definição, atualização e agendamento orientado a assets", "chaveAntiga": "2-8", "module": 3}, {"id": "m03-t10", "texto": "Comparação prática de compatibilidade entre Datasets 2.x e Assets 3.x", "chaveAntiga": "2-9", "module": 3}, {"id": "m04-t01", "texto": "Providers, Hooks, Operators e Connections", "chaveAntiga": "3-0", "module": 4}, {"id": "m04-t02", "texto": "Consumo de APIs REST: paginação, autenticação, rate limit e retries", "chaveAntiga": "3-1", "module": 4}, {"id": "m04-t03", "texto": "Integração com PostgreSQL e bancos relacionais", "chaveAntiga": "3-2", "module": 4}, {"id": "m04-t04", "texto": "Google Cloud Storage: upload, download, objetos e organização de zonas", "chaveAntiga": "3-3", "module": 4}, {"id": "m04-t05", "texto": "BigQuery: jobs, consultas, carga e operadores do provider Google", "chaveAntiga": "3-4", "module": 4}, {"id": "m04-t06", "texto": "Dataproc tradicional: criação, execução de jobs e ciclo de vida de cluster", "chaveAntiga": "3-5", "module": 4}, {"id": "m04-t07", "texto": "Dataproc Serverless: batches PySpark e DataprocCreateBatchOperator", "chaveAntiga": "3-6", "module": 4}, {"id": "m04-t08", "texto": "Setup e Teardown Tasks: provisionar e liberar recursos temporários", "chaveAntiga": "3-7", "module": 4}, {"id": "m04-t09", "texto": "Garantia de limpeza em falhas e regras de trigger para teardown", "chaveAntiga": "3-8", "module": 4}, {"id": "m04-t10", "texto": "Segredos, credenciais e separação entre lógica de negócio e orquestração", "chaveAntiga": "3-9", "module": 4}, {"id": "m05-t01", "texto": "Retries, retry_delay, execution_timeout e timeouts de sensores", "chaveAntiga": "4-0", "module": 5}, {"id": "m05-t02", "texto": "Tratamento de exceções e falhas esperadas", "chaveAntiga": "4-1", "module": 5}, {"id": "m05-t03", "texto": "Callbacks de sucesso, falha e notificações", "chaveAntiga": "4-2", "module": 5}, {"id": "m05-t04", "texto": "Idempotência: chaves, partições, MERGE e escrita segura", "chaveAntiga": "4-3", "module": 5}, {"id": "m05-t05", "texto": "Reprocessamento, backfill e recuperação sem duplicidade", "chaveAntiga": "4-4", "module": 5}, {"id": "m05-t06", "texto": "Logs de tasks, contexto e correlação de execuções", "chaveAntiga": "4-5", "module": 5}, {"id": "m05-t07", "texto": "Métricas, alertas e monitoramento operacional", "chaveAntiga": "4-6", "module": 5}, {"id": "m05-t08", "texto": "SLAs, deadlines e expectativas de conclusão", "chaveAntiga": "4-7", "module": 5}, {"id": "m05-t09", "texto": "Pools, limites de concorrência e proteção de sistemas externos", "chaveAntiga": "4-8", "module": 5}, {"id": "m06-t01", "texto": "Topologias de implantação e componentes operacionais", "chaveAntiga": "5-0", "module": 6}, {"id": "m06-t02", "texto": "LocalExecutor, CeleryExecutor e KubernetesExecutor: diferenças e trade-offs", "chaveAntiga": "5-1", "module": 6}, {"id": "m06-t03", "texto": "Workers, filas, paralelismo, pools e capacidade", "chaveAntiga": "5-2", "module": 6}, {"id": "m06-t04", "texto": "Metadata Database: papel, conexão, backup e manutenção", "chaveAntiga": "5-3", "module": 6}, {"id": "m06-t05", "texto": "Docker Compose: volumes, redes, variáveis, health checks e tuning", "chaveAntiga": "5-4", "module": 6}, {"id": "m06-t06", "texto": "Separação de ambientes e configuração por variáveis", "chaveAntiga": "5-5", "module": 6}, {"id": "m06-t07", "texto": "Autenticação, autorização, RBAC e princípio do menor privilégio", "chaveAntiga": "5-6", "module": 6}, {"id": "m06-t08", "texto": "Segurança de conexões, secrets backend e gestão de credenciais", "chaveAntiga": "5-7", "module": 6}, {"id": "m06-t09", "texto": "Introdução a Kubernetes e padrões de execução distribuída", "chaveAntiga": "5-8", "module": 6}, {"id": "m07-t01", "texto": "Cloud Composer: arquitetura gerenciada e responsabilidades operacionais", "chaveAntiga": "6-0", "module": 7}, {"id": "m07-t02", "texto": "Composer 2 e Composer 3: diferenças de arquitetura e disponibilidade", "chaveAntiga": "6-1", "module": 7}, {"id": "m07-t03", "texto": "Deploy de DAGs e providers no Composer", "chaveAntiga": "6-2", "module": 7}, {"id": "m07-t04", "texto": "Airflow local com Application Default Credentials (ADC)", "chaveAntiga": "6-3", "module": 7}, {"id": "m07-t05", "texto": "Acesso do ambiente local a buckets GCS e datasets BigQuery", "chaveAntiga": "6-4", "module": 7}, {"id": "m07-t06", "texto": "Service Accounts, IAM e princípio do menor privilégio", "chaveAntiga": "6-5", "module": 7}, {"id": "m07-t07", "texto": "Secret Manager e gerenciamento de credenciais", "chaveAntiga": "6-6", "module": 7}, {"id": "m07-t08", "texto": "Terraform ou CLI para criar, atualizar e destruir ambientes de laboratório", "chaveAntiga": "6-7", "module": 7}, {"id": "m07-t09", "texto": "Estratégia de desligamento/destruição após testes e controle de custos", "chaveAntiga": "6-8", "module": 7}, {"id": "m07-t10", "texto": "CI/CD de DAGs com GitHub Actions e validações automatizadas", "chaveAntiga": "6-9", "module": 7}, {"id": "m08-t01", "texto": "Estrutura de repositório e organização de DAGs por domínio", "chaveAntiga": "7-0", "module": 8}, {"id": "m08-t02", "texto": "Separação de lógica de negócio, bibliotecas e código de orquestração", "chaveAntiga": "7-1", "module": 8}, {"id": "m08-t03", "texto": "Configuração por ambiente e reutilização segura", "chaveAntiga": "7-2", "module": 8}, {"id": "m08-t04", "texto": "Testes unitários de funções e validação de importação de DAGs", "chaveAntiga": "7-3", "module": 8}, {"id": "m08-t05", "texto": "Testes de integração e estratégia de ambientes", "chaveAntiga": "7-4", "module": 8}, {"id": "m08-t06", "texto": "CI/CD com GitHub Actions: lint, testes e publicação", "chaveAntiga": "7-5", "module": 8}, {"id": "m08-t07", "texto": "Observabilidade, documentação e runbooks", "chaveAntiga": "7-6", "module": 8}, {"id": "m08-t08", "texto": "Revisão de arquitetura, segurança, custos e escalabilidade", "chaveAntiga": "7-7", "module": 8}, {"id": "m08-t09", "texto": "Checklist de prontidão para produção e apresentação técnica", "chaveAntiga": "7-8", "module": 8}], "lessons": ["aula01", "aula02", "aula03", "aula04", "aula05", "aula06", "aula07", "aula08", "aula09", "aula10", "aula11", "aula12", "aula13", "aula14", "aula20", "aula21", "aula22", "aula23", "aula24", "aula25", "aula26", "aula27", "aula28", "aula29", "aula30", "aula31"], "modules": [{"id": 1, "title": "Fundamentos, arquitetura e ambiente local", "url": "modulos/modulo01.html"}, {"id": 2, "title": "DAGs, TaskFlow API e semântica de tempo", "url": "modulos/modulo02.html"}, {"id": 3, "title": "Workflows avançados e orquestração orientada a dados", "url": "modulos/modulo03.html"}, {"id": 4, "title": "Integrações, providers e ciclo de vida de recursos", "url": "modulos/modulo04.html"}, {"id": 5, "title": "Confiabilidade, idempotência e observabilidade", "url": "modulos/modulo05.html"}, {"id": 6, "title": "Segurança, governança e ambientes", "url": "modulos/modulo06.html"}, {"id": 7, "title": "Airflow na Google Cloud: Composer e operação econômica", "url": "modulos/modulo07.html"}, {"id": 8, "title": "Arquitetura, qualidade, testes e preparação para produção", "url": "modulos/modulo08.html"}], "anchors": {"inicio": "index.html", "progressText": "index.html", "progressBar": "index.html", "trilha": "modulos.html", "cronograma": "cronograma.html", "projeto": "projeto.html", "recursos": "referencias.html", "resourceList": "referencias.html", "aberto": "curso-aberto.html", "mod1": "modulos/modulo01.html", "m01-t01": "modulos/modulo01.html", "m01-t02": "modulos/modulo01.html", "m01-t03": "modulos/modulo01.html", "m01-t04": "modulos/modulo01.html", "m01-t05": "modulos/modulo01.html", "m01-t06": "modulos/modulo01.html", "m01-t07": "modulos/modulo01.html", "m01-t08": "modulos/modulo01.html", "modulo1-aulas": "modulos/modulo01.html", "mod2": "modulos/modulo02.html", "m02-t01": "modulos/modulo02.html", "m02-t02": "modulos/modulo02.html", "m02-t03": "modulos/modulo02.html", "m02-t04": "modulos/modulo02.html", "m02-t05": "modulos/modulo02.html", "m02-t06": "modulos/modulo02.html", "m02-t07": "modulos/modulo02.html", "m02-t08": "modulos/modulo02.html", "m02-t09": "modulos/modulo02.html", "m02-t10": "modulos/modulo02.html", "modulo2-aulas": "modulos/modulo02.html", "mod3": "modulos/modulo03.html", "m03-t01": "modulos/modulo03.html", "m03-t02": "modulos/modulo03.html", "m03-t03": "modulos/modulo03.html", "m03-t04": "modulos/modulo03.html", "m03-t05": "modulos/modulo03.html", "m03-t06": "modulos/modulo03.html", "m03-t07": "modulos/modulo03.html", "m03-t08": "modulos/modulo03.html", "m03-t09": "modulos/modulo03.html", "m03-t10": "modulos/modulo03.html", "modulo3-aulas": "modulos/modulo03.html", "mod4": "modulos/modulo04.html", "m04-t01": "modulos/modulo04.html", "m04-t02": "modulos/modulo04.html", "m04-t03": "modulos/modulo04.html", "m04-t04": "modulos/modulo04.html", "m04-t05": "modulos/modulo04.html", "m04-t06": "modulos/modulo04.html", "m04-t07": "modulos/modulo04.html", "m04-t08": "modulos/modulo04.html", "m04-t09": "modulos/modulo04.html", "m04-t10": "modulos/modulo04.html", "mod5": "modulos/modulo05.html", "m05-t01": "modulos/modulo05.html", "m05-t02": "modulos/modulo05.html", "m05-t03": "modulos/modulo05.html", "m05-t04": "modulos/modulo05.html", "m05-t05": "modulos/modulo05.html", "m05-t06": "modulos/modulo05.html", "m05-t07": "modulos/modulo05.html", "m05-t08": "modulos/modulo05.html", "m05-t09": "modulos/modulo05.html", "mod6": "modulos/modulo06.html", "m06-t01": "modulos/modulo06.html", "m06-t02": "modulos/modulo06.html", "m06-t03": "modulos/modulo06.html", "m06-t04": "modulos/modulo06.html", "m06-t05": "modulos/modulo06.html", "m06-t06": "modulos/modulo06.html", "m06-t07": "modulos/modulo06.html", "m06-t08": "modulos/modulo06.html", "m06-t09": "modulos/modulo06.html", "mod7": "modulos/modulo07.html", "m07-t01": "modulos/modulo07.html", "m07-t02": "modulos/modulo07.html", "m07-t03": "modulos/modulo07.html", "m07-t04": "modulos/modulo07.html", "m07-t05": "modulos/modulo07.html", "m07-t06": "modulos/modulo07.html", "m07-t07": "modulos/modulo07.html", "m07-t08": "modulos/modulo07.html", "m07-t09": "modulos/modulo07.html", "m07-t10": "modulos/modulo07.html", "mod8": "modulos/modulo08.html", "m08-t01": "modulos/modulo08.html", "m08-t02": "modulos/modulo08.html", "m08-t03": "modulos/modulo08.html", "m08-t04": "modulos/modulo08.html", "m08-t05": "modulos/modulo08.html", "m08-t06": "modulos/modulo08.html", "m08-t07": "modulos/modulo08.html", "m08-t08": "modulos/modulo08.html", "m08-t09": "modulos/modulo08.html", "aula01": "aulas/aula01.html", "f1": "aulas/aula01.html", "f2": "aulas/aula01.html", "f3": "aulas/aula01.html", "concluida-aula01": "aulas/aula01.html", "aula02": "aulas/aula02.html", "a2f1": "aulas/aula02.html", "a2f2": "aulas/aula02.html", "a2f3": "aulas/aula02.html", "a2f4": "aulas/aula02.html", "a2f5": "aulas/aula02.html", "concluida-aula02": "aulas/aula02.html", "aula03": "aulas/aula03.html", "a3f1": "aulas/aula03.html", "a3f2": "aulas/aula03.html", "a3f3": "aulas/aula03.html", "a3f4": "aulas/aula03.html", "a3f5": "aulas/aula03.html", "concluida-aula03": "aulas/aula03.html", "aula04": "aulas/aula04.html", "concluida-aula04": "aulas/aula04.html", "aula05": "aulas/aula05.html", "concluida-aula05": "aulas/aula05.html", "aula06": "aulas/aula06.html", "concluida-aula06": "aulas/aula06.html", "aula07": "aulas/aula07.html", "concluida-aula07": "aulas/aula07.html", "aula08": "aulas/aula08.html", "concluida-aula08": "aulas/aula08.html", "aula09": "aulas/aula09.html", "concluida-aula09": "aulas/aula09.html", "aula10": "aulas/aula10.html", "concluida-aula10": "aulas/aula10.html", "aula11": "aulas/aula11.html", "concluida-aula11": "aulas/aula11.html", "aula12": "aulas/aula12.html", "concluida-aula12": "aulas/aula12.html", "aula13": "aulas/aula13.html", "concluida-aula13": "aulas/aula13.html", "aula14": "aulas/aula14.html", "concluida-aula14": "aulas/aula14.html", "aula20": "aulas/aula20.html", "q20af": "aulas/aula20.html", "q20bf": "aulas/aula20.html", "concluida-aula20": "aulas/aula20.html", "aula21": "aulas/aula21.html", "q21af": "aulas/aula21.html", "q21bf": "aulas/aula21.html", "q21cf": "aulas/aula21.html", "concluida-aula21": "aulas/aula21.html", "aula22": "aulas/aula22.html", "q22af": "aulas/aula22.html", "q22bf": "aulas/aula22.html", "q22cf": "aulas/aula22.html", "concluida-aula22": "aulas/aula22.html", "aula23": "aulas/aula23.html", "a23r1": "aulas/aula23.html", "a23r2": "aulas/aula23.html", "concluida-aula23": "aulas/aula23.html", "aula24": "aulas/aula24.html", "a24r1": "aulas/aula24.html", "a24r2": "aulas/aula24.html", "a24r3": "aulas/aula24.html", "concluida-aula24": "aulas/aula24.html", "aula25": "aulas/aula25.html", "a25r1": "aulas/aula25.html", "a25r2": "aulas/aula25.html", "a25r3": "aulas/aula25.html", "concluida-aula25": "aulas/aula25.html", "aula26": "aulas/aula26.html", "r26a": "aulas/aula26.html", "r26b": "aulas/aula26.html", "r26c": "aulas/aula26.html", "r26d": "aulas/aula26.html", "r26e": "aulas/aula26.html", "concluida-aula26": "aulas/aula26.html", "aula27": "aulas/aula27.html", "r27a": "aulas/aula27.html", "r27b": "aulas/aula27.html", "r27c": "aulas/aula27.html", "r27d": "aulas/aula27.html", "r27e": "aulas/aula27.html", "concluida-aula27": "aulas/aula27.html", "aula28": "aulas/aula28.html", "r28a": "aulas/aula28.html", "r28b": "aulas/aula28.html", "r28c": "aulas/aula28.html", "r28d": "aulas/aula28.html", "r28e": "aulas/aula28.html", "concluida-aula28": "aulas/aula28.html", "aula29": "aulas/aula29.html", "r29a": "aulas/aula29.html", "r29b": "aulas/aula29.html", "r29c": "aulas/aula29.html", "r29d": "aulas/aula29.html", "r29e": "aulas/aula29.html", "concluida-aula29": "aulas/aula29.html", "aula30": "aulas/aula30.html", "r30a": "aulas/aula30.html", "r30b": "aulas/aula30.html", "r30c": "aulas/aula30.html", "r30d": "aulas/aula30.html", "r30e": "aulas/aula30.html", "r30f": "aulas/aula30.html", "r30g": "aulas/aula30.html", "concluida-aula30": "aulas/aula30.html", "aula31": "aulas/aula31.html", "r31a": "aulas/aula31.html", "r31b": "aulas/aula31.html", "r31c": "aulas/aula31.html", "r31d": "aulas/aula31.html", "r31e": "aulas/aula31.html", "r31f": "aulas/aula31.html", "r31g": "aulas/aula31.html", "concluida-aula31": "aulas/aula31.html", "progressFile": "progresso.html", "progressModules": "progresso.html", "moduleGrid": "modulos.html", "moduleDetails": "modulos.html"}, "pageId": "aula29", "book": false}</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

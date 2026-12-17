@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Airflow Academy: curso aberto de Apache Airflow, com aulas, exercícios e laboratórios em português.">
+  <meta name="theme-color" content="#101827">
+  <title>XCom em profundidade e padrões de comunicação entre tasks · Airflow Academy</title>
+  <link rel="stylesheet" href="../assets/original.css"><link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="" data-page-id="aula14">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="shell">
+  <aside id="sidebar" aria-label="Navegação principal">
+    <a class="brand" href="../index.html"><span class="mark">A</span><span><b>AIRFLOW ACADEMY</b><small>ENGENHARIA DE DADOS</small></span></a>
+    <a class="academy-home" href="../../../index.html">← Liga do Kódigo Academy</a>
+    <nav class="nav primary-nav" aria-label="Curso"><a href="../index.html">Visão geral</a><a href="../modulos.html">Módulos e aulas</a><a href="../cronograma.html">Cronograma</a><a href="../projeto.html">Projeto integrador</a><a href="../referencias.html">Documentação e referências</a><a href="../curso-aberto.html">Sobre o curso aberto</a><a href="../progresso.html">Seu progresso</a><a href="../downloads.html">Downloads</a></nav><div class="navlabel">Programa</div><details class="nav-module"><summary>01 · Fundamentos, arquitetura e ambiente local</summary><nav class="nav" aria-label="Módulo 1"><a href="../modulos/modulo01.html">Plano e aulas do módulo</a><a href="aula01.html"><span class="n">01</span>O que é orquestração de dados e qual o papel do Apache Airflow?</a><a href="aula02.html"><span class="n">02</span>Conceitos fundamentais: DAGs, Tasks, DAG Runs e Task Instances</a><a href="aula03.html"><span class="n">03</span>Arquitetura do Apache Airflow 3.x</a><a href="aula04.html"><span class="n">04</span>O que mudou no Apache Airflow 3.x?</a><a href="aula05.html"><span class="n">05</span>Preparando o ambiente local com Docker Compose</a><a href="aula06.html"><span class="n">06</span>Construindo sua primeira DAG no Apache Airflow 3.x</a></nav></details><details class="nav-module"><summary>02 · DAGs, TaskFlow API e semântica de tempo</summary><nav class="nav" aria-label="Módulo 2"><a href="../modulos/modulo02.html">Plano e aulas do módulo</a><a href="aula07.html"><span class="n">07</span>Estrutura de projetos e definição de DAGs</a><a href="aula08.html"><span class="n">08</span>TaskFlow API em profundidade</a><a href="aula09.html"><span class="n">09</span>Parâmetros, templates e contexto de execução</a><a href="aula10.html"><span class="n">10</span>Operators tradicionais e composição</a><a href="aula11.html"><span class="n">11</span>Dependências, pools e controle de concorrência</a><a href="aula12.html"><span class="n">12</span>Tempo no Airflow: logical_date e data intervals</a><a href="aula13.html"><span class="n">13</span>Schedules, catchup, backfill e Custom Timetables</a></nav></details><details class="nav-module" open><summary>03 · Workflows avançados e orquestração orientada a dados</summary><nav class="nav" aria-label="Módulo 3"><a href="../modulos/modulo03.html">Plano e aulas do módulo</a><a href="aula14.html" class="active" aria-current="page"><span class="n">14</span>XCom em profundidade e padrões de comunicação entre tasks</a></nav></details><details class="nav-module"><summary>04 · Integrações, providers e ciclo de vida de recursos</summary><nav class="nav" aria-label="Módulo 4"><a href="../modulos/modulo04.html">Plano e aulas do módulo</a></nav></details><details class="nav-module"><summary>05 · Confiabilidade, idempotência e observabilidade</summary><nav class="nav" aria-label="Módulo 5"><a href="../modulos/modulo05.html">Plano e aulas do módulo</a><a href="aula20.html"><span class="n">20</span>Estratégias de retry e tratamento de falhas no Airflow 3.x</a><a href="aula21.html"><span class="n">21</span>Idempotência e execução segura no Airflow 3.x</a><a href="aula22.html"><span class="n">22</span>Logs e troubleshooting avançado no Apache Airflow 3.x</a><a href="aula23.html"><span class="n">23</span>Callbacks, alertas e notificações no Apache Airflow 3.x</a><a href="aula24.html"><span class="n">24</span>Métricas, monitoramento e observabilidade no Apache Airflow 3.x</a><a href="aula25.html"><span class="n">25</span>Testes, qualidade e validação de DAGs no Apache Airflow 3.x</a><a href="aula26.html"><span class="n">26</span>Confiabilidade, observabilidade e recuperação de pipelines</a></nav></details><details class="nav-module"><summary>06 · Segurança, governança e ambientes</summary><nav class="nav" aria-label="Módulo 6"><a href="../modulos/modulo06.html">Plano e aulas do módulo</a><a href="aula27.html"><span class="n">27</span>Arquitetura de Segurança do Apache Airflow 3.x</a><a href="aula28.html"><span class="n">28</span>Autenticação, autorização e controle de acesso (RBAC)</a><a href="aula29.html"><span class="n">29</span>Connections, Variables e gerenciamento de Secrets</a><a href="aula30.html"><span class="n">30</span>Segurança de Credenciais e Integração com Google Cloud IAM</a><a href="aula31.html"><span class="n">31</span>Segurança de DAGs, Workers e Execução de Código</a></nav></details><details class="nav-module"><summary>07 · Airflow na Google Cloud: Composer e operação econômica</summary><nav class="nav" aria-label="Módulo 7"><a href="../modulos/modulo07.html">Plano e aulas do módulo</a></nav></details><details class="nav-module"><summary>08 · Arquitetura, qualidade, testes e preparação para produção</summary><nav class="nav" aria-label="Módulo 8"><a href="../modulos/modulo08.html">Plano e aulas do módulo</a></nav></details><div class="sidebox"><b>Seu progresso</b><p><span data-progress-text>0%</span> dos tópicos marcados</p><div class="track"><i data-progress-bar></i></div><a href="../progresso.html">Gerenciar e exportar →</a></div>
+  </aside>
+  <div id="sidebarOverlay" aria-hidden="true"></div>
+  <main id="conteudo" tabindex="-1">
+    <header class="top"><div class="top-left"><button class="menu" id="menuBtn" aria-label="Abrir navegação" aria-controls="sidebar" aria-expanded="false">☰</button><span class="crumb">XCom em profundidade e padrões de comunicação entre tasks</span></div><span class="pill">Curso aberto · Airflow 3.x</span></header>
+    <div class="content"><div class="lesson-toolbar"><a href="../modulos/modulo03.html">← Voltar ao módulo 03</a><button type="button" class="btn alt" data-action="print">Imprimir aula</button></div><!-- Fonte migrada do v27; HTML preservado para fidelidade. -->
+
+<section class="course-unit" id="aula14">
+ <div class="lesson-hero">
+  <div class="eyebrow">MÓDULO 3 • AULA 14</div>
+  <h2>XCom em profundidade e padrões de comunicação entre tasks</h2>
+  <p>Entenda como tasks isoladas trocam resultados, quando usar retornos automáticos do TaskFlow, como acessar XCom manualmente e por que metadados e ponteiros são melhores do que transportar dados pelo orquestrador.</p>
+  <div class="lesson-meta"><span>90 minutos</span><span>Nível: intermediário</span><span>Teoria + laboratório</span><span>Airflow 3.4.1</span></div>
+ </div>
+ <div class="lesson-layout">
+  <article class="lesson-content">
+   <h3>1. Objetivos de aprendizagem</h3>
+   <ul>
+    <li>Explicar o papel do XCom e sua identidade por DAG, task, execução e chave.</li>
+    <li>Distinguir retorno automático, <code>XComArg</code>, <code>multiple_outputs</code> e push/pull manual.</li>
+    <li>Entender serialização, armazenamento, ciclo de vida e limpeza de XComs em retries.</li>
+    <li>Desenhar contratos de comunicação pequenos, explícitos e versionáveis.</li>
+    <li>Compartilhar dados grandes por meio de storage/warehouse e trafegar apenas referências.</li>
+    <li>Reconhecer quando Variables, Connections, Assets ou armazenamento externo são mais adequados.</li>
+    <li>Aplicar o padrão em uma DAG de ingestão para GCS e BigQuery.</li>
+   </ul>
+
+   <h3>2. O problema: tasks são isoladas</h3>
+   <p>Uma task não deve depender de variáveis Python mantidas na memória por outra task. O Scheduler pode executar cada task em processos, contêineres ou máquinas diferentes; uma task também pode ser reexecutada em outro worker. Portanto, o compartilhamento de memória não é um contrato válido entre tarefas.</p>
+   <p>O Airflow oferece XCom (<em>cross-communications</em>) para transportar pequenos valores serializáveis entre tasks de uma mesma DAG Run. Um XCom é associado ao <code>dag_id</code>, <code>task_id</code>, <code>run_id</code> e à <code>key</code>. Não é um mecanismo de fila genérica, cache distribuído ou armazenamento de estado durável do negócio.</p>
+   <div class="callout"><b>Regra de ouro</b><p>Use XCom para passar contexto operacional: nomes de tabelas, contagens, status, intervalos, IDs de jobs, URIs e manifestos pequenos. Para DataFrames, arquivos Parquet, CSVs, imagens ou grandes respostas de API, grave o conteúdo em um sistema apropriado e passe somente a referência.</p></div>
+
+   <h3>3. Como o XCom funciona</h3>
+   <p>Por padrão, o backend tradicional mantém os valores no banco de metadados do Airflow. O retorno de uma task TaskFlow e o retorno de vários Operators são normalmente publicados na chave <code>return_value</code>, desde que a publicação de XCom esteja habilitada. O consumidor recupera o valor por meio de uma referência TaskFlow ou de um pull explícito.</p>
+   <table><thead><tr><th>Elemento</th><th>Significado</th><th>Exemplo</th></tr></thead><tbody>
+    <tr><td><code>dag_id</code></td><td>Workflow que produziu o valor.</td><td><code>ingestao_vendas</code></td></tr>
+    <tr><td><code>task_id</code></td><td>Task que publicou o valor.</td><td><code>extrair_manifesto</code></td></tr>
+    <tr><td><code>run_id</code></td><td>Execução da DAG à qual o valor pertence.</td><td><code>scheduled__...</code></td></tr>
+    <tr><td><code>key</code></td><td>Nome lógico do valor publicado.</td><td><code>return_value</code> ou <code>gcs_uri</code></td></tr>
+   </tbody></table>
+   <p>O XCom é específico da execução da task. Não use uma saída de uma DAG Run como se fosse uma configuração global para a próxima execução. Para configurações compartilhadas entre execuções, prefira parâmetros, Variables ou um sistema de configuração apropriado.</p>
+
+   <h3>4. TaskFlow: retorno automático e XComArg</h3>
+   <p>Ao chamar uma função decorada com <code>@task</code> durante a construção da DAG, o código da função não é executado naquele momento. O resultado é um objeto de referência (<code>XComArg</code>). Quando essa referência é usada como argumento de outra task, o Airflow estabelece a dependência e resolve o valor em tempo de execução.</p>
+<pre class="codebox"><code>from airflow.sdk import dag, task
+import pendulum
+
+@dag(
+    dag_id="xcom_taskflow_basico",
+    schedule=None,
+    start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
+    catchup=False,
+)
+def xcom_taskflow_basico():
+
+    @task
+    def extrair_metadados() -&gt; dict:
+        # Em um cenário real, a extração grava o arquivo no GCS.
+        return {
+            "gcs_uri": "gs://lakehouse-bronze/vendas/dt=2025-01-01/part-000.parquet",
+            "row_count": 12500,
+            "schema_version": 2,
+        }
+
+    @task
+    def validar_manifesto(manifesto: dict) -&gt; str:
+        if manifesto["row_count"] &lt;= 0:
+            raise ValueError("A extração não produziu registros")
+        if not manifesto["gcs_uri"].startswith("gs://"):
+            raise ValueError("URI GCS inválida")
+        return manifesto["gcs_uri"]
+
+    @task
+    def registrar_carga(gcs_uri: str):
+        print(f"Arquivo pronto para processamento: {gcs_uri}")
+
+    manifesto = extrair_metadados()
+    uri_validada = validar_manifesto(manifesto)
+    registrar_carga(uri_validada)
+
+xcom_taskflow_basico()</code></pre>
+   <p>A variável <code>manifesto</code> não contém o dicionário durante o parsing: ela representa a saída futura da task. Essa distinção explica por que não se deve tentar iterar sobre ela, imprimir seu conteúdo ou executar lógica de negócio no escopo global da DAG.</p>
+
+   <h3>5. Múltiplas saídas com multiple_outputs</h3>
+   <p>Quando a função retorna um dicionário, <code>multiple_outputs=True</code> permite acessar cada chave como uma saída individual. Sem essa opção, o dicionário inteiro é tratado como um único retorno na chave <code>return_value</code>.</p>
+<pre class="codebox"><code>from airflow.sdk import dag, task
+import pendulum
+
+@dag(
+    dag_id="xcom_multiplas_saidas",
+    schedule=None,
+    start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
+    catchup=False,
+)
+def xcom_multiplas_saidas():
+
+    @task(multiple_outputs=True)
+    def preparar_contexto():
+        return {
+            "source": "erp",
+            "batch_id": "erp-2025-01-01-001",
+            "record_count": 850,
+        }
+
+    @task
+    def auditar(source: str, batch_id: str, record_count: int):
+        print(source, batch_id, record_count)
+
+    contexto = preparar_contexto()
+    auditar(
+        source=contexto["source"],
+        batch_id=contexto["batch_id"],
+        record_count=contexto["record_count"],
+    )
+
+xcom_multiplas_saidas()</code></pre>
+   <p>Use nomes de campos estáveis e tipos simples. Um dicionário de metadados bem definido funciona como contrato entre tasks. Se o contrato mudar, considere versionar o manifesto, por exemplo com <code>manifest_version</code>.</p>
+
+   <h3>6. Acesso manual: get_current_context, xcom_push e xcom_pull</h3>
+   <p>O acesso manual continua útil ao integrar Operators tradicionais, bibliotecas legadas ou quando o contrato exige uma chave explícita. Em Airflow 3.x, obtenha o contexto de execução dentro da task usando a API do Task SDK.</p>
+<pre class="codebox"><code>from airflow.sdk import dag, task, get_current_context
+import pendulum
+
+@dag(
+    dag_id="xcom_manual",
+    schedule=None,
+    start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
+    catchup=False,
+)
+def xcom_manual():
+
+    @task
+    def publicar_referencia():
+        context = get_current_context()
+        ti = context["ti"]
+
+        ti.xcom_push(
+            key="gcs_uri",
+            value="gs://lakehouse-bronze/clientes/dt=2025-01-01/data.parquet",
+        )
+
+    @task
+    def consumir_referencia():
+        context = get_current_context()
+        ti = context["ti"]
+
+        uri = ti.xcom_pull(
+            task_ids="publicar_referencia",
+            key="gcs_uri",
+        )
+        if not uri:
+            raise ValueError("A referência GCS não foi publicada")
+        print(f"Consumindo {uri}")
+
+    publicar_referencia() &gt;&gt; consumir_referencia()
+
+xcom_manual()</code></pre>
+   <p>Ao usar <code>xcom_pull</code>, informe <code>task_ids</code> explicitamente. Isso evita ambiguidades e diferenças históricas de comportamento entre versões. Para o retorno padrão, a chave é <code>return_value</code>.</p>
+   <div class="callout"><b>Quando evitar o acesso manual?</b><p>Se a DAG usa principalmente TaskFlow, prefira retornar o valor e passá-lo como argumento. O estilo declarativo é mais legível, cria dependências automaticamente e reduz acoplamento a nomes de tasks e chaves.</p></div>
+
+   <h3>7. Integração entre TaskFlow e Operators tradicionais</h3>
+   <p>Operators tradicionais também podem publicar retorno em XCom. A propriedade <code>.output</code> expõe uma referência à saída padrão; para chaves específicas, use o acesso por índice. Essa referência pode ser passada a uma task TaskFlow ou a um campo de Operator que aceite template.</p>
+<pre class="codebox"><code># Exemplo conceitual: a classe do Operator e o provider precisam
+# estar instalados no ambiente da DAG.
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import dag, task
+import pendulum
+
+def produzir_identificador():
+    return "job-12345"
+
+@dag(
+    dag_id="operator_para_taskflow",
+    schedule=None,
+    start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
+    catchup=False,
+)
+def operator_para_taskflow():
+
+    produtor = PythonOperator(
+        task_id="produzir_identificador",
+        python_callable=produzir_identificador,
+    )
+
+    @task
+    def acompanhar_job(job_id: str):
+        print(f"Acompanhando job {job_id}")
+
+    acompanhar_job(produtor.output)
+
+operator_para_taskflow()</code></pre>
+   <p>Confirme sempre a versão e a instalação do provider utilizado. Em Airflow 3.x, Operators padrão vivem no Standard Provider; não assuma que um import histórico esteja disponível apenas porque funcionava em um ambiente antigo.</p>
+
+   <h3>8. Serialização, tamanho e tipos aceitos</h3>
+   <p>O valor precisa ser serializável pelo mecanismo configurado no ambiente. Tipos simples como strings, números, booleanos, listas e dicionários com valores compatíveis são escolhas previsíveis. Objetos personalizados exigem um contrato de serialização suportado; classes mutáveis ou dependentes de código local podem criar problemas de compatibilidade entre versões e workers.</p>
+   <ul>
+    <li><b>Bom:</b> <code>{"gcs_uri": "...", "row_count": 12500}</code>.</li>
+    <li><b>Bom:</b> identificador de job remoto, nome de tabela ou partição processada.</li>
+    <li><b>Ruim:</b> DataFrame Pandas ou PySpark serializado e armazenado no metadata DB.</li>
+    <li><b>Ruim:</b> resposta completa de API com milhões de registros.</li>
+    <li><b>Ruim:</b> credenciais, tokens, chaves privadas ou dados pessoais sensíveis.</li>
+   </ul>
+   <p>Não existe um limite universal de tamanho que torne qualquer payload grande uma boa escolha. O tamanho aceitável depende do backend, da frequência, da serialização, da quantidade de execuções e da pressão no banco de metadados. A decisão arquitetural deve priorizar payloads pequenos e previsíveis.</p>
+
+   <h3>9. O padrão recomendado: dado no storage, referência no XCom</h3>
+   <div class="arch">TASK EXTRACT
+      │
+      ├── grava arquivo Parquet no GCS
+      │
+      └── XCom: {uri, row_count, schema_version}
+                         │
+                         ▼
+                    TASK VALIDATE
+                         │
+                  verifica metadados
+                         │
+                         ▼
+                    TASK TRANSFORM
+                         │
+               lê arquivo diretamente do GCS
+                         │
+                         ▼
+                    TASK LOAD
+                         │
+                  grava no BigQuery</div>
+   <p>O arquivo é transferido diretamente entre os serviços de armazenamento e processamento. O Airflow mantém o controle da ordem, estado, tentativas, logs e metadados necessários para coordenar as etapas. Isso permite que workers diferentes consumam o mesmo artefato sem depender de um disco local compartilhado.</p>
+   <table><thead><tr><th>Necessidade</th><th>Onde guardar</th><th>O que passar no XCom</th></tr></thead><tbody>
+    <tr><td>Arquivo bruto ou tratado</td><td>GCS</td><td>URI, tamanho, checksum, formato</td></tr>
+    <tr><td>Resultado analítico</td><td>BigQuery</td><td>Projeto, dataset, tabela, job ID</td></tr>
+    <tr><td>Grande resposta de API</td><td>GCS ou banco de staging</td><td>URI do objeto e paginação concluída</td></tr>
+    <tr><td>Configuração global</td><td>Variables/Secrets Backend ou configuração externa</td><td>Em geral, não duplicar no XCom</td></tr>
+    <tr><td>Evento de disponibilidade</td><td>Asset e metadados do produtor</td><td>Referência de negócio quando necessária</td></tr>
+   </tbody></table>
+
+   <h3>10. Object Storage XCom Backend</h3>
+   <p>O Airflow oferece backend de XCom baseado em object storage para ambientes que precisam armazenar valores maiores fora do banco de metadados. Isso não muda o princípio de projeto: XCom continua sendo um canal de comunicação entre tasks, não substitui o desenho de armazenamento dos dados do Lakehouse.</p>
+   <p>Antes de habilitar um backend desse tipo, avalie configuração, dependências, permissões, custo, retenção, limpeza de objetos órfãos, observabilidade e compatibilidade com a versão do Airflow. A limpeza de XComs e a remoção dos objetos externos precisam ser consideradas no ciclo de vida; a documentação alerta que alguns caminhos de remoção não acionam o método de purge do backend.</p>
+   <div class="callout"><b>Recomendação para o curso</b><p>Nos laboratórios, mantenha o padrão de manifesto pequeno + URI GCS. Estude Object Storage XCom Backend como recurso especializado, não como justificativa para passar DataFrames ou datasets inteiros entre tasks.</p></div>
+
+   <h3>11. Retry, limpeza e idempotência</h3>
+   <p>Quando uma task falha e será tentada novamente, os XComs produzidos por uma tentativa anterior daquela task são limpos no início do retry para evitar que uma tentativa posterior consuma um valor antigo como se fosse atual. Portanto, XCom não é mecanismo para salvar progresso parcial entre retries nem para manter estado entre os ciclos de um Sensor.</p>
+   <p>O artefato externo pode sobreviver à tentativa, então o processo de escrita deve ser idempotente: use caminhos determinísticos por janela/lote, escrita temporária seguida de publicação atômica quando aplicável, validação de checksum e operações de upsert/overwrite controladas. Não dependa do XCom para provar que um efeito externo foi concluído.</p>
+
+   <h3>12. XCom, Variables, Connections e Assets: escolha certa</h3>
+   <table><thead><tr><th>Recurso</th><th>Escopo / finalidade</th><th>Use para</th></tr></thead><tbody>
+    <tr><td>XCom</td><td>Task Instance e DAG Run</td><td>Resultados e metadados entre tasks.</td></tr>
+    <tr><td>Variable</td><td>Configuração compartilhada do Airflow</td><td>Parâmetros operacionais não sensíveis que variam por ambiente.</td></tr>
+    <tr><td>Connection</td><td>Conexão com serviço externo</td><td>Endpoint, tipo de autenticação e credenciais gerenciadas.</td></tr>
+    <tr><td>Secrets Backend</td><td>Armazenamento seguro de segredos</td><td>Tokens, senhas e material sensível.</td></tr>
+    <tr><td>Asset</td><td>Recurso de dados e dependência orientada a eventos</td><td>Declarar que uma saída de dados foi atualizada e pode liberar consumidores.</td></tr>
+    <tr><td>GCS / BigQuery</td><td>Armazenamento e processamento</td><td>Dados reais, arquivos e resultados persistentes.</td></tr>
+   </tbody></table>
+
+   <h3>13. Laboratório prático — manifesto de ingestão para GCS</h3>
+   <p><b>Cenário:</b> uma task simula a extração de vendas e publica um manifesto pequeno. A etapa seguinte valida o contrato e a etapa final registra a referência que será consumida por um job de transformação. O exercício não transfere o conteúdo do arquivo pelo XCom.</p>
+   <p><b>Arquivo sugerido:</b> <code>dags/aula14_manifesto_gcs.py</code>.</p>
+<pre class="codebox"><code>from airflow.sdk import dag, task
+from datetime import timedelta
+import pendulum
+
+@dag(
+    dag_id="aula14_manifesto_gcs",
+    schedule=None,
+    start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
+    catchup=False,
+    default_args={"retries": 2, "retry_delay": timedelta(minutes=2)},
+    tags=["airflow-academy", "xcom", "gcs"],
+)
+def aula14_manifesto_gcs():
+
+    @task
+    def extrair_e_gravar() -&gt; dict:
+        # Substitua a simulação por uma gravação real no GCS.
+        # O arquivo Parquet/JSON deve ser gravado fora do XCom.
+        manifesto = {
+            "manifest_version": 1,
+            "source": "erp_vendas",
+            "gcs_uri": (
+                "gs://meu-lakehouse/bronze/vendas/"
+                "ingestion_date=2025-01-01/lote-001.parquet"
+            ),
+            "row_count": 12500,
+            "format": "parquet",
+            "checksum": "sha256:exemplo",
+        }
+        return manifesto
+
+    @task
+    def validar_manifesto(manifesto: dict) -&gt; dict:
+        required = {
+            "manifest_version", "source", "gcs_uri",
+            "row_count", "format", "checksum",
+        }
+        missing = required - manifesto.keys()
+        if missing:
+            raise ValueError(f"Campos ausentes: {sorted(missing)}")
+        if manifesto["manifest_version"] != 1:
+            raise ValueError("Versão de manifesto não suportada")
+        if not manifesto["gcs_uri"].startswith("gs://"):
+            raise ValueError("O caminho precisa apontar para o GCS")
+        if manifesto["row_count"] &lt; 0:
+            raise ValueError("row_count não pode ser negativo")
+        return manifesto
+
+    @task
+    def preparar_transformacao(manifesto: dict):
+        # A task real iniciaria um job que lê diretamente do GCS.
+        # Retorne apenas identificadores e status do job remoto.
+        job = {
+            "input_uri": manifesto["gcs_uri"],
+            "expected_rows": manifesto["row_count"],
+            "status": "READY",
+        }
+        print(job)
+
+    manifesto = extrair_e_gravar()
+    manifesto_validado = validar_manifesto(manifesto)
+    preparar_transformacao(manifesto_validado)
+
+aula14_manifesto_gcs()</code></pre>
+   <h4>Passo a passo</h4>
+   <ol>
+    <li>Crie o arquivo da DAG no diretório <code>dags/</code> do ambiente local.</li>
+    <li>Adapte o exemplo para que a extração grave um arquivo de teste em um bucket GCS de laboratório, usando autenticação segura.</li>
+    <li>Faça a task retornar apenas o manifesto, sem carregar o conteúdo do arquivo.</li>
+    <li>Execute a DAG manualmente e inspecione o Graph View e os logs.</li>
+    <li>Abra os XComs da task de extração e confira o conteúdo do manifesto.</li>
+    <li>Altere o manifesto para remover um campo obrigatório e valide a falha controlada.</li>
+    <li>Provoque uma falha transitória e observe o retry; confirme que a escrita externa não duplica nem corrompe o artefato.</li>
+    <li>Registre no README o contrato do manifesto e a estratégia de idempotência.</li>
+   </ol>
+
+   <h3>14. Exercícios de fixação</h3>
+   <ol>
+    <li>Por que uma task não deve depender de uma variável Python criada por outra task?</li>
+    <li>Qual é a diferença entre retornar um valor em TaskFlow e executar <code>xcom_push</code>?</li>
+    <li>O que muda ao habilitar <code>multiple_outputs=True</code> para um retorno em dicionário?</li>
+    <li>Por que passar um DataFrame grande por XCom é um antipadrão?</li>
+    <li>O que deve ser passado no lugar do arquivo Parquet de 2 GB?</li>
+    <li>Por que XCom não deve ser usado para persistir progresso entre retries?</li>
+    <li>Em qual situação uma Variable é mais apropriada do que XCom?</li>
+   </ol>
+
+   <h3>15. Gabarito comentado</h3>
+   <ol>
+    <li>Porque tasks podem executar em processos e máquinas diferentes; memória local não é compartilhada nem durável.</li>
+    <li>O retorno TaskFlow publica automaticamente o resultado padrão e permite encadeamento com XComArg. Push manual permite publicar uma chave específica usando o contexto da execução.</li>
+    <li>As chaves do dicionário ficam disponíveis como saídas individuais; sem a opção, o dicionário é tratado como um único retorno.</li>
+    <li>Porque aumenta o tráfego e o consumo do banco/backend de XCom, exige serialização e acopla o orquestrador ao transporte de dados.</li>
+    <li>Uma URI do GCS, acompanhada de metadados úteis como contagem, formato, checksum e versão do schema.</li>
+    <li>Porque o Airflow limpa XComs da tentativa anterior ao iniciar retry, evitando consumo de valores obsoletos; estado de negócio deve ser persistido fora do XCom.</li>
+    <li>Quando o valor é configuração compartilhada entre DAG Runs e tasks, não resultado produzido por uma task em uma execução específica.</li>
+   </ol>
+
+   <h3>16. Checklist de conclusão</h3>
+   <ul class="checklist">
+    <li>Consigo explicar a identidade e o escopo de um XCom.</li>
+    <li>Consigo encadear tasks usando retornos TaskFlow e XComArg.</li>
+    <li>Sei quando usar <code>multiple_outputs</code>.</li>
+    <li>Consigo publicar e recuperar uma chave manualmente pelo contexto.</li>
+    <li>Sei diferenciar XCom, Variable, Connection, Secret e Asset.</li>
+    <li>Meu XCom contém metadados e referências, não grandes volumes.</li>
+    <li>Minha gravação externa é idempotente e segura para retries.</li>
+    <li>Inspecionei os valores e os logs de uma execução real no ambiente de laboratório.</li>
+   </ul>
+
+   <h3>17. Referências oficiais</h3>
+   <ul>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/core-concepts/xcoms.html" target="_blank" rel="noopener">XComs — Apache Airflow 3.4.1</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/core-concepts/taskflow.html" target="_blank" rel="noopener">TaskFlow — Apache Airflow 3.4.1</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/core-concepts/variables.html" target="_blank" rel="noopener">Variables — Apache Airflow 3.4.1</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/core-concepts/connections.html" target="_blank" rel="noopener">Connections — Apache Airflow 3.4.1</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/core-concepts/objectstorage.html" target="_blank" rel="noopener">Object Storage — Apache Airflow 3.4.1</a></li>
+   </ul>
+  </article>
+  <aside class="lesson-aside">
+   <div class="aside-card"><b>Resumo da aula</b><p>XCom transporta pequenos valores entre tasks de uma DAG Run. TaskFlow automatiza o retorno e a criação de dependências. Para acesso manual, use o contexto e especifique a task de origem.</p></div>
+   <div class="aside-card"><b>Conexão com GCP</b><p>Grave arquivos no GCS, processe-os diretamente a partir do storage e use XCom para transmitir URI, contagem, checksum, schema e identificadores de jobs do BigQuery ou Dataproc.</p></div>
+   <div class="aside-card"><b>Decisão arquitetural</b><p>Não use XCom como data lake, cache de DataFrames ou mecanismo de estado durável. Backend de object storage é um recurso especializado, não substitui o desenho correto do fluxo de dados.</p></div>
+  </aside>
+ </div>
+</section><div class="completion panel"><label for="concluida-aula14">
+          <input id="concluida-aula14" type="checkbox" data-lesson="aula14"> Marcar esta aula como estudada</label>
+          <p class="small">Autoavaliação pessoal. Conteúdo migrado; laboratório não executado nesta entrega.</p></div><nav class="lesson-pagination" aria-label="Navegação entre aulas"><a href="aula13.html"><small>← Aula anterior disponível</small><strong>13 · Schedules, catchup, backfill e Custom Timetables</strong></a><a href="aula20.html"><small>Próxima aula disponível →</small><strong>20 · Estratégias de retry e tratamento de falhas no Airflow 3.x</strong></a></nav></div>
+    <footer><span>Airflow Academy · Curso aberto em desenvolvimento</span><span>Português (Brasil) · Conteúdo migrado do v27</span></footer>
+  </main>
+</div>
+<p id="appStatus" class="app-status" role="status" aria-live="polite" hidden></p>
+<script id="course-data" type="application/json">{"topics": [{"id": "m01-t01", "texto": "Orquestração: workflows, ETL, ELT, batch e event-driven", "chaveAntiga": "0-0", "module": 1}, {"id": "m01-t02", "texto": "Quando usar Airflow — e quando não usar", "chaveAntiga": "0-1", "module": 1}, {"id": "m01-t03", "texto": "Arquitetura do Airflow 2.x: Scheduler, Webserver, Executor, Workers e Metadata DB", "chaveAntiga": "0-2", "module": 1}, {"id": "m01-t04", "texto": "Visão da arquitetura Airflow 3.x e principais mudanças conceituais", "chaveAntiga": "0-3", "module": 1}, {"id": "m01-t05", "texto": "DAG, DAG Run, Task Instance, Operator e estados de execução", "chaveAntiga": "0-4", "module": 1}, {"id": "m01-t06", "texto": "Instalação reproduzível com Docker Compose desde o primeiro laboratório", "chaveAntiga": "0-5", "module": 1}, {"id": "m01-t07", "texto": "Visão geral do Astro CLI como alternativa de ambiente de desenvolvimento", "chaveAntiga": "0-6", "module": 1}, {"id": "m01-t08", "texto": "Primeira DAG: executar, inspecionar logs e entender o ciclo de vida", "chaveAntiga": "0-7", "module": 1}, {"id": "m02-t01", "texto": "Estrutura de projeto e definição de DAGs", "chaveAntiga": "1-0", "module": 2}, {"id": "m02-t02", "texto": "TaskFlow API: decorators @dag e @task como abordagem principal", "chaveAntiga": "1-1", "module": 2}, {"id": "m02-t03", "texto": "Passagem de parâmetros e contexto de execução", "chaveAntiga": "1-2", "module": 2}, {"id": "m02-t04", "texto": "Operators tradicionais: PythonOperator, BashOperator e EmptyOperator — quando usar", "chaveAntiga": "1-3", "module": 2}, {"id": "m02-t05", "texto": "Dependências, tasks, pools e configurações básicas", "chaveAntiga": "1-4", "module": 2}, {"id": "m02-t06", "texto": "logical_date: significado e diferenças em relação ao antigo execution_date", "chaveAntiga": "1-5", "module": 2}, {"id": "m02-t07", "texto": "data_interval_start e data_interval_end: janelas de dados e processamento", "chaveAntiga": "1-6", "module": 2}, {"id": "m02-t08", "texto": "Schedule, cron expressions, presets e data intervals", "chaveAntiga": "1-7", "module": 2}, {"id": "m02-t09", "texto": "Catchup, Backfill, execução manual e reprocessamento", "chaveAntiga": "1-8", "module": 2}, {"id": "m02-t10", "texto": "Custom Timetables: cenários de calendários e janelas específicas", "chaveAntiga": "1-9", "module": 2}, {"id": "m03-t01", "texto": "XCom: comunicação entre tasks, serialização e limites de payload", "chaveAntiga": "2-0", "module": 3}, {"id": "m03-t02", "texto": "Templates Jinja e contexto de execução", "chaveAntiga": "2-1", "module": 3}, {"id": "m03-t03", "texto": "Branching, ShortCircuit e Trigger Rules", "chaveAntiga": "2-2", "module": 3}, {"id": "m03-t04", "texto": "Task Groups e organização de DAGs complexas", "chaveAntiga": "2-3", "module": 3}, {"id": "m03-t05", "texto": "Dynamic Task Mapping para listas de trabalho variáveis", "chaveAntiga": "2-4", "module": 3}, {"id": "m03-t06", "texto": "Sensors tradicionais, timeouts, modos poke/reschedule e deferrable operators", "chaveAntiga": "2-5", "module": 3}, {"id": "m03-t07", "texto": "Data-Aware Scheduling: conceito e eventos de atualização de dados", "chaveAntiga": "2-6", "module": 3}, {"id": "m03-t08", "texto": "Datasets no Airflow 2.x: produtores, consumidores e dependências", "chaveAntiga": "2-7", "module": 3}, {"id": "m03-t09", "texto": "Assets no Airflow 3.x: definição, atualização e agendamento orientado a assets", "chaveAntiga": "2-8", "module": 3}, {"id": "m03-t10", "texto": "Comparação prática de compatibilidade entre Datasets 2.x e Assets 3.x", "chaveAntiga": "2-9", "module": 3}, {"id": "m04-t01", "texto": "Providers, Hooks, Operators e Connections", "chaveAntiga": "3-0", "module": 4}, {"id": "m04-t02", "texto": "Consumo de APIs REST: paginação, autenticação, rate limit e retries", "chaveAntiga": "3-1", "module": 4}, {"id": "m04-t03", "texto": "Integração com PostgreSQL e bancos relacionais", "chaveAntiga": "3-2", "module": 4}, {"id": "m04-t04", "texto": "Google Cloud Storage: upload, download, objetos e organização de zonas", "chaveAntiga": "3-3", "module": 4}, {"id": "m04-t05", "texto": "BigQuery: jobs, consultas, carga e operadores do provider Google", "chaveAntiga": "3-4", "module": 4}, {"id": "m04-t06", "texto": "Dataproc tradicional: criação, execução de jobs e ciclo de vida de cluster", "chaveAntiga": "3-5", "module": 4}, {"id": "m04-t07", "texto": "Dataproc Serverless: batches PySpark e DataprocCreateBatchOperator", "chaveAntiga": "3-6", "module": 4}, {"id": "m04-t08", "texto": "Setup e Teardown Tasks: provisionar e liberar recursos temporários", "chaveAntiga": "3-7", "module": 4}, {"id": "m04-t09", "texto": "Garantia de limpeza em falhas e regras de trigger para teardown", "chaveAntiga": "3-8", "module": 4}, {"id": "m04-t10", "texto": "Segredos, credenciais e separação entre lógica de negócio e orquestração", "chaveAntiga": "3-9", "module": 4}, {"id": "m05-t01", "texto": "Retries, retry_delay, execution_timeout e timeouts de sensores", "chaveAntiga": "4-0", "module": 5}, {"id": "m05-t02", "texto": "Tratamento de exceções e falhas esperadas", "chaveAntiga": "4-1", "module": 5}, {"id": "m05-t03", "texto": "Callbacks de sucesso, falha e notificações", "chaveAntiga": "4-2", "module": 5}, {"id": "m05-t04", "texto": "Idempotência: chaves, partições, MERGE e escrita segura", "chaveAntiga": "4-3", "module": 5}, {"id": "m05-t05", "texto": "Reprocessamento, backfill e recuperação sem duplicidade", "chaveAntiga": "4-4", "module": 5}, {"id": "m05-t06", "texto": "Logs de tasks, contexto e correlação de execuções", "chaveAntiga": "4-5", "module": 5}, {"id": "m05-t07", "texto": "Métricas, alertas e monitoramento operacional", "chaveAntiga": "4-6", "module": 5}, {"id": "m05-t08", "texto": "SLAs, deadlines e expectativas de conclusão", "chaveAntiga": "4-7", "module": 5}, {"id": "m05-t09", "texto": "Pools, limites de concorrência e proteção de sistemas externos", "chaveAntiga": "4-8", "module": 5}, {"id": "m06-t01", "texto": "Topologias de implantação e componentes operacionais", "chaveAntiga": "5-0", "module": 6}, {"id": "m06-t02", "texto": "LocalExecutor, CeleryExecutor e KubernetesExecutor: diferenças e trade-offs", "chaveAntiga": "5-1", "module": 6}, {"id": "m06-t03", "texto": "Workers, filas, paralelismo, pools e capacidade", "chaveAntiga": "5-2", "module": 6}, {"id": "m06-t04", "texto": "Metadata Database: papel, conexão, backup e manutenção", "chaveAntiga": "5-3", "module": 6}, {"id": "m06-t05", "texto": "Docker Compose: volumes, redes, variáveis, health checks e tuning", "chaveAntiga": "5-4", "module": 6}, {"id": "m06-t06", "texto": "Separação de ambientes e configuração por variáveis", "chaveAntiga": "5-5", "module": 6}, {"id": "m06-t07", "texto": "Autenticação, autorização, RBAC e princípio do menor privilégio", "chaveAntiga": "5-6", "module": 6}, {"id": "m06-t08", "texto": "Segurança de conexões, secrets backend e gestão de credenciais", "chaveAntiga": "5-7", "module": 6}, {"id": "m06-t09", "texto": "Introdução a Kubernetes e padrões de execução distribuída", "chaveAntiga": "5-8", "module": 6}, {"id": "m07-t01", "texto": "Cloud Composer: arquitetura gerenciada e responsabilidades operacionais", "chaveAntiga": "6-0", "module": 7}, {"id": "m07-t02", "texto": "Composer 2 e Composer 3: diferenças de arquitetura e disponibilidade", "chaveAntiga": "6-1", "module": 7}, {"id": "m07-t03", "texto": "Deploy de DAGs e providers no Composer", "chaveAntiga": "6-2", "module": 7}, {"id": "m07-t04", "texto": "Airflow local com Application Default Credentials (ADC)", "chaveAntiga": "6-3", "module": 7}, {"id": "m07-t05", "texto": "Acesso do ambiente local a buckets GCS e datasets BigQuery", "chaveAntiga": "6-4", "module": 7}, {"id": "m07-t06", "texto": "Service Accounts, IAM e princípio do menor privilégio", "chaveAntiga": "6-5", "module": 7}, {"id": "m07-t07", "texto": "Secret Manager e gerenciamento de credenciais", "chaveAntiga": "6-6", "module": 7}, {"id": "m07-t08", "texto": "Terraform ou CLI para criar, atualizar e destruir ambientes de laboratório", "chaveAntiga": "6-7", "module": 7}, {"id": "m07-t09", "texto": "Estratégia de desligamento/destruição após testes e controle de custos", "chaveAntiga": "6-8", "module": 7}, {"id": "m07-t10", "texto": "CI/CD de DAGs com GitHub Actions e validações automatizadas", "chaveAntiga": "6-9", "module": 7}, {"id": "m08-t01", "texto": "Estrutura de repositório e organização de DAGs por domínio", "chaveAntiga": "7-0", "module": 8}, {"id": "m08-t02", "texto": "Separação de lógica de negócio, bibliotecas e código de orquestração", "chaveAntiga": "7-1", "module": 8}, {"id": "m08-t03", "texto": "Configuração por ambiente e reutilização segura", "chaveAntiga": "7-2", "module": 8}, {"id": "m08-t04", "texto": "Testes unitários de funções e validação de importação de DAGs", "chaveAntiga": "7-3", "module": 8}, {"id": "m08-t05", "texto": "Testes de integração e estratégia de ambientes", "chaveAntiga": "7-4", "module": 8}, {"id": "m08-t06", "texto": "CI/CD com GitHub Actions: lint, testes e publicação", "chaveAntiga": "7-5", "module": 8}, {"id": "m08-t07", "texto": "Observabilidade, documentação e runbooks", "chaveAntiga": "7-6", "module": 8}, {"id": "m08-t08", "texto": "Revisão de arquitetura, segurança, custos e escalabilidade", "chaveAntiga": "7-7", "module": 8}, {"id": "m08-t09", "texto": "Checklist de prontidão para produção e apresentação técnica", "chaveAntiga": "7-8", "module": 8}], "lessons": ["aula01", "aula02", "aula03", "aula04", "aula05", "aula06", "aula07", "aula08", "aula09", "aula10", "aula11", "aula12", "aula13", "aula14", "aula20", "aula21", "aula22", "aula23", "aula24", "aula25", "aula26", "aula27", "aula28", "aula29", "aula30", "aula31"], "modules": [{"id": 1, "title": "Fundamentos, arquitetura e ambiente local", "url": "modulos/modulo01.html"}, {"id": 2, "title": "DAGs, TaskFlow API e semântica de tempo", "url": "modulos/modulo02.html"}, {"id": 3, "title": "Workflows avançados e orquestração orientada a dados", "url": "modulos/modulo03.html"}, {"id": 4, "title": "Integrações, providers e ciclo de vida de recursos", "url": "modulos/modulo04.html"}, {"id": 5, "title": "Confiabilidade, idempotência e observabilidade", "url": "modulos/modulo05.html"}, {"id": 6, "title": "Segurança, governança e ambientes", "url": "modulos/modulo06.html"}, {"id": 7, "title": "Airflow na Google Cloud: Composer e operação econômica", "url": "modulos/modulo07.html"}, {"id": 8, "title": "Arquitetura, qualidade, testes e preparação para produção", "url": "modulos/modulo08.html"}], "anchors": {"inicio": "index.html", "progressText": "index.html", "progressBar": "index.html", "trilha": "modulos.html", "cronograma": "cronograma.html", "projeto": "projeto.html", "recursos": "referencias.html", "resourceList": "referencias.html", "aberto": "curso-aberto.html", "mod1": "modulos/modulo01.html", "m01-t01": "modulos/modulo01.html", "m01-t02": "modulos/modulo01.html", "m01-t03": "modulos/modulo01.html", "m01-t04": "modulos/modulo01.html", "m01-t05": "modulos/modulo01.html", "m01-t06": "modulos/modulo01.html", "m01-t07": "modulos/modulo01.html", "m01-t08": "modulos/modulo01.html", "modulo1-aulas": "modulos/modulo01.html", "mod2": "modulos/modulo02.html", "m02-t01": "modulos/modulo02.html", "m02-t02": "modulos/modulo02.html", "m02-t03": "modulos/modulo02.html", "m02-t04": "modulos/modulo02.html", "m02-t05": "modulos/modulo02.html", "m02-t06": "modulos/modulo02.html", "m02-t07": "modulos/modulo02.html", "m02-t08": "modulos/modulo02.html", "m02-t09": "modulos/modulo02.html", "m02-t10": "modulos/modulo02.html", "modulo2-aulas": "modulos/modulo02.html", "mod3": "modulos/modulo03.html", "m03-t01": "modulos/modulo03.html", "m03-t02": "modulos/modulo03.html", "m03-t03": "modulos/modulo03.html", "m03-t04": "modulos/modulo03.html", "m03-t05": "modulos/modulo03.html", "m03-t06": "modulos/modulo03.html", "m03-t07": "modulos/modulo03.html", "m03-t08": "modulos/modulo03.html", "m03-t09": "modulos/modulo03.html", "m03-t10": "modulos/modulo03.html", "modulo3-aulas": "modulos/modulo03.html", "mod4": "modulos/modulo04.html", "m04-t01": "modulos/modulo04.html", "m04-t02": "modulos/modulo04.html", "m04-t03": "modulos/modulo04.html", "m04-t04": "modulos/modulo04.html", "m04-t05": "modulos/modulo04.html", "m04-t06": "modulos/modulo04.html", "m04-t07": "modulos/modulo04.html", "m04-t08": "modulos/modulo04.html", "m04-t09": "modulos/modulo04.html", "m04-t10": "modulos/modulo04.html", "mod5": "modulos/modulo05.html", "m05-t01": "modulos/modulo05.html", "m05-t02": "modulos/modulo05.html", "m05-t03": "modulos/modulo05.html", "m05-t04": "modulos/modulo05.html", "m05-t05": "modulos/modulo05.html", "m05-t06": "modulos/modulo05.html", "m05-t07": "modulos/modulo05.html", "m05-t08": "modulos/modulo05.html", "m05-t09": "modulos/modulo05.html", "mod6": "modulos/modulo06.html", "m06-t01": "modulos/modulo06.html", "m06-t02": "modulos/modulo06.html", "m06-t03": "modulos/modulo06.html", "m06-t04": "modulos/modulo06.html", "m06-t05": "modulos/modulo06.html", "m06-t06": "modulos/modulo06.html", "m06-t07": "modulos/modulo06.html", "m06-t08": "modulos/modulo06.html", "m06-t09": "modulos/modulo06.html", "mod7": "modulos/modulo07.html", "m07-t01": "modulos/modulo07.html", "m07-t02": "modulos/modulo07.html", "m07-t03": "modulos/modulo07.html", "m07-t04": "modulos/modulo07.html", "m07-t05": "modulos/modulo07.html", "m07-t06": "modulos/modulo07.html", "m07-t07": "modulos/modulo07.html", "m07-t08": "modulos/modulo07.html", "m07-t09": "modulos/modulo07.html", "m07-t10": "modulos/modulo07.html", "mod8": "modulos/modulo08.html", "m08-t01": "modulos/modulo08.html", "m08-t02": "modulos/modulo08.html", "m08-t03": "modulos/modulo08.html", "m08-t04": "modulos/modulo08.html", "m08-t05": "modulos/modulo08.html", "m08-t06": "modulos/modulo08.html", "m08-t07": "modulos/modulo08.html", "m08-t08": "modulos/modulo08.html", "m08-t09": "modulos/modulo08.html", "aula01": "aulas/aula01.html", "f1": "aulas/aula01.html", "f2": "aulas/aula01.html", "f3": "aulas/aula01.html", "concluida-aula01": "aulas/aula01.html", "aula02": "aulas/aula02.html", "a2f1": "aulas/aula02.html", "a2f2": "aulas/aula02.html", "a2f3": "aulas/aula02.html", "a2f4": "aulas/aula02.html", "a2f5": "aulas/aula02.html", "concluida-aula02": "aulas/aula02.html", "aula03": "aulas/aula03.html", "a3f1": "aulas/aula03.html", "a3f2": "aulas/aula03.html", "a3f3": "aulas/aula03.html", "a3f4": "aulas/aula03.html", "a3f5": "aulas/aula03.html", "concluida-aula03": "aulas/aula03.html", "aula04": "aulas/aula04.html", "concluida-aula04": "aulas/aula04.html", "aula05": "aulas/aula05.html", "concluida-aula05": "aulas/aula05.html", "aula06": "aulas/aula06.html", "concluida-aula06": "aulas/aula06.html", "aula07": "aulas/aula07.html", "concluida-aula07": "aulas/aula07.html", "aula08": "aulas/aula08.html", "concluida-aula08": "aulas/aula08.html", "aula09": "aulas/aula09.html", "concluida-aula09": "aulas/aula09.html", "aula10": "aulas/aula10.html", "concluida-aula10": "aulas/aula10.html", "aula11": "aulas/aula11.html", "concluida-aula11": "aulas/aula11.html", "aula12": "aulas/aula12.html", "concluida-aula12": "aulas/aula12.html", "aula13": "aulas/aula13.html", "concluida-aula13": "aulas/aula13.html", "aula14": "aulas/aula14.html", "concluida-aula14": "aulas/aula14.html", "aula20": "aulas/aula20.html", "q20af": "aulas/aula20.html", "q20bf": "aulas/aula20.html", "concluida-aula20": "aulas/aula20.html", "aula21": "aulas/aula21.html", "q21af": "aulas/aula21.html", "q21bf": "aulas/aula21.html", "q21cf": "aulas/aula21.html", "concluida-aula21": "aulas/aula21.html", "aula22": "aulas/aula22.html", "q22af": "aulas/aula22.html", "q22bf": "aulas/aula22.html", "q22cf": "aulas/aula22.html", "concluida-aula22": "aulas/aula22.html", "aula23": "aulas/aula23.html", "a23r1": "aulas/aula23.html", "a23r2": "aulas/aula23.html", "concluida-aula23": "aulas/aula23.html", "aula24": "aulas/aula24.html", "a24r1": "aulas/aula24.html", "a24r2": "aulas/aula24.html", "a24r3": "aulas/aula24.html", "concluida-aula24": "aulas/aula24.html", "aula25": "aulas/aula25.html", "a25r1": "aulas/aula25.html", "a25r2": "aulas/aula25.html", "a25r3": "aulas/aula25.html", "concluida-aula25": "aulas/aula25.html", "aula26": "aulas/aula26.html", "r26a": "aulas/aula26.html", "r26b": "aulas/aula26.html", "r26c": "aulas/aula26.html", "r26d": "aulas/aula26.html", "r26e": "aulas/aula26.html", "concluida-aula26": "aulas/aula26.html", "aula27": "aulas/aula27.html", "r27a": "aulas/aula27.html", "r27b": "aulas/aula27.html", "r27c": "aulas/aula27.html", "r27d": "aulas/aula27.html", "r27e": "aulas/aula27.html", "concluida-aula27": "aulas/aula27.html", "aula28": "aulas/aula28.html", "r28a": "aulas/aula28.html", "r28b": "aulas/aula28.html", "r28c": "aulas/aula28.html", "r28d": "aulas/aula28.html", "r28e": "aulas/aula28.html", "concluida-aula28": "aulas/aula28.html", "aula29": "aulas/aula29.html", "r29a": "aulas/aula29.html", "r29b": "aulas/aula29.html", "r29c": "aulas/aula29.html", "r29d": "aulas/aula29.html", "r29e": "aulas/aula29.html", "concluida-aula29": "aulas/aula29.html", "aula30": "aulas/aula30.html", "r30a": "aulas/aula30.html", "r30b": "aulas/aula30.html", "r30c": "aulas/aula30.html", "r30d": "aulas/aula30.html", "r30e": "aulas/aula30.html", "r30f": "aulas/aula30.html", "r30g": "aulas/aula30.html", "concluida-aula30": "aulas/aula30.html", "aula31": "aulas/aula31.html", "r31a": "aulas/aula31.html", "r31b": "aulas/aula31.html", "r31c": "aulas/aula31.html", "r31d": "aulas/aula31.html", "r31e": "aulas/aula31.html", "r31f": "aulas/aula31.html", "r31g": "aulas/aula31.html", "concluida-aula31": "aulas/aula31.html", "progressFile": "progresso.html", "progressModules": "progresso.html", "moduleGrid": "modulos.html", "moduleDetails": "modulos.html"}, "pageId": "aula14", "book": false}</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,97 +1,67 @@
 # Liga do Kódigo Academy
 
-Plataforma de cursos abertos de tecnologia, programação e engenharia de dados em português.
-Um único repositório mantém a página principal e os cursos em pastas independentes.
+Plataforma de cursos de tecnologia em português. **O site pronto está neste repositório, página por página.**
+Ao clonar, você recebe os arquivos HTML, CSS e JavaScript. Não é necessário gerar ou compilar o site.
+
+## Abrir o site
+
+1. Clone este repositório.
+2. Abra o arquivo `index.html` da raiz no navegador.
+3. Escolha o curso no catálogo e navegue pelas aulas.
+
+Os cursos estão dentro de `cursos/`, com uma página independente por aula e por seção do menu.
 
 ## Cursos
 
 | Curso | Situação |
 | --- | --- |
-| [Airflow Academy](cursos/airflow-academy/README.md) | Em desenvolvimento: 26 aulas detalhadas e 8 módulos planejados |
-| [Python Academy](cursos/python-academy/README.md) | Planejado |
-| [SQL Academy](cursos/sql-academy/README.md) | Planejado |
-| [GCP Academy](cursos/gcp-academy/README.md) | Planejado |
-| [Data Engineering Academy](cursos/data-engineering-academy/README.md) | Planejado |
+| [Airflow Academy](cursos/airflow-academy/index.html) | Em desenvolvimento: 26 aulas disponíveis |
+| Python Academy | Planejado, ainda sem aulas |
+| SQL Academy | Planejado, ainda sem aulas |
+| GCP Academy | Planejado, ainda sem aulas |
+| Data Engineering Academy | Planejado, ainda sem aulas |
 
-## Estrutura
+## Estrutura do site
 
 ```text
 ligadokodigo_academy/
-├── index.html                    # Catálogo da plataforma
-├── README.md
-├── requirements.txt              # Dependências de geração
-├── assets/                       # Identidade visual da plataforma
-├── ferramentas/                  # Geração, validação e servidor local
+├── index.html
+├── assets/
 ├── cursos/
-│   ├── airflow-academy/           # Fontes, ferramentas e verificações próprias
+│   ├── airflow-academy/
+│   │   ├── index.html
+│   │   ├── aulas/
+│   │   │   ├── aula01.html
+│   │   │   └── ...
+│   │   ├── modulos/
+│   │   ├── assets/
+│   │   └── downloads/
 │   ├── python-academy/
 │   ├── sql-academy/
 │   ├── gcp-academy/
 │   └── data-engineering-academy/
+├── desenvolvimento/              # Fontes e ferramentas opcionais dos autores
 └── .github/workflows/deploy.yml
 ```
 
-## Rodar localmente
+## Hospedar
 
-Requisitos: Python 3.10 ou superior e Node.js para as verificações. A configuração de CI usa Python 3.12 e Node.js 22.
+Copie `index.html`, `.nojekyll`, `assets/` e `cursos/` para uma hospedagem estática, mantendo a estrutura.
+São os próprios arquivos finais versionados. Não existe etapa de geração obrigatória para publicar ou estudar.
 
-Na raiz deste repositório:
+Para usar GitHub Pages, é possível selecionar a branch `main` e a pasta `/ (root)` em **Settings → Pages**.
+Também existe um workflow opcional: selecione **GitHub Actions** como origem e execute **Validar e publicar Academy**
+com a opção `publicar`. O workflow verifica e publica as páginas existentes.
 
-```sh
-python -m pip install -r requirements.txt
-python ferramentas/construir.py
-python ferramentas/verificar.py
-python ferramentas/servir.py
-```
+## Progresso
 
-Abra **http://127.0.0.1:8766/**. Para outra porta, use `python ferramentas/servir.py --porta 8000`.
-Os comandos funcionam em PowerShell e em terminais Linux/macOS.
+As marcações ficam no navegador. Para compartilhar o progresso entre páginas de forma consistente,
+use o site hospedado ou um servidor local. Ao abrir arquivos diretamente, o armazenamento depende do navegador.
+Exporte seu progresso antes de trocar de navegador, dispositivo ou endereço.
 
-O site completo é montado em `_site/`, uma pasta gerada e ignorada pelo Git:
+## Manutenção
 
-```text
-_site/
-├── index.html
-├── assets/
-└── cursos/
-    └── airflow-academy/
-        ├── index.html
-        ├── aulas/
-        ├── modulos/
-        ├── assets/
-        └── downloads/airflow-academy-completo.html
-```
+Quem deseja apenas estudar ou hospedar pode usar diretamente as páginas prontas.
+As fontes e as ferramentas opcionais para atualizar o conteúdo estão em [desenvolvimento/](desenvolvimento/README.md).
 
-Abra a plataforma a partir de `_site` ou do servidor local, para que os caminhos correspondam aos do site publicado.
-O gerador substitui apenas sua pasta `_site` identificada pelo marcador de geração. Edite as fontes, nunca `_site`.
-O artefato de publicação contém somente o site; fontes, verificações e o snapshot histórico ficam no repositório.
-
-## Publicação no GitHub Pages
-
-Cada push e pull request para `main` gera e verifica o site, sem publicá-lo automaticamente.
-O workflow usa os mecanismos oficiais de [workflows personalizados do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
-
-Para publicar quando desejar:
-
-1. Em **Settings → Pages**, selecione **GitHub Actions** como origem.
-2. Em **Actions → Validar e publicar Academy → Run workflow**, selecione `main` e marque `publicar`.
-3. Aguarde os jobs de geração, verificação e publicação concluírem.
-
-A URL esperada depois da publicação é `https://raphavini.github.io/ligadokodigo_academy/`.
-O curso ficará em `https://raphavini.github.io/ligadokodigo_academy/cursos/airflow-academy/`.
-O workflow publica `_site/`, sem o nome `dist` na URL do curso.
-
-## Manter os cursos independentes
-
-- A plataforma usa apenas `assets/` para sua página inicial; cada curso mantém seus próprios estilos e scripts.
-- O gerador do Airflow recebe o destino da publicação e um link de retorno para a Academy.
-- A leitura não exige backend, conta, npm ou pacotes Python instalados no computador do aluno.
-- Ao adicionar um curso, inclua seu gerador na montagem da plataforma e atualize o catálogo e as verificações.
-- Os quatro diretórios planejados contêm apenas documentação; o catálogo não apresenta acesso a cursos inexistentes.
-
-## Progresso, conteúdo e licença
-
-O progresso do Airflow é salvo no navegador. Exporte o JSON antes de mudar do portal local para o site publicado.
-A edição completa em HTML continua disponível na página de downloads do curso.
-Os laboratórios não foram executados em Airflow ou GCP nesta integração.
-A licença dos materiais e do código ainda deve ser definida pelo responsável antes de autorizar redistribuição sob uma licença específica.
+Os laboratórios não foram executados em Airflow ou GCP nesta integração. A licença ainda será definida pelo responsável.

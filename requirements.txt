@@ -1,1 +1,0 @@
--r cursos/airflow-academy/requirements-portal.txt

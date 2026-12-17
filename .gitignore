@@ -3,5 +3,7 @@ __pycache__/
 .venv/
 _site/
 cursos/*/dist/
+desenvolvimento/airflow-academy/dist/
+_publicacao/
 .DS_Store
 Thumbs.db

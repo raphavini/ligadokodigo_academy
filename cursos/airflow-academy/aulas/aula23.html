@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Airflow Academy: curso aberto de Apache Airflow, com aulas, exercícios e laboratórios em português.">
+  <meta name="theme-color" content="#101827">
+  <title>Callbacks, alertas e notificações no Apache Airflow 3.x · Airflow Academy</title>
+  <link rel="stylesheet" href="../assets/original.css"><link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="" data-page-id="aula23">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="shell">
+  <aside id="sidebar" aria-label="Navegação principal">
+    <a class="brand" href="../index.html"><span class="mark">A</span><span><b>AIRFLOW ACADEMY</b><small>ENGENHARIA DE DADOS</small></span></a>
+    <a class="academy-home" href="../../../index.html">← Liga do Kódigo Academy</a>
+    <nav class="nav primary-nav" aria-label="Curso"><a href="../index.html">Visão geral</a><a href="../modulos.html">Módulos e aulas</a><a href="../cronograma.html">Cronograma</a><a href="../projeto.html">Projeto integrador</a><a href="../referencias.html">Documentação e referências</a><a href="../curso-aberto.html">Sobre o curso aberto</a><a href="../progresso.html">Seu progresso</a><a href="../downloads.html">Downloads</a></nav><div class="navlabel">Programa</div><details class="nav-module"><summary>01 · Fundamentos, arquitetura e ambiente local</summary><nav class="nav" aria-label="Módulo 1"><a href="../modulos/modulo01.html">Plano e aulas do módulo</a><a href="aula01.html"><span class="n">01</span>O que é orquestração de dados e qual o papel do Apache Airflow?</a><a href="aula02.html"><span class="n">02</span>Conceitos fundamentais: DAGs, Tasks, DAG Runs e Task Instances</a><a href="aula03.html"><span class="n">03</span>Arquitetura do Apache Airflow 3.x</a><a href="aula04.html"><span class="n">04</span>O que mudou no Apache Airflow 3.x?</a><a href="aula05.html"><span class="n">05</span>Preparando o ambiente local com Docker Compose</a><a href="aula06.html"><span class="n">06</span>Construindo sua primeira DAG no Apache Airflow 3.x</a></nav></details><details class="nav-module"><summary>02 · DAGs, TaskFlow API e semântica de tempo</summary><nav class="nav" aria-label="Módulo 2"><a href="../modulos/modulo02.html">Plano e aulas do módulo</a><a href="aula07.html"><span class="n">07</span>Estrutura de projetos e definição de DAGs</a><a href="aula08.html"><span class="n">08</span>TaskFlow API em profundidade</a><a href="aula09.html"><span class="n">09</span>Parâmetros, templates e contexto de execução</a><a href="aula10.html"><span class="n">10</span>Operators tradicionais e composição</a><a href="aula11.html"><span class="n">11</span>Dependências, pools e controle de concorrência</a><a href="aula12.html"><span class="n">12</span>Tempo no Airflow: logical_date e data intervals</a><a href="aula13.html"><span class="n">13</span>Schedules, catchup, backfill e Custom Timetables</a></nav></details><details class="nav-module"><summary>03 · Workflows avançados e orquestração orientada a dados</summary><nav class="nav" aria-label="Módulo 3"><a href="../modulos/modulo03.html">Plano e aulas do módulo</a><a href="aula14.html"><span class="n">14</span>XCom em profundidade e padrões de comunicação entre tasks</a></nav></details><details class="nav-module"><summary>04 · Integrações, providers e ciclo de vida de recursos</summary><nav class="nav" aria-label="Módulo 4"><a href="../modulos/modulo04.html">Plano e aulas do módulo</a></nav></details><details class="nav-module" open><summary>05 · Confiabilidade, idempotência e observabilidade</summary><nav class="nav" aria-label="Módulo 5"><a href="../modulos/modulo05.html">Plano e aulas do módulo</a><a href="aula20.html"><span class="n">20</span>Estratégias de retry e tratamento de falhas no Airflow 3.x</a><a href="aula21.html"><span class="n">21</span>Idempotência e execução segura no Airflow 3.x</a><a href="aula22.html"><span class="n">22</span>Logs e troubleshooting avançado no Apache Airflow 3.x</a><a href="aula23.html" class="active" aria-current="page"><span class="n">23</span>Callbacks, alertas e notificações no Apache Airflow 3.x</a><a href="aula24.html"><span class="n">24</span>Métricas, monitoramento e observabilidade no Apache Airflow 3.x</a><a href="aula25.html"><span class="n">25</span>Testes, qualidade e validação de DAGs no Apache Airflow 3.x</a><a href="aula26.html"><span class="n">26</span>Confiabilidade, observabilidade e recuperação de pipelines</a></nav></details><details class="nav-module"><summary>06 · Segurança, governança e ambientes</summary><nav class="nav" aria-label="Módulo 6"><a href="../modulos/modulo06.html">Plano e aulas do módulo</a><a href="aula27.html"><span class="n">27</span>Arquitetura de Segurança do Apache Airflow 3.x</a><a href="aula28.html"><span class="n">28</span>Autenticação, autorização e controle de acesso (RBAC)</a><a href="aula29.html"><span class="n">29</span>Connections, Variables e gerenciamento de Secrets</a><a href="aula30.html"><span class="n">30</span>Segurança de Credenciais e Integração com Google Cloud IAM</a><a href="aula31.html"><span class="n">31</span>Segurança de DAGs, Workers e Execução de Código</a></nav></details><details class="nav-module"><summary>07 · Airflow na Google Cloud: Composer e operação econômica</summary><nav class="nav" aria-label="Módulo 7"><a href="../modulos/modulo07.html">Plano e aulas do módulo</a></nav></details><details class="nav-module"><summary>08 · Arquitetura, qualidade, testes e preparação para produção</summary><nav class="nav" aria-label="Módulo 8"><a href="../modulos/modulo08.html">Plano e aulas do módulo</a></nav></details><div class="sidebox"><b>Seu progresso</b><p><span data-progress-text>0%</span> dos tópicos marcados</p><div class="track"><i data-progress-bar></i></div><a href="../progresso.html">Gerenciar e exportar →</a></div>
+  </aside>
+  <div id="sidebarOverlay" aria-hidden="true"></div>
+  <main id="conteudo" tabindex="-1">
+    <header class="top"><div class="top-left"><button class="menu" id="menuBtn" aria-label="Abrir navegação" aria-controls="sidebar" aria-expanded="false">☰</button><span class="crumb">Callbacks, alertas e notificações no Apache Airflow 3.x</span></div><span class="pill">Curso aberto · Airflow 3.x</span></header>
+    <div class="content"><div class="lesson-toolbar"><a href="../modulos/modulo05.html">← Voltar ao módulo 05</a><button type="button" class="btn alt" data-action="print">Imprimir aula</button></div><!-- Fonte migrada do v27; HTML preservado para fidelidade. -->
+
+<section class="course-unit" id="aula23">
+ <div class="lesson-hero">
+  <div class="eyebrow">MÓDULO 5 • AULA 23</div>
+  <h2>Callbacks, alertas e notificações no Apache Airflow 3.x</h2>
+  <p>Projete alertas acionáveis para falhas, retries e conclusão de workflows. Entenda o ciclo de vida dos callbacks, implemente notificadores reutilizáveis e evite que a própria camada de notificação agrave um incidente.</p>
+  <div class="lesson-meta"><span>90–120 minutos</span><span>Nível: produção</span><span>Airflow 3.4.1</span><span>Teoria + laboratório</span></div>
+ </div>
+ <div class="panel">
+  <h3>Objetivos de aprendizagem</h3>
+  <ul>
+   <li>Distinguir callbacks de DAG e de task e selecionar o evento adequado.</li>
+   <li>Interpretar o contexto entregue ao callback sem depender de campos frágeis.</li>
+   <li>Construir alertas úteis com identificadores, links e informações operacionais.</li>
+   <li>Implementar um Notifier customizado usando a API do Airflow 3.</li>
+   <li>Separar falha do pipeline de falha no canal de notificação.</li>
+   <li>Testar callbacks, controlar duplicidade e proteger credenciais e dados sensíveis.</li>
+  </ul>
+ </div>
+ <div class="lesson-section">
+  <h3>1. Callback não é uma task de notificação</h3>
+  <p>Um callback é uma função ou objeto chamado pelo Airflow quando ocorre uma transição de estado prevista. Ele recebe um dicionário de contexto com informações da execução. Uma task de notificação, por outro lado, é uma unidade explícita do grafo: pode ter dependências, retries, logs próprios e regras de trigger.</p>
+  <div class="table-wrap"><table><thead><tr><th>Abordagem</th><th>Quando usar</th><th>Limite importante</th></tr></thead><tbody>
+   <tr><td>Callback de task</td><td>Reagir à execução, falha, retry, sucesso ou skip de uma task específica.</td><td>Não cria uma nova task nem uma dependência no grafo.</td></tr>
+   <tr><td>Callback de DAG</td><td>Comunicar o estado final de uma DAG Run.</td><td>O contexto representa uma visão parcial da execução, não um inventário completo de todas as tasks.</td></tr>
+   <tr><td>Task de notificação</td><td>Notificação faz parte do fluxo e precisa de dependências, retries e observabilidade próprios.</td><td>Uma falha anterior pode impedir sua execução, dependendo das dependências e do trigger rule.</td></tr>
+   <tr><td>Listener</td><td>Observabilidade ou integração transversal para eventos do ambiente.</td><td>É recurso avançado, global e pode afetar componentes do Airflow.</td></tr>
+  </tbody></table></div>
+  <p>Use callback para reagir a um evento de estado. Use uma task quando a notificação for parte explícita do processo de negócio. Para observar eventos de forma transversal, avalie listeners com cautela.</p>
+ </div>
+ <div class="lesson-section">
+  <h3>2. Eventos disponíveis no Airflow 3.4.1</h3>
+  <div class="table-wrap"><table><thead><tr><th>Callback</th><th>Escopo</th><th>Momento</th></tr></thead><tbody>
+   <tr><td><code>on_execute_callback</code></td><td>Task</td><td>Imediatamente antes da execução da task.</td></tr>
+   <tr><td><code>on_success_callback</code></td><td>DAG ou task</td><td>Quando DAG Run ou task conclui com sucesso.</td></tr>
+   <tr><td><code>on_failure_callback</code></td><td>DAG ou task</td><td>Quando DAG Run ou task conclui em falha.</td></tr>
+   <tr><td><code>on_retry_callback</code></td><td>Task</td><td>Quando a task fica aguardando uma nova tentativa.</td></tr>
+   <tr><td><code>on_skipped_callback</code></td><td>Task</td><td>Quando a task em execução levanta <code>AirflowSkipException</code>.</td></tr>
+  </tbody></table></div>
+  <div class="callout"><b>Nuance importante:</b> <code>on_skipped_callback</code> não é chamado quando a task nem chega a ser executada por causa de branching ou de um trigger rule que a deixa como skipped. Ele se aplica ao skip produzido durante a execução, por exemplo com <code>AirflowSkipException</code>.</div>
+  <p>Callbacks podem ser definidos na DAG, em <code>default_args</code> para as tasks ou individualmente na task. A API também aceita uma lista de callbacks para um mesmo evento.</p>
+ </div>
+ <div class="lesson-section">
+  <h3>3. O contexto: construa mensagens com informação suficiente</h3>
+  <p>O callback recebe <code>context</code>. Entre os elementos úteis estão <code>dag</code>, <code>task</code>, <code>task_instance</code>, <code>dag_run</code>, <code>run_id</code>, <code>logical_date</code> e os limites do intervalo de dados. O conteúdo exato depende do evento e do escopo.</p>
+  <p>Uma mensagem de incidente deve permitir responder rapidamente:</p>
+  <ul>
+   <li>Qual DAG e qual task foram afetadas?</li>
+   <li>Qual DAG Run e intervalo de dados estão envolvidos?</li>
+   <li>O evento foi falha definitiva ou retry?</li>
+   <li>Onde abrir a execução para investigar?</li>
+   <li>Qual sistema ou time deve receber o alerta?</li>
+  </ul>
+  <p>Não inclua tokens, senhas, payloads pessoais ou stack traces completos em canais amplos. Prefira um resumo seguro e um link autenticado para a interface de operação.</p>
+<pre><code>def task_failure_summary(context):
+    ti = context.get("task_instance")
+    dag_run = context.get("dag_run")
+
+    dag_id = getattr(ti, "dag_id", "unknown")
+    task_id = getattr(ti, "task_id", "unknown")
+    run_id = context.get("run_id", "unknown")
+    try_number = getattr(ti, "try_number", "unknown")
+
+    message = (
+        f"Airflow task failure | dag={dag_id} | task={task_id} "
+        f"| run_id={run_id} | try={try_number}"
+    )
+    # Envie message a um serviço de notificação resiliente.
+    # Não registre credenciais nem dados sensíveis do contexto.
+</code></pre>
+  <p>Evite assumir que o <code>task_instance</code> presente em um callback de DAG representa todas as tasks. Em callbacks de DAG, ele é uma referência selecionada pelo estado da DAG Run e deve ser usado apenas como pista operacional, não como resumo completo do workflow.</p>
+ </div>
+ <div class="lesson-section">
+  <h3>4. Onde os callbacks são executados e como depurá-los</h3>
+  <p>Callbacks de estado são processados pelo componente de controle do Airflow após a conclusão da execução da task. Se o callback lançar uma exceção, isso não transforma automaticamente a task original em uma nova falha de execução. O erro do callback aparece nos logs do DAG Processor, e não necessariamente no log da task que originou o evento.</p>
+  <div class="callout"><b>Armadilha operacional:</b> não procure exclusivamente no log da task quando a mensagem não chegou ao Slack, e-mail ou webhook. Verifique também os logs do DAG Processor e o serviço externo de notificação.</div>
+  <p>Os callbacks são invocados quando a mudança de estado ocorre como resultado da execução pelo worker. Alterações manuais de estado feitas pela UI ou CLI não disparam os callbacks de task/DAG da mesma forma. Se seu processo precisa auditar também mudanças manuais, avalie mecanismos próprios de auditoria ou listeners.</p>
+ </div>
+ <div class="lesson-section">
+  <h3>5. Callback de DAG e de task em uma DAG realista</h3>
+  <p>O exemplo usa a API pública <code>airflow.sdk</code> do Airflow 3.4.1. A função de envio está isolada para que você conecte um cliente HTTP, Slack ou serviço interno sem acoplar a regra do callback ao provedor.</p>
+<pre><code>from datetime import datetime, timezone
+
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.empty import EmptyOperator
+
+
+def notify_ops(message: str) -> None:
+    # Implementar integração com serviço de mensagens.
+    # Usar Connection/secret backend; nunca hardcode de token.
+    print(message)
+
+
+def dag_failed(context):
+    dag_run = context.get("dag_run")
+    run_id = context.get("run_id", "unknown")
+    dag_id = getattr(dag_run, "dag_id", "unknown")
+    notify_ops(f"DAG FAILED | dag={dag_id} | run={run_id}")
+
+
+def task_retrying(context):
+    ti = context.get("task_instance")
+    task_id = getattr(ti, "task_id", "unknown")
+    run_id = context.get("run_id", "unknown")
+    notify_ops(f"TASK RETRY | task={task_id} | run={run_id}")
+
+
+def dag_succeeded(context):
+    run_id = context.get("run_id", "unknown")
+    notify_ops(f"DAG SUCCEEDED | run={run_id}")
+
+
+with DAG(
+    dag_id="aula23_callbacks_basicos",
+    start_date=datetime(2025, 1, 1, tzinfo=timezone.utc),
+    schedule=None,
+    catchup=False,
+    on_failure_callback=dag_failed,
+    on_success_callback=dag_succeeded,
+    tags=["aula23", "callbacks", "observabilidade"],
+) as dag:
+    inicio = EmptyOperator(task_id="inicio")
+    processamento = EmptyOperator(
+        task_id="processamento",
+        retries=2,
+        on_retry_callback=task_retrying,
+    )
+    fim = EmptyOperator(task_id="fim")
+    inicio >> processamento >> fim
+</code></pre>
+  <p>O exemplo demonstra o ponto de extensão. Para produção, substitua <code>print</code> por um cliente com timeout, autenticação via mecanismo seguro, tratamento de erro e telemetria. Não faça chamadas de rede demoradas diretamente no callback sem avaliar o impacto no DAG Processor.</p>
+ </div>
+ <div class="lesson-section">
+  <h3>6. Notifiers: encapsulando a integração</h3>
+  <p>O Airflow 3 oferece <code>BaseNotifier</code> em <code>airflow.sdk</code>. Um Notifier encapsula a entrega em um objeto que pode ser associado a callbacks. A implementação síncrona usa <code>notify(context)</code>; a implementação assíncrona usa <code>async_notify(context)</code> quando o fluxo exige suporte assíncrono.</p>
+<pre><code>from airflow.sdk import BaseNotifier
+
+
+class OpsNotifier(BaseNotifier):
+    template_fields = ("message",)
+
+    def __init__(self, message: str):
+        self.message = message
+
+    def notify(self, context) -> None:
+        ti = context.get("task_instance")
+        run_id = context.get("run_id", "unknown")
+        task_id = getattr(ti, "task_id", "DAG-level")
+        rendered = (
+            f"{self.message} | task={task_id} | run_id={run_id}"
+        )
+        # Chamar aqui o cliente do provedor escolhido.
+        # Configure timeout e capture erros de entrega.
+        print(rendered)
+</code></pre>
+  <p>Associação a uma DAG:</p>
+<pre><code>with DAG(
+    dag_id="aula23_com_notifier",
+    start_date=datetime(2025, 1, 1, tzinfo=timezone.utc),
+    schedule=None,
+    catchup=False,
+    on_failure_callback=OpsNotifier("Falha no pipeline"),
+    on_success_callback=OpsNotifier("Pipeline concluído"),
+) as dag:
+    ...
+</code></pre>
+  <p>O Notifier deve ser importável pelo DAG Processor e suas dependências precisam estar instaladas em todos os componentes relevantes. O exemplo é uma estrutura de integração, não envia mensagens por si só: o método precisa ser conectado ao SDK do canal escolhido.</p>
+ </div>
+ <div class="lesson-section">
+  <h3>7. Alertas por e-mail, Slack e webhook</h3>
+  <p>O Airflow possui notificadores mantidos por providers. A disponibilidade e os imports dependem da versão do provider instalada junto à sua distribuição do Airflow. Antes de copiar um exemplo de Slack ou e-mail, confira a documentação da versão exata do provider e fixe as dependências no ambiente.</p>
+  <div class="table-wrap"><table><thead><tr><th>Canal</th><th>Uso típico</th><th>Cuidados</th></tr></thead><tbody>
+   <tr><td>E-mail</td><td>Relatórios, alertas de baixa urgência e distribuição ampla.</td><td>Evite tempestade de e-mails; use listas e regras de escalonamento.</td></tr>
+   <tr><td>Slack/Chat corporativo</td><td>Incidentes operacionais e colaboração rápida.</td><td>Use canal por domínio/time e inclua link para investigação.</td></tr>
+   <tr><td>Webhook / incident management</td><td>Integração com PagerDuty, Opsgenie ou plataforma interna.</td><td>Defina timeout, autenticação, deduplicação e política de retry.</td></tr>
+  </tbody></table></div>
+  <p>Armazene credenciais em Airflow Connections ou em um Secret Backend. Não grave tokens no código, em variáveis de DAG versionadas ou nos logs. Defina também quem é o responsável por manter o canal e a rotação de credenciais.</p>
+ </div>
+ <div class="lesson-section">
+  <h3>8. Evite tempestade de alertas e notificações duplicadas</h3>
+  <p>Uma DAG com centenas de tasks pode produzir dezenas de falhas relacionadas ao mesmo incidente. Alertar cada task em um canal de plantão pode gerar ruído e atrasar a resposta.</p>
+  <ul>
+   <li>Envie alerta de retry apenas quando ele indicar degradação relevante; agrupe eventos repetidos.</li>
+   <li>Use callback de DAG para o estado agregado e callback de task apenas para falhas que exigem ação específica.</li>
+   <li>Inclua uma chave de deduplicação, por exemplo <code>dag_id + run_id + task_id + evento</code>.</li>
+   <li>Implemente rate limit e backoff no cliente externo.</li>
+   <li>Não permita que a indisponibilidade do Slack ou webhook derrube o processamento de dados.</li>
+   <li>Crie monitoramento separado para falhas de entrega das notificações.</li>
+  </ul>
+  <div class="callout"><b>Princípio:</b> a notificação é um efeito colateral operacional. Ela precisa ser observável e resiliente, mas não deve substituir o estado verdadeiro da DAG nem mascarar a causa original da falha.</div>
+ </div>
+ <div class="lesson-section">
+  <h3>9. Laboratório — alertas de falha e retry</h3>
+  <p>Crie uma DAG chamada <code>aula23_laboratorio_alertas</code> com três tasks: início, processamento e finalização. Configure um callback de retry na task de processamento e um callback de falha na DAG. Comece com <code>print</code> para validar o contexto; depois conecte um canal de teste.</p>
+  <ol>
+   <li>Implemente funções que recebam somente <code>context</code>.</li>
+   <li>Registre <code>dag_id</code>, <code>task_id</code>, <code>run_id</code> e tipo de evento, sem dados sensíveis.</li>
+   <li>Configure a task de processamento com uma falha controlada na primeira tentativa e sucesso na segunda.</li>
+   <li>Execute a DAG e confirme o evento de retry e o sucesso final.</li>
+   <li>Altere o teste para falhar em todas as tentativas e confirme o callback de falha da DAG.</li>
+   <li>Simule uma indisponibilidade do endpoint de notificação e verifique os logs do DAG Processor.</li>
+   <li>Repita a execução e avalie se sua política de deduplicação evita mensagens redundantes.</li>
+  </ol>
+  <p><b>Critério de aceite:</b> o alerta deve identificar a execução correta; o evento de retry não deve ser confundido com falha definitiva; e uma falha no canal não pode apagar ou substituir a evidência da falha do pipeline.</p>
+ </div>
+ <div class="lesson-section">
+  <h3>10. Runbook de produção</h3>
+  <ol>
+   <li>Defina a severidade: informativo, warning ou incidente.</li>
+   <li>Escolha o escopo: task, DAG ou evento global.</li>
+   <li>Inclua identificadores estáveis e link de investigação.</li>
+   <li>Confirme em qual componente o callback será executado e onde seus erros aparecem.</li>
+   <li>Valide autenticação, timeout, rate limit e deduplicação do destino.</li>
+   <li>Teste sucesso, falha, retry, skip executado e mudança manual de estado.</li>
+   <li>Monitore a entrega dos alertas separadamente da saúde do pipeline.</li>
+   <li>Documente responsável, escalonamento e procedimento quando o canal estiver indisponível.</li>
+  </ol>
+ </div>
+ <div class="lesson-section">
+  <h3>11. Exercícios de fixação</h3>
+  <ol>
+   <li>Qual a diferença operacional entre <code>on_retry_callback</code> e <code>on_failure_callback</code>?</li>
+   <li>Por que um erro ocorrido dentro de um callback pode não aparecer no log da task que falhou?</li>
+   <li>Quando é melhor criar uma task de notificação em vez de usar callback?</li>
+   <li>Por que o contexto de um callback de DAG não deve ser tratado como inventário completo de tasks?</li>
+   <li>Como impedir que uma indisponibilidade do serviço de mensagens gere uma tempestade de retries ou esconda o erro original?</li>
+  </ol>
+  <details><summary><b>Ver respostas esperadas</b></summary>
+   <ol>
+    <li>Retry sinaliza que uma nova tentativa será realizada; failure representa falha terminal da task ou DAG, conforme o callback.</li>
+    <li>Callbacks são executados pelo componente de controle após a conclusão da task; erros do callback aparecem nos logs do DAG Processor.</li>
+    <li>Quando a notificação faz parte do fluxo de negócio e precisa de dependências, retries e estado próprios.</li>
+    <li>O contexto do callback de DAG pode selecionar uma Task Instance representativa, que reflete apenas parte do estado.</li>
+    <li>Separar entrega do pipeline, aplicar timeout, deduplicação e rate limit, registrar falhas de entrega e não propagar a exceção do canal como falha do processamento sem uma decisão explícita.</li>
+   </ol>
+  </details>
+ </div>
+ <div class="lesson-section">
+  <h3>12. Quiz</h3>
+  <div class="quiz-question"><p><b>1. Em que log você deve procurar inicialmente uma exceção lançada dentro de um callback?</b></p>
+   <label><input type="radio" name="a23q1" value="a"> No log da task original, exclusivamente.</label><br>
+   <label><input type="radio" name="a23q1" value="b"> Nos logs do DAG Processor.</label><br>
+   <label><input type="radio" name="a23q1" value="c"> No log do banco de dados do destino.</label><br>
+   <button type="button" data-quiz-name="a23q1" data-answer="b" data-feedback="a23r1">Verificar</button><p id="a23r1" class="quiz-result" aria-live="polite"></p>
+  </div>
+  <div class="quiz-question"><p><b>2. Qual afirmação sobre <code>on_skipped_callback</code> está correta?</b></p>
+   <label><input type="radio" name="a23q2" value="a"> É chamado sempre que uma task aparece como skipped.</label><br>
+   <label><input type="radio" name="a23q2" value="b"> É chamado quando a task em execução levanta <code>AirflowSkipException</code>; não quando ela nem é executada por branching.</label><br>
+   <label><input type="radio" name="a23q2" value="c"> É um callback exclusivo de DAG.</label><br>
+   <button type="button" data-quiz-name="a23q2" data-answer="b" data-feedback="a23r2">Verificar</button><p id="a23r2" class="quiz-result" aria-live="polite"></p>
+  </div>
+ </div>
+ <div class="lesson-section">
+  <h3>Referências oficiais</h3>
+  <ul>
+   <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/administration-and-deployment/logging-monitoring/callbacks.html" target="_blank" rel="noopener">Callbacks — Apache Airflow 3.4.1</a></li>
+   <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/howto/notifications.html" target="_blank" rel="noopener">Creating a Notifier — Apache Airflow 3.4.1</a></li>
+   <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/administration-and-deployment/listeners.html" target="_blank" rel="noopener">Listeners — Apache Airflow 3.4.1</a></li>
+   <li><a href="https://airflow.apache.org/docs/task-sdk/stable/api.html" target="_blank" rel="noopener">Airflow SDK API Reference</a></li>
+  </ul>
+  <p class="muted">Validação desta entrega: estrutura HTML, IDs, JavaScript e sintaxe dos exemplos Python foram verificados. Os exemplos de integração usam funções demonstrativas e não enviam mensagens reais. A DAG e o Notifier precisam ser testados em ambiente Airflow com os providers, Connections e serviços externos configurados.</p>
+ </div>
+</section><div class="completion panel"><label for="concluida-aula23">
+          <input id="concluida-aula23" type="checkbox" data-lesson="aula23"> Marcar esta aula como estudada</label>
+          <p class="small">Autoavaliação pessoal. Conteúdo migrado; laboratório não executado nesta entrega.</p></div><nav class="lesson-pagination" aria-label="Navegação entre aulas"><a href="aula22.html"><small>← Aula anterior disponível</small><strong>22 · Logs e troubleshooting avançado no Apache Airflow 3.x</strong></a><a href="aula24.html"><small>Próxima aula disponível →</small><strong>24 · Métricas, monitoramento e observabilidade no Apache Airflow 3.x</strong></a></nav></div>
+    <footer><span>Airflow Academy · Curso aberto em desenvolvimento</span><span>Português (Brasil) · Conteúdo migrado do v27</span></footer>
+  </main>
+</div>
+<p id="appStatus" class="app-status" role="status" aria-live="polite" hidden></p>
+<script id="course-data" type="application/json">{"topics": [{"id": "m01-t01", "texto": "Orquestração: workflows, ETL, ELT, batch e event-driven", "chaveAntiga": "0-0", "module": 1}, {"id": "m01-t02", "texto": "Quando usar Airflow — e quando não usar", "chaveAntiga": "0-1", "module": 1}, {"id": "m01-t03", "texto": "Arquitetura do Airflow 2.x: Scheduler, Webserver, Executor, Workers e Metadata DB", "chaveAntiga": "0-2", "module": 1}, {"id": "m01-t04", "texto": "Visão da arquitetura Airflow 3.x e principais mudanças conceituais", "chaveAntiga": "0-3", "module": 1}, {"id": "m01-t05", "texto": "DAG, DAG Run, Task Instance, Operator e estados de execução", "chaveAntiga": "0-4", "module": 1}, {"id": "m01-t06", "texto": "Instalação reproduzível com Docker Compose desde o primeiro laboratório", "chaveAntiga": "0-5", "module": 1}, {"id": "m01-t07", "texto": "Visão geral do Astro CLI como alternativa de ambiente de desenvolvimento", "chaveAntiga": "0-6", "module": 1}, {"id": "m01-t08", "texto": "Primeira DAG: executar, inspecionar logs e entender o ciclo de vida", "chaveAntiga": "0-7", "module": 1}, {"id": "m02-t01", "texto": "Estrutura de projeto e definição de DAGs", "chaveAntiga": "1-0", "module": 2}, {"id": "m02-t02", "texto": "TaskFlow API: decorators @dag e @task como abordagem principal", "chaveAntiga": "1-1", "module": 2}, {"id": "m02-t03", "texto": "Passagem de parâmetros e contexto de execução", "chaveAntiga": "1-2", "module": 2}, {"id": "m02-t04", "texto": "Operators tradicionais: PythonOperator, BashOperator e EmptyOperator — quando usar", "chaveAntiga": "1-3", "module": 2}, {"id": "m02-t05", "texto": "Dependências, tasks, pools e configurações básicas", "chaveAntiga": "1-4", "module": 2}, {"id": "m02-t06", "texto": "logical_date: significado e diferenças em relação ao antigo execution_date", "chaveAntiga": "1-5", "module": 2}, {"id": "m02-t07", "texto": "data_interval_start e data_interval_end: janelas de dados e processamento", "chaveAntiga": "1-6", "module": 2}, {"id": "m02-t08", "texto": "Schedule, cron expressions, presets e data intervals", "chaveAntiga": "1-7", "module": 2}, {"id": "m02-t09", "texto": "Catchup, Backfill, execução manual e reprocessamento", "chaveAntiga": "1-8", "module": 2}, {"id": "m02-t10", "texto": "Custom Timetables: cenários de calendários e janelas específicas", "chaveAntiga": "1-9", "module": 2}, {"id": "m03-t01", "texto": "XCom: comunicação entre tasks, serialização e limites de payload", "chaveAntiga": "2-0", "module": 3}, {"id": "m03-t02", "texto": "Templates Jinja e contexto de execução", "chaveAntiga": "2-1", "module": 3}, {"id": "m03-t03", "texto": "Branching, ShortCircuit e Trigger Rules", "chaveAntiga": "2-2", "module": 3}, {"id": "m03-t04", "texto": "Task Groups e organização de DAGs complexas", "chaveAntiga": "2-3", "module": 3}, {"id": "m03-t05", "texto": "Dynamic Task Mapping para listas de trabalho variáveis", "chaveAntiga": "2-4", "module": 3}, {"id": "m03-t06", "texto": "Sensors tradicionais, timeouts, modos poke/reschedule e deferrable operators", "chaveAntiga": "2-5", "module": 3}, {"id": "m03-t07", "texto": "Data-Aware Scheduling: conceito e eventos de atualização de dados", "chaveAntiga": "2-6", "module": 3}, {"id": "m03-t08", "texto": "Datasets no Airflow 2.x: produtores, consumidores e dependências", "chaveAntiga": "2-7", "module": 3}, {"id": "m03-t09", "texto": "Assets no Airflow 3.x: definição, atualização e agendamento orientado a assets", "chaveAntiga": "2-8", "module": 3}, {"id": "m03-t10", "texto": "Comparação prática de compatibilidade entre Datasets 2.x e Assets 3.x", "chaveAntiga": "2-9", "module": 3}, {"id": "m04-t01", "texto": "Providers, Hooks, Operators e Connections", "chaveAntiga": "3-0", "module": 4}, {"id": "m04-t02", "texto": "Consumo de APIs REST: paginação, autenticação, rate limit e retries", "chaveAntiga": "3-1", "module": 4}, {"id": "m04-t03", "texto": "Integração com PostgreSQL e bancos relacionais", "chaveAntiga": "3-2", "module": 4}, {"id": "m04-t04", "texto": "Google Cloud Storage: upload, download, objetos e organização de zonas", "chaveAntiga": "3-3", "module": 4}, {"id": "m04-t05", "texto": "BigQuery: jobs, consultas, carga e operadores do provider Google", "chaveAntiga": "3-4", "module": 4}, {"id": "m04-t06", "texto": "Dataproc tradicional: criação, execução de jobs e ciclo de vida de cluster", "chaveAntiga": "3-5", "module": 4}, {"id": "m04-t07", "texto": "Dataproc Serverless: batches PySpark e DataprocCreateBatchOperator", "chaveAntiga": "3-6", "module": 4}, {"id": "m04-t08", "texto": "Setup e Teardown Tasks: provisionar e liberar recursos temporários", "chaveAntiga": "3-7", "module": 4}, {"id": "m04-t09", "texto": "Garantia de limpeza em falhas e regras de trigger para teardown", "chaveAntiga": "3-8", "module": 4}, {"id": "m04-t10", "texto": "Segredos, credenciais e separação entre lógica de negócio e orquestração", "chaveAntiga": "3-9", "module": 4}, {"id": "m05-t01", "texto": "Retries, retry_delay, execution_timeout e timeouts de sensores", "chaveAntiga": "4-0", "module": 5}, {"id": "m05-t02", "texto": "Tratamento de exceções e falhas esperadas", "chaveAntiga": "4-1", "module": 5}, {"id": "m05-t03", "texto": "Callbacks de sucesso, falha e notificações", "chaveAntiga": "4-2", "module": 5}, {"id": "m05-t04", "texto": "Idempotência: chaves, partições, MERGE e escrita segura", "chaveAntiga": "4-3", "module": 5}, {"id": "m05-t05", "texto": "Reprocessamento, backfill e recuperação sem duplicidade", "chaveAntiga": "4-4", "module": 5}, {"id": "m05-t06", "texto": "Logs de tasks, contexto e correlação de execuções", "chaveAntiga": "4-5", "module": 5}, {"id": "m05-t07", "texto": "Métricas, alertas e monitoramento operacional", "chaveAntiga": "4-6", "module": 5}, {"id": "m05-t08", "texto": "SLAs, deadlines e expectativas de conclusão", "chaveAntiga": "4-7", "module": 5}, {"id": "m05-t09", "texto": "Pools, limites de concorrência e proteção de sistemas externos", "chaveAntiga": "4-8", "module": 5}, {"id": "m06-t01", "texto": "Topologias de implantação e componentes operacionais", "chaveAntiga": "5-0", "module": 6}, {"id": "m06-t02", "texto": "LocalExecutor, CeleryExecutor e KubernetesExecutor: diferenças e trade-offs", "chaveAntiga": "5-1", "module": 6}, {"id": "m06-t03", "texto": "Workers, filas, paralelismo, pools e capacidade", "chaveAntiga": "5-2", "module": 6}, {"id": "m06-t04", "texto": "Metadata Database: papel, conexão, backup e manutenção", "chaveAntiga": "5-3", "module": 6}, {"id": "m06-t05", "texto": "Docker Compose: volumes, redes, variáveis, health checks e tuning", "chaveAntiga": "5-4", "module": 6}, {"id": "m06-t06", "texto": "Separação de ambientes e configuração por variáveis", "chaveAntiga": "5-5", "module": 6}, {"id": "m06-t07", "texto": "Autenticação, autorização, RBAC e princípio do menor privilégio", "chaveAntiga": "5-6", "module": 6}, {"id": "m06-t08", "texto": "Segurança de conexões, secrets backend e gestão de credenciais", "chaveAntiga": "5-7", "module": 6}, {"id": "m06-t09", "texto": "Introdução a Kubernetes e padrões de execução distribuída", "chaveAntiga": "5-8", "module": 6}, {"id": "m07-t01", "texto": "Cloud Composer: arquitetura gerenciada e responsabilidades operacionais", "chaveAntiga": "6-0", "module": 7}, {"id": "m07-t02", "texto": "Composer 2 e Composer 3: diferenças de arquitetura e disponibilidade", "chaveAntiga": "6-1", "module": 7}, {"id": "m07-t03", "texto": "Deploy de DAGs e providers no Composer", "chaveAntiga": "6-2", "module": 7}, {"id": "m07-t04", "texto": "Airflow local com Application Default Credentials (ADC)", "chaveAntiga": "6-3", "module": 7}, {"id": "m07-t05", "texto": "Acesso do ambiente local a buckets GCS e datasets BigQuery", "chaveAntiga": "6-4", "module": 7}, {"id": "m07-t06", "texto": "Service Accounts, IAM e princípio do menor privilégio", "chaveAntiga": "6-5", "module": 7}, {"id": "m07-t07", "texto": "Secret Manager e gerenciamento de credenciais", "chaveAntiga": "6-6", "module": 7}, {"id": "m07-t08", "texto": "Terraform ou CLI para criar, atualizar e destruir ambientes de laboratório", "chaveAntiga": "6-7", "module": 7}, {"id": "m07-t09", "texto": "Estratégia de desligamento/destruição após testes e controle de custos", "chaveAntiga": "6-8", "module": 7}, {"id": "m07-t10", "texto": "CI/CD de DAGs com GitHub Actions e validações automatizadas", "chaveAntiga": "6-9", "module": 7}, {"id": "m08-t01", "texto": "Estrutura de repositório e organização de DAGs por domínio", "chaveAntiga": "7-0", "module": 8}, {"id": "m08-t02", "texto": "Separação de lógica de negócio, bibliotecas e código de orquestração", "chaveAntiga": "7-1", "module": 8}, {"id": "m08-t03", "texto": "Configuração por ambiente e reutilização segura", "chaveAntiga": "7-2", "module": 8}, {"id": "m08-t04", "texto": "Testes unitários de funções e validação de importação de DAGs", "chaveAntiga": "7-3", "module": 8}, {"id": "m08-t05", "texto": "Testes de integração e estratégia de ambientes", "chaveAntiga": "7-4", "module": 8}, {"id": "m08-t06", "texto": "CI/CD com GitHub Actions: lint, testes e publicação", "chaveAntiga": "7-5", "module": 8}, {"id": "m08-t07", "texto": "Observabilidade, documentação e runbooks", "chaveAntiga": "7-6", "module": 8}, {"id": "m08-t08", "texto": "Revisão de arquitetura, segurança, custos e escalabilidade", "chaveAntiga": "7-7", "module": 8}, {"id": "m08-t09", "texto": "Checklist de prontidão para produção e apresentação técnica", "chaveAntiga": "7-8", "module": 8}], "lessons": ["aula01", "aula02", "aula03", "aula04", "aula05", "aula06", "aula07", "aula08", "aula09", "aula10", "aula11", "aula12", "aula13", "aula14", "aula20", "aula21", "aula22", "aula23", "aula24", "aula25", "aula26", "aula27", "aula28", "aula29", "aula30", "aula31"], "modules": [{"id": 1, "title": "Fundamentos, arquitetura e ambiente local", "url": "modulos/modulo01.html"}, {"id": 2, "title": "DAGs, TaskFlow API e semântica de tempo", "url": "modulos/modulo02.html"}, {"id": 3, "title": "Workflows avançados e orquestração orientada a dados", "url": "modulos/modulo03.html"}, {"id": 4, "title": "Integrações, providers e ciclo de vida de recursos", "url": "modulos/modulo04.html"}, {"id": 5, "title": "Confiabilidade, idempotência e observabilidade", "url": "modulos/modulo05.html"}, {"id": 6, "title": "Segurança, governança e ambientes", "url": "modulos/modulo06.html"}, {"id": 7, "title": "Airflow na Google Cloud: Composer e operação econômica", "url": "modulos/modulo07.html"}, {"id": 8, "title": "Arquitetura, qualidade, testes e preparação para produção", "url": "modulos/modulo08.html"}], "anchors": {"inicio": "index.html", "progressText": "index.html", "progressBar": "index.html", "trilha": "modulos.html", "cronograma": "cronograma.html", "projeto": "projeto.html", "recursos": "referencias.html", "resourceList": "referencias.html", "aberto": "curso-aberto.html", "mod1": "modulos/modulo01.html", "m01-t01": "modulos/modulo01.html", "m01-t02": "modulos/modulo01.html", "m01-t03": "modulos/modulo01.html", "m01-t04": "modulos/modulo01.html", "m01-t05": "modulos/modulo01.html", "m01-t06": "modulos/modulo01.html", "m01-t07": "modulos/modulo01.html", "m01-t08": "modulos/modulo01.html", "modulo1-aulas": "modulos/modulo01.html", "mod2": "modulos/modulo02.html", "m02-t01": "modulos/modulo02.html", "m02-t02": "modulos/modulo02.html", "m02-t03": "modulos/modulo02.html", "m02-t04": "modulos/modulo02.html", "m02-t05": "modulos/modulo02.html", "m02-t06": "modulos/modulo02.html", "m02-t07": "modulos/modulo02.html", "m02-t08": "modulos/modulo02.html", "m02-t09": "modulos/modulo02.html", "m02-t10": "modulos/modulo02.html", "modulo2-aulas": "modulos/modulo02.html", "mod3": "modulos/modulo03.html", "m03-t01": "modulos/modulo03.html", "m03-t02": "modulos/modulo03.html", "m03-t03": "modulos/modulo03.html", "m03-t04": "modulos/modulo03.html", "m03-t05": "modulos/modulo03.html", "m03-t06": "modulos/modulo03.html", "m03-t07": "modulos/modulo03.html", "m03-t08": "modulos/modulo03.html", "m03-t09": "modulos/modulo03.html", "m03-t10": "modulos/modulo03.html", "modulo3-aulas": "modulos/modulo03.html", "mod4": "modulos/modulo04.html", "m04-t01": "modulos/modulo04.html", "m04-t02": "modulos/modulo04.html", "m04-t03": "modulos/modulo04.html", "m04-t04": "modulos/modulo04.html", "m04-t05": "modulos/modulo04.html", "m04-t06": "modulos/modulo04.html", "m04-t07": "modulos/modulo04.html", "m04-t08": "modulos/modulo04.html", "m04-t09": "modulos/modulo04.html", "m04-t10": "modulos/modulo04.html", "mod5": "modulos/modulo05.html", "m05-t01": "modulos/modulo05.html", "m05-t02": "modulos/modulo05.html", "m05-t03": "modulos/modulo05.html", "m05-t04": "modulos/modulo05.html", "m05-t05": "modulos/modulo05.html", "m05-t06": "modulos/modulo05.html", "m05-t07": "modulos/modulo05.html", "m05-t08": "modulos/modulo05.html", "m05-t09": "modulos/modulo05.html", "mod6": "modulos/modulo06.html", "m06-t01": "modulos/modulo06.html", "m06-t02": "modulos/modulo06.html", "m06-t03": "modulos/modulo06.html", "m06-t04": "modulos/modulo06.html", "m06-t05": "modulos/modulo06.html", "m06-t06": "modulos/modulo06.html", "m06-t07": "modulos/modulo06.html", "m06-t08": "modulos/modulo06.html", "m06-t09": "modulos/modulo06.html", "mod7": "modulos/modulo07.html", "m07-t01": "modulos/modulo07.html", "m07-t02": "modulos/modulo07.html", "m07-t03": "modulos/modulo07.html", "m07-t04": "modulos/modulo07.html", "m07-t05": "modulos/modulo07.html", "m07-t06": "modulos/modulo07.html", "m07-t07": "modulos/modulo07.html", "m07-t08": "modulos/modulo07.html", "m07-t09": "modulos/modulo07.html", "m07-t10": "modulos/modulo07.html", "mod8": "modulos/modulo08.html", "m08-t01": "modulos/modulo08.html", "m08-t02": "modulos/modulo08.html", "m08-t03": "modulos/modulo08.html", "m08-t04": "modulos/modulo08.html", "m08-t05": "modulos/modulo08.html", "m08-t06": "modulos/modulo08.html", "m08-t07": "modulos/modulo08.html", "m08-t08": "modulos/modulo08.html", "m08-t09": "modulos/modulo08.html", "aula01": "aulas/aula01.html", "f1": "aulas/aula01.html", "f2": "aulas/aula01.html", "f3": "aulas/aula01.html", "concluida-aula01": "aulas/aula01.html", "aula02": "aulas/aula02.html", "a2f1": "aulas/aula02.html", "a2f2": "aulas/aula02.html", "a2f3": "aulas/aula02.html", "a2f4": "aulas/aula02.html", "a2f5": "aulas/aula02.html", "concluida-aula02": "aulas/aula02.html", "aula03": "aulas/aula03.html", "a3f1": "aulas/aula03.html", "a3f2": "aulas/aula03.html", "a3f3": "aulas/aula03.html", "a3f4": "aulas/aula03.html", "a3f5": "aulas/aula03.html", "concluida-aula03": "aulas/aula03.html", "aula04": "aulas/aula04.html", "concluida-aula04": "aulas/aula04.html", "aula05": "aulas/aula05.html", "concluida-aula05": "aulas/aula05.html", "aula06": "aulas/aula06.html", "concluida-aula06": "aulas/aula06.html", "aula07": "aulas/aula07.html", "concluida-aula07": "aulas/aula07.html", "aula08": "aulas/aula08.html", "concluida-aula08": "aulas/aula08.html", "aula09": "aulas/aula09.html", "concluida-aula09": "aulas/aula09.html", "aula10": "aulas/aula10.html", "concluida-aula10": "aulas/aula10.html", "aula11": "aulas/aula11.html", "concluida-aula11": "aulas/aula11.html", "aula12": "aulas/aula12.html", "concluida-aula12": "aulas/aula12.html", "aula13": "aulas/aula13.html", "concluida-aula13": "aulas/aula13.html", "aula14": "aulas/aula14.html", "concluida-aula14": "aulas/aula14.html", "aula20": "aulas/aula20.html", "q20af": "aulas/aula20.html", "q20bf": "aulas/aula20.html", "concluida-aula20": "aulas/aula20.html", "aula21": "aulas/aula21.html", "q21af": "aulas/aula21.html", "q21bf": "aulas/aula21.html", "q21cf": "aulas/aula21.html", "concluida-aula21": "aulas/aula21.html", "aula22": "aulas/aula22.html", "q22af": "aulas/aula22.html", "q22bf": "aulas/aula22.html", "q22cf": "aulas/aula22.html", "concluida-aula22": "aulas/aula22.html", "aula23": "aulas/aula23.html", "a23r1": "aulas/aula23.html", "a23r2": "aulas/aula23.html", "concluida-aula23": "aulas/aula23.html", "aula24": "aulas/aula24.html", "a24r1": "aulas/aula24.html", "a24r2": "aulas/aula24.html", "a24r3": "aulas/aula24.html", "concluida-aula24": "aulas/aula24.html", "aula25": "aulas/aula25.html", "a25r1": "aulas/aula25.html", "a25r2": "aulas/aula25.html", "a25r3": "aulas/aula25.html", "concluida-aula25": "aulas/aula25.html", "aula26": "aulas/aula26.html", "r26a": "aulas/aula26.html", "r26b": "aulas/aula26.html", "r26c": "aulas/aula26.html", "r26d": "aulas/aula26.html", "r26e": "aulas/aula26.html", "concluida-aula26": "aulas/aula26.html", "aula27": "aulas/aula27.html", "r27a": "aulas/aula27.html", "r27b": "aulas/aula27.html", "r27c": "aulas/aula27.html", "r27d": "aulas/aula27.html", "r27e": "aulas/aula27.html", "concluida-aula27": "aulas/aula27.html", "aula28": "aulas/aula28.html", "r28a": "aulas/aula28.html", "r28b": "aulas/aula28.html", "r28c": "aulas/aula28.html", "r28d": "aulas/aula28.html", "r28e": "aulas/aula28.html", "concluida-aula28": "aulas/aula28.html", "aula29": "aulas/aula29.html", "r29a": "aulas/aula29.html", "r29b": "aulas/aula29.html", "r29c": "aulas/aula29.html", "r29d": "aulas/aula29.html", "r29e": "aulas/aula29.html", "concluida-aula29": "aulas/aula29.html", "aula30": "aulas/aula30.html", "r30a": "aulas/aula30.html", "r30b": "aulas/aula30.html", "r30c": "aulas/aula30.html", "r30d": "aulas/aula30.html", "r30e": "aulas/aula30.html", "r30f": "aulas/aula30.html", "r30g": "aulas/aula30.html", "concluida-aula30": "aulas/aula30.html", "aula31": "aulas/aula31.html", "r31a": "aulas/aula31.html", "r31b": "aulas/aula31.html", "r31c": "aulas/aula31.html", "r31d": "aulas/aula31.html", "r31e": "aulas/aula31.html", "r31f": "aulas/aula31.html", "r31g": "aulas/aula31.html", "concluida-aula31": "aulas/aula31.html", "progressFile": "progresso.html", "progressModules": "progresso.html", "moduleGrid": "modulos.html", "moduleDetails": "modulos.html"}, "pageId": "aula23", "book": false}</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Airflow Academy: curso aberto de Apache Airflow, com aulas, exercícios e laboratórios em português.">
+  <meta name="theme-color" content="#101827">
+  <title>Parâmetros, templates e contexto de execução · Airflow Academy</title>
+  <link rel="stylesheet" href="../assets/original.css"><link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="" data-page-id="aula09">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="shell">
+  <aside id="sidebar" aria-label="Navegação principal">
+    <a class="brand" href="../index.html"><span class="mark">A</span><span><b>AIRFLOW ACADEMY</b><small>ENGENHARIA DE DADOS</small></span></a>
+    <a class="academy-home" href="../../../index.html">← Liga do Kódigo Academy</a>
+    <nav class="nav primary-nav" aria-label="Curso"><a href="../index.html">Visão geral</a><a href="../modulos.html">Módulos e aulas</a><a href="../cronograma.html">Cronograma</a><a href="../projeto.html">Projeto integrador</a><a href="../referencias.html">Documentação e referências</a><a href="../curso-aberto.html">Sobre o curso aberto</a><a href="../progresso.html">Seu progresso</a><a href="../downloads.html">Downloads</a></nav><div class="navlabel">Programa</div><details class="nav-module"><summary>01 · Fundamentos, arquitetura e ambiente local</summary><nav class="nav" aria-label="Módulo 1"><a href="../modulos/modulo01.html">Plano e aulas do módulo</a><a href="aula01.html"><span class="n">01</span>O que é orquestração de dados e qual o papel do Apache Airflow?</a><a href="aula02.html"><span class="n">02</span>Conceitos fundamentais: DAGs, Tasks, DAG Runs e Task Instances</a><a href="aula03.html"><span class="n">03</span>Arquitetura do Apache Airflow 3.x</a><a href="aula04.html"><span class="n">04</span>O que mudou no Apache Airflow 3.x?</a><a href="aula05.html"><span class="n">05</span>Preparando o ambiente local com Docker Compose</a><a href="aula06.html"><span class="n">06</span>Construindo sua primeira DAG no Apache Airflow 3.x</a></nav></details><details class="nav-module" open><summary>02 · DAGs, TaskFlow API e semântica de tempo</summary><nav class="nav" aria-label="Módulo 2"><a href="../modulos/modulo02.html">Plano e aulas do módulo</a><a href="aula07.html"><span class="n">07</span>Estrutura de projetos e definição de DAGs</a><a href="aula08.html"><span class="n">08</span>TaskFlow API em profundidade</a><a href="aula09.html" class="active" aria-current="page"><span class="n">09</span>Parâmetros, templates e contexto de execução</a><a href="aula10.html"><span class="n">10</span>Operators tradicionais e composição</a><a href="aula11.html"><span class="n">11</span>Dependências, pools e controle de concorrência</a><a href="aula12.html"><span class="n">12</span>Tempo no Airflow: logical_date e data intervals</a><a href="aula13.html"><span class="n">13</span>Schedules, catchup, backfill e Custom Timetables</a></nav></details><details class="nav-module"><summary>03 · Workflows avançados e orquestração orientada a dados</summary><nav class="nav" aria-label="Módulo 3"><a href="../modulos/modulo03.html">Plano e aulas do módulo</a><a href="aula14.html"><span class="n">14</span>XCom em profundidade e padrões de comunicação entre tasks</a></nav></details><details class="nav-module"><summary>04 · Integrações, providers e ciclo de vida de recursos</summary><nav class="nav" aria-label="Módulo 4"><a href="../modulos/modulo04.html">Plano e aulas do módulo</a></nav></details><details class="nav-module"><summary>05 · Confiabilidade, idempotência e observabilidade</summary><nav class="nav" aria-label="Módulo 5"><a href="../modulos/modulo05.html">Plano e aulas do módulo</a><a href="aula20.html"><span class="n">20</span>Estratégias de retry e tratamento de falhas no Airflow 3.x</a><a href="aula21.html"><span class="n">21</span>Idempotência e execução segura no Airflow 3.x</a><a href="aula22.html"><span class="n">22</span>Logs e troubleshooting avançado no Apache Airflow 3.x</a><a href="aula23.html"><span class="n">23</span>Callbacks, alertas e notificações no Apache Airflow 3.x</a><a href="aula24.html"><span class="n">24</span>Métricas, monitoramento e observabilidade no Apache Airflow 3.x</a><a href="aula25.html"><span class="n">25</span>Testes, qualidade e validação de DAGs no Apache Airflow 3.x</a><a href="aula26.html"><span class="n">26</span>Confiabilidade, observabilidade e recuperação de pipelines</a></nav></details><details class="nav-module"><summary>06 · Segurança, governança e ambientes</summary><nav class="nav" aria-label="Módulo 6"><a href="../modulos/modulo06.html">Plano e aulas do módulo</a><a href="aula27.html"><span class="n">27</span>Arquitetura de Segurança do Apache Airflow 3.x</a><a href="aula28.html"><span class="n">28</span>Autenticação, autorização e controle de acesso (RBAC)</a><a href="aula29.html"><span class="n">29</span>Connections, Variables e gerenciamento de Secrets</a><a href="aula30.html"><span class="n">30</span>Segurança de Credenciais e Integração com Google Cloud IAM</a><a href="aula31.html"><span class="n">31</span>Segurança de DAGs, Workers e Execução de Código</a></nav></details><details class="nav-module"><summary>07 · Airflow na Google Cloud: Composer e operação econômica</summary><nav class="nav" aria-label="Módulo 7"><a href="../modulos/modulo07.html">Plano e aulas do módulo</a></nav></details><details class="nav-module"><summary>08 · Arquitetura, qualidade, testes e preparação para produção</summary><nav class="nav" aria-label="Módulo 8"><a href="../modulos/modulo08.html">Plano e aulas do módulo</a></nav></details><div class="sidebox"><b>Seu progresso</b><p><span data-progress-text>0%</span> dos tópicos marcados</p><div class="track"><i data-progress-bar></i></div><a href="../progresso.html">Gerenciar e exportar →</a></div>
+  </aside>
+  <div id="sidebarOverlay" aria-hidden="true"></div>
+  <main id="conteudo" tabindex="-1">
+    <header class="top"><div class="top-left"><button class="menu" id="menuBtn" aria-label="Abrir navegação" aria-controls="sidebar" aria-expanded="false">☰</button><span class="crumb">Parâmetros, templates e contexto de execução</span></div><span class="pill">Curso aberto · Airflow 3.x</span></header>
+    <div class="content"><div class="lesson-toolbar"><a href="../modulos/modulo02.html">← Voltar ao módulo 02</a><button type="button" class="btn alt" data-action="print">Imprimir aula</button></div><!-- Fonte migrada do v27; HTML preservado para fidelidade. -->
+
+<section class="course-unit" id="aula09">
+ <div class="lesson-hero">
+  <div class="eyebrow">MÓDULO 2 • AULA 09</div>
+  <h2>Parâmetros, templates e contexto de execução</h2>
+  <p>Aprenda a configurar execuções sem alterar o código da DAG: valide entradas com Params, use Jinja nos campos apropriados, leia o contexto em tempo de execução e diferencie configuração operacional de parâmetros temporais da janela de dados.</p>
+  <div class="lesson-meta"><span>60 minutos</span><span>Nível: intermediário</span><span>Teoria + laboratório</span><span>Airflow 3.4.1</span></div>
+ </div>
+ <div class="lesson-layout">
+  <article class="lesson-content">
+   <h3>1. Objetivos de aprendizagem</h3>
+   <ul>
+    <li>Definir parâmetros de DAG com <code>Param</code> e regras de validação baseadas em JSON Schema.</li>
+    <li>Distinguir valores padrão da DAG, valores informados ao disparar uma execução e parâmetros definidos no nível da task.</li>
+    <li>Entender quando Jinja é renderizado e quais campos aceitam templates.</li>
+    <li>Acessar o contexto de execução de forma explícita com <code>get_current_context()</code>.</li>
+    <li>Usar <code>data_interval_start</code> e <code>data_interval_end</code> para janelas de dados, sem confundi-los com parâmetros de negócio.</li>
+    <li>Evitar expor segredos e evitar colocar grandes volumes de dados em Params, Variables ou XCom.</li>
+   </ul>
+
+   <h3>2. Três conceitos que não devem ser confundidos</h3>
+   <table><thead><tr><th>Conceito</th><th>Para que serve</th><th>Exemplo</th></tr></thead><tbody>
+    <tr><td><b>Params</b></td><td>Configuração fornecida para uma execução, com defaults e validação.</td><td>País, modo de carga, nome de cliente ou limite de reprocessamento.</td></tr>
+    <tr><td><b>Templates Jinja</b></td><td>Renderizar campos templated de Operators no momento apropriado.</td><td><code>{{ data_interval_start }}</code> em um argumento de Operator.</td></tr>
+    <tr><td><b>Contexto</b></td><td>Metadados da execução disponíveis dentro da tarefa.</td><td><code>dag_run</code>, <code>ti</code>, <code>params</code> e intervalos.</td></tr>
+   </tbody></table>
+   <div class="keybox"><b>Regra prática</b><p>Params respondem “com qual configuração esta execução deve trabalhar?”. O contexto responde “em qual execução esta tarefa está rodando?”. Templates são uma forma de inserir valores do contexto ou de Params em campos que o Airflow sabe renderizar.</p></div>
+
+   <h3>3. Params: configuração validada em tempo de execução</h3>
+   <p>Params permitem declarar valores padrão e restrições. O Airflow usa o schema para validar valores informados ao disparar manualmente uma DAG e pode apresentar um formulário de execução na interface. Para DAGs agendadas, os valores padrão são usados, a menos que outra configuração aplicável seja fornecida.</p>
+   <p>No Airflow 3.4.1, a API de autoria pode ser importada de <code>airflow.sdk</code>. O exemplo abaixo define um modo de carga restrito a duas opções e uma data de referência no formato ISO.</p>
+<pre class="codebox"><code>import pendulum
+from airflow.sdk import dag, task, Param, get_current_context
+
+@dag(
+    dag_id="academy_params_exemplo",
+    start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
+    schedule=None,
+    catchup=False,
+    params={
+        "load_mode": Param(
+            "incremental",
+            type="string",
+            enum=["incremental", "full"],
+            title="Modo de carga",
+            description="Escolha incremental ou carga completa.",
+        ),
+        "business_date": Param(
+            "2025-01-01",
+            type="string",
+            format="date",
+            title="Data de negócio",
+        ),
+        "max_records": Param(
+            10000,
+            type="integer",
+            minimum=1,
+            maximum=100000,
+        ),
+    },
+    tags=["academy", "params"],
+)
+def params_demo():
+    @task
+    def read_configuration():
+        context = get_current_context()
+        runtime_params = context["params"]
+
+        config = {
+            "load_mode": runtime_params["load_mode"],
+            "business_date": runtime_params["business_date"],
+            "max_records": runtime_params["max_records"],
+        }
+        print(f"Configuração recebida: {config}")
+        return config
+
+    read_configuration()
+
+params_demo()</code></pre>
+   <p>O ponto importante é acessar <code>context["params"]</code> dentro da execução da task. Não tente ler um valor informado futuramente pela interface durante a construção do grafo: nesse momento a DAG está sendo analisada, não existe ainda uma execução concreta com os valores submetidos pelo usuário.</p>
+
+   <h3>4. Precedência e escopo dos parâmetros</h3>
+   <p>Há três níveis comuns: Params definidos na DAG, Params definidos na task e valores fornecidos pelo usuário no disparo. Em termos gerais, os valores fornecidos no disparo prevalecem sobre os defaults do nível da task, que prevalecem sobre os defaults da DAG. O comportamento de sobrescrita de parâmetros pela configuração da execução também depende da configuração <code>dag_run_conf_overrides_params</code>.</p>
+   <ul>
+    <li><b>Default da DAG:</b> contrato padrão da execução e base para o formulário.</li>
+    <li><b>Default da task:</b> configuração específica daquela tarefa, quando aplicável.</li>
+    <li><b>Valor informado no trigger:</b> substitui o default para aquela execução, sujeito à validação.</li>
+   </ul>
+   <div class="note"><b>Armadilha comum:</b> <code>dag.params</code> representa os defaults definidos na DAG. Para ler valores efetivos da execução dentro da task, use <code>get_current_context()["params"]</code> ou a variável de template <code>params</code>.</div>
+
+   <h3>5. Jinja: renderização de campos templated</h3>
+   <p>Jinja permite interpolar variáveis, macros e Params em campos declarados como templated pelo Operator. O Airflow não aplica Jinja indiscriminadamente a qualquer string do seu código Python. A renderização depende dos campos que o Operator expõe em <code>template_fields</code> e acontece no ciclo de preparação da execução da tarefa.</p>
+<pre class="codebox"><code>from airflow.providers.standard.operators.bash import BashOperator
+
+show_interval = BashOperator(
+    task_id="show_interval",
+    bash_command=(
+        "echo 'Início: {{ data_interval_start }}'; "
+        "echo 'Fim: {{ data_interval_end }}'; "
+        "echo 'Modo: {{ params.load_mode }}'"
+    ),
+)</code></pre>
+   <p>Esse trecho deve estar dentro do contexto de definição da DAG (por exemplo, dentro da função decorada com <code>@dag</code>). O campo <code>bash_command</code> é templated pelo BashOperator. Em contrapartida, uma string arbitrária usada dentro do corpo de uma função <code>@task</code> não é automaticamente processada como Jinja. Além disso, tarefas decoradas com <code>@task</code> não fazem renderização Jinja de argumentos passados a elas: passe valores Python/XCom e leia o contexto programaticamente quando precisar desses metadados.</p>
+   <h4>Variáveis úteis no template context</h4>
+   <table><thead><tr><th>Expressão</th><th>Uso recomendado</th></tr></thead><tbody>
+    <tr><td><code>{{ params.nome }}</code></td><td>Valor de configuração da execução.</td></tr>
+    <tr><td><code>{{ data_interval_start }}</code></td><td>Início da janela que a DAG deve processar.</td></tr>
+    <tr><td><code>{{ data_interval_end }}</code></td><td>Fim exclusivo da janela, conforme o timetable.</td></tr>
+    <tr><td><code>{{ logical_date }}</code></td><td>Identificador temporal lógico; não representa necessariamente o instante de disparo.</td></tr>
+    <tr><td><code>{{ run_id }}</code></td><td>Identificador da execução; prefira-o quando precisar identificar uma DagRun.</td></tr>
+    <tr><td><code>{{ dag_run }}</code> / <code>{{ ti }}</code></td><td>Objetos da execução e da Task Instance.</td></tr>
+   </tbody></table>
+   <div class="note"><b>Atenção a DAGs acionadas por Assets:</b> no Airflow 3, uma DAG disparada por evento de Asset não possui necessariamente uma logical date. Variáveis temporais como <code>logical_date</code>, <code>ds</code> e <code>ts</code> não estão disponíveis nesse tipo de execução. Use o contexto de evento/execução apropriado, como <code>dag_run</code> e eventos de Assets.</div>
+
+   <h3>6. Contexto de execução em TaskFlow</h3>
+   <p>Em tarefas TaskFlow, uma forma clara de obter o contexto é chamar <code>get_current_context()</code> durante a execução da função. Não chame essa função no escopo global do arquivo ou durante o parsing da DAG: o contexto existe quando a tarefa está sendo executada.</p>
+<pre class="codebox"><code>from airflow.sdk import task, get_current_context
+
+@task
+
+def log_execution_metadata():
+    context = get_current_context()
+    dag_run = context["dag_run"]
+    ti = context["ti"]
+
+    print(f"run_id={dag_run.run_id}")
+    print(f"dag_id={ti.dag_id}")
+    print(f"task_id={ti.task_id}")
+    print(f"params={context['params']}")
+    print(f"intervalo={context.get('data_interval_start')}"
+          f" -> {context.get('data_interval_end')}")</code></pre>
+   <p>O contexto pode conter objetos ricos e referências a serviços. Não retorne o contexto inteiro por XCom, não serialize objetos internos sem necessidade e não grave o conteúdo completo em logs. Extraia apenas os campos simples e necessários para a lógica ou para observabilidade.</p>
+
+   <h3>7. Params não substituem a semântica temporal</h3>
+   <p>Imagine uma DAG diária que carrega pedidos do BigQuery para uma camada agregada. O intervalo a processar deve vir de <code>data_interval_start</code> e <code>data_interval_end</code>. Um Param como <code>load_mode="full"</code> pode alterar a estratégia da carga, mas não deve redefinir silenciosamente a janela temporal que o Scheduler atribuiu à execução.</p>
+   <ul>
+    <li><b>Janela temporal:</b> determina quais registros pertencem à execução.</li>
+    <li><b>Configuração de negócio:</b> determina como processar a janela (modo, região, limite, cliente).</li>
+    <li><b>Identidade da execução:</b> use <code>run_id</code> para rastrear a DagRun; não assuma que <code>logical_date</code> é único.</li>
+   </ul>
+<pre class="codebox"><code>@task
+
+def build_query_config():
+    context = get_current_context()
+    start = context["data_interval_start"]
+    end = context["data_interval_end"]
+    params = context["params"]
+
+    return {
+        "start_iso": start.to_iso8601_string(),
+        "end_iso": end.to_iso8601_string(),
+        "load_mode": params["load_mode"],
+        "max_records": params["max_records"],
+    }</code></pre>
+
+   <h3>8. Segurança e boas práticas</h3>
+   <ul>
+    <li>Não use Params para senhas, tokens, chaves privadas ou dados pessoais sensíveis. Prefira Connections, Secrets Backend e mecanismos de identidade da plataforma.</li>
+    <li>Valide limites, enumerações, formatos e intervalos com <code>Param</code>; valide também regras de negócio dentro da tarefa.</li>
+    <li>Não confie em entradas do usuário apenas porque passaram pelo schema: validação de formato não substitui autorização nem validação de domínio.</li>
+    <li>Não use Variables como canal para transportar datasets ou grandes estruturas. São adequadas para configurações pequenas que precisam ser administradas fora do código.</li>
+    <li>Não coloque grandes objetos em Params, contexto ou XCom. Armazene dados no GCS/BigQuery e transmita apenas URI, partição, contagem ou identificador de lote.</li>
+    <li>Evite construir SQL ou comandos de shell concatenando diretamente valores não confiáveis. Use parâmetros/quoting próprios da ferramenta e valide entradas.</li>
+    <li>Considere o efeito de <code>render_template_as_native_obj</code>: a renderização nativa pode converter strings que parecem literais Python em tipos como inteiros ou listas.</li>
+   </ul>
+
+   <h3>9. Laboratório — DAG de carga configurável</h3>
+   <p><b>Cenário:</b> uma DAG de ingestão recebe um modo de carga, uma região e um limite máximo de registros. A janela de processamento continua sendo definida pelo intervalo da execução. A tarefa de configuração gera um contrato pequeno, que seria usado por uma tarefa de extração no GCS/BigQuery.</p>
+   <h4>Passo 1 — crie a DAG</h4>
+<pre class="codebox"><code>import pendulum
+from airflow.sdk import dag, task, Param, get_current_context
+
+@dag(
+    dag_id="academy_carga_configuravel",
+    start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
+    schedule=None,
+    catchup=False,
+    params={
+        "load_mode": Param("incremental", type="string",
+                            enum=["incremental", "full"]),
+        "region": Param("southamerica-east1", type="string",
+                         enum=["southamerica-east1", "us-central1"]),
+        "max_records": Param(50000, type="integer",
+                             minimum=1, maximum=500000),
+    },
+    tags=["academy", "lab", "params"],
+)
+def configurable_load():
+    @task
+    def build_run_config():
+        ctx = get_current_context()
+        p = ctx["params"]
+        start = ctx.get("data_interval_start")
+        end = ctx.get("data_interval_end")
+        return {
+            "run_id": ctx["run_id"],
+            "load_mode": p["load_mode"],
+            "region": p["region"],
+            "max_records": p["max_records"],
+            "interval_start": start.isoformat() if start else None,
+            "interval_end": end.isoformat() if end else None,
+        }
+
+    @task
+    def validate_run_config(config: dict):
+        if config["max_records"] &lt; 1:
+            raise ValueError("max_records deve ser positivo")
+        if config["load_mode"] == "incremental":
+            if not config["interval_start"] or not config["interval_end"]:
+                raise ValueError("Carga incremental exige janela temporal")
+        print(f"Configuração validada para {config['run_id']}")
+        return config
+
+    @task
+    def plan_ingestion(config: dict):
+        # Em produção, orquestre um serviço de processamento externo.
+        # Não baixe nem transporte um dataset inteiro via XCom.
+        plan = {
+            "destination": "gs://meu-bucket/bronze/orders/",
+            "region": config["region"],
+            "mode": config["load_mode"],
+            "max_records": config["max_records"],
+            "interval_start": config["interval_start"],
+            "interval_end": config["interval_end"],
+        }
+        print(plan)
+        return plan
+
+    config = build_run_config()
+    validated = validate_run_config(config)
+    plan_ingestion(validated)
+
+configurable_load()</code></pre>
+   <p>O laboratório constrói um plano ilustrativo e não acessa o GCP. Para evoluí-lo, adicione autenticação por Workload Identity/ADC ou Connections conforme o ambiente, delegue a extração a BigQuery/Dataproc e retorne somente referências e métricas pequenas.</p>
+   <h4>Passo 2 — execute e varie os parâmetros</h4>
+   <ol>
+    <li>Carregue a DAG no ambiente Airflow 3.4.1 e confirme que ela aparece sem erros de parsing.</li>
+    <li>Dispare manualmente com os defaults e registre o resultado.</li>
+    <li>Dispare com <code>load_mode="full"</code> e uma região permitida.</li>
+    <li>Tente informar uma região fora da enumeração ou um limite acima do máximo; observe a validação antes da execução.</li>
+    <li>Compare a configuração da execução com o intervalo temporal disponível no contexto.</li>
+    <li>Inspecione logs e XCom; confirme que apenas um dicionário pequeno de configuração foi transferido.</li>
+   </ol>
+   <h4>Passo 3 — experimente Jinja em um Operator</h4>
+   <p>Adicione um <code>BashOperator</code> simples para imprimir <code>{{ params.region }}</code> e <code>{{ run_id }}</code> em seus campos templated. Confirme os valores renderizados na interface/logs. Não tente usar Jinja dentro de uma string arbitrária no corpo de uma task Python.</p>
+
+   <h3>10. Exercícios de fixação</h3>
+   <ol>
+    <li>Qual é a diferença entre o valor padrão de <code>dag.params</code> e o valor efetivo em <code>context["params"]</code>?</li>
+    <li>Por que uma expressão Jinja em um campo não templated não será renderizada?</li>
+    <li>Em uma DAG diária, qual variável deve delimitar a extração: <code>logical_date</code> ou <code>data_interval_start/end</code>? Justifique.</li>
+    <li>Onde armazenaria uma credencial de acesso ao BigQuery e por quê?</li>
+    <li>Uma DAG acionada por Asset sempre terá <code>ds</code>? Explique a diferença em relação a uma DAG time-based.</li>
+   </ol>
+   <details><summary><b>Gabarito comentado</b></summary><ol>
+    <li><code>dag.params</code> contém defaults definidos no código; <code>context["params"]</code> contém os valores efetivos para a execução.</li>
+    <li>O Airflow só renderiza campos declarados pelo Operator em <code>template_fields</code>; não há interpolação global de strings Python.</li>
+    <li>Use <code>data_interval_start</code> e <code>data_interval_end</code> para selecionar a janela de dados. <code>logical_date</code> é uma referência lógica da execução.</li>
+    <li>Em uma Connection ou Secrets Backend, evitando expor segredo em código, Params ou logs.</li>
+    <li>Não. DAGs acionadas por Assets podem não ter logical date e não fornecem variáveis temporais derivadas dela, como <code>ds</code>.</li>
+   </ol></details>
+
+   <h3>11. Checklist de conclusão</h3>
+   <ul class="checklist">
+    <li><label><input type="checkbox"> Defini Params com tipos, limites e enumerações adequadas.</label></li>
+    <li><label><input type="checkbox"> Li os valores efetivos dentro da task via contexto.</label></li>
+    <li><label><input type="checkbox"> Diferenciei Jinja de interpolação Python e identifiquei template_fields.</label></li>
+    <li><label><input type="checkbox"> Usei data intervals para delimitar a janela de dados.</label></li>
+    <li><label><input type="checkbox"> Mantive segredos fora de Params, logs e XCom.</label></li>
+    <li><label><input type="checkbox"> Testei parâmetros válidos e inválidos no trigger manual.</label></li>
+   </ul>
+
+   <h3>12. Resumo e referências oficiais</h3>
+   <ul>
+    <li>Params definem configuração de execução e podem ser validados com JSON Schema.</li>
+    <li>O contexto de execução só deve ser consultado durante a execução da tarefa.</li>
+    <li>Jinja renderiza campos templated de Operators, não strings Python indiscriminadamente.</li>
+    <li>Data intervals delimitam o período de dados; Params não devem substituir essa semântica.</li>
+    <li>Use Connections/Secrets Backend para credenciais e serviços externos para dados pesados.</li>
+   </ul>
+   <ul>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/core-concepts/params.html" target="_blank" rel="noopener">Params — Airflow 3.4.1</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/templates-ref.html" target="_blank" rel="noopener">Templates reference — Airflow 3.4.1</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/core-concepts/dag-run.html" target="_blank" rel="noopener">DAG Runs e contexto temporal — Airflow 3.4.1</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/howto/connection.html" target="_blank" rel="noopener">Connections — Airflow 3.4.1</a></li>
+   </ul>
+  </article>
+  <aside class="lesson-aside">
+   <div class="aside-card"><b>Roteiro sugerido</b><p>5 min: conceitos e escopos.</p><p>12 min: Params e validação.</p><p>12 min: Jinja e template context.</p><p>8 min: contexto em TaskFlow.</p><p>18 min: laboratório.</p><p>5 min: revisão.</p></div>
+   <div class="aside-card"><b>Artefato principal</b><p>DAG configurável com Params validados, contexto de execução e planejamento de carga incremental.</p></div>
+   <div class="aside-card"><b>Conexão com GCP</b><p>Parâmetros definem região e modo; o intervalo define a partição; o plano aponta para GCS/BigQuery. O processamento fica no serviço especializado.</p></div>
+   <div class="aside-card"><b>Critério de conclusão</b><p>Você consegue criar uma interface de trigger segura, validar entradas, usar templates corretamente e obter metadados da execução sem misturá-los com a lógica temporal.</p></div>
+  </aside>
+ </div>
+</section><div class="completion panel"><label for="concluida-aula09">
+          <input id="concluida-aula09" type="checkbox" data-lesson="aula09"> Marcar esta aula como estudada</label>
+          <p class="small">Autoavaliação pessoal. Conteúdo migrado; laboratório não executado nesta entrega.</p></div><nav class="lesson-pagination" aria-label="Navegação entre aulas"><a href="aula08.html"><small>← Aula anterior disponível</small><strong>08 · TaskFlow API em profundidade</strong></a><a href="aula10.html"><small>Próxima aula disponível →</small><strong>10 · Operators tradicionais e composição</strong></a></nav></div>
+    <footer><span>Airflow Academy · Curso aberto em desenvolvimento</span><span>Português (Brasil) · Conteúdo migrado do v27</span></footer>
+  </main>
+</div>
+<p id="appStatus" class="app-status" role="status" aria-live="polite" hidden></p>
+<script id="course-data" type="application/json">{"topics": [{"id": "m01-t01", "texto": "Orquestração: workflows, ETL, ELT, batch e event-driven", "chaveAntiga": "0-0", "module": 1}, {"id": "m01-t02", "texto": "Quando usar Airflow — e quando não usar", "chaveAntiga": "0-1", "module": 1}, {"id": "m01-t03", "texto": "Arquitetura do Airflow 2.x: Scheduler, Webserver, Executor, Workers e Metadata DB", "chaveAntiga": "0-2", "module": 1}, {"id": "m01-t04", "texto": "Visão da arquitetura Airflow 3.x e principais mudanças conceituais", "chaveAntiga": "0-3", "module": 1}, {"id": "m01-t05", "texto": "DAG, DAG Run, Task Instance, Operator e estados de execução", "chaveAntiga": "0-4", "module": 1}, {"id": "m01-t06", "texto": "Instalação reproduzível com Docker Compose desde o primeiro laboratório", "chaveAntiga": "0-5", "module": 1}, {"id": "m01-t07", "texto": "Visão geral do Astro CLI como alternativa de ambiente de desenvolvimento", "chaveAntiga": "0-6", "module": 1}, {"id": "m01-t08", "texto": "Primeira DAG: executar, inspecionar logs e entender o ciclo de vida", "chaveAntiga": "0-7", "module": 1}, {"id": "m02-t01", "texto": "Estrutura de projeto e definição de DAGs", "chaveAntiga": "1-0", "module": 2}, {"id": "m02-t02", "texto": "TaskFlow API: decorators @dag e @task como abordagem principal", "chaveAntiga": "1-1", "module": 2}, {"id": "m02-t03", "texto": "Passagem de parâmetros e contexto de execução", "chaveAntiga": "1-2", "module": 2}, {"id": "m02-t04", "texto": "Operators tradicionais: PythonOperator, BashOperator e EmptyOperator — quando usar", "chaveAntiga": "1-3", "module": 2}, {"id": "m02-t05", "texto": "Dependências, tasks, pools e configurações básicas", "chaveAntiga": "1-4", "module": 2}, {"id": "m02-t06", "texto": "logical_date: significado e diferenças em relação ao antigo execution_date", "chaveAntiga": "1-5", "module": 2}, {"id": "m02-t07", "texto": "data_interval_start e data_interval_end: janelas de dados e processamento", "chaveAntiga": "1-6", "module": 2}, {"id": "m02-t08", "texto": "Schedule, cron expressions, presets e data intervals", "chaveAntiga": "1-7", "module": 2}, {"id": "m02-t09", "texto": "Catchup, Backfill, execução manual e reprocessamento", "chaveAntiga": "1-8", "module": 2}, {"id": "m02-t10", "texto": "Custom Timetables: cenários de calendários e janelas específicas", "chaveAntiga": "1-9", "module": 2}, {"id": "m03-t01", "texto": "XCom: comunicação entre tasks, serialização e limites de payload", "chaveAntiga": "2-0", "module": 3}, {"id": "m03-t02", "texto": "Templates Jinja e contexto de execução", "chaveAntiga": "2-1", "module": 3}, {"id": "m03-t03", "texto": "Branching, ShortCircuit e Trigger Rules", "chaveAntiga": "2-2", "module": 3}, {"id": "m03-t04", "texto": "Task Groups e organização de DAGs complexas", "chaveAntiga": "2-3", "module": 3}, {"id": "m03-t05", "texto": "Dynamic Task Mapping para listas de trabalho variáveis", "chaveAntiga": "2-4", "module": 3}, {"id": "m03-t06", "texto": "Sensors tradicionais, timeouts, modos poke/reschedule e deferrable operators", "chaveAntiga": "2-5", "module": 3}, {"id": "m03-t07", "texto": "Data-Aware Scheduling: conceito e eventos de atualização de dados", "chaveAntiga": "2-6", "module": 3}, {"id": "m03-t08", "texto": "Datasets no Airflow 2.x: produtores, consumidores e dependências", "chaveAntiga": "2-7", "module": 3}, {"id": "m03-t09", "texto": "Assets no Airflow 3.x: definição, atualização e agendamento orientado a assets", "chaveAntiga": "2-8", "module": 3}, {"id": "m03-t10", "texto": "Comparação prática de compatibilidade entre Datasets 2.x e Assets 3.x", "chaveAntiga": "2-9", "module": 3}, {"id": "m04-t01", "texto": "Providers, Hooks, Operators e Connections", "chaveAntiga": "3-0", "module": 4}, {"id": "m04-t02", "texto": "Consumo de APIs REST: paginação, autenticação, rate limit e retries", "chaveAntiga": "3-1", "module": 4}, {"id": "m04-t03", "texto": "Integração com PostgreSQL e bancos relacionais", "chaveAntiga": "3-2", "module": 4}, {"id": "m04-t04", "texto": "Google Cloud Storage: upload, download, objetos e organização de zonas", "chaveAntiga": "3-3", "module": 4}, {"id": "m04-t05", "texto": "BigQuery: jobs, consultas, carga e operadores do provider Google", "chaveAntiga": "3-4", "module": 4}, {"id": "m04-t06", "texto": "Dataproc tradicional: criação, execução de jobs e ciclo de vida de cluster", "chaveAntiga": "3-5", "module": 4}, {"id": "m04-t07", "texto": "Dataproc Serverless: batches PySpark e DataprocCreateBatchOperator", "chaveAntiga": "3-6", "module": 4}, {"id": "m04-t08", "texto": "Setup e Teardown Tasks: provisionar e liberar recursos temporários", "chaveAntiga": "3-7", "module": 4}, {"id": "m04-t09", "texto": "Garantia de limpeza em falhas e regras de trigger para teardown", "chaveAntiga": "3-8", "module": 4}, {"id": "m04-t10", "texto": "Segredos, credenciais e separação entre lógica de negócio e orquestração", "chaveAntiga": "3-9", "module": 4}, {"id": "m05-t01", "texto": "Retries, retry_delay, execution_timeout e timeouts de sensores", "chaveAntiga": "4-0", "module": 5}, {"id": "m05-t02", "texto": "Tratamento de exceções e falhas esperadas", "chaveAntiga": "4-1", "module": 5}, {"id": "m05-t03", "texto": "Callbacks de sucesso, falha e notificações", "chaveAntiga": "4-2", "module": 5}, {"id": "m05-t04", "texto": "Idempotência: chaves, partições, MERGE e escrita segura", "chaveAntiga": "4-3", "module": 5}, {"id": "m05-t05", "texto": "Reprocessamento, backfill e recuperação sem duplicidade", "chaveAntiga": "4-4", "module": 5}, {"id": "m05-t06", "texto": "Logs de tasks, contexto e correlação de execuções", "chaveAntiga": "4-5", "module": 5}, {"id": "m05-t07", "texto": "Métricas, alertas e monitoramento operacional", "chaveAntiga": "4-6", "module": 5}, {"id": "m05-t08", "texto": "SLAs, deadlines e expectativas de conclusão", "chaveAntiga": "4-7", "module": 5}, {"id": "m05-t09", "texto": "Pools, limites de concorrência e proteção de sistemas externos", "chaveAntiga": "4-8", "module": 5}, {"id": "m06-t01", "texto": "Topologias de implantação e componentes operacionais", "chaveAntiga": "5-0", "module": 6}, {"id": "m06-t02", "texto": "LocalExecutor, CeleryExecutor e KubernetesExecutor: diferenças e trade-offs", "chaveAntiga": "5-1", "module": 6}, {"id": "m06-t03", "texto": "Workers, filas, paralelismo, pools e capacidade", "chaveAntiga": "5-2", "module": 6}, {"id": "m06-t04", "texto": "Metadata Database: papel, conexão, backup e manutenção", "chaveAntiga": "5-3", "module": 6}, {"id": "m06-t05", "texto": "Docker Compose: volumes, redes, variáveis, health checks e tuning", "chaveAntiga": "5-4", "module": 6}, {"id": "m06-t06", "texto": "Separação de ambientes e configuração por variáveis", "chaveAntiga": "5-5", "module": 6}, {"id": "m06-t07", "texto": "Autenticação, autorização, RBAC e princípio do menor privilégio", "chaveAntiga": "5-6", "module": 6}, {"id": "m06-t08", "texto": "Segurança de conexões, secrets backend e gestão de credenciais", "chaveAntiga": "5-7", "module": 6}, {"id": "m06-t09", "texto": "Introdução a Kubernetes e padrões de execução distribuída", "chaveAntiga": "5-8", "module": 6}, {"id": "m07-t01", "texto": "Cloud Composer: arquitetura gerenciada e responsabilidades operacionais", "chaveAntiga": "6-0", "module": 7}, {"id": "m07-t02", "texto": "Composer 2 e Composer 3: diferenças de arquitetura e disponibilidade", "chaveAntiga": "6-1", "module": 7}, {"id": "m07-t03", "texto": "Deploy de DAGs e providers no Composer", "chaveAntiga": "6-2", "module": 7}, {"id": "m07-t04", "texto": "Airflow local com Application Default Credentials (ADC)", "chaveAntiga": "6-3", "module": 7}, {"id": "m07-t05", "texto": "Acesso do ambiente local a buckets GCS e datasets BigQuery", "chaveAntiga": "6-4", "module": 7}, {"id": "m07-t06", "texto": "Service Accounts, IAM e princípio do menor privilégio", "chaveAntiga": "6-5", "module": 7}, {"id": "m07-t07", "texto": "Secret Manager e gerenciamento de credenciais", "chaveAntiga": "6-6", "module": 7}, {"id": "m07-t08", "texto": "Terraform ou CLI para criar, atualizar e destruir ambientes de laboratório", "chaveAntiga": "6-7", "module": 7}, {"id": "m07-t09", "texto": "Estratégia de desligamento/destruição após testes e controle de custos", "chaveAntiga": "6-8", "module": 7}, {"id": "m07-t10", "texto": "CI/CD de DAGs com GitHub Actions e validações automatizadas", "chaveAntiga": "6-9", "module": 7}, {"id": "m08-t01", "texto": "Estrutura de repositório e organização de DAGs por domínio", "chaveAntiga": "7-0", "module": 8}, {"id": "m08-t02", "texto": "Separação de lógica de negócio, bibliotecas e código de orquestração", "chaveAntiga": "7-1", "module": 8}, {"id": "m08-t03", "texto": "Configuração por ambiente e reutilização segura", "chaveAntiga": "7-2", "module": 8}, {"id": "m08-t04", "texto": "Testes unitários de funções e validação de importação de DAGs", "chaveAntiga": "7-3", "module": 8}, {"id": "m08-t05", "texto": "Testes de integração e estratégia de ambientes", "chaveAntiga": "7-4", "module": 8}, {"id": "m08-t06", "texto": "CI/CD com GitHub Actions: lint, testes e publicação", "chaveAntiga": "7-5", "module": 8}, {"id": "m08-t07", "texto": "Observabilidade, documentação e runbooks", "chaveAntiga": "7-6", "module": 8}, {"id": "m08-t08", "texto": "Revisão de arquitetura, segurança, custos e escalabilidade", "chaveAntiga": "7-7", "module": 8}, {"id": "m08-t09", "texto": "Checklist de prontidão para produção e apresentação técnica", "chaveAntiga": "7-8", "module": 8}], "lessons": ["aula01", "aula02", "aula03", "aula04", "aula05", "aula06", "aula07", "aula08", "aula09", "aula10", "aula11", "aula12", "aula13", "aula14", "aula20", "aula21", "aula22", "aula23", "aula24", "aula25", "aula26", "aula27", "aula28", "aula29", "aula30", "aula31"], "modules": [{"id": 1, "title": "Fundamentos, arquitetura e ambiente local", "url": "modulos/modulo01.html"}, {"id": 2, "title": "DAGs, TaskFlow API e semântica de tempo", "url": "modulos/modulo02.html"}, {"id": 3, "title": "Workflows avançados e orquestração orientada a dados", "url": "modulos/modulo03.html"}, {"id": 4, "title": "Integrações, providers e ciclo de vida de recursos", "url": "modulos/modulo04.html"}, {"id": 5, "title": "Confiabilidade, idempotência e observabilidade", "url": "modulos/modulo05.html"}, {"id": 6, "title": "Segurança, governança e ambientes", "url": "modulos/modulo06.html"}, {"id": 7, "title": "Airflow na Google Cloud: Composer e operação econômica", "url": "modulos/modulo07.html"}, {"id": 8, "title": "Arquitetura, qualidade, testes e preparação para produção", "url": "modulos/modulo08.html"}], "anchors": {"inicio": "index.html", "progressText": "index.html", "progressBar": "index.html", "trilha": "modulos.html", "cronograma": "cronograma.html", "projeto": "projeto.html", "recursos": "referencias.html", "resourceList": "referencias.html", "aberto": "curso-aberto.html", "mod1": "modulos/modulo01.html", "m01-t01": "modulos/modulo01.html", "m01-t02": "modulos/modulo01.html", "m01-t03": "modulos/modulo01.html", "m01-t04": "modulos/modulo01.html", "m01-t05": "modulos/modulo01.html", "m01-t06": "modulos/modulo01.html", "m01-t07": "modulos/modulo01.html", "m01-t08": "modulos/modulo01.html", "modulo1-aulas": "modulos/modulo01.html", "mod2": "modulos/modulo02.html", "m02-t01": "modulos/modulo02.html", "m02-t02": "modulos/modulo02.html", "m02-t03": "modulos/modulo02.html", "m02-t04": "modulos/modulo02.html", "m02-t05": "modulos/modulo02.html", "m02-t06": "modulos/modulo02.html", "m02-t07": "modulos/modulo02.html", "m02-t08": "modulos/modulo02.html", "m02-t09": "modulos/modulo02.html", "m02-t10": "modulos/modulo02.html", "modulo2-aulas": "modulos/modulo02.html", "mod3": "modulos/modulo03.html", "m03-t01": "modulos/modulo03.html", "m03-t02": "modulos/modulo03.html", "m03-t03": "modulos/modulo03.html", "m03-t04": "modulos/modulo03.html", "m03-t05": "modulos/modulo03.html", "m03-t06": "modulos/modulo03.html", "m03-t07": "modulos/modulo03.html", "m03-t08": "modulos/modulo03.html", "m03-t09": "modulos/modulo03.html", "m03-t10": "modulos/modulo03.html", "modulo3-aulas": "modulos/modulo03.html", "mod4": "modulos/modulo04.html", "m04-t01": "modulos/modulo04.html", "m04-t02": "modulos/modulo04.html", "m04-t03": "modulos/modulo04.html", "m04-t04": "modulos/modulo04.html", "m04-t05": "modulos/modulo04.html", "m04-t06": "modulos/modulo04.html", "m04-t07": "modulos/modulo04.html", "m04-t08": "modulos/modulo04.html", "m04-t09": "modulos/modulo04.html", "m04-t10": "modulos/modulo04.html", "mod5": "modulos/modulo05.html", "m05-t01": "modulos/modulo05.html", "m05-t02": "modulos/modulo05.html", "m05-t03": "modulos/modulo05.html", "m05-t04": "modulos/modulo05.html", "m05-t05": "modulos/modulo05.html", "m05-t06": "modulos/modulo05.html", "m05-t07": "modulos/modulo05.html", "m05-t08": "modulos/modulo05.html", "m05-t09": "modulos/modulo05.html", "mod6": "modulos/modulo06.html", "m06-t01": "modulos/modulo06.html", "m06-t02": "modulos/modulo06.html", "m06-t03": "modulos/modulo06.html", "m06-t04": "modulos/modulo06.html", "m06-t05": "modulos/modulo06.html", "m06-t06": "modulos/modulo06.html", "m06-t07": "modulos/modulo06.html", "m06-t08": "modulos/modulo06.html", "m06-t09": "modulos/modulo06.html", "mod7": "modulos/modulo07.html", "m07-t01": "modulos/modulo07.html", "m07-t02": "modulos/modulo07.html", "m07-t03": "modulos/modulo07.html", "m07-t04": "modulos/modulo07.html", "m07-t05": "modulos/modulo07.html", "m07-t06": "modulos/modulo07.html", "m07-t07": "modulos/modulo07.html", "m07-t08": "modulos/modulo07.html", "m07-t09": "modulos/modulo07.html", "m07-t10": "modulos/modulo07.html", "mod8": "modulos/modulo08.html", "m08-t01": "modulos/modulo08.html", "m08-t02": "modulos/modulo08.html", "m08-t03": "modulos/modulo08.html", "m08-t04": "modulos/modulo08.html", "m08-t05": "modulos/modulo08.html", "m08-t06": "modulos/modulo08.html", "m08-t07": "modulos/modulo08.html", "m08-t08": "modulos/modulo08.html", "m08-t09": "modulos/modulo08.html", "aula01": "aulas/aula01.html", "f1": "aulas/aula01.html", "f2": "aulas/aula01.html", "f3": "aulas/aula01.html", "concluida-aula01": "aulas/aula01.html", "aula02": "aulas/aula02.html", "a2f1": "aulas/aula02.html", "a2f2": "aulas/aula02.html", "a2f3": "aulas/aula02.html", "a2f4": "aulas/aula02.html", "a2f5": "aulas/aula02.html", "concluida-aula02": "aulas/aula02.html", "aula03": "aulas/aula03.html", "a3f1": "aulas/aula03.html", "a3f2": "aulas/aula03.html", "a3f3": "aulas/aula03.html", "a3f4": "aulas/aula03.html", "a3f5": "aulas/aula03.html", "concluida-aula03": "aulas/aula03.html", "aula04": "aulas/aula04.html", "concluida-aula04": "aulas/aula04.html", "aula05": "aulas/aula05.html", "concluida-aula05": "aulas/aula05.html", "aula06": "aulas/aula06.html", "concluida-aula06": "aulas/aula06.html", "aula07": "aulas/aula07.html", "concluida-aula07": "aulas/aula07.html", "aula08": "aulas/aula08.html", "concluida-aula08": "aulas/aula08.html", "aula09": "aulas/aula09.html", "concluida-aula09": "aulas/aula09.html", "aula10": "aulas/aula10.html", "concluida-aula10": "aulas/aula10.html", "aula11": "aulas/aula11.html", "concluida-aula11": "aulas/aula11.html", "aula12": "aulas/aula12.html", "concluida-aula12": "aulas/aula12.html", "aula13": "aulas/aula13.html", "concluida-aula13": "aulas/aula13.html", "aula14": "aulas/aula14.html", "concluida-aula14": "aulas/aula14.html", "aula20": "aulas/aula20.html", "q20af": "aulas/aula20.html", "q20bf": "aulas/aula20.html", "concluida-aula20": "aulas/aula20.html", "aula21": "aulas/aula21.html", "q21af": "aulas/aula21.html", "q21bf": "aulas/aula21.html", "q21cf": "aulas/aula21.html", "concluida-aula21": "aulas/aula21.html", "aula22": "aulas/aula22.html", "q22af": "aulas/aula22.html", "q22bf": "aulas/aula22.html", "q22cf": "aulas/aula22.html", "concluida-aula22": "aulas/aula22.html", "aula23": "aulas/aula23.html", "a23r1": "aulas/aula23.html", "a23r2": "aulas/aula23.html", "concluida-aula23": "aulas/aula23.html", "aula24": "aulas/aula24.html", "a24r1": "aulas/aula24.html", "a24r2": "aulas/aula24.html", "a24r3": "aulas/aula24.html", "concluida-aula24": "aulas/aula24.html", "aula25": "aulas/aula25.html", "a25r1": "aulas/aula25.html", "a25r2": "aulas/aula25.html", "a25r3": "aulas/aula25.html", "concluida-aula25": "aulas/aula25.html", "aula26": "aulas/aula26.html", "r26a": "aulas/aula26.html", "r26b": "aulas/aula26.html", "r26c": "aulas/aula26.html", "r26d": "aulas/aula26.html", "r26e": "aulas/aula26.html", "concluida-aula26": "aulas/aula26.html", "aula27": "aulas/aula27.html", "r27a": "aulas/aula27.html", "r27b": "aulas/aula27.html", "r27c": "aulas/aula27.html", "r27d": "aulas/aula27.html", "r27e": "aulas/aula27.html", "concluida-aula27": "aulas/aula27.html", "aula28": "aulas/aula28.html", "r28a": "aulas/aula28.html", "r28b": "aulas/aula28.html", "r28c": "aulas/aula28.html", "r28d": "aulas/aula28.html", "r28e": "aulas/aula28.html", "concluida-aula28": "aulas/aula28.html", "aula29": "aulas/aula29.html", "r29a": "aulas/aula29.html", "r29b": "aulas/aula29.html", "r29c": "aulas/aula29.html", "r29d": "aulas/aula29.html", "r29e": "aulas/aula29.html", "concluida-aula29": "aulas/aula29.html", "aula30": "aulas/aula30.html", "r30a": "aulas/aula30.html", "r30b": "aulas/aula30.html", "r30c": "aulas/aula30.html", "r30d": "aulas/aula30.html", "r30e": "aulas/aula30.html", "r30f": "aulas/aula30.html", "r30g": "aulas/aula30.html", "concluida-aula30": "aulas/aula30.html", "aula31": "aulas/aula31.html", "r31a": "aulas/aula31.html", "r31b": "aulas/aula31.html", "r31c": "aulas/aula31.html", "r31d": "aulas/aula31.html", "r31e": "aulas/aula31.html", "r31f": "aulas/aula31.html", "r31g": "aulas/aula31.html", "concluida-aula31": "aulas/aula31.html", "progressFile": "progresso.html", "progressModules": "progresso.html", "moduleGrid": "modulos.html", "moduleDetails": "modulos.html"}, "pageId": "aula09", "book": false}</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

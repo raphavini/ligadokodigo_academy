@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Airflow Academy: curso aberto de Apache Airflow, com aulas, exercícios e laboratórios em português.">
+  <meta name="theme-color" content="#101827">
+  <title>Autenticação, autorização e controle de acesso (RBAC) · Airflow Academy</title>
+  <link rel="stylesheet" href="../assets/original.css"><link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="" data-page-id="aula28">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="shell">
+  <aside id="sidebar" aria-label="Navegação principal">
+    <a class="brand" href="../index.html"><span class="mark">A</span><span><b>AIRFLOW ACADEMY</b><small>ENGENHARIA DE DADOS</small></span></a>
+    <a class="academy-home" href="../../../index.html">← Liga do Kódigo Academy</a>
+    <nav class="nav primary-nav" aria-label="Curso"><a href="../index.html">Visão geral</a><a href="../modulos.html">Módulos e aulas</a><a href="../cronograma.html">Cronograma</a><a href="../projeto.html">Projeto integrador</a><a href="../referencias.html">Documentação e referências</a><a href="../curso-aberto.html">Sobre o curso aberto</a><a href="../progresso.html">Seu progresso</a><a href="../downloads.html">Downloads</a></nav><div class="navlabel">Programa</div><details class="nav-module"><summary>01 · Fundamentos, arquitetura e ambiente local</summary><nav class="nav" aria-label="Módulo 1"><a href="../modulos/modulo01.html">Plano e aulas do módulo</a><a href="aula01.html"><span class="n">01</span>O que é orquestração de dados e qual o papel do Apache Airflow?</a><a href="aula02.html"><span class="n">02</span>Conceitos fundamentais: DAGs, Tasks, DAG Runs e Task Instances</a><a href="aula03.html"><span class="n">03</span>Arquitetura do Apache Airflow 3.x</a><a href="aula04.html"><span class="n">04</span>O que mudou no Apache Airflow 3.x?</a><a href="aula05.html"><span class="n">05</span>Preparando o ambiente local com Docker Compose</a><a href="aula06.html"><span class="n">06</span>Construindo sua primeira DAG no Apache Airflow 3.x</a></nav></details><details class="nav-module"><summary>02 · DAGs, TaskFlow API e semântica de tempo</summary><nav class="nav" aria-label="Módulo 2"><a href="../modulos/modulo02.html">Plano e aulas do módulo</a><a href="aula07.html"><span class="n">07</span>Estrutura de projetos e definição de DAGs</a><a href="aula08.html"><span class="n">08</span>TaskFlow API em profundidade</a><a href="aula09.html"><span class="n">09</span>Parâmetros, templates e contexto de execução</a><a href="aula10.html"><span class="n">10</span>Operators tradicionais e composição</a><a href="aula11.html"><span class="n">11</span>Dependências, pools e controle de concorrência</a><a href="aula12.html"><span class="n">12</span>Tempo no Airflow: logical_date e data intervals</a><a href="aula13.html"><span class="n">13</span>Schedules, catchup, backfill e Custom Timetables</a></nav></details><details class="nav-module"><summary>03 · Workflows avançados e orquestração orientada a dados</summary><nav class="nav" aria-label="Módulo 3"><a href="../modulos/modulo03.html">Plano e aulas do módulo</a><a href="aula14.html"><span class="n">14</span>XCom em profundidade e padrões de comunicação entre tasks</a></nav></details><details class="nav-module"><summary>04 · Integrações, providers e ciclo de vida de recursos</summary><nav class="nav" aria-label="Módulo 4"><a href="../modulos/modulo04.html">Plano e aulas do módulo</a></nav></details><details class="nav-module"><summary>05 · Confiabilidade, idempotência e observabilidade</summary><nav class="nav" aria-label="Módulo 5"><a href="../modulos/modulo05.html">Plano e aulas do módulo</a><a href="aula20.html"><span class="n">20</span>Estratégias de retry e tratamento de falhas no Airflow 3.x</a><a href="aula21.html"><span class="n">21</span>Idempotência e execução segura no Airflow 3.x</a><a href="aula22.html"><span class="n">22</span>Logs e troubleshooting avançado no Apache Airflow 3.x</a><a href="aula23.html"><span class="n">23</span>Callbacks, alertas e notificações no Apache Airflow 3.x</a><a href="aula24.html"><span class="n">24</span>Métricas, monitoramento e observabilidade no Apache Airflow 3.x</a><a href="aula25.html"><span class="n">25</span>Testes, qualidade e validação de DAGs no Apache Airflow 3.x</a><a href="aula26.html"><span class="n">26</span>Confiabilidade, observabilidade e recuperação de pipelines</a></nav></details><details class="nav-module" open><summary>06 · Segurança, governança e ambientes</summary><nav class="nav" aria-label="Módulo 6"><a href="../modulos/modulo06.html">Plano e aulas do módulo</a><a href="aula27.html"><span class="n">27</span>Arquitetura de Segurança do Apache Airflow 3.x</a><a href="aula28.html" class="active" aria-current="page"><span class="n">28</span>Autenticação, autorização e controle de acesso (RBAC)</a><a href="aula29.html"><span class="n">29</span>Connections, Variables e gerenciamento de Secrets</a><a href="aula30.html"><span class="n">30</span>Segurança de Credenciais e Integração com Google Cloud IAM</a><a href="aula31.html"><span class="n">31</span>Segurança de DAGs, Workers e Execução de Código</a></nav></details><details class="nav-module"><summary>07 · Airflow na Google Cloud: Composer e operação econômica</summary><nav class="nav" aria-label="Módulo 7"><a href="../modulos/modulo07.html">Plano e aulas do módulo</a></nav></details><details class="nav-module"><summary>08 · Arquitetura, qualidade, testes e preparação para produção</summary><nav class="nav" aria-label="Módulo 8"><a href="../modulos/modulo08.html">Plano e aulas do módulo</a></nav></details><div class="sidebox"><b>Seu progresso</b><p><span data-progress-text>0%</span> dos tópicos marcados</p><div class="track"><i data-progress-bar></i></div><a href="../progresso.html">Gerenciar e exportar →</a></div>
+  </aside>
+  <div id="sidebarOverlay" aria-hidden="true"></div>
+  <main id="conteudo" tabindex="-1">
+    <header class="top"><div class="top-left"><button class="menu" id="menuBtn" aria-label="Abrir navegação" aria-controls="sidebar" aria-expanded="false">☰</button><span class="crumb">Autenticação, autorização e controle de acesso (RBAC)</span></div><span class="pill">Curso aberto · Airflow 3.x</span></header>
+    <div class="content"><div class="lesson-toolbar"><a href="../modulos/modulo06.html">← Voltar ao módulo 06</a><button type="button" class="btn alt" data-action="print">Imprimir aula</button></div><!-- Fonte migrada do v27; HTML preservado para fidelidade. -->
+
+<section class="course-unit" id="aula28">
+ <div class="lesson-hero">
+  <div class="eyebrow">MÓDULO 6 • AULA 28 • IDENTIDADE E AUTORIZAÇÃO</div>
+  <h2>Autenticação, autorização e controle de acesso (RBAC)</h2>
+  <p>Transforme os princípios de segurança em políticas concretas de acesso. Nesta aula você vai mapear identidades, diferenciar os Auth Managers do Airflow 3.4.1, modelar papéis por responsabilidade, limitar o acesso a DAGs e recursos e validar permissões sem confundir RBAC da interface com isolamento de código executado.</p>
+  <div class="lesson-meta"><span>100–120 minutos</span><span>Nível: intermediário/avançado</span><span>Airflow 3.4.1</span><span>Laboratório RBAC</span></div>
+ </div>
+
+ <div class="panel">
+  <h3>Objetivos de aprendizagem</h3>
+  <ul>
+   <li>Distinguir autenticação, autorização, identidade, papel, permissão e escopo.</li>
+   <li>Entender o papel do Auth Manager e a configuração ativa no Airflow 3.</li>
+   <li>Comparar Simple Auth Manager, FAB Auth Manager e opções de identidade corporativa.</li>
+   <li>Desenhar uma matriz de acesso por função e aplicar menor privilégio.</li>
+   <li>Entender as permissões de DAG, Dag Runs, Tasks, Connections, Variables, Pools e Dag Bundles.</li>
+   <li>Reconhecer as limitações de <code>DAG.access_control</code> e de recursos multi-team.</li>
+   <li>Testar acesso permitido e negado na UI e na Public API.</li>
+   <li>Documentar o ciclo de vida de concessão, revisão e revogação de acessos.</li>
+  </ul>
+ </div>
+
+ <div class="panel">
+  <h3>1. Conceitos fundamentais: identidade não é permissão</h3>
+  <table>
+   <thead><tr><th>Conceito</th><th>Definição</th><th>Exemplo</th></tr></thead>
+   <tbody>
+    <tr><td>Identidade</td><td>Representação de uma pessoa, serviço ou workload.</td><td>Usuário corporativo, service account, cliente de API.</td></tr>
+    <tr><td>Autenticação</td><td>Processo que comprova a identidade.</td><td>Login via provedor corporativo ou token válido.</td></tr>
+    <tr><td>Autorização</td><td>Decisão sobre a ação permitida em um recurso.</td><td>Pode visualizar uma DAG, disparar um run ou editar uma conexão?</td></tr>
+    <tr><td>Papel (role)</td><td>Conjunto nomeado de permissões associado a uma identidade.</td><td>Viewer, operador de pipelines ou administrador.</td></tr>
+    <tr><td>Permissão</td><td>Regra de ação sobre um recurso.</td><td>Ler DAG, criar Dag Run, editar Pool.</td></tr>
+    <tr><td>Escopo</td><td>Limite em que a permissão se aplica.</td><td>Uma DAG, um conjunto de DAGs, um time ou toda a instalação.</td></tr>
+   </tbody>
+  </table>
+  <div class="callout"><b>RBAC — Role-Based Access Control:</b> em vez de conceder permissões individualmente para cada usuário, associe usuários a papéis e papéis a permissões. A governança fica mais simples, desde que os papéis representem responsabilidades reais e não sejam excessivamente amplos.</div>
+  <h4>Exemplo de decisão de autorização</h4>
+  <p>Uma pessoa autenticada como analista pode visualizar a DAG <code>sales_daily</code>, mas não pode alterar seu código, modificar Connections ou editar configurações globais. Estar autenticado não significa ter acesso irrestrito.</p>
+ </div>
+
+ <div class="panel">
+  <h3>2. Auth Manager no Airflow 3.4.1</h3>
+  <p>No Airflow 3, autenticação e autorização são responsabilidade de um componente plugável chamado <code>Auth Manager</code>. Apenas um Auth Manager fica ativo por instalação, definido em <code>[core] auth_manager</code>. Ele centraliza a lógica de login, representação do usuário e decisões de autorização para recursos e operações.</p>
+  <h4>Descobrir o gerenciador configurado</h4>
+<pre><code>airflow config get-value core auth_manager</code></pre>
+  <p>O valor retornado é o caminho da classe Python ativa. Não conclua que um ambiente usa FAB apenas porque a instalação contém o provider FAB: confira a configuração efetiva do ambiente.</p>
+  <h4>Principais opções</h4>
+  <table>
+   <thead><tr><th>Opção</th><th>Características</th><th>Uso típico</th></tr></thead>
+   <tbody>
+    <tr><td>Simple Auth Manager</td><td>Gerenciador simples incluído no Airflow 3; papéis predefinidos; usuários declarados em configuração.</td><td>Desenvolvimento, laboratório e testes controlados.</td></tr>
+    <tr><td>FAB Auth Manager</td><td>Gerenciador fornecido pelo provider FAB, com modelo de usuários, papéis e permissões configuráveis.</td><td>Instalações que adotam explicitamente o modelo FAB e seus recursos.</td></tr>
+    <tr><td>Auth Manager de identidade externa</td><td>Integração com provedor de identidade, conforme o provider e a compatibilidade.</td><td>Ambientes corporativos com SSO, grupos e ciclo de vida centralizado.</td></tr>
+    <tr><td>Custom Auth Manager</td><td>Implementação própria da interface pública.</td><td>Necessidade específica que não seja atendida por um provider existente.</td></tr>
+   </tbody>
+  </table>
+  <div class="callout"><b>Decisão importante:</b> escolher ou trocar o Auth Manager é uma mudança arquitetural. Planeje migração de usuários, papéis, permissões, sessões e experiência de login; não trate a troca como simples ajuste visual.</div>
+ </div>
+
+ <div class="panel">
+  <h3>3. Simple Auth Manager: papéis e configuração</h3>
+  <p>O Simple Auth Manager vem com o Airflow 3 e é intencionalmente simples. Seus papéis são predefinidos e não podem ser customizados. A documentação o destina a desenvolvimento e testes; em produção, o acesso precisaria ser protegido por outros meios, o que não o transforma automaticamente em uma solução corporativa de identidade.</p>
+  <table>
+   <thead><tr><th>Papel</th><th>Capacidade geral</th><th>Interpretação didática</th></tr></thead>
+   <tbody>
+    <tr><td><code>viewer</code></td><td>Leitura de DAGs, assets e pools.</td><td>Consulta e acompanhamento.</td></tr>
+    <tr><td><code>user</code></td><td>Permissões de viewer mais ações de criação, edição e exclusão em DAGs.</td><td>Usuário com operação mais ampla sobre DAGs.</td></tr>
+    <tr><td><code>op</code></td><td>Permissões de user mais ações sobre pools, assets, configuração, connections e variables.</td><td>Operação administrativa ampliada; requer confiança elevada.</td></tr>
+    <tr><td><code>admin</code></td><td>Todas as permissões.</td><td>Administração total.</td></tr>
+   </tbody>
+  </table>
+  <h4>Declarar usuários no laboratório</h4>
+<pre><code>[core]
+auth_manager = airflow.api_fastapi.auth.managers.simple.simple_auth_manager.SimpleAuthManager
+simple_auth_manager_users = "ana:viewer,bruno:user,carla:op,diego:admin"</code></pre>
+  <p class="note">O caminho da classe acima corresponde ao Simple Auth Manager do Airflow 3. Confirme a configuração efetiva e a sintaxe da versão instalada. As senhas são geradas automaticamente e registradas no arquivo configurado para o gerenciador; proteja esse arquivo como credencial sensível.</p>
+  <h4>Variáveis de ambiente equivalentes</h4>
+<pre><code>AIRFLOW__CORE__AUTH_MANAGER="airflow.api_fastapi.auth.managers.simple.simple_auth_manager.SimpleAuthManager"
+AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS="ana:viewer,bruno:user,carla:op,diego:admin"</code></pre>
+  <p>O Simple Auth Manager não oferece administração customizada de papéis e permissões. Não use o papel <code>op</code> como se fosse um operador restrito a executar DAGs: ele possui permissões amplas sobre outros recursos.</p>
+ </div>
+
+ <div class="panel">
+  <h3>4. Modelo de papéis para uma equipe de dados</h3>
+  <p>Antes de configurar qualquer provider, defina as responsabilidades do negócio. A matriz abaixo é uma proposta inicial para uma plataforma compartilhada por engenharia, analytics e operação.</p>
+  <table>
+   <thead><tr><th>Papel organizacional</th><th>DAGs</th><th>Runs / Tasks</th><th>Connections / Variables</th><th>Administração</th></tr></thead>
+   <tbody>
+    <tr><td>Leitor / auditor</td><td>Visualizar</td><td>Visualizar</td><td>Sem acesso ou leitura estritamente necessária</td><td>Não</td></tr>
+    <tr><td>Operador de pipelines</td><td>Visualizar</td><td>Disparar, monitorar e executar ações operacionais permitidas</td><td>Sem acesso a segredos</td><td>Não</td></tr>
+    <tr><td>Autor de DAG</td><td>Desenvolver e propor alterações via repositório</td><td>Testar e acompanhar</td><td>Sem acesso amplo a credenciais</td><td>Não</td></tr>
+    <tr><td>Administrador Airflow</td><td>Gerenciar conforme política</td><td>Gerenciar</td><td>Administrar com auditoria</td><td>Sim, limitado à plataforma</td></tr>
+    <tr><td>Administrador de implantação</td><td>Publicar bundles e infraestrutura</td><td>Operar a plataforma</td><td>Gerenciar segredos e IAM conforme função</td><td>Administração da infraestrutura</td></tr>
+   </tbody>
+  </table>
+  <p class="note">Os nomes acima são papéis organizacionais, não roles nativas do Simple Auth Manager. Um Auth Manager configurável precisa mapear essas responsabilidades para permissões reais e escopos compatíveis.</p>
+  <h4>Princípios para desenhar os papéis</h4>
+  <ul>
+   <li>Separação de funções: quem desenvolve não precisa automaticamente administrar o ambiente.</li>
+   <li>Menor privilégio: conceda apenas ações necessárias ao trabalho.</li>
+   <li>Escopo mínimo: prefira acesso a DAGs específicas quando o gerenciador suportar esse nível.</li>
+   <li>Sem privilégios por conveniência: não transforme todos em <code>admin</code> para evitar chamados.</li>
+   <li>Conta individual: evite usuários compartilhados; identifique pessoas e serviços de forma distinta.</li>
+   <li>Revisão periódica: remova acessos sem justificativa ou sem proprietário.</li>
+  </ul>
+ </div>
+
+ <div class="panel">
+  <h3>5. Recursos e ações: o que precisa ser protegido?</h3>
+  <p>O controle de acesso não se limita à tela da DAG. Considere as ações em cada tipo de recurso e seus subcomponentes.</p>
+  <table>
+   <thead><tr><th>Recurso</th><th>Ações sensíveis</th><th>Risco se amplo demais</th></tr></thead>
+   <tbody>
+    <tr><td>DAG</td><td>Ler, editar, excluir, pausar/retomar.</td><td>Alterar comportamento dos pipelines e disponibilidade.</td></tr>
+    <tr><td>DAG Run</td><td>Criar, ler, limpar, alterar estado.</td><td>Reprocessamento indevido ou interrupção de operação.</td></tr>
+    <tr><td>Task Instance</td><td>Ler, limpar, marcar estado, inspecionar detalhes.</td><td>Alterar estado de execução e interferir na recuperação.</td></tr>
+    <tr><td>Connection</td><td>Ler metadados, criar, editar, excluir ou testar.</td><td>Exposição ou uso indevido de credenciais externas.</td></tr>
+    <tr><td>Variable</td><td>Ler, criar, editar e excluir.</td><td>Exposição de configurações e segredos indevidamente armazenados.</td></tr>
+    <tr><td>Pool</td><td>Ler e alterar capacidade.</td><td>Contenção de recursos ou execução excessiva.</td></tr>
+    <tr><td>Dag Bundle</td><td>Visualizar metadados e arquivos do bundle.</td><td>Exposição de código e estrutura da implantação.</td></tr>
+    <tr><td>Configuration</td><td>Consultar configurações permitidas.</td><td>Exposição de detalhes operacionais e informações sensíveis.</td></tr>
+   </tbody>
+  </table>
+  <p>O Airflow 3.4.1 possui permissão própria de leitura de Dag Bundles. Ter permissão para ler uma DAG não implica automaticamente poder visualizar todos os arquivos e contagens do bundle. Em upgrades, confira as notas da versão e atualize o provider do Auth Manager quando necessário.</p>
+ </div>
+
+ <div class="panel">
+  <h3>6. FAB Auth Manager e controle granular</h3>
+  <p>O FAB Auth Manager é disponibilizado pelo provider Flask AppBuilder. Ele mantém um modelo de usuários, roles e permissões que pode ser configurado com granularidade. É importante distinguir esse modelo específico do conceito genérico de Auth Manager: nem todo gerenciador oferece as mesmas telas, papéis ou semânticas.</p>
+  <h4>Quando considerar FAB</h4>
+  <ul>
+   <li>Quando a organização deseja gerenciar roles e permissões no modelo FAB.</li>
+   <li>Quando precisa de controles granulares por recurso e DAG suportados pelo provider.</li>
+   <li>Quando o time conhece o ciclo de vida, migração e manutenção das permissões FAB.</li>
+  </ul>
+  <h4>Cuidados de implementação</h4>
+  <ol>
+   <li>Instale uma versão do provider FAB compatível com Airflow 3.4.1.</li>
+   <li>Configure explicitamente a classe do FAB Auth Manager em <code>[core] auth_manager</code>.</li>
+   <li>Crie roles organizacionais com permissões mínimas, sem copiar cegamente papéis de ambientes antigos.</li>
+   <li>Valide as permissões na UI e na API, incluindo recursos de Dag Bundles.</li>
+   <li>Documente como provisionar e remover usuários, grupos e papéis.</li>
+   <li>Teste o comportamento após upgrades e migrações do provider.</li>
+  </ol>
+  <div class="callout"><b>Não presuma compatibilidade:</b> a presença de FAB em um ambiente Airflow 2 ou em uma instalação antiga não garante que a configuração de autenticação seja idêntica no Airflow 3. Use a documentação do provider FAB para a versão efetivamente instalada.</div>
+ </div>
+
+ <div class="panel">
+  <h3>7. Controle por DAG: access_control e suas limitações</h3>
+  <p>Historicamente, instalações com FAB utilizam o atributo <code>access_control</code> na definição de uma DAG para declarar permissões por role. No Airflow 3.4.1, esse mecanismo é específico do FAB Auth Manager. Com outro Auth Manager, o atributo pode ser parseado e serializado, mas não concede nem revoga acesso.</p>
+<pre><code>from datetime import datetime, timezone
+from airflow.sdk import DAG
+
+with DAG(
+    dag_id="sales_daily",
+    start_date=datetime(2026, 1, 1, tzinfo=timezone.utc),
+    schedule="@daily",
+    catchup=False,
+    access_control={
+        "AnalyticsViewer": {"can_read"},
+        "PipelineOperator": {"can_read", "can_edit"},
+    },
+) as dag:
+    ...</code></pre>
+  <p class="note">Fragmento ilustrativo para ambientes que usam FAB Auth Manager e roles previamente criadas. Os nomes e ações precisam existir no modelo de permissões do provider. Não use esse fragmento como controle de segurança em Simple Auth Manager ou em Auth Manager customizado.</p>
+  <div class="callout"><b>Alerta de migração:</b> se sua instalação trocar FAB por outro Auth Manager, revisar apenas se o código da DAG ainda contém <code>access_control</code> não é suficiente. Migre as regras para a fonte de política consultada pelo novo Auth Manager; caso contrário, as permissões declaradas deixam de ser aplicadas.</div>
+ </div>
+
+ <div class="panel">
+  <h3>8. Multi-team: isolamento lógico não é isolamento completo</h3>
+  <p>O Airflow 3.4.1 possui funcionalidade multi-team, que depende de Auth Manager compatível e de configuração explícita. Ela pode limitar o acesso de usuários a recursos associados a times, mas deve ser avaliada com cuidado: a documentação classifica a funcionalidade como em evolução e alerta para limitações de isolamento no plano de execução.</p>
+<pre><code>[core]
+multi_team = True</code></pre>
+  <p>Com Simple Auth Manager, a associação de usuário a times pode ser declarada como terceiro campo na configuração de usuários:</p>
+<pre><code>[core]
+multi_team = True
+simple_auth_manager_users = "ana:viewer:analytics,bruno:user:engineering,carla:op:analytics|engineering"</code></pre>
+  <ul>
+   <li>O Auth Manager precisa implementar as operações de autorização e descoberta de times exigidas pelo recurso.</li>
+   <li>Recursos globais sem atribuição a um time podem continuar acessíveis a usuários com restrição de time.</li>
+   <li>Administradores globais podem ter acesso amplo, independentemente da associação a times.</li>
+   <li>A separação de acesso na UI/API não deve ser interpretada como isolamento forte entre workloads de equipes diferentes.</li>
+   <li>Se os autores de DAG não forem igualmente confiáveis, considere ambientes Airflow separados.</li>
+  </ul>
+ </div>
+
+ <div class="panel">
+  <h3>9. Autorização da Public API e sessões</h3>
+  <p>A autorização deve ser testada também na API pública, não apenas na interface web. O Auth Manager decide se o usuário pode executar a ação solicitada sobre o recurso. Em recursos hierárquicos, como DAGs, Dag Runs e Task Instances, a decisão considera também a entidade acessada.</p>
+  <h4>Exemplo de chamada autenticada</h4>
+<pre><code>curl -i "$AIRFLOW_URL/api/v2/dags" \
+  -H "Authorization: Bearer $AIRFLOW_TOKEN"</code></pre>
+  <p>O token deve ser obtido pelo mecanismo de autenticação do Auth Manager configurado. Não reutilize endpoints ou fluxos de token de um provider diferente sem conferir a documentação correspondente.</p>
+  <h4>Alterações de papéis e validade do token</h4>
+  <p>Uma alteração de role pode não afetar imediatamente uma sessão já emitida. A autorização de Core API é resolvida na emissão do JWT; o refresh padrão não necessariamente recalcula as permissões atuais do usuário. A documentação informa validade padrão de 86.400 segundos para o Core API JWT, configurável, e revogação de token como mecanismo de efeito imediato quando suportado pelo fluxo.</p>
+  <div class="callout"><b>Procedimento de revogação:</b> ao desligar um colaborador ou remover acesso privilegiado, desative a identidade no provedor, revogue sessões/tokens conforme o Auth Manager, remova papéis e verifique contas de serviço e credenciais externas. Não dependa apenas de esperar a expiração natural do token.</div>
+ </div>
+
+ <div class="panel">
+  <h3>10. Laboratório — RBAC para uma plataforma de dados</h3>
+  <div class="lesson-meta"><span>Tempo sugerido: 55–70 min</span><span>Entrega: matriz de acesso + evidências</span></div>
+  <h4>Cenário</h4>
+  <p>Uma empresa possui três grupos: Analytics, Engenharia de Dados e Plataforma. Analytics acompanha execuções e resultados; Engenharia mantém DAGs; Plataforma administra o Airflow e a infraestrutura. A empresa quer impedir que analistas alterem pipelines ou visualizem credenciais.</p>
+  <h4>Parte A — descobrir a configuração ativa</h4>
+  <ol>
+   <li>Execute <code>airflow config get-value core auth_manager</code>.</li>
+   <li>Registre a classe retornada e a versão do provider associado.</li>
+   <li>Identifique se o ambiente usa Simple, FAB ou outro Auth Manager.</li>
+   <li>Não altere a configuração de produção durante o exercício.</li>
+  </ol>
+  <h4>Parte B — desenhar papéis</h4>
+  <ol>
+   <li>Defina os papéis AnalyticsViewer, PipelineOperator, DagDeveloper e PlatformAdmin.</li>
+   <li>Associe cada papel a ações concretas e recursos necessários.</li>
+   <li>Marque explicitamente as permissões proibidas para cada grupo.</li>
+   <li>Indique quais permissões são globais e quais devem ser restritas por DAG/time.</li>
+  </ol>
+  <h4>Parte C — configurar um ambiente de laboratório</h4>
+  <p>Se o laboratório utilizar Simple Auth Manager, crie usuários de teste com os papéis predefinidos e observe a diferença entre viewer, user, op e admin. Não tente criar roles customizadas nesse gerenciador: ele não oferece essa capacidade.</p>
+<pre><code>[core]
+simple_auth_manager_users = "analyst:viewer,engineer:user,operator:op,platform:admin"</code></pre>
+  <p>Se utilizar FAB ou outro Auth Manager, implemente a matriz por meio das ferramentas documentadas por aquele provider. Não misture a sintaxe de configuração do Simple com o modelo de roles de FAB.</p>
+  <h4>Parte D — testar autorização</h4>
+  <ol>
+   <li>Como viewer, tente visualizar uma DAG autorizada.</li>
+   <li>Verifique que o viewer não consegue editar ou disparar ações não permitidas pelo papel.</li>
+   <li>Teste leitura de Connections e Variables sem expor valores sensíveis.</li>
+   <li>Teste uma chamada API com identidade autorizada e outra sem permissão.</li>
+   <li>Registre status HTTP, usuário, recurso, ação e resultado.</li>
+  </ol>
+  <h4>Parte E — evidências</h4>
+<pre><code>Identidade: analyst
+Papel: viewer
+Recurso: DAG sales_daily
+Ação: GET /api/v2/dags/sales_daily
+Resultado esperado: permitido
+
+Identidade: analyst
+Papel: viewer
+Recurso: DAG sales_daily
+Ação: ação de alteração/execução não concedida
+Resultado esperado: negado
+
+Evidência: captura da resposta, horário, ambiente e versão
+Observação: não incluir tokens nem dados sensíveis no relatório</code></pre>
+  <div class="callout"><b>Critério de sucesso:</b> cada teste demonstra uma permissão concedida e uma negada, com identidade identificável, escopo definido e evidência auditável. Um teste que apenas confirma que o usuário consegue entrar na UI não comprova RBAC.</div>
+ </div>
+
+ <div class="panel">
+  <h3>11. Ciclo de vida e governança de acesso</h3>
+  <table>
+   <thead><tr><th>Evento</th><th>Controle necessário</th><th>Evidência</th></tr></thead>
+   <tbody>
+    <tr><td>Admissão</td><td>Solicitação aprovada pelo gestor e proprietário do recurso.</td><td>Ticket, identidade e papel concedido.</td></tr>
+    <tr><td>Mudança de função</td><td>Reavaliar papéis e remover permissões antigas.</td><td>Histórico de alteração e revisão de acesso.</td></tr>
+    <tr><td>Desligamento</td><td>Desativar identidade, revogar sessões e credenciais.</td><td>Confirmação de revogação e checklist de offboarding.</td></tr>
+    <tr><td>Revisão periódica</td><td>Validar necessidade, escopo e proprietário.</td><td>Relatório de recertificação.</td></tr>
+    <tr><td>Conta de serviço</td><td>Identificar sistema proprietário, finalidade, escopo e rotação.</td><td>Inventário de identidade não humana.</td></tr>
+    <tr><td>Emergência</td><td>Acesso break-glass com aprovação, prazo e auditoria.</td><td>Registro de uso e revogação posterior.</td></tr>
+   </tbody>
+  </table>
+  <p>Uma boa política de acesso define quem aprova, quem implementa, quem revisa e quem audita. A mesma pessoa não deve controlar silenciosamente todas as etapas para privilégios críticos.</p>
+ </div>
+
+ <div class="panel">
+  <h3>12. Exercícios de consolidação</h3>
+  <ol>
+   <li>Um analista precisa acompanhar execuções de três DAGs, mas não pode disparar runs nem editar conexões. Como você modelaria esse acesso?</li>
+   <li>Por que o Simple Auth Manager não atende diretamente uma exigência de roles customizadas?</li>
+   <li>O que pode acontecer com <code>DAG.access_control</code> quando o ambiente migra do FAB para um Auth Manager customizado?</li>
+   <li>Qual a diferença entre conceder leitura de uma DAG e leitura de um Dag Bundle no Airflow 3.4.1?</li>
+   <li>Por que o modo multi-team não deve ser tratado automaticamente como isolamento de execução entre equipes?</li>
+   <li>Um usuário teve seu papel reduzido, mas mantém uma sessão aberta. Que ações de revogação devem ser consideradas?</li>
+  </ol>
+  <details><summary>Ver gabarito comentado</summary>
+   <ol>
+    <li>Um papel de leitura limitado às DAGs necessárias, sem permissões de criação/alteração de runs e sem acesso a Connections/Variables. Verifique se o Auth Manager escolhido suporta o escopo requerido.</li>
+    <li>Seus papéis são predefinidos e não há mecanismo para customizar roles e permissões. Use um Auth Manager configurável adequado ao requisito.</li>
+    <li>As declarações podem deixar de ser aplicadas. O atributo é interpretado para autorização apenas pelo FAB Auth Manager; migre a política para a fonte de autorização do novo gerenciador.</li>
+    <li>São recursos distintos. Airflow 3.4.1 exige permissão própria para leitura de Dag Bundles, que expõem arquivos e contagens do bundle.</li>
+    <li>O isolamento multi-team é parcial e não garante isolamento forte de workloads; autores de DAG e recursos compartilhados ainda podem ter alcance além do esperado.</li>
+    <li>Desativar a identidade no IdP, revogar token/sessão conforme suporte, remover roles e verificar credenciais e contas de serviço. A simples mudança de role pode não invalidar um JWT já emitido.</li>
+   </ol>
+  </details>
+ </div>
+
+ <div class="panel quiz">
+  <h3>13. Quiz — avaliação da aula 28</h3>
+  <p>Selecione uma alternativa por questão e confira seu entendimento.</p>
+  <div class="question"><b>1. Qual componente centraliza autenticação e autorização no Airflow 3?</b>
+   <label><input type="radio" name="q28a" value="a"> Executor</label>
+   <label><input type="radio" name="q28a" value="b"> Auth Manager</label>
+   <label><input type="radio" name="q28a" value="c"> Metadata DB isoladamente</label>
+   <button class="btn" data-quiz-name="q28a" data-answer="b" data-feedback="r28a">Corrigir</button><p class="result" id="r28a"></p>
+  </div>
+  <div class="question"><b>2. Qual afirmação sobre Simple Auth Manager é correta?</b>
+   <label><input type="radio" name="q28b" value="a"> Permite criar qualquer role customizada.</label>
+   <label><input type="radio" name="q28b" value="b"> É destinado a desenvolvimento e testes e possui papéis predefinidos.</label>
+   <label><input type="radio" name="q28b" value="c"> Substitui o IAM do Google Cloud.</label>
+   <button class="btn" data-quiz-name="q28b" data-answer="b" data-feedback="r28b">Corrigir</button><p class="result" id="r28b"></p>
+  </div>
+  <div class="question"><b>3. Em qual Auth Manager o atributo DAG.access_control é aplicado?</b>
+   <label><input type="radio" name="q28c" value="a"> FAB Auth Manager</label>
+   <label><input type="radio" name="q28c" value="b"> Qualquer Auth Manager automaticamente</label>
+   <label><input type="radio" name="q28c" value="c"> Somente Simple Auth Manager</label>
+   <button class="btn" data-quiz-name="q28c" data-answer="a" data-feedback="r28c">Corrigir</button><p class="result" id="r28c"></p>
+  </div>
+  <div class="question"><b>4. O que significa menor privilégio?</b>
+   <label><input type="radio" name="q28d" value="a"> Conceder admin a todos os usuários internos.</label>
+   <label><input type="radio" name="q28d" value="b"> Conceder somente as permissões necessárias para a função.</label>
+   <label><input type="radio" name="q28d" value="c"> Compartilhar contas para reduzir cadastros.</label>
+   <button class="btn" data-quiz-name="q28d" data-answer="b" data-feedback="r28d">Corrigir</button><p class="result" id="r28d"></p>
+  </div>
+  <div class="question"><b>5. Qual é a postura correta diante do multi-team?</b>
+   <label><input type="radio" name="q28e" value="a"> Considerar que garante isolamento total de execução.</label>
+   <label><input type="radio" name="q28e" value="b"> Ignorar o Auth Manager compatível.</label>
+   <label><input type="radio" name="q28e" value="c"> Usar com entendimento das limitações e avaliar ambientes separados para domínios de confiança distintos.</label>
+   <button class="btn" data-quiz-name="q28e" data-answer="c" data-feedback="r28e">Corrigir</button><p class="result" id="r28e"></p>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>14. Checklist de conclusão</h3>
+  <ul class="checklist">
+   <li>Consigo explicar a diferença entre autenticação e autorização.</li>
+   <li>Sei identificar o Auth Manager ativo em uma instalação.</li>
+   <li>Entendo as diferenças entre Simple, FAB e Auth Managers externos.</li>
+   <li>Consigo desenhar uma matriz de papéis e permissões por responsabilidade.</li>
+   <li>Sei que DAG.access_control é específico do FAB Auth Manager.</li>
+   <li>Entendo a permissão separada para Dag Bundles no Airflow 3.4.1.</li>
+   <li>Sei testar acesso permitido e negado na UI e na API.</li>
+   <li>Conheço as limitações do multi-team e o ciclo de revogação de sessões.</li>
+  </ul>
+  <div class="callout"><b>Próxima aula:</b> Aula 29 — Connections, Variables e gerenciamento de Secrets. Vamos aprofundar como armazenar e fornecer credenciais sem expor valores sensíveis a usuários ou workloads desnecessários.</div>
+ </div>
+
+ <div class="panel">
+  <h3>Referências oficiais</h3>
+  <ul>
+   <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/core-concepts/auth-manager/index.html" target="_blank" rel="noopener">Airflow 3.4.1 — Auth Manager</a></li>
+   <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/core-concepts/auth-manager/simple/index.html" target="_blank" rel="noopener">Airflow 3.4.1 — Simple Auth Manager</a></li>
+   <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/security/security_model.html" target="_blank" rel="noopener">Airflow 3.4.1 — Security Model</a></li>
+   <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/security/deprecated_permissions.html" target="_blank" rel="noopener">Airflow 3.4.1 — Deprecation Notice for permissions</a></li>
+   <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/core-concepts/multi-team.html" target="_blank" rel="noopener">Airflow 3.4.1 — Multi-Team</a></li>
+   <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/release_notes.html" target="_blank" rel="noopener">Airflow 3.4.1 — Release Notes</a></li>
+  </ul>
+  <p class="note">Aula baseada na documentação da versão 3.4.1. Providers de autenticação têm ciclos de versão próprios; valide a matriz de compatibilidade do provider antes de instalar ou atualizar.</p>
+ </div>
+</section><div class="completion panel"><label for="concluida-aula28">
+          <input id="concluida-aula28" type="checkbox" data-lesson="aula28"> Marcar esta aula como estudada</label>
+          <p class="small">Autoavaliação pessoal. Conteúdo migrado; laboratório não executado nesta entrega.</p></div><nav class="lesson-pagination" aria-label="Navegação entre aulas"><a href="aula27.html"><small>← Aula anterior disponível</small><strong>27 · Arquitetura de Segurança do Apache Airflow 3.x</strong></a><a href="aula29.html"><small>Próxima aula disponível →</small><strong>29 · Connections, Variables e gerenciamento de Secrets</strong></a></nav></div>
+    <footer><span>Airflow Academy · Curso aberto em desenvolvimento</span><span>Português (Brasil) · Conteúdo migrado do v27</span></footer>
+  </main>
+</div>
+<p id="appStatus" class="app-status" role="status" aria-live="polite" hidden></p>
+<script id="course-data" type="application/json">{"topics": [{"id": "m01-t01", "texto": "Orquestração: workflows, ETL, ELT, batch e event-driven", "chaveAntiga": "0-0", "module": 1}, {"id": "m01-t02", "texto": "Quando usar Airflow — e quando não usar", "chaveAntiga": "0-1", "module": 1}, {"id": "m01-t03", "texto": "Arquitetura do Airflow 2.x: Scheduler, Webserver, Executor, Workers e Metadata DB", "chaveAntiga": "0-2", "module": 1}, {"id": "m01-t04", "texto": "Visão da arquitetura Airflow 3.x e principais mudanças conceituais", "chaveAntiga": "0-3", "module": 1}, {"id": "m01-t05", "texto": "DAG, DAG Run, Task Instance, Operator e estados de execução", "chaveAntiga": "0-4", "module": 1}, {"id": "m01-t06", "texto": "Instalação reproduzível com Docker Compose desde o primeiro laboratório", "chaveAntiga": "0-5", "module": 1}, {"id": "m01-t07", "texto": "Visão geral do Astro CLI como alternativa de ambiente de desenvolvimento", "chaveAntiga": "0-6", "module": 1}, {"id": "m01-t08", "texto": "Primeira DAG: executar, inspecionar logs e entender o ciclo de vida", "chaveAntiga": "0-7", "module": 1}, {"id": "m02-t01", "texto": "Estrutura de projeto e definição de DAGs", "chaveAntiga": "1-0", "module": 2}, {"id": "m02-t02", "texto": "TaskFlow API: decorators @dag e @task como abordagem principal", "chaveAntiga": "1-1", "module": 2}, {"id": "m02-t03", "texto": "Passagem de parâmetros e contexto de execução", "chaveAntiga": "1-2", "module": 2}, {"id": "m02-t04", "texto": "Operators tradicionais: PythonOperator, BashOperator e EmptyOperator — quando usar", "chaveAntiga": "1-3", "module": 2}, {"id": "m02-t05", "texto": "Dependências, tasks, pools e configurações básicas", "chaveAntiga": "1-4", "module": 2}, {"id": "m02-t06", "texto": "logical_date: significado e diferenças em relação ao antigo execution_date", "chaveAntiga": "1-5", "module": 2}, {"id": "m02-t07", "texto": "data_interval_start e data_interval_end: janelas de dados e processamento", "chaveAntiga": "1-6", "module": 2}, {"id": "m02-t08", "texto": "Schedule, cron expressions, presets e data intervals", "chaveAntiga": "1-7", "module": 2}, {"id": "m02-t09", "texto": "Catchup, Backfill, execução manual e reprocessamento", "chaveAntiga": "1-8", "module": 2}, {"id": "m02-t10", "texto": "Custom Timetables: cenários de calendários e janelas específicas", "chaveAntiga": "1-9", "module": 2}, {"id": "m03-t01", "texto": "XCom: comunicação entre tasks, serialização e limites de payload", "chaveAntiga": "2-0", "module": 3}, {"id": "m03-t02", "texto": "Templates Jinja e contexto de execução", "chaveAntiga": "2-1", "module": 3}, {"id": "m03-t03", "texto": "Branching, ShortCircuit e Trigger Rules", "chaveAntiga": "2-2", "module": 3}, {"id": "m03-t04", "texto": "Task Groups e organização de DAGs complexas", "chaveAntiga": "2-3", "module": 3}, {"id": "m03-t05", "texto": "Dynamic Task Mapping para listas de trabalho variáveis", "chaveAntiga": "2-4", "module": 3}, {"id": "m03-t06", "texto": "Sensors tradicionais, timeouts, modos poke/reschedule e deferrable operators", "chaveAntiga": "2-5", "module": 3}, {"id": "m03-t07", "texto": "Data-Aware Scheduling: conceito e eventos de atualização de dados", "chaveAntiga": "2-6", "module": 3}, {"id": "m03-t08", "texto": "Datasets no Airflow 2.x: produtores, consumidores e dependências", "chaveAntiga": "2-7", "module": 3}, {"id": "m03-t09", "texto": "Assets no Airflow 3.x: definição, atualização e agendamento orientado a assets", "chaveAntiga": "2-8", "module": 3}, {"id": "m03-t10", "texto": "Comparação prática de compatibilidade entre Datasets 2.x e Assets 3.x", "chaveAntiga": "2-9", "module": 3}, {"id": "m04-t01", "texto": "Providers, Hooks, Operators e Connections", "chaveAntiga": "3-0", "module": 4}, {"id": "m04-t02", "texto": "Consumo de APIs REST: paginação, autenticação, rate limit e retries", "chaveAntiga": "3-1", "module": 4}, {"id": "m04-t03", "texto": "Integração com PostgreSQL e bancos relacionais", "chaveAntiga": "3-2", "module": 4}, {"id": "m04-t04", "texto": "Google Cloud Storage: upload, download, objetos e organização de zonas", "chaveAntiga": "3-3", "module": 4}, {"id": "m04-t05", "texto": "BigQuery: jobs, consultas, carga e operadores do provider Google", "chaveAntiga": "3-4", "module": 4}, {"id": "m04-t06", "texto": "Dataproc tradicional: criação, execução de jobs e ciclo de vida de cluster", "chaveAntiga": "3-5", "module": 4}, {"id": "m04-t07", "texto": "Dataproc Serverless: batches PySpark e DataprocCreateBatchOperator", "chaveAntiga": "3-6", "module": 4}, {"id": "m04-t08", "texto": "Setup e Teardown Tasks: provisionar e liberar recursos temporários", "chaveAntiga": "3-7", "module": 4}, {"id": "m04-t09", "texto": "Garantia de limpeza em falhas e regras de trigger para teardown", "chaveAntiga": "3-8", "module": 4}, {"id": "m04-t10", "texto": "Segredos, credenciais e separação entre lógica de negócio e orquestração", "chaveAntiga": "3-9", "module": 4}, {"id": "m05-t01", "texto": "Retries, retry_delay, execution_timeout e timeouts de sensores", "chaveAntiga": "4-0", "module": 5}, {"id": "m05-t02", "texto": "Tratamento de exceções e falhas esperadas", "chaveAntiga": "4-1", "module": 5}, {"id": "m05-t03", "texto": "Callbacks de sucesso, falha e notificações", "chaveAntiga": "4-2", "module": 5}, {"id": "m05-t04", "texto": "Idempotência: chaves, partições, MERGE e escrita segura", "chaveAntiga": "4-3", "module": 5}, {"id": "m05-t05", "texto": "Reprocessamento, backfill e recuperação sem duplicidade", "chaveAntiga": "4-4", "module": 5}, {"id": "m05-t06", "texto": "Logs de tasks, contexto e correlação de execuções", "chaveAntiga": "4-5", "module": 5}, {"id": "m05-t07", "texto": "Métricas, alertas e monitoramento operacional", "chaveAntiga": "4-6", "module": 5}, {"id": "m05-t08", "texto": "SLAs, deadlines e expectativas de conclusão", "chaveAntiga": "4-7", "module": 5}, {"id": "m05-t09", "texto": "Pools, limites de concorrência e proteção de sistemas externos", "chaveAntiga": "4-8", "module": 5}, {"id": "m06-t01", "texto": "Topologias de implantação e componentes operacionais", "chaveAntiga": "5-0", "module": 6}, {"id": "m06-t02", "texto": "LocalExecutor, CeleryExecutor e KubernetesExecutor: diferenças e trade-offs", "chaveAntiga": "5-1", "module": 6}, {"id": "m06-t03", "texto": "Workers, filas, paralelismo, pools e capacidade", "chaveAntiga": "5-2", "module": 6}, {"id": "m06-t04", "texto": "Metadata Database: papel, conexão, backup e manutenção", "chaveAntiga": "5-3", "module": 6}, {"id": "m06-t05", "texto": "Docker Compose: volumes, redes, variáveis, health checks e tuning", "chaveAntiga": "5-4", "module": 6}, {"id": "m06-t06", "texto": "Separação de ambientes e configuração por variáveis", "chaveAntiga": "5-5", "module": 6}, {"id": "m06-t07", "texto": "Autenticação, autorização, RBAC e princípio do menor privilégio", "chaveAntiga": "5-6", "module": 6}, {"id": "m06-t08", "texto": "Segurança de conexões, secrets backend e gestão de credenciais", "chaveAntiga": "5-7", "module": 6}, {"id": "m06-t09", "texto": "Introdução a Kubernetes e padrões de execução distribuída", "chaveAntiga": "5-8", "module": 6}, {"id": "m07-t01", "texto": "Cloud Composer: arquitetura gerenciada e responsabilidades operacionais", "chaveAntiga": "6-0", "module": 7}, {"id": "m07-t02", "texto": "Composer 2 e Composer 3: diferenças de arquitetura e disponibilidade", "chaveAntiga": "6-1", "module": 7}, {"id": "m07-t03", "texto": "Deploy de DAGs e providers no Composer", "chaveAntiga": "6-2", "module": 7}, {"id": "m07-t04", "texto": "Airflow local com Application Default Credentials (ADC)", "chaveAntiga": "6-3", "module": 7}, {"id": "m07-t05", "texto": "Acesso do ambiente local a buckets GCS e datasets BigQuery", "chaveAntiga": "6-4", "module": 7}, {"id": "m07-t06", "texto": "Service Accounts, IAM e princípio do menor privilégio", "chaveAntiga": "6-5", "module": 7}, {"id": "m07-t07", "texto": "Secret Manager e gerenciamento de credenciais", "chaveAntiga": "6-6", "module": 7}, {"id": "m07-t08", "texto": "Terraform ou CLI para criar, atualizar e destruir ambientes de laboratório", "chaveAntiga": "6-7", "module": 7}, {"id": "m07-t09", "texto": "Estratégia de desligamento/destruição após testes e controle de custos", "chaveAntiga": "6-8", "module": 7}, {"id": "m07-t10", "texto": "CI/CD de DAGs com GitHub Actions e validações automatizadas", "chaveAntiga": "6-9", "module": 7}, {"id": "m08-t01", "texto": "Estrutura de repositório e organização de DAGs por domínio", "chaveAntiga": "7-0", "module": 8}, {"id": "m08-t02", "texto": "Separação de lógica de negócio, bibliotecas e código de orquestração", "chaveAntiga": "7-1", "module": 8}, {"id": "m08-t03", "texto": "Configuração por ambiente e reutilização segura", "chaveAntiga": "7-2", "module": 8}, {"id": "m08-t04", "texto": "Testes unitários de funções e validação de importação de DAGs", "chaveAntiga": "7-3", "module": 8}, {"id": "m08-t05", "texto": "Testes de integração e estratégia de ambientes", "chaveAntiga": "7-4", "module": 8}, {"id": "m08-t06", "texto": "CI/CD com GitHub Actions: lint, testes e publicação", "chaveAntiga": "7-5", "module": 8}, {"id": "m08-t07", "texto": "Observabilidade, documentação e runbooks", "chaveAntiga": "7-6", "module": 8}, {"id": "m08-t08", "texto": "Revisão de arquitetura, segurança, custos e escalabilidade", "chaveAntiga": "7-7", "module": 8}, {"id": "m08-t09", "texto": "Checklist de prontidão para produção e apresentação técnica", "chaveAntiga": "7-8", "module": 8}], "lessons": ["aula01", "aula02", "aula03", "aula04", "aula05", "aula06", "aula07", "aula08", "aula09", "aula10", "aula11", "aula12", "aula13", "aula14", "aula20", "aula21", "aula22", "aula23", "aula24", "aula25", "aula26", "aula27", "aula28", "aula29", "aula30", "aula31"], "modules": [{"id": 1, "title": "Fundamentos, arquitetura e ambiente local", "url": "modulos/modulo01.html"}, {"id": 2, "title": "DAGs, TaskFlow API e semântica de tempo", "url": "modulos/modulo02.html"}, {"id": 3, "title": "Workflows avançados e orquestração orientada a dados", "url": "modulos/modulo03.html"}, {"id": 4, "title": "Integrações, providers e ciclo de vida de recursos", "url": "modulos/modulo04.html"}, {"id": 5, "title": "Confiabilidade, idempotência e observabilidade", "url": "modulos/modulo05.html"}, {"id": 6, "title": "Segurança, governança e ambientes", "url": "modulos/modulo06.html"}, {"id": 7, "title": "Airflow na Google Cloud: Composer e operação econômica", "url": "modulos/modulo07.html"}, {"id": 8, "title": "Arquitetura, qualidade, testes e preparação para produção", "url": "modulos/modulo08.html"}], "anchors": {"inicio": "index.html", "progressText": "index.html", "progressBar": "index.html", "trilha": "modulos.html", "cronograma": "cronograma.html", "projeto": "projeto.html", "recursos": "referencias.html", "resourceList": "referencias.html", "aberto": "curso-aberto.html", "mod1": "modulos/modulo01.html", "m01-t01": "modulos/modulo01.html", "m01-t02": "modulos/modulo01.html", "m01-t03": "modulos/modulo01.html", "m01-t04": "modulos/modulo01.html", "m01-t05": "modulos/modulo01.html", "m01-t06": "modulos/modulo01.html", "m01-t07": "modulos/modulo01.html", "m01-t08": "modulos/modulo01.html", "modulo1-aulas": "modulos/modulo01.html", "mod2": "modulos/modulo02.html", "m02-t01": "modulos/modulo02.html", "m02-t02": "modulos/modulo02.html", "m02-t03": "modulos/modulo02.html", "m02-t04": "modulos/modulo02.html", "m02-t05": "modulos/modulo02.html", "m02-t06": "modulos/modulo02.html", "m02-t07": "modulos/modulo02.html", "m02-t08": "modulos/modulo02.html", "m02-t09": "modulos/modulo02.html", "m02-t10": "modulos/modulo02.html", "modulo2-aulas": "modulos/modulo02.html", "mod3": "modulos/modulo03.html", "m03-t01": "modulos/modulo03.html", "m03-t02": "modulos/modulo03.html", "m03-t03": "modulos/modulo03.html", "m03-t04": "modulos/modulo03.html", "m03-t05": "modulos/modulo03.html", "m03-t06": "modulos/modulo03.html", "m03-t07": "modulos/modulo03.html", "m03-t08": "modulos/modulo03.html", "m03-t09": "modulos/modulo03.html", "m03-t10": "modulos/modulo03.html", "modulo3-aulas": "modulos/modulo03.html", "mod4": "modulos/modulo04.html", "m04-t01": "modulos/modulo04.html", "m04-t02": "modulos/modulo04.html", "m04-t03": "modulos/modulo04.html", "m04-t04": "modulos/modulo04.html", "m04-t05": "modulos/modulo04.html", "m04-t06": "modulos/modulo04.html", "m04-t07": "modulos/modulo04.html", "m04-t08": "modulos/modulo04.html", "m04-t09": "modulos/modulo04.html", "m04-t10": "modulos/modulo04.html", "mod5": "modulos/modulo05.html", "m05-t01": "modulos/modulo05.html", "m05-t02": "modulos/modulo05.html", "m05-t03": "modulos/modulo05.html", "m05-t04": "modulos/modulo05.html", "m05-t05": "modulos/modulo05.html", "m05-t06": "modulos/modulo05.html", "m05-t07": "modulos/modulo05.html", "m05-t08": "modulos/modulo05.html", "m05-t09": "modulos/modulo05.html", "mod6": "modulos/modulo06.html", "m06-t01": "modulos/modulo06.html", "m06-t02": "modulos/modulo06.html", "m06-t03": "modulos/modulo06.html", "m06-t04": "modulos/modulo06.html", "m06-t05": "modulos/modulo06.html", "m06-t06": "modulos/modulo06.html", "m06-t07": "modulos/modulo06.html", "m06-t08": "modulos/modulo06.html", "m06-t09": "modulos/modulo06.html", "mod7": "modulos/modulo07.html", "m07-t01": "modulos/modulo07.html", "m07-t02": "modulos/modulo07.html", "m07-t03": "modulos/modulo07.html", "m07-t04": "modulos/modulo07.html", "m07-t05": "modulos/modulo07.html", "m07-t06": "modulos/modulo07.html", "m07-t07": "modulos/modulo07.html", "m07-t08": "modulos/modulo07.html", "m07-t09": "modulos/modulo07.html", "m07-t10": "modulos/modulo07.html", "mod8": "modulos/modulo08.html", "m08-t01": "modulos/modulo08.html", "m08-t02": "modulos/modulo08.html", "m08-t03": "modulos/modulo08.html", "m08-t04": "modulos/modulo08.html", "m08-t05": "modulos/modulo08.html", "m08-t06": "modulos/modulo08.html", "m08-t07": "modulos/modulo08.html", "m08-t08": "modulos/modulo08.html", "m08-t09": "modulos/modulo08.html", "aula01": "aulas/aula01.html", "f1": "aulas/aula01.html", "f2": "aulas/aula01.html", "f3": "aulas/aula01.html", "concluida-aula01": "aulas/aula01.html", "aula02": "aulas/aula02.html", "a2f1": "aulas/aula02.html", "a2f2": "aulas/aula02.html", "a2f3": "aulas/aula02.html", "a2f4": "aulas/aula02.html", "a2f5": "aulas/aula02.html", "concluida-aula02": "aulas/aula02.html", "aula03": "aulas/aula03.html", "a3f1": "aulas/aula03.html", "a3f2": "aulas/aula03.html", "a3f3": "aulas/aula03.html", "a3f4": "aulas/aula03.html", "a3f5": "aulas/aula03.html", "concluida-aula03": "aulas/aula03.html", "aula04": "aulas/aula04.html", "concluida-aula04": "aulas/aula04.html", "aula05": "aulas/aula05.html", "concluida-aula05": "aulas/aula05.html", "aula06": "aulas/aula06.html", "concluida-aula06": "aulas/aula06.html", "aula07": "aulas/aula07.html", "concluida-aula07": "aulas/aula07.html", "aula08": "aulas/aula08.html", "concluida-aula08": "aulas/aula08.html", "aula09": "aulas/aula09.html", "concluida-aula09": "aulas/aula09.html", "aula10": "aulas/aula10.html", "concluida-aula10": "aulas/aula10.html", "aula11": "aulas/aula11.html", "concluida-aula11": "aulas/aula11.html", "aula12": "aulas/aula12.html", "concluida-aula12": "aulas/aula12.html", "aula13": "aulas/aula13.html", "concluida-aula13": "aulas/aula13.html", "aula14": "aulas/aula14.html", "concluida-aula14": "aulas/aula14.html", "aula20": "aulas/aula20.html", "q20af": "aulas/aula20.html", "q20bf": "aulas/aula20.html", "concluida-aula20": "aulas/aula20.html", "aula21": "aulas/aula21.html", "q21af": "aulas/aula21.html", "q21bf": "aulas/aula21.html", "q21cf": "aulas/aula21.html", "concluida-aula21": "aulas/aula21.html", "aula22": "aulas/aula22.html", "q22af": "aulas/aula22.html", "q22bf": "aulas/aula22.html", "q22cf": "aulas/aula22.html", "concluida-aula22": "aulas/aula22.html", "aula23": "aulas/aula23.html", "a23r1": "aulas/aula23.html", "a23r2": "aulas/aula23.html", "concluida-aula23": "aulas/aula23.html", "aula24": "aulas/aula24.html", "a24r1": "aulas/aula24.html", "a24r2": "aulas/aula24.html", "a24r3": "aulas/aula24.html", "concluida-aula24": "aulas/aula24.html", "aula25": "aulas/aula25.html", "a25r1": "aulas/aula25.html", "a25r2": "aulas/aula25.html", "a25r3": "aulas/aula25.html", "concluida-aula25": "aulas/aula25.html", "aula26": "aulas/aula26.html", "r26a": "aulas/aula26.html", "r26b": "aulas/aula26.html", "r26c": "aulas/aula26.html", "r26d": "aulas/aula26.html", "r26e": "aulas/aula26.html", "concluida-aula26": "aulas/aula26.html", "aula27": "aulas/aula27.html", "r27a": "aulas/aula27.html", "r27b": "aulas/aula27.html", "r27c": "aulas/aula27.html", "r27d": "aulas/aula27.html", "r27e": "aulas/aula27.html", "concluida-aula27": "aulas/aula27.html", "aula28": "aulas/aula28.html", "r28a": "aulas/aula28.html", "r28b": "aulas/aula28.html", "r28c": "aulas/aula28.html", "r28d": "aulas/aula28.html", "r28e": "aulas/aula28.html", "concluida-aula28": "aulas/aula28.html", "aula29": "aulas/aula29.html", "r29a": "aulas/aula29.html", "r29b": "aulas/aula29.html", "r29c": "aulas/aula29.html", "r29d": "aulas/aula29.html", "r29e": "aulas/aula29.html", "concluida-aula29": "aulas/aula29.html", "aula30": "aulas/aula30.html", "r30a": "aulas/aula30.html", "r30b": "aulas/aula30.html", "r30c": "aulas/aula30.html", "r30d": "aulas/aula30.html", "r30e": "aulas/aula30.html", "r30f": "aulas/aula30.html", "r30g": "aulas/aula30.html", "concluida-aula30": "aulas/aula30.html", "aula31": "aulas/aula31.html", "r31a": "aulas/aula31.html", "r31b": "aulas/aula31.html", "r31c": "aulas/aula31.html", "r31d": "aulas/aula31.html", "r31e": "aulas/aula31.html", "r31f": "aulas/aula31.html", "r31g": "aulas/aula31.html", "concluida-aula31": "aulas/aula31.html", "progressFile": "progresso.html", "progressModules": "progresso.html", "moduleGrid": "modulos.html", "moduleDetails": "modulos.html"}, "pageId": "aula28", "book": false}</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

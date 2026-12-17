@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Airflow Academy: curso aberto de Apache Airflow, com aulas, exercícios e laboratórios em português.">
+  <meta name="theme-color" content="#101827">
+  <title>O que mudou no Apache Airflow 3.x? · Airflow Academy</title>
+  <link rel="stylesheet" href="../assets/original.css"><link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body class="" data-page-id="aula04">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="shell">
+  <aside id="sidebar" aria-label="Navegação principal">
+    <a class="brand" href="../index.html"><span class="mark">A</span><span><b>AIRFLOW ACADEMY</b><small>ENGENHARIA DE DADOS</small></span></a>
+    <a class="academy-home" href="../../../index.html">← Liga do Kódigo Academy</a>
+    <nav class="nav primary-nav" aria-label="Curso"><a href="../index.html">Visão geral</a><a href="../modulos.html">Módulos e aulas</a><a href="../cronograma.html">Cronograma</a><a href="../projeto.html">Projeto integrador</a><a href="../referencias.html">Documentação e referências</a><a href="../curso-aberto.html">Sobre o curso aberto</a><a href="../progresso.html">Seu progresso</a><a href="../downloads.html">Downloads</a></nav><div class="navlabel">Programa</div><details class="nav-module" open><summary>01 · Fundamentos, arquitetura e ambiente local</summary><nav class="nav" aria-label="Módulo 1"><a href="../modulos/modulo01.html">Plano e aulas do módulo</a><a href="aula01.html"><span class="n">01</span>O que é orquestração de dados e qual o papel do Apache Airflow?</a><a href="aula02.html"><span class="n">02</span>Conceitos fundamentais: DAGs, Tasks, DAG Runs e Task Instances</a><a href="aula03.html"><span class="n">03</span>Arquitetura do Apache Airflow 3.x</a><a href="aula04.html" class="active" aria-current="page"><span class="n">04</span>O que mudou no Apache Airflow 3.x?</a><a href="aula05.html"><span class="n">05</span>Preparando o ambiente local com Docker Compose</a><a href="aula06.html"><span class="n">06</span>Construindo sua primeira DAG no Apache Airflow 3.x</a></nav></details><details class="nav-module"><summary>02 · DAGs, TaskFlow API e semântica de tempo</summary><nav class="nav" aria-label="Módulo 2"><a href="../modulos/modulo02.html">Plano e aulas do módulo</a><a href="aula07.html"><span class="n">07</span>Estrutura de projetos e definição de DAGs</a><a href="aula08.html"><span class="n">08</span>TaskFlow API em profundidade</a><a href="aula09.html"><span class="n">09</span>Parâmetros, templates e contexto de execução</a><a href="aula10.html"><span class="n">10</span>Operators tradicionais e composição</a><a href="aula11.html"><span class="n">11</span>Dependências, pools e controle de concorrência</a><a href="aula12.html"><span class="n">12</span>Tempo no Airflow: logical_date e data intervals</a><a href="aula13.html"><span class="n">13</span>Schedules, catchup, backfill e Custom Timetables</a></nav></details><details class="nav-module"><summary>03 · Workflows avançados e orquestração orientada a dados</summary><nav class="nav" aria-label="Módulo 3"><a href="../modulos/modulo03.html">Plano e aulas do módulo</a><a href="aula14.html"><span class="n">14</span>XCom em profundidade e padrões de comunicação entre tasks</a></nav></details><details class="nav-module"><summary>04 · Integrações, providers e ciclo de vida de recursos</summary><nav class="nav" aria-label="Módulo 4"><a href="../modulos/modulo04.html">Plano e aulas do módulo</a></nav></details><details class="nav-module"><summary>05 · Confiabilidade, idempotência e observabilidade</summary><nav class="nav" aria-label="Módulo 5"><a href="../modulos/modulo05.html">Plano e aulas do módulo</a><a href="aula20.html"><span class="n">20</span>Estratégias de retry e tratamento de falhas no Airflow 3.x</a><a href="aula21.html"><span class="n">21</span>Idempotência e execução segura no Airflow 3.x</a><a href="aula22.html"><span class="n">22</span>Logs e troubleshooting avançado no Apache Airflow 3.x</a><a href="aula23.html"><span class="n">23</span>Callbacks, alertas e notificações no Apache Airflow 3.x</a><a href="aula24.html"><span class="n">24</span>Métricas, monitoramento e observabilidade no Apache Airflow 3.x</a><a href="aula25.html"><span class="n">25</span>Testes, qualidade e validação de DAGs no Apache Airflow 3.x</a><a href="aula26.html"><span class="n">26</span>Confiabilidade, observabilidade e recuperação de pipelines</a></nav></details><details class="nav-module"><summary>06 · Segurança, governança e ambientes</summary><nav class="nav" aria-label="Módulo 6"><a href="../modulos/modulo06.html">Plano e aulas do módulo</a><a href="aula27.html"><span class="n">27</span>Arquitetura de Segurança do Apache Airflow 3.x</a><a href="aula28.html"><span class="n">28</span>Autenticação, autorização e controle de acesso (RBAC)</a><a href="aula29.html"><span class="n">29</span>Connections, Variables e gerenciamento de Secrets</a><a href="aula30.html"><span class="n">30</span>Segurança de Credenciais e Integração com Google Cloud IAM</a><a href="aula31.html"><span class="n">31</span>Segurança de DAGs, Workers e Execução de Código</a></nav></details><details class="nav-module"><summary>07 · Airflow na Google Cloud: Composer e operação econômica</summary><nav class="nav" aria-label="Módulo 7"><a href="../modulos/modulo07.html">Plano e aulas do módulo</a></nav></details><details class="nav-module"><summary>08 · Arquitetura, qualidade, testes e preparação para produção</summary><nav class="nav" aria-label="Módulo 8"><a href="../modulos/modulo08.html">Plano e aulas do módulo</a></nav></details><div class="sidebox"><b>Seu progresso</b><p><span data-progress-text>0%</span> dos tópicos marcados</p><div class="track"><i data-progress-bar></i></div><a href="../progresso.html">Gerenciar e exportar →</a></div>
+  </aside>
+  <div id="sidebarOverlay" aria-hidden="true"></div>
+  <main id="conteudo" tabindex="-1">
+    <header class="top"><div class="top-left"><button class="menu" id="menuBtn" aria-label="Abrir navegação" aria-controls="sidebar" aria-expanded="false">☰</button><span class="crumb">O que mudou no Apache Airflow 3.x?</span></div><span class="pill">Curso aberto · Airflow 3.x</span></header>
+    <div class="content"><div class="lesson-toolbar"><a href="../modulos/modulo01.html">← Voltar ao módulo 01</a><button type="button" class="btn alt" data-action="print">Imprimir aula</button></div><!-- Fonte migrada do v27; HTML preservado para fidelidade. -->
+
+<section class="course-unit" id="aula04">
+ <div class="lesson-hero">
+  <div class="eyebrow">MÓDULO 1 • AULA 04</div>
+  <h2>O que mudou no Apache Airflow 3.x?</h2>
+  <p>Conheça as mudanças de arquitetura, APIs, agendamento e integrações que afetam quem desenvolve, mantém e migra pipelines. O objetivo é entender não apenas o que mudou, mas por que essas mudanças existem e como se preparar.</p>
+  <div class="lesson-meta"><span>60 minutos</span><span>Nível: iniciante a intermediário</span><span>Teoria + comparação + exercício</span><span>Airflow 3.x</span></div>
+ </div>
+ <div class="lesson-layout">
+  <article class="lesson-content">
+   <h3>1. Objetivos de aprendizagem</h3>
+   <p>Ao final desta aula, você deverá conseguir:</p>
+   <ul>
+    <li>Explicar a motivação por trás das principais mudanças do Airflow 3.</li>
+    <li>Adotar <code>airflow.sdk</code> como interface pública para autoria de DAGs e tarefas.</li>
+    <li>Entender a Task Execution API e por que tarefas não devem acessar diretamente o banco de metadados.</li>
+    <li>Reconhecer Assets, DAG Bundles, versionamento de DAGs e mudanças de CLI.</li>
+    <li>Identificar incompatibilidades comuns ao migrar de Airflow 2.x.</li>
+    <li>Montar um plano seguro de migração e validação.</li>
+   </ul>
+
+   <h3>2. Por que o Airflow 3 existe?</h3>
+   <p>O Airflow 3 representa uma evolução arquitetural importante. O projeto buscou separar melhor a definição dos workflows, os serviços centrais e o ambiente em que as tarefas são executadas. Isso reduz o acoplamento entre o código das DAGs e os detalhes internos da plataforma.</p>
+   <p>Essa separação favorece isolamento, segurança, portabilidade e a possibilidade de executar tarefas em ambientes diferentes daqueles que hospedam o Scheduler e o API Server. A mudança não significa que todo pipeline automaticamente ficará mais rápido: os benefícios aparecem quando a arquitetura e as integrações são utilizadas corretamente.</p>
+
+   <div class="callout"><b>Ideia central</b><p>Airflow 3 não é apenas uma troca de versão. É uma mudança de contrato: autores de DAGs devem usar interfaces públicas, e tarefas devem conversar com os serviços do Airflow por interfaces suportadas, em vez de depender de detalhes internos.</p></div>
+
+   <h3>3. Nova interface pública: <code>airflow.sdk</code></h3>
+   <p>No Airflow 2, era comum importar objetos de módulos internos, por exemplo <code>airflow.models</code> ou <code>airflow.decorators</code>. No Airflow 3, a interface recomendada e pública para autoria de DAGs é o namespace <code>airflow.sdk</code>.</p>
+   <div class="compare-grid">
+    <div class="compare-card"><b>Estilo legado (Airflow 2)</b><pre><code>from airflow import DAG
+from airflow.decorators import task</code></pre><p>Imports distribuídos por módulos históricos do core.</p></div>
+    <div class="compare-card"><b>Interface pública (Airflow 3)</b><pre><code>from airflow.sdk import DAG, task</code></pre><p>Contrato explícito e desacoplado dos módulos internos.</p></div>
+   </div>
+   <p>Exemplo de DAG usando a interface atual:</p>
+<pre><code>from datetime import datetime
+from airflow.sdk import dag, task
+
+@dag(
+    dag_id="exemplo_airflow_3",
+    schedule="@daily",
+    start_date=datetime(2025, 1, 1),
+    catchup=False,
+    tags=["academy", "migracao"],
+)
+def pipeline():
+    @task
+    def extrair():
+        return {"registros": 120}
+
+    @task
+    def validar(resultado):
+        assert resultado["registros"] > 0
+
+    validar(extrair())
+
+pipeline()</code></pre>
+   <p>O ponto principal não é a sintaxe do decorator: é a dependência de uma API pública, com compromisso de estabilidade documentado. Evite importar classes internas apenas porque elas estão disponíveis no ambiente.</p>
+
+   <h3>4. Task Execution API: tarefas desacopladas do banco</h3>
+   <p>Uma mudança estrutural do Airflow 3 é a separação entre o código da tarefa e o banco de metadados. Em vez de acessar tabelas ou sessões SQLAlchemy diretamente, o runtime da tarefa utiliza a Task Execution API para operações como atualização de estado, heartbeat, leitura de recursos e comunicação de XComs.</p>
+   <ul>
+    <li><b>Antes:</b> implementações customizadas podiam depender de objetos internos e acesso direto ao banco.</li>
+    <li><b>Agora:</b> a tarefa utiliza o Task SDK e os mecanismos suportados pelo Airflow.</li>
+    <li><b>Resultado esperado:</b> menor acoplamento, melhor isolamento e maior flexibilidade para execução remota.</li>
+   </ul>
+   <div class="callout warning"><b>Atenção</b><p>Não construa uma integração nova consultando diretamente as tabelas do metadata database. Para automações externas, prefira a Stable REST API ou o cliente Python oficial. Dentro das tarefas, utilize o Task SDK e o contexto disponibilizado pelo Airflow.</p></div>
+
+   <h3>5. Assets substituem o conceito de Datasets?</h3>
+   <p>Airflow 2.4 introduziu Datasets para agendamento orientado a dados. No Airflow 3, o conceito evolui para <b>Assets</b>, com semântica e capacidades ampliadas. Assets representam recursos produzidos ou consumidos por workflows e permitem expressar dependências orientadas à atualização desses recursos.</p>
+   <div class="compare-grid">
+    <div class="compare-card"><b>Airflow 2.x — Dataset</b><p>Representa um recurso identificado por URI e pode disparar DAGs quando atualizado.</p><pre><code>from airflow.datasets import Dataset
+
+dados = Dataset(
+    "gs://lake/raw/vendas"
+)</code></pre></div>
+    <div class="compare-card"><b>Airflow 3.x — Asset</b><p>Conceito ampliado, integrado ao modelo de eventos e à interface pública.</p><pre><code>from airflow.sdk import Asset
+
+dados = Asset(
+    "gs://lake/raw/vendas"
+)</code></pre></div>
+   </div>
+   <p>Em migrações, revise imports, declarações de outlets/inlets, acesso a eventos e DAGs consumidoras. Não faça apenas uma substituição textual: valide a semântica do evento e o comportamento do agendamento.</p>
+
+   <h3>6. DAG Bundles e versionamento de DAGs</h3>
+   <p>O Airflow 3 fortalece a forma como o código das DAGs é disponibilizado e identificado ao longo do tempo. <b>DAG Bundles</b> permitem organizar e fornecer o código das DAGs a partir de fontes configuradas, em vez de pressupor um único diretório compartilhado. Isso é relevante para deployments com repositórios, sincronização e estratégias de publicação distintas.</p>
+   <p>O versionamento de DAGs registra mudanças na estrutura dos workflows, como alteração de dependências e tarefas. Esse histórico ajuda a interpretar execuções antigas e dá suporte a operações como backfills com maior rastreabilidade.</p>
+   <p>Na prática, planeje:</p>
+   <ul>
+    <li>Como o código chega ao ambiente de parsing e execução.</li>
+    <li>Como uma versão publicada é identificada e promovida entre ambientes.</li>
+    <li>Como investigar uma execução que foi criada com uma versão anterior da DAG.</li>
+    <li>Como armazenar dependências e código customizado de forma reproduzível.</li>
+   </ul>
+
+   <h3>7. Mudanças em componentes e comandos</h3>
+   <p>Algumas mudanças são visíveis na operação da plataforma e em scripts de administração.</p>
+   <table>
+    <thead><tr><th>Área</th><th>Airflow 2.x</th><th>Airflow 3.x</th><th>Impacto</th></tr></thead>
+    <tbody>
+     <tr><td>Interface web</td><td>Webserver</td><td>API Server</td><td>Atualizar comandos e configuração de serviços.</td></tr>
+     <tr><td>Parsing de DAGs</td><td>Podia estar integrado ao Scheduler</td><td>DAG Processor independente</td><td>Provisionar e monitorar o processo separado.</td></tr>
+     <tr><td>CLI remota</td><td>Comandos concentrados no CLI <code>airflow</code></td><td>CLI local e <code>airflowctl</code> para operações remotas</td><td>Revisar scripts e automações.</td></tr>
+     <tr><td>Inicialização/migração do banco</td><td><code>db init</code> / <code>db upgrade</code></td><td><code>db migrate</code></td><td>Atualizar procedimentos operacionais.</td></tr>
+     <tr><td>Executor sequencial</td><td><code>SequentialExecutor</code></td><td>Removido</td><td>Usar alternativa adequada, como LocalExecutor.</td></tr>
+    </tbody>
+   </table>
+   <p>O antigo Webserver foi substituído pelo API Server, que serve a interface web e endpoints de API. O DAG Processor deve ser executado separadamente. Em ambientes de desenvolvimento e produção, esses processos precisam estar contemplados no deployment e na observabilidade.</p>
+
+   <h3>8. Mudanças de comportamento que podem surpreender</h3>
+   <ul>
+    <li><b>Catchup:</b> o padrão de <code>catchup_by_default</code> passou a ser <code>False</code>. Não presuma que períodos anteriores serão processados automaticamente.</li>
+    <li><b>Timetables:</b> o padrão de interpretação de cron mudou; revise se seu workflow depende de intervalos de dados ou de disparos em horários específicos.</li>
+    <li><b>Contexto:</b> variáveis históricas como <code>execution_date</code> e diversos atalhos de datas foram removidos. Prefira <code>logical_date</code>, <code>data_interval_start</code> e <code>data_interval_end</code>, conforme a necessidade.</li>
+    <li><b>SLAs:</b> o mecanismo antigo de SLAs foi removido. Reavalie alertas e requisitos de prazo usando os recursos disponíveis na versão adotada.</li>
+    <li><b>SubDAGs:</b> foram removidas; use TaskGroups para organizar tarefas sem criar DAGs aninhadas.</li>
+    <li><b>Providers:</b> operadores antes incluídos no core foram movidos para providers, incluindo componentes do provider Standard. Instale e fixe versões compatíveis explicitamente.</li>
+   </ul>
+   <div class="callout"><b>Não confunda</b><p>TaskGroup é uma forma de organização visual e lógica de tarefas dentro da mesma DAG. Ele não cria um workflow independente nem substitui uma DAG filha em termos de isolamento operacional.</p></div>
+
+   <h3>9. Estratégia de migração de Airflow 2.x para 3.x</h3>
+   <p>Uma migração segura deve ser tratada como projeto de compatibilidade, não como simples atualização de imagem Docker.</p>
+   <ol>
+    <li><b>Inventariar:</b> listar DAGs, plugins, operadores customizados, hooks, providers, conexões, variáveis e integrações externas.</li>
+    <li><b>Fixar a referência:</b> identificar a versão exata do Airflow 2.x e os providers utilizados.</li>
+    <li><b>Auditar imports:</b> substituir imports internos por interfaces públicas e revisar operadores movidos para providers.</li>
+    <li><b>Auditar comportamentos:</b> revisar catchup, cron/timetables, variáveis de contexto, SLAs e SubDAGs.</li>
+    <li><b>Revisar integrações:</b> eliminar acesso direto ao metadata database e adotar Task SDK, REST API ou cliente oficial.</li>
+    <li><b>Testar em ambiente isolado:</b> validar parsing, execução, retries, sensores, XCom, pools, conexões e backfills.</li>
+    <li><b>Planejar rollout:</b> fazer backup, validar o procedimento de migração do banco, definir janela e plano de rollback compatível.</li>
+    <li><b>Monitorar:</b> acompanhar falhas de parsing, filas, latência do Scheduler, workers, logs e comportamento das DAGs após a mudança.</li>
+   </ol>
+   <div class="callout warning"><b>Regra de produção</b><p>Não teste uma migração diretamente no metadata database de produção. Faça ensaios com cópia controlada, confira as notas da versão-alvo e siga o procedimento oficial de upgrade. Downgrade do banco não deve ser presumido como seguro.</p></div>
+
+   <h3>10. Laboratório conceitual: checklist de compatibilidade</h3>
+   <p>Considere uma plataforma Airflow 2.x que possui DAGs com imports antigos, SubDAGs, operadores Python, acesso customizado ao banco e DAGs consumidoras de Datasets. Antes de atualizar, marque os pontos que precisam de revisão:</p>
+   <div class="checklist">
+    <label><input type="checkbox"> Atualizar autoria de DAGs para <code>airflow.sdk</code>.</label>
+    <label><input type="checkbox"> Instalar e fixar providers necessários, inclusive o Standard Provider quando aplicável.</label>
+    <label><input type="checkbox"> Substituir SubDAGs por TaskGroups ou redesenhar o fluxo.</label>
+    <label><input type="checkbox"> Migrar Datasets para Assets e validar eventos consumidores.</label>
+    <label><input type="checkbox"> Remover acesso direto ao metadata database do código de tarefas.</label>
+    <label><input type="checkbox"> Revisar variáveis de contexto e lógica de datas.</label>
+    <label><input type="checkbox"> Revisar catchup, cron e comportamento de timetable.</label>
+    <label><input type="checkbox"> Atualizar serviços, CLI, DAG Processor e API Server.</label>
+    <label><input type="checkbox"> Executar testes de parsing, integração e execução ponta a ponta.</label>
+   </div>
+
+   <h3>11. Avaliação rápida</h3>
+   <details><summary><b>1. Qual namespace deve ser priorizado para autoria de DAGs no Airflow 3?</b></summary><p><b>Resposta:</b> <code>airflow.sdk</code>. Ele é a interface pública principal para autores de DAGs e execução de tarefas.</p></details>
+   <details><summary><b>2. Uma tarefa precisa consultar diretamente o metadata database para ler uma Variable?</b></summary><p><b>Resposta:</b> Não. Utilize as interfaces suportadas pelo Task SDK e o contexto de execução. Para integração externa, use a Stable REST API ou o cliente oficial.</p></details>
+   <details><summary><b>3. O que substitui SubDAGs para agrupar tarefas?</b></summary><p><b>Resposta:</b> TaskGroups. Eles organizam tarefas dentro da mesma DAG, sem criar um workflow filho independente.</p></details>
+   <details><summary><b>4. O que deve ser revisto ao migrar Datasets para Assets?</b></summary><p><b>Resposta:</b> Imports, definição dos recursos, eventos, outlets/inlets e comportamento das DAGs consumidoras. Não basta trocar o nome da classe.</p></details>
+   <details><summary><b>5. Atualizar a imagem Docker é suficiente para migrar para Airflow 3?</b></summary><p><b>Resposta:</b> Não. É necessário revisar código, providers, configurações, componentes, integrações, banco e comportamento de agendamento, além de testar o ambiente.</p></details>
+
+   <h3>12. Resumo da aula</h3>
+   <ul>
+    <li>Airflow 3 reforça uma arquitetura orientada a serviços e interfaces públicas.</li>
+    <li><code>airflow.sdk</code> é o caminho recomendado para autoria de DAGs.</li>
+    <li>A Task Execution API evita dependência direta do banco de metadados pelo código das tarefas.</li>
+    <li>Assets ampliam o modelo de agendamento orientado a dados introduzido por Datasets.</li>
+    <li>DAG Bundles, versionamento, API Server e DAG Processor fazem parte da nova abordagem operacional.</li>
+    <li>Migração exige inventário, revisão de compatibilidade, testes e rollout controlado.</li>
+   </ul>
+
+   <h3>Referências oficiais</h3>
+   <ul>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html" target="_blank" rel="noopener">Guia oficial de upgrade para Airflow 3</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/stable/public-airflow-interface.html" target="_blank" rel="noopener">Public Interface do Airflow 3+</a></li>
+    <li><a href="https://airflow.apache.org/docs/task-sdk/stable/" target="_blank" rel="noopener">Apache Airflow Task SDK</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/stable/release_notes.html" target="_blank" rel="noopener">Release Notes do Airflow</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/assets.html" target="_blank" rel="noopener">Assets e agendamento orientado a dados</a></li>
+   </ul>
+  </article>
+  <aside class="lesson-aside">
+   <div class="aside-card"><b>Roteiro sugerido</b><p>10 min: motivação e interfaces.</p><p>15 min: Task SDK e Execution API.</p><p>15 min: Assets, Bundles e versionamento.</p><p>10 min: mudanças operacionais.</p><p>10 min: migração e avaliação.</p></div>
+   <div class="aside-card"><b>Conceito-chave</b><p>Prefira interfaces públicas e contratos suportados. Evite acoplamento a módulos internos e ao banco de metadados.</p></div>
+   <div class="aside-card"><b>Critério de conclusão</b><p>Você consegue explicar as principais mudanças do Airflow 3 e montar um checklist de migração para um ambiente 2.x.</p></div>
+  </aside>
+ </div>
+</section><div class="completion panel"><label for="concluida-aula04">
+          <input id="concluida-aula04" type="checkbox" data-lesson="aula04"> Marcar esta aula como estudada</label>
+          <p class="small">Autoavaliação pessoal. Conteúdo migrado; laboratório não executado nesta entrega.</p></div><nav class="lesson-pagination" aria-label="Navegação entre aulas"><a href="aula03.html"><small>← Aula anterior disponível</small><strong>03 · Arquitetura do Apache Airflow 3.x</strong></a><a href="aula05.html"><small>Próxima aula disponível →</small><strong>05 · Preparando o ambiente local com Docker Compose</strong></a></nav></div>
+    <footer><span>Airflow Academy · Curso aberto em desenvolvimento</span><span>Português (Brasil) · Conteúdo migrado do v27</span></footer>
+  </main>
+</div>
+<p id="appStatus" class="app-status" role="status" aria-live="polite" hidden></p>
+<script id="course-data" type="application/json">{"topics": [{"id": "m01-t01", "texto": "Orquestração: workflows, ETL, ELT, batch e event-driven", "chaveAntiga": "0-0", "module": 1}, {"id": "m01-t02", "texto": "Quando usar Airflow — e quando não usar", "chaveAntiga": "0-1", "module": 1}, {"id": "m01-t03", "texto": "Arquitetura do Airflow 2.x: Scheduler, Webserver, Executor, Workers e Metadata DB", "chaveAntiga": "0-2", "module": 1}, {"id": "m01-t04", "texto": "Visão da arquitetura Airflow 3.x e principais mudanças conceituais", "chaveAntiga": "0-3", "module": 1}, {"id": "m01-t05", "texto": "DAG, DAG Run, Task Instance, Operator e estados de execução", "chaveAntiga": "0-4", "module": 1}, {"id": "m01-t06", "texto": "Instalação reproduzível com Docker Compose desde o primeiro laboratório", "chaveAntiga": "0-5", "module": 1}, {"id": "m01-t07", "texto": "Visão geral do Astro CLI como alternativa de ambiente de desenvolvimento", "chaveAntiga": "0-6", "module": 1}, {"id": "m01-t08", "texto": "Primeira DAG: executar, inspecionar logs e entender o ciclo de vida", "chaveAntiga": "0-7", "module": 1}, {"id": "m02-t01", "texto": "Estrutura de projeto e definição de DAGs", "chaveAntiga": "1-0", "module": 2}, {"id": "m02-t02", "texto": "TaskFlow API: decorators @dag e @task como abordagem principal", "chaveAntiga": "1-1", "module": 2}, {"id": "m02-t03", "texto": "Passagem de parâmetros e contexto de execução", "chaveAntiga": "1-2", "module": 2}, {"id": "m02-t04", "texto": "Operators tradicionais: PythonOperator, BashOperator e EmptyOperator — quando usar", "chaveAntiga": "1-3", "module": 2}, {"id": "m02-t05", "texto": "Dependências, tasks, pools e configurações básicas", "chaveAntiga": "1-4", "module": 2}, {"id": "m02-t06", "texto": "logical_date: significado e diferenças em relação ao antigo execution_date", "chaveAntiga": "1-5", "module": 2}, {"id": "m02-t07", "texto": "data_interval_start e data_interval_end: janelas de dados e processamento", "chaveAntiga": "1-6", "module": 2}, {"id": "m02-t08", "texto": "Schedule, cron expressions, presets e data intervals", "chaveAntiga": "1-7", "module": 2}, {"id": "m02-t09", "texto": "Catchup, Backfill, execução manual e reprocessamento", "chaveAntiga": "1-8", "module": 2}, {"id": "m02-t10", "texto": "Custom Timetables: cenários de calendários e janelas específicas", "chaveAntiga": "1-9", "module": 2}, {"id": "m03-t01", "texto": "XCom: comunicação entre tasks, serialização e limites de payload", "chaveAntiga": "2-0", "module": 3}, {"id": "m03-t02", "texto": "Templates Jinja e contexto de execução", "chaveAntiga": "2-1", "module": 3}, {"id": "m03-t03", "texto": "Branching, ShortCircuit e Trigger Rules", "chaveAntiga": "2-2", "module": 3}, {"id": "m03-t04", "texto": "Task Groups e organização de DAGs complexas", "chaveAntiga": "2-3", "module": 3}, {"id": "m03-t05", "texto": "Dynamic Task Mapping para listas de trabalho variáveis", "chaveAntiga": "2-4", "module": 3}, {"id": "m03-t06", "texto": "Sensors tradicionais, timeouts, modos poke/reschedule e deferrable operators", "chaveAntiga": "2-5", "module": 3}, {"id": "m03-t07", "texto": "Data-Aware Scheduling: conceito e eventos de atualização de dados", "chaveAntiga": "2-6", "module": 3}, {"id": "m03-t08", "texto": "Datasets no Airflow 2.x: produtores, consumidores e dependências", "chaveAntiga": "2-7", "module": 3}, {"id": "m03-t09", "texto": "Assets no Airflow 3.x: definição, atualização e agendamento orientado a assets", "chaveAntiga": "2-8", "module": 3}, {"id": "m03-t10", "texto": "Comparação prática de compatibilidade entre Datasets 2.x e Assets 3.x", "chaveAntiga": "2-9", "module": 3}, {"id": "m04-t01", "texto": "Providers, Hooks, Operators e Connections", "chaveAntiga": "3-0", "module": 4}, {"id": "m04-t02", "texto": "Consumo de APIs REST: paginação, autenticação, rate limit e retries", "chaveAntiga": "3-1", "module": 4}, {"id": "m04-t03", "texto": "Integração com PostgreSQL e bancos relacionais", "chaveAntiga": "3-2", "module": 4}, {"id": "m04-t04", "texto": "Google Cloud Storage: upload, download, objetos e organização de zonas", "chaveAntiga": "3-3", "module": 4}, {"id": "m04-t05", "texto": "BigQuery: jobs, consultas, carga e operadores do provider Google", "chaveAntiga": "3-4", "module": 4}, {"id": "m04-t06", "texto": "Dataproc tradicional: criação, execução de jobs e ciclo de vida de cluster", "chaveAntiga": "3-5", "module": 4}, {"id": "m04-t07", "texto": "Dataproc Serverless: batches PySpark e DataprocCreateBatchOperator", "chaveAntiga": "3-6", "module": 4}, {"id": "m04-t08", "texto": "Setup e Teardown Tasks: provisionar e liberar recursos temporários", "chaveAntiga": "3-7", "module": 4}, {"id": "m04-t09", "texto": "Garantia de limpeza em falhas e regras de trigger para teardown", "chaveAntiga": "3-8", "module": 4}, {"id": "m04-t10", "texto": "Segredos, credenciais e separação entre lógica de negócio e orquestração", "chaveAntiga": "3-9", "module": 4}, {"id": "m05-t01", "texto": "Retries, retry_delay, execution_timeout e timeouts de sensores", "chaveAntiga": "4-0", "module": 5}, {"id": "m05-t02", "texto": "Tratamento de exceções e falhas esperadas", "chaveAntiga": "4-1", "module": 5}, {"id": "m05-t03", "texto": "Callbacks de sucesso, falha e notificações", "chaveAntiga": "4-2", "module": 5}, {"id": "m05-t04", "texto": "Idempotência: chaves, partições, MERGE e escrita segura", "chaveAntiga": "4-3", "module": 5}, {"id": "m05-t05", "texto": "Reprocessamento, backfill e recuperação sem duplicidade", "chaveAntiga": "4-4", "module": 5}, {"id": "m05-t06", "texto": "Logs de tasks, contexto e correlação de execuções", "chaveAntiga": "4-5", "module": 5}, {"id": "m05-t07", "texto": "Métricas, alertas e monitoramento operacional", "chaveAntiga": "4-6", "module": 5}, {"id": "m05-t08", "texto": "SLAs, deadlines e expectativas de conclusão", "chaveAntiga": "4-7", "module": 5}, {"id": "m05-t09", "texto": "Pools, limites de concorrência e proteção de sistemas externos", "chaveAntiga": "4-8", "module": 5}, {"id": "m06-t01", "texto": "Topologias de implantação e componentes operacionais", "chaveAntiga": "5-0", "module": 6}, {"id": "m06-t02", "texto": "LocalExecutor, CeleryExecutor e KubernetesExecutor: diferenças e trade-offs", "chaveAntiga": "5-1", "module": 6}, {"id": "m06-t03", "texto": "Workers, filas, paralelismo, pools e capacidade", "chaveAntiga": "5-2", "module": 6}, {"id": "m06-t04", "texto": "Metadata Database: papel, conexão, backup e manutenção", "chaveAntiga": "5-3", "module": 6}, {"id": "m06-t05", "texto": "Docker Compose: volumes, redes, variáveis, health checks e tuning", "chaveAntiga": "5-4", "module": 6}, {"id": "m06-t06", "texto": "Separação de ambientes e configuração por variáveis", "chaveAntiga": "5-5", "module": 6}, {"id": "m06-t07", "texto": "Autenticação, autorização, RBAC e princípio do menor privilégio", "chaveAntiga": "5-6", "module": 6}, {"id": "m06-t08", "texto": "Segurança de conexões, secrets backend e gestão de credenciais", "chaveAntiga": "5-7", "module": 6}, {"id": "m06-t09", "texto": "Introdução a Kubernetes e padrões de execução distribuída", "chaveAntiga": "5-8", "module": 6}, {"id": "m07-t01", "texto": "Cloud Composer: arquitetura gerenciada e responsabilidades operacionais", "chaveAntiga": "6-0", "module": 7}, {"id": "m07-t02", "texto": "Composer 2 e Composer 3: diferenças de arquitetura e disponibilidade", "chaveAntiga": "6-1", "module": 7}, {"id": "m07-t03", "texto": "Deploy de DAGs e providers no Composer", "chaveAntiga": "6-2", "module": 7}, {"id": "m07-t04", "texto": "Airflow local com Application Default Credentials (ADC)", "chaveAntiga": "6-3", "module": 7}, {"id": "m07-t05", "texto": "Acesso do ambiente local a buckets GCS e datasets BigQuery", "chaveAntiga": "6-4", "module": 7}, {"id": "m07-t06", "texto": "Service Accounts, IAM e princípio do menor privilégio", "chaveAntiga": "6-5", "module": 7}, {"id": "m07-t07", "texto": "Secret Manager e gerenciamento de credenciais", "chaveAntiga": "6-6", "module": 7}, {"id": "m07-t08", "texto": "Terraform ou CLI para criar, atualizar e destruir ambientes de laboratório", "chaveAntiga": "6-7", "module": 7}, {"id": "m07-t09", "texto": "Estratégia de desligamento/destruição após testes e controle de custos", "chaveAntiga": "6-8", "module": 7}, {"id": "m07-t10", "texto": "CI/CD de DAGs com GitHub Actions e validações automatizadas", "chaveAntiga": "6-9", "module": 7}, {"id": "m08-t01", "texto": "Estrutura de repositório e organização de DAGs por domínio", "chaveAntiga": "7-0", "module": 8}, {"id": "m08-t02", "texto": "Separação de lógica de negócio, bibliotecas e código de orquestração", "chaveAntiga": "7-1", "module": 8}, {"id": "m08-t03", "texto": "Configuração por ambiente e reutilização segura", "chaveAntiga": "7-2", "module": 8}, {"id": "m08-t04", "texto": "Testes unitários de funções e validação de importação de DAGs", "chaveAntiga": "7-3", "module": 8}, {"id": "m08-t05", "texto": "Testes de integração e estratégia de ambientes", "chaveAntiga": "7-4", "module": 8}, {"id": "m08-t06", "texto": "CI/CD com GitHub Actions: lint, testes e publicação", "chaveAntiga": "7-5", "module": 8}, {"id": "m08-t07", "texto": "Observabilidade, documentação e runbooks", "chaveAntiga": "7-6", "module": 8}, {"id": "m08-t08", "texto": "Revisão de arquitetura, segurança, custos e escalabilidade", "chaveAntiga": "7-7", "module": 8}, {"id": "m08-t09", "texto": "Checklist de prontidão para produção e apresentação técnica", "chaveAntiga": "7-8", "module": 8}], "lessons": ["aula01", "aula02", "aula03", "aula04", "aula05", "aula06", "aula07", "aula08", "aula09", "aula10", "aula11", "aula12", "aula13", "aula14", "aula20", "aula21", "aula22", "aula23", "aula24", "aula25", "aula26", "aula27", "aula28", "aula29", "aula30", "aula31"], "modules": [{"id": 1, "title": "Fundamentos, arquitetura e ambiente local", "url": "modulos/modulo01.html"}, {"id": 2, "title": "DAGs, TaskFlow API e semântica de tempo", "url": "modulos/modulo02.html"}, {"id": 3, "title": "Workflows avançados e orquestração orientada a dados", "url": "modulos/modulo03.html"}, {"id": 4, "title": "Integrações, providers e ciclo de vida de recursos", "url": "modulos/modulo04.html"}, {"id": 5, "title": "Confiabilidade, idempotência e observabilidade", "url": "modulos/modulo05.html"}, {"id": 6, "title": "Segurança, governança e ambientes", "url": "modulos/modulo06.html"}, {"id": 7, "title": "Airflow na Google Cloud: Composer e operação econômica", "url": "modulos/modulo07.html"}, {"id": 8, "title": "Arquitetura, qualidade, testes e preparação para produção", "url": "modulos/modulo08.html"}], "anchors": {"inicio": "index.html", "progressText": "index.html", "progressBar": "index.html", "trilha": "modulos.html", "cronograma": "cronograma.html", "projeto": "projeto.html", "recursos": "referencias.html", "resourceList": "referencias.html", "aberto": "curso-aberto.html", "mod1": "modulos/modulo01.html", "m01-t01": "modulos/modulo01.html", "m01-t02": "modulos/modulo01.html", "m01-t03": "modulos/modulo01.html", "m01-t04": "modulos/modulo01.html", "m01-t05": "modulos/modulo01.html", "m01-t06": "modulos/modulo01.html", "m01-t07": "modulos/modulo01.html", "m01-t08": "modulos/modulo01.html", "modulo1-aulas": "modulos/modulo01.html", "mod2": "modulos/modulo02.html", "m02-t01": "modulos/modulo02.html", "m02-t02": "modulos/modulo02.html", "m02-t03": "modulos/modulo02.html", "m02-t04": "modulos/modulo02.html", "m02-t05": "modulos/modulo02.html", "m02-t06": "modulos/modulo02.html", "m02-t07": "modulos/modulo02.html", "m02-t08": "modulos/modulo02.html", "m02-t09": "modulos/modulo02.html", "m02-t10": "modulos/modulo02.html", "modulo2-aulas": "modulos/modulo02.html", "mod3": "modulos/modulo03.html", "m03-t01": "modulos/modulo03.html", "m03-t02": "modulos/modulo03.html", "m03-t03": "modulos/modulo03.html", "m03-t04": "modulos/modulo03.html", "m03-t05": "modulos/modulo03.html", "m03-t06": "modulos/modulo03.html", "m03-t07": "modulos/modulo03.html", "m03-t08": "modulos/modulo03.html", "m03-t09": "modulos/modulo03.html", "m03-t10": "modulos/modulo03.html", "modulo3-aulas": "modulos/modulo03.html", "mod4": "modulos/modulo04.html", "m04-t01": "modulos/modulo04.html", "m04-t02": "modulos/modulo04.html", "m04-t03": "modulos/modulo04.html", "m04-t04": "modulos/modulo04.html", "m04-t05": "modulos/modulo04.html", "m04-t06": "modulos/modulo04.html", "m04-t07": "modulos/modulo04.html", "m04-t08": "modulos/modulo04.html", "m04-t09": "modulos/modulo04.html", "m04-t10": "modulos/modulo04.html", "mod5": "modulos/modulo05.html", "m05-t01": "modulos/modulo05.html", "m05-t02": "modulos/modulo05.html", "m05-t03": "modulos/modulo05.html", "m05-t04": "modulos/modulo05.html", "m05-t05": "modulos/modulo05.html", "m05-t06": "modulos/modulo05.html", "m05-t07": "modulos/modulo05.html", "m05-t08": "modulos/modulo05.html", "m05-t09": "modulos/modulo05.html", "mod6": "modulos/modulo06.html", "m06-t01": "modulos/modulo06.html", "m06-t02": "modulos/modulo06.html", "m06-t03": "modulos/modulo06.html", "m06-t04": "modulos/modulo06.html", "m06-t05": "modulos/modulo06.html", "m06-t06": "modulos/modulo06.html", "m06-t07": "modulos/modulo06.html", "m06-t08": "modulos/modulo06.html", "m06-t09": "modulos/modulo06.html", "mod7": "modulos/modulo07.html", "m07-t01": "modulos/modulo07.html", "m07-t02": "modulos/modulo07.html", "m07-t03": "modulos/modulo07.html", "m07-t04": "modulos/modulo07.html", "m07-t05": "modulos/modulo07.html", "m07-t06": "modulos/modulo07.html", "m07-t07": "modulos/modulo07.html", "m07-t08": "modulos/modulo07.html", "m07-t09": "modulos/modulo07.html", "m07-t10": "modulos/modulo07.html", "mod8": "modulos/modulo08.html", "m08-t01": "modulos/modulo08.html", "m08-t02": "modulos/modulo08.html", "m08-t03": "modulos/modulo08.html", "m08-t04": "modulos/modulo08.html", "m08-t05": "modulos/modulo08.html", "m08-t06": "modulos/modulo08.html", "m08-t07": "modulos/modulo08.html", "m08-t08": "modulos/modulo08.html", "m08-t09": "modulos/modulo08.html", "aula01": "aulas/aula01.html", "f1": "aulas/aula01.html", "f2": "aulas/aula01.html", "f3": "aulas/aula01.html", "concluida-aula01": "aulas/aula01.html", "aula02": "aulas/aula02.html", "a2f1": "aulas/aula02.html", "a2f2": "aulas/aula02.html", "a2f3": "aulas/aula02.html", "a2f4": "aulas/aula02.html", "a2f5": "aulas/aula02.html", "concluida-aula02": "aulas/aula02.html", "aula03": "aulas/aula03.html", "a3f1": "aulas/aula03.html", "a3f2": "aulas/aula03.html", "a3f3": "aulas/aula03.html", "a3f4": "aulas/aula03.html", "a3f5": "aulas/aula03.html", "concluida-aula03": "aulas/aula03.html", "aula04": "aulas/aula04.html", "concluida-aula04": "aulas/aula04.html", "aula05": "aulas/aula05.html", "concluida-aula05": "aulas/aula05.html", "aula06": "aulas/aula06.html", "concluida-aula06": "aulas/aula06.html", "aula07": "aulas/aula07.html", "concluida-aula07": "aulas/aula07.html", "aula08": "aulas/aula08.html", "concluida-aula08": "aulas/aula08.html", "aula09": "aulas/aula09.html", "concluida-aula09": "aulas/aula09.html", "aula10": "aulas/aula10.html", "concluida-aula10": "aulas/aula10.html", "aula11": "aulas/aula11.html", "concluida-aula11": "aulas/aula11.html", "aula12": "aulas/aula12.html", "concluida-aula12": "aulas/aula12.html", "aula13": "aulas/aula13.html", "concluida-aula13": "aulas/aula13.html", "aula14": "aulas/aula14.html", "concluida-aula14": "aulas/aula14.html", "aula20": "aulas/aula20.html", "q20af": "aulas/aula20.html", "q20bf": "aulas/aula20.html", "concluida-aula20": "aulas/aula20.html", "aula21": "aulas/aula21.html", "q21af": "aulas/aula21.html", "q21bf": "aulas/aula21.html", "q21cf": "aulas/aula21.html", "concluida-aula21": "aulas/aula21.html", "aula22": "aulas/aula22.html", "q22af": "aulas/aula22.html", "q22bf": "aulas/aula22.html", "q22cf": "aulas/aula22.html", "concluida-aula22": "aulas/aula22.html", "aula23": "aulas/aula23.html", "a23r1": "aulas/aula23.html", "a23r2": "aulas/aula23.html", "concluida-aula23": "aulas/aula23.html", "aula24": "aulas/aula24.html", "a24r1": "aulas/aula24.html", "a24r2": "aulas/aula24.html", "a24r3": "aulas/aula24.html", "concluida-aula24": "aulas/aula24.html", "aula25": "aulas/aula25.html", "a25r1": "aulas/aula25.html", "a25r2": "aulas/aula25.html", "a25r3": "aulas/aula25.html", "concluida-aula25": "aulas/aula25.html", "aula26": "aulas/aula26.html", "r26a": "aulas/aula26.html", "r26b": "aulas/aula26.html", "r26c": "aulas/aula26.html", "r26d": "aulas/aula26.html", "r26e": "aulas/aula26.html", "concluida-aula26": "aulas/aula26.html", "aula27": "aulas/aula27.html", "r27a": "aulas/aula27.html", "r27b": "aulas/aula27.html", "r27c": "aulas/aula27.html", "r27d": "aulas/aula27.html", "r27e": "aulas/aula27.html", "concluida-aula27": "aulas/aula27.html", "aula28": "aulas/aula28.html", "r28a": "aulas/aula28.html", "r28b": "aulas/aula28.html", "r28c": "aulas/aula28.html", "r28d": "aulas/aula28.html", "r28e": "aulas/aula28.html", "concluida-aula28": "aulas/aula28.html", "aula29": "aulas/aula29.html", "r29a": "aulas/aula29.html", "r29b": "aulas/aula29.html", "r29c": "aulas/aula29.html", "r29d": "aulas/aula29.html", "r29e": "aulas/aula29.html", "concluida-aula29": "aulas/aula29.html", "aula30": "aulas/aula30.html", "r30a": "aulas/aula30.html", "r30b": "aulas/aula30.html", "r30c": "aulas/aula30.html", "r30d": "aulas/aula30.html", "r30e": "aulas/aula30.html", "r30f": "aulas/aula30.html", "r30g": "aulas/aula30.html", "concluida-aula30": "aulas/aula30.html", "aula31": "aulas/aula31.html", "r31a": "aulas/aula31.html", "r31b": "aulas/aula31.html", "r31c": "aulas/aula31.html", "r31d": "aulas/aula31.html", "r31e": "aulas/aula31.html", "r31f": "aulas/aula31.html", "r31g": "aulas/aula31.html", "concluida-aula31": "aulas/aula31.html", "progressFile": "progresso.html", "progressModules": "progresso.html", "moduleGrid": "modulos.html", "moduleDetails": "modulos.html"}, "pageId": "aula04", "book": false}</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

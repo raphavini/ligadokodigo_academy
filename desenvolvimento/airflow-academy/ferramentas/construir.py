@@ -234,7 +234,7 @@ def build(output, plataforma=None):
         prefix = posixpath.relpath(".", posixpath.dirname(page["url"]) or ".")
         prefix = "" if prefix == "." else prefix + "/"
         data = dict(progress_catalog, pageId=page["id"], book=book)
-        return template.substitute(
+        rendered = template.substitute(
             title=esc(page["titulo"]), sidebar=nav, body=body,
             styles=f'<style>{css}</style>' if book else f'<link rel="stylesheet" href="{prefix}assets/original.css"><link rel="stylesheet" href="{prefix}assets/portal.css">',
             script=f'<script>{js}</script>' if book else f'<script src="{prefix}assets/app.js" defer></script>',
@@ -242,6 +242,9 @@ def build(output, plataforma=None):
             breadcrumb=esc(page["titulo"]), body_class="book" if book else "", page_id=esc(page["id"]),
             platform_link=(f'<a class="academy-home" href="{esc(prefix + plataforma + "index.html")}">← Liga do Kódigo Academy</a>' if plataforma and not book else ""),
         )
+        # Limpa linhas vazias do layout sem tocar nos espaços dos exemplos de código.
+        fragments = re.split(r"(<pre\b[^>]*>.*?</pre>)", rendered, flags=re.S)
+        return "".join(part if i % 2 else re.sub(r"(?m)^[ \t]+$", "", part) for i, part in enumerate(fragments))
 
     for page in pages:
         body = rewrite_links(interactive_markup(page["body"]), page["url"], anchors, routes)

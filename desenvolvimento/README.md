@@ -1,0 +1,44 @@
+# Manutenção opcional
+
+As páginas finais estão versionadas em `index.html`, `assets/` e `cursos/`.
+Clonar e abrir o site não exige as ferramentas deste diretório.
+
+Este diretório guarda as fontes Markdown e as ferramentas dos autores, preservadas para manutenção.
+O HTML v27 de referência está em `airflow-academy/`, sem alteração.
+
+## Atualizar conteúdo
+
+Na raiz do repositório, após editar as fontes em `desenvolvimento/airflow-academy/curso/`:
+
+```sh
+python -m pip install -r desenvolvimento/requirements.txt
+python desenvolvimento/ferramentas/construir.py
+python desenvolvimento/ferramentas/verificar.py
+```
+
+O comando de atualização escreve os arquivos finais diretamente em `cursos/airflow-academy/`.
+Inclua as páginas atualizadas no commit, junto com as fontes. Quem clonar já receberá essas páginas.
+O catálogo principal é editado no `index.html` da raiz.
+
+## Validar sem gerar
+
+```sh
+python desenvolvimento/ferramentas/verificar.py
+```
+
+Requer Python 3.10+ e Node.js para as verificações; não precisa instalar Markdown nem gerar páginas.
+Verifica links locais, quizzes, progresso e preservação das 26 aulas e dos 172 blocos de código.
+
+## Servidor opcional
+
+```sh
+python desenvolvimento/ferramentas/servir.py --porta 8767
+```
+
+Abra http://127.0.0.1:8767/. O servidor apenas serve os arquivos prontos, sem compilação ou geração.
+
+## GitHub Pages
+
+O workflow valida os arquivos existentes e copia somente `index.html`, `.nojekyll`, `assets/` e `cursos/`
+para o artefato interno de publicação. Essa cópia não gera nem converte páginas.
+Nenhum ZIP de distribuição é adicionado ao repositório. O site final permanece versionado em arquivos individuais.

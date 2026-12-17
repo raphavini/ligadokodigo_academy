@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   build:
-    name: Gerar e verificar o site
+    name: Verificar as páginas prontas
     runs-on: ubuntu-latest
     steps:
       - name: Obter repositório
@@ -35,16 +35,14 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - name: Instalar dependências da geração
-        run: python -m pip install -r requirements.txt
-      - name: Gerar plataforma e curso
-        run: python ferramentas/construir.py
       - name: Verificar links, preservação e progresso
-        run: python ferramentas/verificar.py
-      - name: Preparar artefato do site
+        run: python desenvolvimento/ferramentas/verificar.py
+      - name: Copiar o site pronto para publicação
+        run: python desenvolvimento/ferramentas/preparar_publicacao.py
+      - name: Preparar artefato do Pages
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: _publicacao
 
   deploy:
     name: Publicar no GitHub Pages

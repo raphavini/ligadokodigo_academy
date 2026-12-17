@@ -12,7 +12,7 @@ O site pode ser gerado em `dist/index.html`. A pasta `dist` é local e não é v
 Para que o navegador compartilhe o progresso de forma consistente entre todas as páginas, prefira o servidor local:
 
 ```powershell
-cd cursos/airflow-academy
+cd desenvolvimento/airflow-academy
 python ferramentas/construir.py
 python ferramentas/servir.py
 ```
