@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import argparse
 import ast
+import base64
 import json
 import re
 import subprocess
@@ -110,7 +111,14 @@ def main(output=None):
         assert actual.code == standalone.code, (lesson["id"], "Exemplos divergentes no livro")
         if lesson["id"] in originals:
             expected = Document(originals[lesson["id"]])
-            assert actual.normalized() == expected.normalized(), (lesson["id"], "Texto original alterado")
+            preserved = actual
+            if lesson["id"] == "aula01":
+                # Substituição visual autorizada: só este bloco pode diferir do v27.
+                old_diagram = re.search(r'<div class="codebox">DAG: atualiza_indicadores_comerciais.*?validar_resultado</div>', originals["aula01"], re.S)
+                figure = re.search(r'<figure class="lesson-figure" id="aula01-pipeline">.*?</figure>', sections[lesson["id"]], re.S)
+                assert old_diagram and figure, "Substituição do diagrama da aula 01 ausente"
+                preserved = Document(sections[lesson["id"]].replace(figure[0], old_diagram[0], 1))
+            assert preserved.normalized() == expected.normalized(), (lesson["id"], "Texto original alterado fora das substituições autorizadas")
             assert actual.code == expected.code, (lesson["id"], "Código original alterado")
             preserved_code += len(actual.code)
             original_count += 1
@@ -130,6 +138,16 @@ def main(output=None):
     # O complemento fica fora da seção histórica para preservar a aula original.
     podcast = "assets/podcasts/aula01-a-verdadeira-funcao-do-apache-airflow.m4a"
     aula01_source = (output / "aulas/aula01.html").read_text(encoding="utf-8")
+    illustration = "assets/ilustracoes/aula01-pipeline-google-cloud.png"
+    assert f'src="../{illustration}"' in aula01_source
+    assert f'href="../{illustration}" target="_blank" rel="noopener"' in aula01_source
+    image_bytes = (ROOT / "portal" / illustration).read_bytes()
+    assert (output / illustration).read_bytes() == image_bytes, "Ilustração alterada na publicação"
+    book_figure = re.search(r'<figure class="lesson-figure" id="aula01-pipeline">.*?</figure>', book_source, re.S)
+    assert book_figure, "Diagrama ausente no livro"
+    embedded_illustration = re.search(r'<img src="data:image/png;base64,([^"]+)"[^>]+alt="([^"]+)"', book_figure[0])
+    assert embedded_illustration and embedded_illustration[2], "Imagem do livro sem conteúdo offline ou descrição"
+    assert base64.b64decode(embedded_illustration[1], validate=True) == image_bytes
     supplement = Sections(aula01_source).sections["aula01-podcast"]
     assert 'controls preload="none"' in supplement and "autoplay" not in supplement
     assert f'src="../{podcast}" type="audio/mp4"' in supplement
@@ -170,6 +188,7 @@ def main(output=None):
         json.loads(path.read_text(encoding="utf-8"))
     print(f"OK: {len(files)} HTMLs, links/âncoras locais, IDs, quizzes e scripts.")
     print(f"OK: {original_count} aulas originais e {preserved_code} blocos preservados; {new_count} aulas novas verificadas.")
+    print("OK: substituição visual autorizada do diagrama da aula 01; ilustração incorporada ao livro offline.")
     print(f"OK: sintaxe de {len(python_files)} arquivos Python; downloads correspondem às fontes.")
     print("OK: hash do v27 original inalterado. Não foram executados laboratórios Airflow/GCP.")
 

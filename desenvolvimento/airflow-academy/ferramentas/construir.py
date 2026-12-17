@@ -5,6 +5,7 @@ import argparse
 import base64
 import html
 import json
+import mimetypes
 import posixpath
 import re
 import shutil
@@ -210,7 +211,11 @@ def rewrite_links(body, current_url, anchors, page_routes, book=False):
                 raise ValueError(f"Âncora desconhecida em {current_url}: {target}")
         elif book and target.startswith("laboratorios/"):
             target = "../" + target
-        elif book and target.startswith(("assets/podcasts/", "assets/videos/")):
+        elif book and target.startswith("assets/ilustracoes/") and match[1].startswith("<img"):
+            resource = ROOT / "portal" / target
+            mime = mimetypes.guess_type(resource.name)[0] or "image/png"
+            target = f"data:{mime};base64," + base64.b64encode(resource.read_bytes()).decode("ascii")
+        elif book and target.startswith(("assets/podcasts/", "assets/videos/", "assets/ilustracoes/")):
             target = "https://academy.ligadokodigo.com.br/cursos/airflow-academy/" + target
         elif target.split("#", 1)[0] in page_routes:
             path, _, fragment = target.partition("#")
@@ -220,7 +225,7 @@ def rewrite_links(body, current_url, anchors, page_routes, book=False):
             path, sep, fragment = target.partition("#")
             target = posixpath.relpath(path, posixpath.dirname(current_url) or ".") + (sep + fragment if sep else "")
         return f'{match[1]}{esc(target)}{match[3]}'
-    return re.sub(r'(<(?:a|audio|video|source)\b[^>]*?\b(?:href|src)=")([^"]*)(")', replace, body)
+    return re.sub(r'(<(?:a|audio|video|source|img)\b[^>]*?\b(?:href|src)=")([^"]*)(")', replace, body)
 
 
 def sidebar(catalog, pages, current):

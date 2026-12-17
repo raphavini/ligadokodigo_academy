@@ -60,21 +60,16 @@
     <li><b>Disponibilização:</b> as tabelas ficam prontas para consumo no Looker ou em outra ferramenta de BI.</li>
    </ol>
    <p>O Airflow coordena essas etapas, acompanha o estado e aplica as regras de execução. A transferência dos arquivos e o processamento são executados pelos serviços e códigos especializados, não pelo próprio orquestrador.</p>
-   <div class="codebox">DAG: atualiza_indicadores_comerciais
-
-extrair_fontes
-      |
-      v
-validar_arquivos
-      |
-      v
-processar_silver
-      |
-      v
-gerar_gold
-      |
-      v
-validar_resultado</div>
+   <figure class="lesson-figure" id="aula01-pipeline">
+    <a href="assets/ilustracoes/aula01-pipeline-google-cloud.png" target="_blank" rel="noopener" aria-label="Abrir o diagrama do pipeline em tamanho original, em nova aba">
+     <img src="assets/ilustracoes/aula01-pipeline-google-cloud.png" width="1672" height="941" loading="lazy" decoding="async" alt="Pipeline de indicadores comerciais: API e PostgreSQL alimentam arquivos brutos no Cloud Storage; validação precede a camada Silver, seguida da Gold e da validação do resultado. O Airflow coordena as cinco tarefas, enquanto os serviços especializados executam as operações.">
+    </a>
+    <figcaption>
+     <p><b>DAG: atualiza_indicadores_comerciais.</b> O Airflow coordena as dependências; os códigos e serviços especializados realizam a transferência e o processamento.</p>
+     <p><a href="assets/ilustracoes/aula01-pipeline-google-cloud.png" target="_blank" rel="noopener">Abrir diagrama em tamanho original (nova aba)</a></p>
+     <details><summary>Descrição textual do fluxo</summary><p><code>extrair_fontes</code> → <code>validar_arquivos</code> → <code>processar_silver</code> → <code>gerar_gold</code> → <code>validar_resultado</code>. A última tarefa confere o resultado antes de considerar a atualização concluída para consumo em BI.</p></details>
+    </figcaption>
+   </figure>
    <p>Esse desenho é apenas conceitual. Nas próximas aulas, você aprenderá como uma DAG representa essas relações e como o Airflow 3.x executa e acompanha cada tarefa.</p>
 
    <h3>7. O que Airflow faz — e o que não faz</h3>

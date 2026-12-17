@@ -28,6 +28,11 @@ O vídeo complementar da aula 01 é mantido em `airflow-academy/portal/assets/vi
 para os assets públicos do curso. A aula oferece player responsivo sem reprodução automática e download do MP4.
 O HTML único oferece o link de download on-line, sem incorporar o vídeo ao arquivo de leitura.
 
+O item 6 da aula 01 utiliza a ilustração em `airflow-academy/portal/assets/ilustracoes/`, com rodapé corrigido,
+descrição textual e link para ampliar. No HTML único, a imagem é incorporada para leitura offline;
+o link de tamanho original aponta para a imagem hospedada e exige conexão.
+O verificador permite somente essa substituição do diagrama histórico, preservando o restante da aula e o snapshot v27.
+
 O loader GA4 compartilhado é mantido em `assets/analytics.js` neste diretório e copiado pelo gerador
 para os assets públicos da plataforma e do curso. Consulte [GA4: configuração e ativação](ga4.md).
 
