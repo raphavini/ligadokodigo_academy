@@ -26,9 +26,12 @@ O M4A não integra mais a versão atual do repositório nem os novos ZIPs de hos
 Ao publicar por upload, preserve esse arquivo já hospedado: não apague a pasta remota nem utilize sincronização com exclusão automática de arquivos ausentes no ZIP.
 Clones e cópias locais precisam de conexão para reproduzir ou baixar o podcast. As cópias dos commits antigos permanecem no histórico Git; esta alteração não reescreve o histórico.
 
-O vídeo complementar da aula 01 é mantido em `airflow-academy/portal/assets/videos/` e copiado
-para os assets públicos do curso. A aula oferece player responsivo sem reprodução automática e download do MP4.
-O HTML único oferece o link de download on-line, sem incorporar o vídeo ao arquivo de leitura.
+O vídeo complementar da aula 01 utiliza o YouTube: `https://youtu.be/Kfq5bwuS3H4`.
+A aula oferece player responsivo sem reprodução automática, carregamento adiado e link para assistir no YouTube.
+O iframe usa `youtube-nocookie.com` e `referrerpolicy="strict-origin-when-cross-origin"` para enviar o referenciador necessário à reprodução em páginas web.
+O HTML único oferece somente o link, preservando a leitura offline e evitando dependências ativas de vídeo.
+Em arquivos abertos por `file://`, utilize o link do YouTube se o player for bloqueado por ausência de referenciador HTTP.
+O MP4 não integra a versão atual do repositório nem os novos ZIPs. As cópias de commits antigos permanecem no histórico Git.
 
 O item 6 da aula 01 utiliza a ilustração em `airflow-academy/portal/assets/ilustracoes/`, com rodapé corrigido,
 descrição textual e link para ampliar. No HTML único, a imagem é incorporada para leitura offline;

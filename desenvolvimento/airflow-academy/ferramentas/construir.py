@@ -197,8 +197,8 @@ def rewrite_links(body, current_url, anchors, page_routes, book=False):
         body = re.sub(r'<audio\b[^>]*class="lesson-podcast-player"[^>]*>.*?</audio>',
                       '<p class="small">Para ouvir este complemento, use o link de download abaixo. O áudio não está incorporado ao HTML único; o download exige conexão.</p>',
                       body, flags=re.S)
-        body = re.sub(r'<video\b[^>]*class="lesson-video-player"[^>]*>.*?</video>',
-                      '<p class="small">Para assistir a este complemento, use o link de download abaixo. O vídeo não está incorporado ao HTML único; o download exige conexão.</p>',
+        body = re.sub(r'<iframe\b[^>]*class="lesson-video-player"[^>]*>.*?</iframe>',
+                      '<p class="small">Para assistir a este complemento, use o link do YouTube abaixo. A reprodução exige conexão; o vídeo não está incorporado ao HTML único.</p>',
                       body, flags=re.S)
     def replace(match):
         target = html.unescape(match[2])

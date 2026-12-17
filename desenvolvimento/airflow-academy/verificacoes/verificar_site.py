@@ -27,6 +27,7 @@ class Document(HTMLParser):
         self.handlers = []
         self.quiz = []
         self.radio = []
+        self.iframes = []
         self.text = []
         self.code = []
         self.in_script = 0
@@ -37,10 +38,12 @@ class Document(HTMLParser):
         attrs = dict(attrs)
         if attrs.get("id"):
             self.ids.append(attrs["id"])
-        if tag in ("a", "link", "script", "img", "audio", "video", "source"):
+        if tag in ("a", "link", "script", "img", "audio", "video", "source", "iframe"):
             for key in ("href", "src"):
                 if attrs.get(key):
                     self.links.append(attrs[key])
+        if tag == "iframe":
+            self.iframes.append(attrs)
         self.handlers.extend(key for key in attrs if key.startswith("on"))
         if attrs.get("data-quiz-name"):
             self.quiz.append((attrs["data-quiz-name"], attrs["data-feedback"]))
@@ -166,12 +169,19 @@ def main(output=None):
     assert f'href="{podcast_url}" download' in book_source
     video = "assets/videos/aula01-orquestracao-airflow.mp4"
     video_supplement = Sections(aula01_source).sections["aula01-video"]
-    assert 'controls preload="none" playsinline' in video_supplement and "autoplay" not in video_supplement
-    assert f'src="../{video}" type="video/mp4"' in video_supplement
-    assert f'href="../{video}" download' in video_supplement
-    assert (output / video).read_bytes() == (ROOT / "portal" / video).read_bytes(), "Vídeo alterado na publicação"
-    assert '<video' not in book_source, "Livro deve manter o vídeo como download separado"
-    assert f'https://academy.ligadokodigo.com.br/cursos/airflow-academy/{video}' in book_source
+    players = Document(video_supplement).iframes
+    assert len(players) == 1, "A aula deve incluir um único player YouTube"
+    player = players[0]
+    assert player.get("src") == "https://www.youtube-nocookie.com/embed/Kfq5bwuS3H4?playsinline=1&autoplay=0"
+    assert player.get("loading") == "lazy" and player.get("title")
+    assert player.get("referrerpolicy") == "strict-origin-when-cross-origin", "YouTube exige referenciador HTTP"
+    assert "allowfullscreen" in player and "autoplay" not in player.get("allow", "")
+    assert 'href="https://youtu.be/Kfq5bwuS3H4"' in video_supplement
+    assert not (output / video).exists(), "MP4 externo não deve integrar os arquivos de publicação"
+    assert not (ROOT / "portal" / video).exists(), "MP4 externo não deve integrar as fontes locais"
+    assert video not in aula01_source and video not in book_source
+    assert '<iframe' not in book_source and '<video' not in book_source, "Livro deve manter o vídeo como link on-line"
+    assert 'href="https://youtu.be/Kfq5bwuS3H4"' in book_source
     embedded = re.findall(r'<(?:script|link|img)\b[^>]*\b(?:src|href)="([^"]+)"', book_source)
     assert all(url.startswith("data:") for url in embedded), "Livro depende de recursos externos"
     # As páginas institucionais e os planos antigos também precisam sobreviver à geração.
