@@ -1,0 +1,139 @@
+{
+  "original": "airflow_academy_modulo6_aula31_v27.html",
+  "sha256": "8fc369ede847dfe2c94eacc9f6290a62673cea280d97e0a5b574d6de8b19ed25",
+  "aulas": [
+    {
+      "id": "aula01",
+      "fonte": "curso/modulos/modulo-01/aula01.md",
+      "url": "aulas/aula01.html"
+    },
+    {
+      "id": "aula02",
+      "fonte": "curso/modulos/modulo-01/aula02.md",
+      "url": "aulas/aula02.html"
+    },
+    {
+      "id": "aula03",
+      "fonte": "curso/modulos/modulo-01/aula03.md",
+      "url": "aulas/aula03.html"
+    },
+    {
+      "id": "aula04",
+      "fonte": "curso/modulos/modulo-01/aula04.md",
+      "url": "aulas/aula04.html"
+    },
+    {
+      "id": "aula05",
+      "fonte": "curso/modulos/modulo-01/aula05.md",
+      "url": "aulas/aula05.html"
+    },
+    {
+      "id": "aula06",
+      "fonte": "curso/modulos/modulo-01/aula06.md",
+      "url": "aulas/aula06.html"
+    },
+    {
+      "id": "aula07",
+      "fonte": "curso/modulos/modulo-02/aula07.md",
+      "url": "aulas/aula07.html"
+    },
+    {
+      "id": "aula08",
+      "fonte": "curso/modulos/modulo-02/aula08.md",
+      "url": "aulas/aula08.html"
+    },
+    {
+      "id": "aula09",
+      "fonte": "curso/modulos/modulo-02/aula09.md",
+      "url": "aulas/aula09.html"
+    },
+    {
+      "id": "aula10",
+      "fonte": "curso/modulos/modulo-02/aula10.md",
+      "url": "aulas/aula10.html"
+    },
+    {
+      "id": "aula11",
+      "fonte": "curso/modulos/modulo-02/aula11.md",
+      "url": "aulas/aula11.html"
+    },
+    {
+      "id": "aula12",
+      "fonte": "curso/modulos/modulo-02/aula12.md",
+      "url": "aulas/aula12.html"
+    },
+    {
+      "id": "aula13",
+      "fonte": "curso/modulos/modulo-02/aula13.md",
+      "url": "aulas/aula13.html"
+    },
+    {
+      "id": "aula14",
+      "fonte": "curso/modulos/modulo-03/aula14.md",
+      "url": "aulas/aula14.html"
+    },
+    {
+      "id": "aula20",
+      "fonte": "curso/modulos/modulo-05/aula20.md",
+      "url": "aulas/aula20.html"
+    },
+    {
+      "id": "aula21",
+      "fonte": "curso/modulos/modulo-05/aula21.md",
+      "url": "aulas/aula21.html"
+    },
+    {
+      "id": "aula22",
+      "fonte": "curso/modulos/modulo-05/aula22.md",
+      "url": "aulas/aula22.html"
+    },
+    {
+      "id": "aula23",
+      "fonte": "curso/modulos/modulo-05/aula23.md",
+      "url": "aulas/aula23.html"
+    },
+    {
+      "id": "aula24",
+      "fonte": "curso/modulos/modulo-05/aula24.md",
+      "url": "aulas/aula24.html"
+    },
+    {
+      "id": "aula25",
+      "fonte": "curso/modulos/modulo-05/aula25.md",
+      "url": "aulas/aula25.html"
+    },
+    {
+      "id": "aula26",
+      "fonte": "curso/modulos/modulo-05/aula26.md",
+      "url": "aulas/aula26.html"
+    },
+    {
+      "id": "aula27",
+      "fonte": "curso/modulos/modulo-06/aula27.md",
+      "url": "aulas/aula27.html"
+    },
+    {
+      "id": "aula28",
+      "fonte": "curso/modulos/modulo-06/aula28.md",
+      "url": "aulas/aula28.html"
+    },
+    {
+      "id": "aula29",
+      "fonte": "curso/modulos/modulo-06/aula29.md",
+      "url": "aulas/aula29.html"
+    },
+    {
+      "id": "aula30",
+      "fonte": "curso/modulos/modulo-06/aula30.md",
+      "url": "aulas/aula30.html"
+    },
+    {
+      "id": "aula31",
+      "fonte": "curso/modulos/modulo-06/aula31.md",
+      "url": "aulas/aula31.html"
+    }
+  ],
+  "totalAulas": 26,
+  "totalModulos": 8,
+  "observacao": "Preservação editorial; não representa execução de laboratórios."
+}

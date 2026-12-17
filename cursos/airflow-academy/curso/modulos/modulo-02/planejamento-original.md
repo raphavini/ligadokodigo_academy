@@ -1,0 +1,14 @@
+<section class="course-unit" id="modulo2-aulas">
+ <div class="head"><div><h2>Módulo 2 — plano completo de aulas</h2><p>DAGs, TaskFlow API e semântica de tempo • carga estimada: 8 horas</p></div></div>
+ <div class="panel lesson-list">
+  <div class="lesson-row"><span class="lesson-no">AULA 07</span><div><b><a href="#aula07" style="color:inherit;text-decoration:none">Estrutura de projetos e definição de DAGs</a></b><p>Organização de repositório, módulos Python, convenções, descoberta de DAGs e padrões de autoria.</p></div><span>50 min</span></div>
+  <div class="lesson-row"><span class="lesson-no">AULA 08</span><div><b><a href="#aula08" style="color:inherit;text-decoration:none">TaskFlow API em profundidade</a></b><p>Decorators @dag e @task, argumentos, retornos, dependências, múltiplas saídas e composição de tarefas.</p></div><span>75 min</span></div>
+  <div class="lesson-row"><span class="lesson-no">AULA 09</span><div><b>Parâmetros, templates e contexto de execução</b><p>Params, Jinja, contexto, macros, variáveis de execução e configuração segura por ambiente.</p></div><span>60 min</span></div>
+  <div class="lesson-row"><span class="lesson-no">AULA 10</span><div><b><a href="#aula10" style="color:inherit;text-decoration:none">Operators tradicionais e composição</a></b><p>PythonOperator, BashOperator, EmptyOperator, Providers, Hooks e integração com TaskFlow.</p></div><span>50 min</span></div>
+  <div class="lesson-row"><span class="lesson-no">AULA 11</span><div><b><a href="#aula11" style="color:inherit;text-decoration:none">Dependências, pools e controle de concorrência</a></b><p>Dependências explícitas, paralelismo, limites de execução, pools, prioridades e proteção de sistemas externos.</p></div><span>60 min</span></div>
+  <div class="lesson-row"><span class="lesson-no">AULA 12</span><div><b><a href="#aula12" style="color:inherit;text-decoration:none">Tempo no Airflow: logical_date e data intervals</a></b><p>Semântica temporal, janelas de dados, timezone, cron, trigger timetables e data-interval timetables.</p></div><span>85 min</span></div>
+  <div class="lesson-row"><span class="lesson-no">AULA 13</span><div><b><a href="#aula13" style="color:inherit;text-decoration:none">Schedules, catchup, backfill e Custom Timetables</a></b><p>Agendamento, catchup, backfill, políticas de reprocessamento, concorrência e calendários personalizados.</p></div><span>100 min</span></div>
+ </div>
+ <div class="callout"><b>Laboratório integrador do módulo:</b><p>Criar uma DAG incremental que processe uma janela temporal usando <code>data_interval_start</code> e <code>data_interval_end</code>, parametrizar o comportamento e comparar execução agendada, manual e backfill.</p></div>
+ <div class="callout"><b>Entregável:</b><p>Uma DAG parametrizada com TaskFlow API, estrutura de projeto organizada, documentação temporal e testes de diferentes intervalos de dados.</p></div>
+</section>

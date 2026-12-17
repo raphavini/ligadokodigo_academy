@@ -1,0 +1,4 @@
+<div class="head" id="cronograma"><div><h2>Cronograma sugerido</h2><p>Plano de 12 semanas, com ritmo médio de 6 a 7 horas por semana.</p></div></div>
+<div class="panel"><div class="weeks">
+ <div class="week"><b>Semanas 1–2</b><span>Fundamentos e DAGs</span></div><div class="week"><b>Semanas 3–4</b><span>Workflows e integrações</span></div><div class="week"><b>Semanas 5–6</b><span>Confiabilidade e infra</span></div><div class="week"><b>Semanas 7–8</b><span>Google Cloud</span></div><div class="week"><b>Semanas 9–10</b><span>Arquitetura e testes</span></div><div class="week"><b>Semanas 11–12</b><span>Projeto integrador</span></div>
+ </div><div class="callout"><b>Ritmo recomendado:</b> combine leitura técnica, implementação, exercícios e registro das decisões. Não avance apenas por ter lido o tópico: procure reproduzir o comportamento no ambiente de laboratório.</div></div>

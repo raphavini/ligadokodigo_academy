@@ -1,0 +1,11 @@
+* text=auto
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+# Snapshot de referência: preservar bytes para a verificação SHA-256.
+**/airflow_academy_modulo6_aula31_v27.html -text

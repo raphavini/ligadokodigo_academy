@@ -1,0 +1,56 @@
+"""Valida o site montado e o conteúdo do Airflow dentro da plataforma."""
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "_site"
+
+
+class Page(HTMLParser):
+    def __init__(self, source):
+        super().__init__()
+        self.links = []
+        self.ids = []
+        self.feed(source)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            self.ids.append(attrs["id"])
+        for key in ("href", "src"):
+            if attrs.get(key):
+                self.links.append(attrs[key])
+
+
+def main():
+    documents = {p.resolve(): Page(p.read_text(encoding="utf-8")) for p in SITE.rglob("*.html")}
+    assert len(documents) == 44, f"Esperados 44 arquivos HTML; encontrados {len(documents)}"
+    for path, page in documents.items():
+        assert all(n == 1 for n in Counter(page.ids).values()), (path, "IDs duplicados")
+        for link in page.links:
+            parsed = urlsplit(link)
+            if parsed.scheme or parsed.netloc:
+                continue
+            assert not parsed.path.startswith("/"), (path, "Caminho absoluto quebra o subdiretório do Pages", link)
+            target = (path.parent / unquote(parsed.path)).resolve() if parsed.path else path
+            assert target.is_relative_to(SITE), (path, "Link escapa do site", link)
+            if target.is_dir():
+                target /= "index.html"
+            assert target.is_file(), (path, "Destino não existe", link)
+            if parsed.fragment and target in documents:
+                assert unquote(parsed.fragment) in documents[target].ids, (path, "Âncora não existe", link)
+    for path in SITE.rglob("*"):
+        if path.is_file():
+            assert path.suffix not in (".py", ".md", ".pyc"), (path, "Fonte incluída no artefato")
+    course = ROOT / "cursos/airflow-academy"
+    subprocess.run([sys.executable, str(course / "verificacoes/verificar_site.py"), "--saida", str(SITE / "cursos/airflow-academy")], check=True)
+    subprocess.run(["node", "--test", str(course / "verificacoes/progresso.test.cjs")], check=True)
+    print("OK: plataforma, 44 HTMLs, caminhos relativos e isolamento das fontes.")
+
+
+if __name__ == "__main__":
+    main()

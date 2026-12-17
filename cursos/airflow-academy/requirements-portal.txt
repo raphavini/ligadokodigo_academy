@@ -1,0 +1,2 @@
+# Necessário apenas para gerar o site; a leitura do site não exige pacotes.
+Markdown==3.10.2

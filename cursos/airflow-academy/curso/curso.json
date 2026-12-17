@@ -1,0 +1,959 @@
+{
+  "titulo": "Airflow Academy",
+  "versao": 1,
+  "airflow": "3.4.1",
+  "paginas": [
+    {
+      "id": "inicio",
+      "titulo": "Visão geral",
+      "url": "index.html",
+      "fonte": "curso/paginas/inicio.md"
+    },
+    {
+      "id": "trilha",
+      "titulo": "Módulos e aulas",
+      "url": "modulos.html",
+      "fonte": "curso/paginas/trilha.md"
+    },
+    {
+      "id": "cronograma",
+      "titulo": "Cronograma",
+      "url": "cronograma.html",
+      "fonte": "curso/paginas/cronograma.md"
+    },
+    {
+      "id": "projeto",
+      "titulo": "Projeto integrador",
+      "url": "projeto.html",
+      "fonte": "curso/paginas/projeto.md"
+    },
+    {
+      "id": "recursos",
+      "titulo": "Documentação e referências",
+      "url": "referencias.html",
+      "fonte": "curso/paginas/recursos.md"
+    },
+    {
+      "id": "aberto",
+      "titulo": "Sobre o curso aberto",
+      "url": "curso-aberto.html",
+      "fonte": "curso/paginas/aberto.md"
+    }
+  ],
+  "modulos": [
+    {
+      "title": "Fundamentos, arquitetura e ambiente local",
+      "hours": "8h",
+      "level": "Fundamentos",
+      "desc": "Compreenda o papel do orquestrador, seus componentes e como iniciar um ambiente reproduzível.",
+      "lab": "Subir o ambiente local com Docker Compose, executar uma DAG simples, provocar uma falha controlada e inspecionar estados e logs na interface.",
+      "deliver": "Repositório inicial com ambiente local reproduzível, arquivo de dependências fixadas e primeira DAG documentada.",
+      "refs": [
+        "https://airflow.apache.org/docs/apache-airflow/stable/",
+        "https://docs.docker.com/compose/"
+      ],
+      "id": "mod1",
+      "numero": 1,
+      "url": "modulos/modulo01.html",
+      "topicos": [
+        {
+          "id": "m01-t01",
+          "texto": "Orquestração: workflows, ETL, ELT, batch e event-driven",
+          "chaveAntiga": "0-0"
+        },
+        {
+          "id": "m01-t02",
+          "texto": "Quando usar Airflow — e quando não usar",
+          "chaveAntiga": "0-1"
+        },
+        {
+          "id": "m01-t03",
+          "texto": "Arquitetura do Airflow 2.x: Scheduler, Webserver, Executor, Workers e Metadata DB",
+          "chaveAntiga": "0-2"
+        },
+        {
+          "id": "m01-t04",
+          "texto": "Visão da arquitetura Airflow 3.x e principais mudanças conceituais",
+          "chaveAntiga": "0-3"
+        },
+        {
+          "id": "m01-t05",
+          "texto": "DAG, DAG Run, Task Instance, Operator e estados de execução",
+          "chaveAntiga": "0-4"
+        },
+        {
+          "id": "m01-t06",
+          "texto": "Instalação reproduzível com Docker Compose desde o primeiro laboratório",
+          "chaveAntiga": "0-5"
+        },
+        {
+          "id": "m01-t07",
+          "texto": "Visão geral do Astro CLI como alternativa de ambiente de desenvolvimento",
+          "chaveAntiga": "0-6"
+        },
+        {
+          "id": "m01-t08",
+          "texto": "Primeira DAG: executar, inspecionar logs e entender o ciclo de vida",
+          "chaveAntiga": "0-7"
+        }
+      ],
+      "planoOriginal": "curso/modulos/modulo-01/planejamento-original.md"
+    },
+    {
+      "title": "DAGs, TaskFlow API e semântica de tempo",
+      "hours": "8h",
+      "level": "Essencial",
+      "desc": "Desenvolva DAGs claras e previsíveis, entendendo corretamente agendamento e intervalos de dados.",
+      "lab": "Criar uma DAG incremental que processe uma janela temporal, usando data_interval_start/end, e comparar execução agendada, manual e backfill.",
+      "deliver": "DAG parametrizada com TaskFlow API, documentação temporal e teste de diferentes intervalos.",
+      "refs": [
+        "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html",
+        "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/timetable.html"
+      ],
+      "id": "mod2",
+      "numero": 2,
+      "url": "modulos/modulo02.html",
+      "topicos": [
+        {
+          "id": "m02-t01",
+          "texto": "Estrutura de projeto e definição de DAGs",
+          "chaveAntiga": "1-0"
+        },
+        {
+          "id": "m02-t02",
+          "texto": "TaskFlow API: decorators @dag e @task como abordagem principal",
+          "chaveAntiga": "1-1"
+        },
+        {
+          "id": "m02-t03",
+          "texto": "Passagem de parâmetros e contexto de execução",
+          "chaveAntiga": "1-2"
+        },
+        {
+          "id": "m02-t04",
+          "texto": "Operators tradicionais: PythonOperator, BashOperator e EmptyOperator — quando usar",
+          "chaveAntiga": "1-3"
+        },
+        {
+          "id": "m02-t05",
+          "texto": "Dependências, tasks, pools e configurações básicas",
+          "chaveAntiga": "1-4"
+        },
+        {
+          "id": "m02-t06",
+          "texto": "logical_date: significado e diferenças em relação ao antigo execution_date",
+          "chaveAntiga": "1-5"
+        },
+        {
+          "id": "m02-t07",
+          "texto": "data_interval_start e data_interval_end: janelas de dados e processamento",
+          "chaveAntiga": "1-6"
+        },
+        {
+          "id": "m02-t08",
+          "texto": "Schedule, cron expressions, presets e data intervals",
+          "chaveAntiga": "1-7"
+        },
+        {
+          "id": "m02-t09",
+          "texto": "Catchup, Backfill, execução manual e reprocessamento",
+          "chaveAntiga": "1-8"
+        },
+        {
+          "id": "m02-t10",
+          "texto": "Custom Timetables: cenários de calendários e janelas específicas",
+          "chaveAntiga": "1-9"
+        }
+      ],
+      "planoOriginal": "curso/modulos/modulo-02/planejamento-original.md"
+    },
+    {
+      "title": "Workflows avançados e orquestração orientada a dados",
+      "hours": "8h",
+      "level": "Intermediário",
+      "desc": "Modele pipelines condicionais, dinâmicos e acionados pela atualização de dados.",
+      "lab": "Construir DAGs produtoras e consumidoras: a conclusão da ingestão Bronze atualiza um Dataset/Asset e libera a DAG Silver sem depender de um horário fixo.",
+      "deliver": "Workflow com branching, mapeamento dinâmico e dependência orientada a dados, com notas de compatibilidade entre versões.",
+      "refs": [
+        "https://airflow.apache.org/docs/apache-airflow/2.10.5/authoring-and-scheduling/datasets.html",
+        "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/assets.html"
+      ],
+      "id": "mod3",
+      "numero": 3,
+      "url": "modulos/modulo03.html",
+      "topicos": [
+        {
+          "id": "m03-t01",
+          "texto": "XCom: comunicação entre tasks, serialização e limites de payload",
+          "chaveAntiga": "2-0"
+        },
+        {
+          "id": "m03-t02",
+          "texto": "Templates Jinja e contexto de execução",
+          "chaveAntiga": "2-1"
+        },
+        {
+          "id": "m03-t03",
+          "texto": "Branching, ShortCircuit e Trigger Rules",
+          "chaveAntiga": "2-2"
+        },
+        {
+          "id": "m03-t04",
+          "texto": "Task Groups e organização de DAGs complexas",
+          "chaveAntiga": "2-3"
+        },
+        {
+          "id": "m03-t05",
+          "texto": "Dynamic Task Mapping para listas de trabalho variáveis",
+          "chaveAntiga": "2-4"
+        },
+        {
+          "id": "m03-t06",
+          "texto": "Sensors tradicionais, timeouts, modos poke/reschedule e deferrable operators",
+          "chaveAntiga": "2-5"
+        },
+        {
+          "id": "m03-t07",
+          "texto": "Data-Aware Scheduling: conceito e eventos de atualização de dados",
+          "chaveAntiga": "2-6"
+        },
+        {
+          "id": "m03-t08",
+          "texto": "Datasets no Airflow 2.x: produtores, consumidores e dependências",
+          "chaveAntiga": "2-7"
+        },
+        {
+          "id": "m03-t09",
+          "texto": "Assets no Airflow 3.x: definição, atualização e agendamento orientado a assets",
+          "chaveAntiga": "2-8"
+        },
+        {
+          "id": "m03-t10",
+          "texto": "Comparação prática de compatibilidade entre Datasets 2.x e Assets 3.x",
+          "chaveAntiga": "2-9"
+        }
+      ],
+      "planoOriginal": "curso/modulos/modulo-03/planejamento-original.md",
+      "aulasPlanejadas": [
+        {
+          "numero": 15,
+          "titulo": "Branching, Trigger Rules e Task Groups"
+        },
+        {
+          "numero": 16,
+          "titulo": "Dynamic Task Mapping"
+        },
+        {
+          "numero": 17,
+          "titulo": "Sensors, deferrable operators e espera eficiente"
+        },
+        {
+          "numero": 18,
+          "titulo": "Orquestração orientada a dados: Datasets 2.x e Assets 3.x"
+        },
+        {
+          "numero": 19,
+          "titulo": "Desenho de workflows resilientes e reutilizáveis"
+        }
+      ]
+    },
+    {
+      "title": "Integrações, providers e ciclo de vida de recursos",
+      "hours": "9h",
+      "level": "Intermediário",
+      "desc": "Integre sistemas e serviços cloud, delegando transferência e processamento aos componentes adequados.",
+      "lab": "Criar um fluxo que provisiona cluster Dataproc temporário, executa job PySpark e garante teardown; repetir com Dataproc Serverless usando DataprocCreateBatchOperator.",
+      "deliver": "DAG integrada ao GCP com gerenciamento de ciclo de vida e comparação documentada entre cluster tradicional e Serverless.",
+      "refs": [
+        "https://airflow.apache.org/docs/apache-airflow-providers-google/stable/",
+        "https://airflow.apache.org/docs/apache-airflow/stable/howto/setup-and-teardown.html"
+      ],
+      "id": "mod4",
+      "numero": 4,
+      "url": "modulos/modulo04.html",
+      "topicos": [
+        {
+          "id": "m04-t01",
+          "texto": "Providers, Hooks, Operators e Connections",
+          "chaveAntiga": "3-0"
+        },
+        {
+          "id": "m04-t02",
+          "texto": "Consumo de APIs REST: paginação, autenticação, rate limit e retries",
+          "chaveAntiga": "3-1"
+        },
+        {
+          "id": "m04-t03",
+          "texto": "Integração com PostgreSQL e bancos relacionais",
+          "chaveAntiga": "3-2"
+        },
+        {
+          "id": "m04-t04",
+          "texto": "Google Cloud Storage: upload, download, objetos e organização de zonas",
+          "chaveAntiga": "3-3"
+        },
+        {
+          "id": "m04-t05",
+          "texto": "BigQuery: jobs, consultas, carga e operadores do provider Google",
+          "chaveAntiga": "3-4"
+        },
+        {
+          "id": "m04-t06",
+          "texto": "Dataproc tradicional: criação, execução de jobs e ciclo de vida de cluster",
+          "chaveAntiga": "3-5"
+        },
+        {
+          "id": "m04-t07",
+          "texto": "Dataproc Serverless: batches PySpark e DataprocCreateBatchOperator",
+          "chaveAntiga": "3-6"
+        },
+        {
+          "id": "m04-t08",
+          "texto": "Setup e Teardown Tasks: provisionar e liberar recursos temporários",
+          "chaveAntiga": "3-7"
+        },
+        {
+          "id": "m04-t09",
+          "texto": "Garantia de limpeza em falhas e regras de trigger para teardown",
+          "chaveAntiga": "3-8"
+        },
+        {
+          "id": "m04-t10",
+          "texto": "Segredos, credenciais e separação entre lógica de negócio e orquestração",
+          "chaveAntiga": "3-9"
+        }
+      ]
+    },
+    {
+      "title": "Confiabilidade, idempotência e observabilidade",
+      "hours": "7h",
+      "level": "Produção",
+      "desc": "Prepare pipelines para falhas reais, reexecuções seguras e operação rastreável.",
+      "lab": "Simular indisponibilidade de API e falha de processamento; implementar retry, alerta e reexecução idempotente sem duplicar registros.",
+      "deliver": "Pipeline resiliente, runbook de incidentes e estratégia de recuperação testada.",
+      "refs": [
+        "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+        "https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/logging-monitoring/index.html"
+      ],
+      "id": "mod5",
+      "numero": 5,
+      "url": "modulos/modulo05.html",
+      "topicos": [
+        {
+          "id": "m05-t01",
+          "texto": "Retries, retry_delay, execution_timeout e timeouts de sensores",
+          "chaveAntiga": "4-0"
+        },
+        {
+          "id": "m05-t02",
+          "texto": "Tratamento de exceções e falhas esperadas",
+          "chaveAntiga": "4-1"
+        },
+        {
+          "id": "m05-t03",
+          "texto": "Callbacks de sucesso, falha e notificações",
+          "chaveAntiga": "4-2"
+        },
+        {
+          "id": "m05-t04",
+          "texto": "Idempotência: chaves, partições, MERGE e escrita segura",
+          "chaveAntiga": "4-3"
+        },
+        {
+          "id": "m05-t05",
+          "texto": "Reprocessamento, backfill e recuperação sem duplicidade",
+          "chaveAntiga": "4-4"
+        },
+        {
+          "id": "m05-t06",
+          "texto": "Logs de tasks, contexto e correlação de execuções",
+          "chaveAntiga": "4-5"
+        },
+        {
+          "id": "m05-t07",
+          "texto": "Métricas, alertas e monitoramento operacional",
+          "chaveAntiga": "4-6"
+        },
+        {
+          "id": "m05-t08",
+          "texto": "SLAs, deadlines e expectativas de conclusão",
+          "chaveAntiga": "4-7"
+        },
+        {
+          "id": "m05-t09",
+          "texto": "Pools, limites de concorrência e proteção de sistemas externos",
+          "chaveAntiga": "4-8"
+        }
+      ]
+    },
+    {
+      "title": "Segurança, governança e ambientes",
+      "hours": "7h",
+      "level": "Administração",
+      "desc": "Entenda como dimensionar, proteger e operar ambientes Airflow em diferentes topologias.",
+      "lab": "Evoluir o ambiente Docker local, configurar PostgreSQL como metadata database, revisar limites de concorrência e simular execução com múltiplos workers conforme o executor escolhido.",
+      "deliver": "Ambiente local administrável, configuração versionada sem segredos e documento de decisões de infraestrutura.",
+      "refs": [
+        "https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/index.html",
+        "https://docs.docker.com/"
+      ],
+      "id": "mod6",
+      "numero": 6,
+      "url": "modulos/modulo06.html",
+      "topicos": [
+        {
+          "id": "m06-t01",
+          "texto": "Topologias de implantação e componentes operacionais",
+          "chaveAntiga": "5-0"
+        },
+        {
+          "id": "m06-t02",
+          "texto": "LocalExecutor, CeleryExecutor e KubernetesExecutor: diferenças e trade-offs",
+          "chaveAntiga": "5-1"
+        },
+        {
+          "id": "m06-t03",
+          "texto": "Workers, filas, paralelismo, pools e capacidade",
+          "chaveAntiga": "5-2"
+        },
+        {
+          "id": "m06-t04",
+          "texto": "Metadata Database: papel, conexão, backup e manutenção",
+          "chaveAntiga": "5-3"
+        },
+        {
+          "id": "m06-t05",
+          "texto": "Docker Compose: volumes, redes, variáveis, health checks e tuning",
+          "chaveAntiga": "5-4"
+        },
+        {
+          "id": "m06-t06",
+          "texto": "Separação de ambientes e configuração por variáveis",
+          "chaveAntiga": "5-5"
+        },
+        {
+          "id": "m06-t07",
+          "texto": "Autenticação, autorização, RBAC e princípio do menor privilégio",
+          "chaveAntiga": "5-6"
+        },
+        {
+          "id": "m06-t08",
+          "texto": "Segurança de conexões, secrets backend e gestão de credenciais",
+          "chaveAntiga": "5-7"
+        },
+        {
+          "id": "m06-t09",
+          "texto": "Introdução a Kubernetes e padrões de execução distribuída",
+          "chaveAntiga": "5-8"
+        }
+      ],
+      "tituloOriginal": "Infraestrutura, executores e administração",
+      "aulasPlanejadas": [
+        {
+          "numero": 32,
+          "titulo": "Ambientes, configuração e segregação dev/homologação/produção"
+        },
+        {
+          "numero": 33,
+          "titulo": "Laboratório integrado — implantação segura no GCP"
+        }
+      ]
+    },
+    {
+      "title": "Airflow na Google Cloud: Composer e operação econômica",
+      "hours": "7h",
+      "level": "Cloud",
+      "desc": "Aplique os conceitos no GCP sem transformar o laboratório em uma conta cloud permanente.",
+      "lab": "Primeiro integrar Airflow local ao GCS e BigQuery usando ADC. Depois, em exercício opcional e controlado, criar ambiente Composer, publicar DAG e destruir o ambiente ao concluir, validando custos e recursos remanescentes.",
+      "deliver": "Pipeline local autenticado no GCP, workflow de CI/CD e procedimento reproduzível de criação e destruição do Composer.",
+      "refs": [
+        "https://cloud.google.com/composer/docs",
+        "https://cloud.google.com/docs/authentication/provide-credentials-adc",
+        "https://cloud.google.com/docs/terraform"
+      ],
+      "id": "mod7",
+      "numero": 7,
+      "url": "modulos/modulo07.html",
+      "topicos": [
+        {
+          "id": "m07-t01",
+          "texto": "Cloud Composer: arquitetura gerenciada e responsabilidades operacionais",
+          "chaveAntiga": "6-0"
+        },
+        {
+          "id": "m07-t02",
+          "texto": "Composer 2 e Composer 3: diferenças de arquitetura e disponibilidade",
+          "chaveAntiga": "6-1"
+        },
+        {
+          "id": "m07-t03",
+          "texto": "Deploy de DAGs e providers no Composer",
+          "chaveAntiga": "6-2"
+        },
+        {
+          "id": "m07-t04",
+          "texto": "Airflow local com Application Default Credentials (ADC)",
+          "chaveAntiga": "6-3"
+        },
+        {
+          "id": "m07-t05",
+          "texto": "Acesso do ambiente local a buckets GCS e datasets BigQuery",
+          "chaveAntiga": "6-4"
+        },
+        {
+          "id": "m07-t06",
+          "texto": "Service Accounts, IAM e princípio do menor privilégio",
+          "chaveAntiga": "6-5"
+        },
+        {
+          "id": "m07-t07",
+          "texto": "Secret Manager e gerenciamento de credenciais",
+          "chaveAntiga": "6-6"
+        },
+        {
+          "id": "m07-t08",
+          "texto": "Terraform ou CLI para criar, atualizar e destruir ambientes de laboratório",
+          "chaveAntiga": "6-7"
+        },
+        {
+          "id": "m07-t09",
+          "texto": "Estratégia de desligamento/destruição após testes e controle de custos",
+          "chaveAntiga": "6-8"
+        },
+        {
+          "id": "m07-t10",
+          "texto": "CI/CD de DAGs com GitHub Actions e validações automatizadas",
+          "chaveAntiga": "6-9"
+        }
+      ]
+    },
+    {
+      "title": "Arquitetura, qualidade, testes e preparação para produção",
+      "hours": "7h",
+      "level": "Avançado",
+      "desc": "Consolide padrões de engenharia, validação automatizada e entrega sustentável.",
+      "lab": "Finalizar o projeto Lakehouse, automatizar testes e deploy, demonstrar reprocessamento, falha recuperável e dependência entre camadas.",
+      "deliver": "Projeto integrador documentado, repositório público, diagrama, testes, CI/CD e demonstração final.",
+      "refs": [
+        "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+        "https://docs.github.com/actions"
+      ],
+      "id": "mod8",
+      "numero": 8,
+      "url": "modulos/modulo08.html",
+      "topicos": [
+        {
+          "id": "m08-t01",
+          "texto": "Estrutura de repositório e organização de DAGs por domínio",
+          "chaveAntiga": "7-0"
+        },
+        {
+          "id": "m08-t02",
+          "texto": "Separação de lógica de negócio, bibliotecas e código de orquestração",
+          "chaveAntiga": "7-1"
+        },
+        {
+          "id": "m08-t03",
+          "texto": "Configuração por ambiente e reutilização segura",
+          "chaveAntiga": "7-2"
+        },
+        {
+          "id": "m08-t04",
+          "texto": "Testes unitários de funções e validação de importação de DAGs",
+          "chaveAntiga": "7-3"
+        },
+        {
+          "id": "m08-t05",
+          "texto": "Testes de integração e estratégia de ambientes",
+          "chaveAntiga": "7-4"
+        },
+        {
+          "id": "m08-t06",
+          "texto": "CI/CD com GitHub Actions: lint, testes e publicação",
+          "chaveAntiga": "7-5"
+        },
+        {
+          "id": "m08-t07",
+          "texto": "Observabilidade, documentação e runbooks",
+          "chaveAntiga": "7-6"
+        },
+        {
+          "id": "m08-t08",
+          "texto": "Revisão de arquitetura, segurança, custos e escalabilidade",
+          "chaveAntiga": "7-7"
+        },
+        {
+          "id": "m08-t09",
+          "texto": "Checklist de prontidão para produção e apresentação técnica",
+          "chaveAntiga": "7-8"
+        }
+      ]
+    }
+  ],
+  "aulas": [
+    {
+      "id": "aula01",
+      "numero": 1,
+      "modulo": 1,
+      "titulo": "O que é orquestração de dados e qual o papel do Apache Airflow?",
+      "fonte": "curso/modulos/modulo-01/aula01.md",
+      "url": "aulas/aula01.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        60,
+        75
+      ]
+    },
+    {
+      "id": "aula02",
+      "numero": 2,
+      "modulo": 1,
+      "titulo": "Conceitos fundamentais: DAGs, Tasks, DAG Runs e Task Instances",
+      "fonte": "curso/modulos/modulo-01/aula02.md",
+      "url": "aulas/aula02.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        70,
+        70
+      ]
+    },
+    {
+      "id": "aula03",
+      "numero": 3,
+      "modulo": 1,
+      "titulo": "Arquitetura do Apache Airflow 3.x",
+      "fonte": "curso/modulos/modulo-01/aula03.md",
+      "url": "aulas/aula03.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        90,
+        90
+      ]
+    },
+    {
+      "id": "aula04",
+      "numero": 4,
+      "modulo": 1,
+      "titulo": "O que mudou no Apache Airflow 3.x?",
+      "fonte": "curso/modulos/modulo-01/aula04.md",
+      "url": "aulas/aula04.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        60,
+        60
+      ]
+    },
+    {
+      "id": "aula05",
+      "numero": 5,
+      "modulo": 1,
+      "titulo": "Preparando o ambiente local com Docker Compose",
+      "fonte": "curso/modulos/modulo-01/aula05.md",
+      "url": "aulas/aula05.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        90,
+        90
+      ]
+    },
+    {
+      "id": "aula06",
+      "numero": 6,
+      "modulo": 1,
+      "titulo": "Construindo sua primeira DAG no Apache Airflow 3.x",
+      "fonte": "curso/modulos/modulo-01/aula06.md",
+      "url": "aulas/aula06.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        120,
+        120
+      ]
+    },
+    {
+      "id": "aula07",
+      "numero": 7,
+      "modulo": 2,
+      "titulo": "Estrutura de projetos e definição de DAGs",
+      "fonte": "curso/modulos/modulo-02/aula07.md",
+      "url": "aulas/aula07.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        50,
+        50
+      ]
+    },
+    {
+      "id": "aula08",
+      "numero": 8,
+      "modulo": 2,
+      "titulo": "TaskFlow API em profundidade",
+      "fonte": "curso/modulos/modulo-02/aula08.md",
+      "url": "aulas/aula08.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        75,
+        75
+      ]
+    },
+    {
+      "id": "aula09",
+      "numero": 9,
+      "modulo": 2,
+      "titulo": "Parâmetros, templates e contexto de execução",
+      "fonte": "curso/modulos/modulo-02/aula09.md",
+      "url": "aulas/aula09.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        60,
+        60
+      ]
+    },
+    {
+      "id": "aula10",
+      "numero": 10,
+      "modulo": 2,
+      "titulo": "Operators tradicionais e composição",
+      "fonte": "curso/modulos/modulo-02/aula10.md",
+      "url": "aulas/aula10.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        50,
+        50
+      ]
+    },
+    {
+      "id": "aula11",
+      "numero": 11,
+      "modulo": 2,
+      "titulo": "Dependências, pools e controle de concorrência",
+      "fonte": "curso/modulos/modulo-02/aula11.md",
+      "url": "aulas/aula11.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        60,
+        60
+      ]
+    },
+    {
+      "id": "aula12",
+      "numero": 12,
+      "modulo": 2,
+      "titulo": "Tempo no Airflow: logical_date e data intervals",
+      "fonte": "curso/modulos/modulo-02/aula12.md",
+      "url": "aulas/aula12.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        85,
+        85
+      ]
+    },
+    {
+      "id": "aula13",
+      "numero": 13,
+      "modulo": 2,
+      "titulo": "Schedules, catchup, backfill e Custom Timetables",
+      "fonte": "curso/modulos/modulo-02/aula13.md",
+      "url": "aulas/aula13.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        100,
+        100
+      ]
+    },
+    {
+      "id": "aula14",
+      "numero": 14,
+      "modulo": 3,
+      "titulo": "XCom em profundidade e padrões de comunicação entre tasks",
+      "fonte": "curso/modulos/modulo-03/aula14.md",
+      "url": "aulas/aula14.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        90,
+        90
+      ]
+    },
+    {
+      "id": "aula20",
+      "numero": 20,
+      "modulo": 5,
+      "titulo": "Estratégias de retry e tratamento de falhas no Airflow 3.x",
+      "fonte": "curso/modulos/modulo-05/aula20.md",
+      "url": "aulas/aula20.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        75,
+        90
+      ]
+    },
+    {
+      "id": "aula21",
+      "numero": 21,
+      "modulo": 5,
+      "titulo": "Idempotência e execução segura no Airflow 3.x",
+      "fonte": "curso/modulos/modulo-05/aula21.md",
+      "url": "aulas/aula21.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        90,
+        110
+      ]
+    },
+    {
+      "id": "aula22",
+      "numero": 22,
+      "modulo": 5,
+      "titulo": "Logs e troubleshooting avançado no Apache Airflow 3.x",
+      "fonte": "curso/modulos/modulo-05/aula22.md",
+      "url": "aulas/aula22.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        90,
+        110
+      ]
+    },
+    {
+      "id": "aula23",
+      "numero": 23,
+      "modulo": 5,
+      "titulo": "Callbacks, alertas e notificações no Apache Airflow 3.x",
+      "fonte": "curso/modulos/modulo-05/aula23.md",
+      "url": "aulas/aula23.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        90,
+        120
+      ]
+    },
+    {
+      "id": "aula24",
+      "numero": 24,
+      "modulo": 5,
+      "titulo": "Métricas, monitoramento e observabilidade no Apache Airflow 3.x",
+      "fonte": "curso/modulos/modulo-05/aula24.md",
+      "url": "aulas/aula24.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        90,
+        120
+      ]
+    },
+    {
+      "id": "aula25",
+      "numero": 25,
+      "modulo": 5,
+      "titulo": "Testes, qualidade e validação de DAGs no Apache Airflow 3.x",
+      "fonte": "curso/modulos/modulo-05/aula25.md",
+      "url": "aulas/aula25.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        100,
+        120
+      ]
+    },
+    {
+      "id": "aula26",
+      "numero": 26,
+      "modulo": 5,
+      "titulo": "Confiabilidade, observabilidade e recuperação de pipelines",
+      "fonte": "curso/modulos/modulo-05/aula26.md",
+      "url": "aulas/aula26.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        120,
+        150
+      ]
+    },
+    {
+      "id": "aula27",
+      "numero": 27,
+      "modulo": 6,
+      "titulo": "Arquitetura de Segurança do Apache Airflow 3.x",
+      "fonte": "curso/modulos/modulo-06/aula27.md",
+      "url": "aulas/aula27.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        90,
+        120
+      ]
+    },
+    {
+      "id": "aula28",
+      "numero": 28,
+      "modulo": 6,
+      "titulo": "Autenticação, autorização e controle de acesso (RBAC)",
+      "fonte": "curso/modulos/modulo-06/aula28.md",
+      "url": "aulas/aula28.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        100,
+        120
+      ]
+    },
+    {
+      "id": "aula29",
+      "numero": 29,
+      "modulo": 6,
+      "titulo": "Connections, Variables e gerenciamento de Secrets",
+      "fonte": "curso/modulos/modulo-06/aula29.md",
+      "url": "aulas/aula29.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        100,
+        120
+      ]
+    },
+    {
+      "id": "aula30",
+      "numero": 30,
+      "modulo": 6,
+      "titulo": "Segurança de Credenciais e Integração com Google Cloud IAM",
+      "fonte": "curso/modulos/modulo-06/aula30.md",
+      "url": "aulas/aula30.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        120,
+        150
+      ]
+    },
+    {
+      "id": "aula31",
+      "numero": 31,
+      "modulo": 6,
+      "titulo": "Segurança de DAGs, Workers e Execução de Código",
+      "fonte": "curso/modulos/modulo-06/aula31.md",
+      "url": "aulas/aula31.html",
+      "status": "disponivel",
+      "validacao": "Conteúdo migrado; laboratório não executado nesta entrega.",
+      "minutos": [
+        120,
+        150
+      ]
+    }
+  ]
+}
