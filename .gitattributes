@@ -7,5 +7,10 @@
 *.md text eol=lf
 *.json text eol=lf
 *.yml text eol=lf
+*.sh text eol=lf
+*.sql text eol=lf
+*.tf text eol=lf
+*.toml text eol=lf
+**/Dockerfile text eol=lf
 # Snapshot de referência: preservar bytes para a verificação SHA-256.
 **/airflow_academy_modulo6_aula31_v27.html -text
