@@ -36,7 +36,7 @@ class Document(HTMLParser):
         attrs = dict(attrs)
         if attrs.get("id"):
             self.ids.append(attrs["id"])
-        if tag in ("a", "link", "script", "img"):
+        if tag in ("a", "link", "script", "img", "audio", "source"):
             for key in ("href", "src"):
                 if attrs.get(key):
                     self.links.append(attrs[key])
@@ -127,6 +127,16 @@ def main(output=None):
                 assert heading in actual.normalized(), (lesson["id"], heading)
         assert len(set(sections) & lesson_ids) == 1, (lesson["id"], "Mais de uma aula na página")
     assert len(set(book_sections) & lesson_ids) == len(lesson_ids)
+    # O complemento fica fora da seção histórica para preservar a aula original.
+    podcast = "assets/podcasts/aula01-a-verdadeira-funcao-do-apache-airflow.m4a"
+    aula01_source = (output / "aulas/aula01.html").read_text(encoding="utf-8")
+    supplement = Sections(aula01_source).sections["aula01-podcast"]
+    assert 'controls preload="none"' in supplement and "autoplay" not in supplement
+    assert f'src="../{podcast}" type="audio/mp4"' in supplement
+    assert f'href="../{podcast}" download' in supplement
+    assert (output / podcast).read_bytes() == (ROOT / "portal" / podcast).read_bytes(), "Podcast alterado na publicação"
+    assert '<audio' not in book_source, "Livro deve manter o áudio como download separado"
+    assert f'https://academy.ligadokodigo.com.br/cursos/airflow-academy/{podcast}' in book_source
     embedded = re.findall(r'<(?:script|link|img)\b[^>]*\b(?:src|href)="([^"]+)"', book_source)
     assert all(url.startswith("data:") for url in embedded), "Livro depende de recursos externos"
     # As páginas institucionais e os planos antigos também precisam sobreviver à geração.

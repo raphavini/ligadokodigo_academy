@@ -20,6 +20,10 @@ O comando de atualização escreve os arquivos finais diretamente em `cursos/air
 Inclua as páginas atualizadas no commit, junto com as fontes. Quem clonar já receberá essas páginas.
 O catálogo principal é editado no `index.html` da raiz.
 
+O podcast complementar da aula 01 é mantido em `airflow-academy/portal/assets/podcasts/` e copiado
+para os assets públicos do curso. A aula inclui player sem reprodução automática e download do M4A.
+O HTML único oferece o link de download on-line, sem incorporar o áudio ao arquivo de leitura.
+
 O loader GA4 compartilhado é mantido em `assets/analytics.js` neste diretório e copiado pelo gerador
 para os assets públicos da plataforma e do curso. Consulte [GA4: configuração e ativação](ga4.md).
 

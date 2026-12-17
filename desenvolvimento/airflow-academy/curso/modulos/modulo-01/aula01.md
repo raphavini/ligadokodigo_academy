@@ -145,3 +145,16 @@ validar_resultado</div>
   </aside>
  </div>
 </section>
+
+<section class="panel lesson-complement" id="aula01-podcast" aria-labelledby="aula01-podcast-titulo">
+ <div class="eyebrow">Material complementar · Aula 01</div>
+ <h2 id="aula01-podcast-titulo">Podcast: A verdadeira função do Apache Airflow</h2>
+ <p>Complemente o estudo da aula 01 com este episódio em áudio. A escuta é opcional e pode ser feita no seu ritmo.</p>
+ <p class="small">Duração aproximada: 18 min 45 s · Formato M4A · 13,7 MB</p>
+ <audio class="lesson-podcast-player" controls preload="none" aria-label="Podcast da aula 01: A verdadeira função do Apache Airflow">
+  <source src="assets/podcasts/aula01-a-verdadeira-funcao-do-apache-airflow.m4a" type="audio/mp4">
+  Seu navegador não oferece reprodução de áudio. Use o link abaixo para baixar o podcast.
+ </audio>
+ <p><a class="btn alt" href="assets/podcasts/aula01-a-verdadeira-funcao-do-apache-airflow.m4a" download>Baixar podcast da aula 01 (.m4a)</a></p>
+ <p class="small">O áudio é um arquivo complementar separado do texto. Baixe o podcast para ouvi-lo sem conexão.</p>
+</section>
