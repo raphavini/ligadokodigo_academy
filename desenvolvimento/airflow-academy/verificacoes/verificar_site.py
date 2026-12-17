@@ -140,6 +140,7 @@ def main(output=None):
     assert len(set(book_sections) & lesson_ids) == len(lesson_ids)
     # O complemento fica fora da seção histórica para preservar a aula original.
     podcast = "assets/podcasts/aula01-a-verdadeira-funcao-do-apache-airflow.m4a"
+    podcast_url = "https://academy.ligadokodigo.com.br/cursos/airflow-academy/" + podcast
     aula01_source = (output / "aulas/aula01.html").read_text(encoding="utf-8")
     for figure_id, filename in (("aula01-pipeline", "aula01-pipeline-google-cloud.png"),
                                ("aula01-revisao-visual", "aula01-guia-visual-orquestracao.png")):
@@ -157,11 +158,12 @@ def main(output=None):
     assert 'href="../assets/ilustracoes/aula01-guia-visual-orquestracao.png" download' in aula01_source
     supplement = Sections(aula01_source).sections["aula01-podcast"]
     assert 'controls preload="none"' in supplement and "autoplay" not in supplement
-    assert f'src="../{podcast}" type="audio/mp4"' in supplement
-    assert f'href="../{podcast}" download' in supplement
-    assert (output / podcast).read_bytes() == (ROOT / "portal" / podcast).read_bytes(), "Podcast alterado na publicação"
+    assert f'src="{podcast_url}" type="audio/mp4"' in supplement
+    assert f'href="{podcast_url}" download' in supplement
+    assert not (output / podcast).exists(), "Podcast externo não deve integrar os arquivos de publicação"
+    assert not (ROOT / "portal" / podcast).exists(), "Podcast externo não deve integrar as fontes locais"
     assert '<audio' not in book_source, "Livro deve manter o áudio como download separado"
-    assert f'https://academy.ligadokodigo.com.br/cursos/airflow-academy/{podcast}' in book_source
+    assert f'href="{podcast_url}" download' in book_source
     video = "assets/videos/aula01-orquestracao-airflow.mp4"
     video_supplement = Sections(aula01_source).sections["aula01-video"]
     assert 'controls preload="none" playsinline' in video_supplement and "autoplay" not in video_supplement

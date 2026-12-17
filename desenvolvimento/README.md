@@ -20,9 +20,11 @@ O comando de atualização escreve os arquivos finais diretamente em `cursos/air
 Inclua as páginas atualizadas no commit, junto com as fontes. Quem clonar já receberá essas páginas.
 O catálogo principal é editado no `index.html` da raiz.
 
-O podcast complementar da aula 01 é mantido em `airflow-academy/portal/assets/podcasts/` e copiado
-para os assets públicos do curso. A aula inclui player sem reprodução automática e download do M4A.
-O HTML único oferece o link de download on-line, sem incorporar o áudio ao arquivo de leitura.
+O podcast complementar da aula 01 é hospedado separadamente e referenciado por URL absoluta na fonte da aula.
+O player e o download utilizam `https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/aula01-a-verdadeira-funcao-do-apache-airflow.m4a`.
+O M4A não integra mais a versão atual do repositório nem os novos ZIPs de hospedagem. O HTML único mantém o link de download.
+Ao publicar por upload, preserve esse arquivo já hospedado: não apague a pasta remota nem utilize sincronização com exclusão automática de arquivos ausentes no ZIP.
+Clones e cópias locais precisam de conexão para reproduzir ou baixar o podcast. As cópias dos commits antigos permanecem no histórico Git; esta alteração não reescreve o histórico.
 
 O vídeo complementar da aula 01 é mantido em `airflow-academy/portal/assets/videos/` e copiado
 para os assets públicos do curso. A aula oferece player responsivo sem reprodução automática e download do MP4.

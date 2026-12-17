@@ -50,6 +50,10 @@ ligadokodigo_academy/
 Copie `index.html`, `.nojekyll`, `assets/` e `cursos/` para uma hospedagem estática, mantendo a estrutura.
 São os próprios arquivos finais versionados. Não existe etapa de geração obrigatória para publicar ou estudar.
 
+O podcast da aula 01 é carregado da hospedagem por URL e requer conexão, inclusive em cópias locais do site.
+O M4A é mantido separadamente dos arquivos versionados. Ao atualizar a hospedagem, preserve o arquivo existente
+em `cursos/airflow-academy/assets/podcasts/aula01-a-verdadeira-funcao-do-apache-airflow.m4a`; ele não acompanha os novos ZIPs.
+
 Para usar GitHub Pages, é possível selecionar a branch `main` e a pasta `/ (root)` em **Settings → Pages**.
 Também existe um workflow opcional: selecione **GitHub Actions** como origem e execute **Validar e publicar Academy**
 com a opção `publicar`. O workflow verifica e publica as páginas existentes.
