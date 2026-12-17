@@ -31,10 +31,6 @@ ligadokodigo_academy/
 └── .github/workflows/deploy.yml
 ```
 
-O Airflow preserva sua estrutura interna (`curso`, `portal`, `ferramentas`, `verificacoes` e `planejamento`).
-As 26 aulas e os 172 blocos de código foram mantidos, assim como o HTML v27 original.
-O curso funciona de forma independente e também é incorporado ao site da plataforma.
-
 ## Rodar localmente
 
 Requisitos: Python 3.10 ou superior e Node.js para as verificações. A configuração de CI usa Python 3.12 e Node.js 22.
