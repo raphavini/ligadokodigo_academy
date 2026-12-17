@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import html
 import json
 import posixpath
@@ -217,7 +218,8 @@ def build(output, plataforma=None):
     # Os placeholders do v27 agora levam a páginas construídas estaticamente.
     anchors.update({"moduleGrid": "modulos.html", "moduleDetails": "modulos.html"})
     template = Template((ROOT / "portal/templates/pagina.html").read_text(encoding="utf-8"))
-    css = "\n".join((ROOT / f"portal/assets/{name}").read_text(encoding="utf-8") for name in ("original.css", "portal.css"))
+    css = "\n".join((ROOT / f"portal/assets/{name}").read_text(encoding="utf-8") for name in ("original.css", "portal.css", "brand.css"))
+    logo_data = "data:image/png;base64," + base64.b64encode((ROOT / "portal/assets/logo-liga-do-kodigo.png").read_bytes()).decode("ascii")
     js = (ROOT / "portal/assets/app.js").read_text(encoding="utf-8")
     progress_catalog = {
         "topics": [dict(t, module=m["numero"]) for m in catalog["modulos"] for t in m["topicos"]],
@@ -236,11 +238,12 @@ def build(output, plataforma=None):
         data = dict(progress_catalog, pageId=page["id"], book=book)
         rendered = template.substitute(
             title=esc(page["titulo"]), sidebar=nav, body=body,
-            styles=f'<style>{css}</style>' if book else f'<link rel="stylesheet" href="{prefix}assets/original.css"><link rel="stylesheet" href="{prefix}assets/portal.css">',
+            styles=f'<style>{css}</style>' if book else f'<link rel="stylesheet" href="{prefix}assets/original.css"><link rel="stylesheet" href="{prefix}assets/portal.css"><link rel="stylesheet" href="{prefix}assets/brand.css">',
             script=f'<script>{js}</script>' if book else f'<script src="{prefix}assets/app.js" defer></script>',
             data=json_script(data), home="#pagina-inicio" if book else prefix + "index.html",
             breadcrumb=esc(page["titulo"]), body_class="book" if book else "", page_id=esc(page["id"]),
             platform_link=(f'<a class="academy-home" href="{esc(prefix + plataforma + "index.html")}">← Liga do Kódigo Academy</a>' if plataforma and not book else ""),
+            logo=logo_data if book else prefix + "assets/logo-liga-do-kodigo.png",
         )
         # Limpa linhas vazias do layout sem tocar nos espaços dos exemplos de código.
         fragments = re.split(r"(<pre\b[^>]*>.*?</pre>)", rendered, flags=re.S)

@@ -1,0 +1,116 @@
+/* Identidade Liga do Kódigo; mantém as dimensões e o conteúdo das aulas. */
+:root {
+  color-scheme: dark;
+  --bg: #020617;
+  --paper: #080f23;
+  --ink: #e5e7eb;
+  --muted: #94a3b8;
+  --line: rgba(255,255,255,.09);
+  --nav: #020617;
+  --nav2: #0b152d;
+  --blue: #38bdf8;
+  --violet: #818cf8;
+  --green: #6ee7b7;
+  --amber: #fbbf24;
+  --quiz-success: #6ee7b7;
+  --quiz-review: #fbbf24;
+  --shadow: 0 16px 50px rgba(0,0,0,.22);
+}
+body { background: radial-gradient(ellipse at 65% 0, #0c1732, #020617 45%, #000); color: var(--ink); }
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible { outline-color: var(--blue); }
+#sidebar { background: linear-gradient(180deg,#020617,#060c1d); border-right: 1px solid var(--line); }
+.brand { border-color: var(--line); gap: 11px; }
+.brand-logo { width: 44px; height: 44px; flex-shrink: 0; filter: drop-shadow(0 0 12px #38bdf833); }
+.brand b { color: #e5e7eb; font-size: 12px; letter-spacing: .06em; }
+#sidebar .brand small { color: #7dd3fc; font-size: 9px; letter-spacing: .13em; margin-top: 4px; }
+#sidebar .academy-home { color: #7dd3fc; border-color: var(--line); }
+.navlabel { color: #7c91b0; }
+.nav-module { border-color: var(--line); }
+.nav-module summary { color: #bdcbe0; }
+#sidebar .nav a { color: #a9bad2; }
+#sidebar .nav a:hover,#sidebar .nav a.active { background: #38bdf80e; color: #7dd3fc; }
+.n { color: #7794be; }
+.sidebox { border-color: #38bdf826; background: #38bdf805; }
+.sidebox a,.sidebox p { color: #a9bdd9; }
+.sidebox .track,.track { background: #15223b; }
+.track i { background: linear-gradient(90deg,var(--blue),var(--violet)); }
+.top { background: #020617ed; border-color: var(--line); }
+.crumb { color: #b0bfd5; }
+.menu { color: #e5e7eb; }
+.pill { background: #38bdf807; color: #9fb8d6; border-color: #38bdf81c; }
+.hero,.lesson-hero,.capstone {
+  background: radial-gradient(ellipse at 85% 0,#818cf81a,transparent 65%),linear-gradient(115deg,#08142a,#020617);
+  border: 1px solid #38bdf82b;
+  box-shadow: 0 10px 35px #0002;
+}
+.hero h1,.lesson-hero h2,.capstone h3 {
+  color: #7dd3fc;
+  background: linear-gradient(100deg,#38bdf8,#a5b4fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p,.lesson-hero p,.capstone p { color: #aabbd4; }
+.eyebrow { color: #7dd3fc; }
+.orb { border-color: #38bdf821; box-shadow: 0 0 0 32px #38bdf807,0 0 0 65px #818cf805; }
+.chips span,.lesson-meta span { color: #bacce5; border-color: #38bdf826; background: #38bdf806; }
+.panel,.module,.lesson,.stat,.lesson-content,.aside-card,.quiz,.lesson-row,.lesson-link,.lesson-pagination a {
+  background: linear-gradient(180deg,#080f23,#060c1b);
+  border-color: var(--line);
+  box-shadow: 0 4px 20px #0001;
+}
+.module:hover,.lesson-link:hover { border-color: #38bdf847; }
+.lesson-content p,.lesson-content li,.panel p,.panel li,.outcome,.lesson-row p { color: #b8c5d8; }
+.lesson-content h3,.lesson-content h4,.panel h2,.panel h3,.aside-card b,.quiz p,.outcome strong { color: #e5e7eb; }
+.lesson-content strong,.lesson-content b { color: #dbeafe; }
+.aside-card p,.aside-card li { color: #a2b2cb; }
+.modnum { background: #38bdf80d; color: #7dd3fc; border: 1px solid #38bdf823; }
+.tag,.tags .tag { background: #ffffff05; color: #a3b5d0; border: 1px solid #ffffff09; }
+.modulefoot { border-color: var(--line); color: #94a3b8; }
+.modulefoot a,.resource a,.lesson-content a,.panel a:not(.btn),.lesson-toolbar>a,.lesson-pagination small { color: #7dd3fc; }
+.resource { border-color: var(--line); }
+.lesson-index,.lesson-row .lesson-no { color: #7dd3fc; }
+.lesson-pagination strong,.lesson-link strong { color: #d7e3f4; }
+.btn,.quiz button,.question button,.quiz-question button {
+  color: #020617;
+  background: linear-gradient(100deg,#38bdf8,#818cf8);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 0 18px #38bdf810;
+  padding: 10px 16px;
+  font-weight: 750;
+}
+.btn:hover,.quiz button:hover { box-shadow: 0 0 28px #818cf830; }
+.btn.alt { background: #38bdf806; color: #b8dafa; border: 1px solid #38bdf82b; box-shadow: none; }
+.page-note,.keybox,.callout,.lab,.compare-card,.license div,.week,.flow,.diagram {
+  background: #0a1428;
+  border-color: #203150;
+  color: #b4c4dc;
+}
+.page-note,.callout { border-left-color: #38bdf8; }
+.keybox b,.lab b { color: #7dd3fc; }
+.lab p,.license p,.keybox p { color: #afc0d9; }
+.license div { border-color: var(--line); }
+.topics li { border-bottom-color: var(--line); }
+.topics input,.quiz input,.completion input { accent-color: #38bdf8; }
+.quiz label,.question label,.quiz-question label { color: #b8c8df; }
+.status { background: #818cf811; color: #bcc7ff; border: 1px solid #818cf82b; }
+.empty-state { background: #081124; border-color: #273956; color: #a5b9d6; }
+.warning { background: #2a2110; border-color: #8b6920; color: #e9d7aa; }
+.note,.small { color: #99abc6; }
+pre,.codebox,.code-block,.arch { background: #020617; border: 1px solid #1a2a46; color: #c6dcf8; }
+p code,li code,td code { background: #13213c; color: #c7dfff; }
+.lesson-content th,.panel th,.compare th { background: #0e1b33; color: #d5e5fa; }
+.lesson-content td,.lesson-content th,.panel td,.panel th,.compare th,.compare td { border-color: #25334d; }
+.node,.flow-step { background: #101e36; border-color: #2a4262; color: #bed7f3; }
+.archnote { color: #99b5d9!important; }
+.app-status { background: #112242; color: #dceaff; border: 1px solid #38bdf83b; }
+.skip-link { background: #0b1630; color: #e5e7eb; }
+footer { color: #8194b1; border-color: var(--line); }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } .module,#sidebar { transition: none; } .module:hover { transform: none; } }
+@media print {
+  :root { color-scheme: light; }
+  body { background: white!important; color: #182338!important; }
+  .content * { color: #182338!important; background: transparent!important; -webkit-text-fill-color: #182338!important; box-shadow: none!important; border-color: #bbb!important; }
+  .orb { display: none; }
+}

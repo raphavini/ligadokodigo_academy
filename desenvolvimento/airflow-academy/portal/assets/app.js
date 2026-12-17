@@ -171,7 +171,7 @@
       result.setAttribute("role", "status");
       result.setAttribute("aria-live", "polite");
       result.textContent = !selected ? "Selecione uma alternativa antes de verificar." : selected.value === quiz.dataset.answer ? "Correto! Você compreendeu o conceito." : "Ainda não. Revise a explicação e tente novamente.";
-      result.style.color = selected?.value === quiz.dataset.answer ? "#116b4f" : "#9b4610";
+      result.style.color = selected?.value === quiz.dataset.answer ? "var(--quiz-success, #116b4f)" : "var(--quiz-review, #9b4610)";
     }
     const action = event.target.closest("[data-action]")?.dataset.action;
     if (action === "print") window.print();

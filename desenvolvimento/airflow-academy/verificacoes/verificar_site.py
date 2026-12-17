@@ -110,7 +110,8 @@ def main(output=None):
         preserved_code += len(actual.code)
         assert len(re.findall(r'<section[^>]*id="aula\d+"', source)) == 1, (lesson["id"], "Mais de uma aula na página")
     assert len(re.findall(r'<section[^>]*id="aula\d+"', book_source)) == 26
-    assert not re.search(r'<(?:script|link)[^>]*(?:src|href)=', book_source), "Livro depende de recursos externos"
+    embedded = re.findall(r'<(?:script|link|img)\b[^>]*\b(?:src|href)="([^"]+)"', book_source)
+    assert all(url.startswith("data:") for url in embedded), "Livro depende de recursos externos"
     # As páginas institucionais e os planos antigos também precisam sobreviver à geração.
     for page in catalog["paginas"]:
         expected = Document((ROOT / page["fonte"]).read_text(encoding="utf-8")).normalized()
