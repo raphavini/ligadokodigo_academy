@@ -91,6 +91,18 @@ validar >> [transformar_vendas, transformar_clientes]
    <h4>Dependência não é transferência de dados</h4>
    <p>Uma aresta informa ordem e condição de execução. Ela não copia automaticamente um DataFrame, arquivo ou objeto Python de uma tarefa para outra. Para pequenos metadados, o Airflow oferece XCom; para arquivos e grandes conjuntos de dados, prefira armazenamento externo, como GCS, e passe apenas uma referência ou URI entre as tarefas. O TaskFlow pode automatizar a passagem de pequenos valores por XCom, mas não transforma XCom em armazenamento de datasets.</p>
 
+   <figure class="lesson-figure" id="aula02-dependencias" aria-labelledby="aula02-dependencias-titulo">
+    <h4 id="aula02-dependencias-titulo">Guia visual: dependências e paralelismo</h4>
+    <a href="assets/ilustracoes/aula02-dependencias-paralelismo.png" target="_blank" rel="noopener" aria-label="Ampliar o infográfico de dependências e paralelismo em nova aba">
+     <img src="assets/ilustracoes/aula02-dependencias-paralelismo.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Upstream e downstream indicam dependências entre tarefas. Após extrair e validar, transformar_vendas e transformar_clientes podem executar em paralelo antes de publicar, respeitando os limites de concorrência. Dependências não copiam dados; XCom transporta pequenos metadados e arquivos ficam em armazenamento externo.">
+    </a>
+    <figcaption>
+     <p>Na regra de disparo padrão, a conclusão bem-sucedida de validar pode liberar as duas transformações. A execução simultânea também depende dos recursos disponíveis e dos limites configurados.</p>
+     <p><a href="assets/ilustracoes/aula02-dependencias-paralelismo.png" target="_blank" rel="noopener">Ampliar infográfico (nova aba)</a> · <a href="assets/ilustracoes/aula02-dependencias-paralelismo.png" download>Baixar infográfico (.png)</a></p>
+     <details><summary>Descrição textual do infográfico</summary><p>Na cadeia sequencial, extrair precede validar, que precede transformar. Na ramificação, validar precede transformar_vendas e transformar_clientes; publicar depende das duas transformações. Upstream indica as tarefas anteriores das quais uma tarefa depende; downstream indica as tarefas posteriores que dependem dela. As arestas expressam dependências, não a transferência automática de arquivos ou DataFrames. Use XCom para pequenos metadados e referências a arquivos em armazenamento externo, como GCS.</p></details>
+    </figcaption>
+   </figure>
+
    <h3>6. DAG Run: uma execução específica do workflow</h3>
    <p>Cada vez que uma DAG é executada, o Airflow cria uma DAG Run. Isso pode acontecer por agendamento, acionamento manual ou integração por API/evento compatível. Uma mesma DAG pode ter várias DAG Runs, inclusive simultâneas, conforme sua configuração e os limites de concorrência.</p>
    <p>Imagine uma DAG diária chamada `lakehouse_pedidos`. Ela é executada para processar diferentes janelas de dados:</p>
@@ -267,6 +279,27 @@ extrair_db ──┘</div>
     <li>Em Airflow 3.x, os exemplos de autoria devem priorizar a API pública `airflow.sdk`.</li>
    </ul>
 
+   <figure class="lesson-figure" id="aula02-revisao-visual" aria-labelledby="aula02-revisao-visual-titulo">
+    <h4 id="aula02-revisao-visual-titulo">Revisão visual: os pilares fundamentais do Airflow</h4>
+    <p>Use o mapa para revisar a diferença entre definir um workflow e acompanhar suas execuções.</p>
+    <a href="assets/ilustracoes/aula02-conceitos-fundamentais.png" target="_blank" rel="noopener" aria-label="Ampliar o infográfico de conceitos fundamentais do Airflow em nova aba">
+     <img src="assets/ilustracoes/aula02-conceitos-fundamentais.png" width="1672" height="940" loading="lazy" decoding="async" alt="DAG e Task descrevem a definição lógica do workflow e das etapas. DAG Run e Task Instance representam execuções concretas. O mapa relaciona dependências, concorrência, estados, tentativas, logs e semântica temporal, distinguindo logical_date de data_interval.">
+    </a>
+    <figcaption>
+     <p><a href="assets/ilustracoes/aula02-conceitos-fundamentais.png" target="_blank" rel="noopener">Ampliar infográfico (nova aba)</a> · <a href="assets/ilustracoes/aula02-conceitos-fundamentais.png" download>Baixar infográfico (.png)</a></p>
+     <details><summary>Descrição textual do mapa conceitual</summary>
+      <ul>
+       <li><b>DAG e Task:</b> definições do fluxo e das unidades de trabalho.</li>
+       <li><b>DAG Run e Task Instance:</b> uma execução do workflow e a instância de uma tarefa nessa execução, com estado, logs e tentativas.</li>
+       <li><b>Grafo:</b> direcionado e sem ciclos entre tarefas. Isso não impede loops dentro do código de uma tarefa.</li>
+       <li><b>Paralelismo:</b> tarefas independentes podem executar ao mesmo tempo conforme recursos e limites; dependências não copiam dados.</li>
+       <li><b>Tempo:</b> quando presente, logical_date é uma referência lógica. A timetable e o tipo de execução determinam o data_interval; ele não deve ser confundido com o horário físico de início.</li>
+       <li><b>Autoria:</b> a API pública airflow.sdk, TaskFlow, operators e sensors ajudam a definir tarefas e integrações.</li>
+      </ul>
+     </details>
+    </figcaption>
+   </figure>
+
    <h3>15. Referências oficiais</h3>
    <ul>
     <li><a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html" target="_blank" rel="noopener">DAGs — Apache Airflow Documentation</a>.</li>
@@ -284,4 +317,27 @@ extrair_db ──┘</div>
    <div class="aside-card"><b>Tempo sugerido</b><ul><li>10 min — visão geral e DAG.</li><li>10 min — Tasks e dependências.</li><li>15 min — DAG Runs e Task Instances.</li><li>15 min — estados e ciclo de execução.</li><li>10 min — exemplo de código.</li><li>10 min — exercício e quiz.</li></ul></div>
   </aside>
  </div>
+</section>
+
+<section class="panel lesson-complement" id="aula02-podcast" aria-labelledby="aula02-podcast-titulo">
+ <div class="eyebrow">Material complementar · Aula 02</div>
+ <h2 id="aula02-podcast-titulo">Podcast: Os pilares fundamentais do Apache Airflow</h2>
+ <p>Complemente a leitura da aula 02 com este episódio em áudio. A escuta é opcional e pode ser feita no seu ritmo.</p>
+ <p class="small">Duração aproximada: 16 min 36 s · Formato M4A · 12,1 MB</p>
+ <audio class="lesson-podcast-player" controls preload="none" aria-label="Podcast da aula 02: Os pilares fundamentais do Apache Airflow">
+  <source src="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/aula02-os-pilares-fundamentais-do-apache-airflow.m4a" type="audio/mp4">
+  Seu navegador não oferece reprodução de áudio. Use o link abaixo para baixar o podcast.
+ </audio>
+ <p><a class="btn alt" href="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/aula02-os-pilares-fundamentais-do-apache-airflow.m4a" download target="_blank" rel="noopener">Baixar podcast da aula 02 (.m4a)</a></p>
+ <p class="small">O áudio é carregado da hospedagem e exige conexão. Baixe o podcast para ouvi-lo offline.</p>
+</section>
+
+<section class="panel lesson-complement" id="aula02-video" aria-labelledby="aula02-video-titulo">
+ <div class="eyebrow">Material complementar · Aula 02</div>
+ <h2 id="aula02-video-titulo">Vídeo: Conceitos fundamentais do Airflow</h2>
+ <p>Assista ao vídeo como complemento ao estudo da aula 02. Você pode pausar e rever os trechos no seu ritmo.</p>
+ <p class="small">Duração aproximada: 6 min 49 s · Vídeo no YouTube</p>
+ <iframe class="lesson-video-player" width="560" height="315" src="https://www.youtube-nocookie.com/embed/YT_U6nXN-iE?playsinline=1&amp;autoplay=0" title="Airflow Academy · Aula 02 — DAGs, Tasks, DAG Runs e Task Instances" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+ <p><a class="btn alt" href="https://youtu.be/YT_U6nXN-iE" target="_blank" rel="noopener">Assistir no YouTube</a></p>
+ <p class="small">A reprodução exige conexão com a internet. Se o player não carregar, use o link para assistir no YouTube.</p>
 </section>

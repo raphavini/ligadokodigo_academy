@@ -57,6 +57,12 @@ em `cursos/airflow-academy/assets/podcasts/aula01-a-verdadeira-funcao-do-apache-
 O vídeo complementar da aula 01 é reproduzido pelo [YouTube](https://youtu.be/Kfq5bwuS3H4) e também exige conexão.
 Seu MP4 não acompanha mais o repositório nem os ZIPs. O HTML único inclui o link para assistir on-line.
 
+A aula 02 segue o mesmo padrão: [vídeo no YouTube](https://youtu.be/YT_U6nXN-iE) e podcast em
+`cursos/airflow-academy/assets/podcasts/aula02-os-pilares-fundamentais-do-apache-airflow.m4a` na hospedagem.
+Para a primeira publicação do podcast da aula 02, envie o pacote de mídia separado para a raiz do site,
+mantendo essa estrutura. Nas atualizações seguintes, preserve os podcasts existentes na hospedagem.
+As imagens das aulas 01 e 02 acompanham o repositório e ficam incorporadas ao HTML único para consulta offline.
+
 Para usar GitHub Pages, é possível selecionar a branch `main` e a pasta `/ (root)` em **Settings → Pages**.
 Também existe um workflow opcional: selecione **GitHub Actions** como origem e execute **Validar e publicar Academy**
 com a opção `publicar`. O workflow verifica e publica as páginas existentes.

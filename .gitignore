@@ -7,9 +7,9 @@ desenvolvimento/airflow-academy/dist/
 _publicacao/
 .DS_Store
 Thumbs.db
-# Podcast hospedado separadamente: manter somente o endereço no conteúdo.
-/cursos/airflow-academy/assets/podcasts/aula01-a-verdadeira-funcao-do-apache-airflow.m4a
-/desenvolvimento/airflow-academy/portal/assets/podcasts/aula01-a-verdadeira-funcao-do-apache-airflow.m4a
-# Vídeo da aula 01 publicado no YouTube.
-/cursos/airflow-academy/assets/videos/aula01-orquestracao-airflow.mp4
-/desenvolvimento/airflow-academy/portal/assets/videos/aula01-orquestracao-airflow.mp4
+# Podcasts hospedados separadamente: manter somente os endereços no conteúdo.
+/cursos/airflow-academy/assets/**/*.m4a
+/desenvolvimento/airflow-academy/portal/assets/**/*.m4a
+# Vídeos publicados no YouTube.
+/cursos/airflow-academy/assets/**/*.mp4
+/desenvolvimento/airflow-academy/portal/assets/**/*.mp4

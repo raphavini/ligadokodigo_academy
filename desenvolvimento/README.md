@@ -40,6 +40,22 @@ O item 11 inclui o infográfico de revisão após o resumo textual e antes das r
 ampliação e download. Foram corrigidos o conceito de DAG, os nomes das tarefas no grafo e os rótulos de código/banco.
 O verificador permite somente essas duas mudanças visuais, preservando o restante da aula e o snapshot v27.
 
+### Materiais da aula 02
+
+- Item 5: infográfico de dependências e paralelismo, acrescentado após a explicação de XCom e armazenamento externo.
+- Item 14: mapa de revisão dos conceitos, após o resumo e antes das referências.
+- Ambas as figuras têm descrição textual, ampliação e download e são incorporadas ao HTML único.
+- O mapa foi corrigido para distinguir definições e execuções, não prometer ausência de loops dentro das tarefas,
+  tratar paralelismo como possibilidade sujeita a limites e separar logical_date de data_interval.
+- Podcast: `https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/aula02-os-pilares-fundamentais-do-apache-airflow.m4a`.
+- Vídeo: `https://youtu.be/YT_U6nXN-iE`, na mesma playlist de complementos da aula 01.
+- MP4 e M4A não são versionados. O pacote separado do podcast contém o M4A com o nome e o caminho esperados,
+  para envio inicial à hospedagem; os ZIPs regulares do site contêm somente as referências de mídia.
+- Os testes conferem a posição das figuras, os bytes das imagens e a incorporação offline, a configuração dos players,
+  as URLs externas e a ausência de MP4/M4A nos assets. Não substituem a confirmação de reprodução na hospedagem.
+
+O verificador permite esses dois acréscimos visuais na aula 02, mantendo a comparação de todo o texto e dos exemplos originais.
+
 O loader GA4 compartilhado é mantido em `assets/analytics.js` neste diretório e copiado pelo gerador
 para os assets públicos da plataforma e do curso. Consulte [GA4: configuração e ativação](ga4.md).
 

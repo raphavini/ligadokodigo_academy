@@ -124,6 +124,14 @@ def main(output=None):
                 assert review, "Revisão visual da aula 01 ausente"
                 preserved_source = sections[lesson["id"]].replace(figure[0], old_diagram[0], 1).replace(review[0], "", 1)
                 preserved = Document(preserved_source)
+            elif lesson["id"] == "aula02":
+                # Acréscimos visuais autorizados nos itens 5 e 14; texto e exemplos intactos.
+                preserved_source = sections[lesson["id"]]
+                for figure_id in ("aula02-dependencias", "aula02-revisao-visual"):
+                    figure = re.search(r'<figure class="lesson-figure" id="' + figure_id + r'"[^>]*>.*?</figure>', preserved_source, re.S)
+                    assert figure, (figure_id, "Infográfico da aula 02 ausente")
+                    preserved_source = preserved_source.replace(figure[0], "", 1)
+                preserved = Document(preserved_source)
             assert preserved.normalized() == expected.normalized(), (lesson["id"], "Texto original alterado fora das substituições autorizadas")
             assert actual.code == expected.code, (lesson["id"], "Código original alterado")
             preserved_code += len(actual.code)
@@ -141,47 +149,55 @@ def main(output=None):
                 assert heading in actual.normalized(), (lesson["id"], heading)
         assert len(set(sections) & lesson_ids) == 1, (lesson["id"], "Mais de uma aula na página")
     assert len(set(book_sections) & lesson_ids) == len(lesson_ids)
-    # O complemento fica fora da seção histórica para preservar a aula original.
-    podcast = "assets/podcasts/aula01-a-verdadeira-funcao-do-apache-airflow.m4a"
-    podcast_url = "https://academy.ligadokodigo.com.br/cursos/airflow-academy/" + podcast
+    # Complementos de mídia ficam fora da seção histórica. As figuras são incorporadas ao livro.
+    media = (
+        ("aula01", (("aula01-pipeline", "aula01-pipeline-google-cloud.png"),
+                    ("aula01-revisao-visual", "aula01-guia-visual-orquestracao.png")),
+         "aula01-a-verdadeira-funcao-do-apache-airflow.m4a", "Kfq5bwuS3H4"),
+        ("aula02", (("aula02-dependencias", "aula02-dependencias-paralelismo.png"),
+                    ("aula02-revisao-visual", "aula02-conceitos-fundamentais.png")),
+         "aula02-os-pilares-fundamentais-do-apache-airflow.m4a", "YT_U6nXN-iE"),
+    )
+    for lesson_id, figures, podcast_file, video_id in media:
+        lesson_source = (output / f"aulas/{lesson_id}.html").read_text(encoding="utf-8")
+        lesson_sections = Sections(lesson_source).sections
+        for figure_id, filename in figures:
+            illustration = "assets/ilustracoes/" + filename
+            assert f'src="../{illustration}"' in lesson_source
+            assert f'href="../{illustration}" target="_blank" rel="noopener"' in lesson_source
+            image_bytes = (ROOT / "portal" / illustration).read_bytes()
+            assert (output / illustration).read_bytes() == image_bytes, "Ilustração alterada na publicação"
+            book_figure = re.search(r'<figure class="lesson-figure" id="' + figure_id + r'"[^>]*>.*?</figure>', book_source, re.S)
+            assert book_figure, (figure_id, "Ilustração ausente no livro")
+            embedded_illustration = re.search(r'<img src="data:image/png;base64,([^"]+)"[^>]+alt="([^"]+)"', book_figure[0])
+            assert embedded_illustration and embedded_illustration[2], "Imagem do livro sem conteúdo offline ou descrição"
+            assert base64.b64decode(embedded_illustration[1], validate=True) == image_bytes
+        podcast_url = "https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/" + podcast_file
+        supplement = lesson_sections[lesson_id + "-podcast"]
+        assert 'controls preload="none"' in supplement and "autoplay" not in supplement
+        assert f'src="{podcast_url}" type="audio/mp4"' in supplement
+        assert f'href="{podcast_url}" download' in supplement and f'href="{podcast_url}" download' in book_source
+        video_supplement = lesson_sections[lesson_id + "-video"]
+        players = Document(video_supplement).iframes
+        assert len(players) == 1, "A aula deve incluir um único player YouTube"
+        player = players[0]
+        assert player.get("src") == f"https://www.youtube-nocookie.com/embed/{video_id}?playsinline=1&autoplay=0"
+        assert player.get("loading") == "lazy" and player.get("title")
+        assert player.get("referrerpolicy") == "strict-origin-when-cross-origin", "YouTube exige referenciador HTTP"
+        assert "allowfullscreen" in player and "autoplay" not in player.get("allow", "")
+        assert f'href="https://youtu.be/{video_id}"' in video_supplement and f'href="https://youtu.be/{video_id}"' in book_source
+    for assets_folder in (output / "assets", ROOT / "portal/assets"):
+        assert not any(p.suffix.lower() in (".mp4", ".m4a") for p in assets_folder.rglob("*")), "Mídias externas não devem integrar os assets versionados"
+    assert '<audio' not in book_source and '<iframe' not in book_source and '<video' not in book_source, "Livro deve manter as mídias como links on-line"
     aula01_source = (output / "aulas/aula01.html").read_text(encoding="utf-8")
-    for figure_id, filename in (("aula01-pipeline", "aula01-pipeline-google-cloud.png"),
-                               ("aula01-revisao-visual", "aula01-guia-visual-orquestracao.png")):
-        illustration = "assets/ilustracoes/" + filename
-        assert f'src="../{illustration}"' in aula01_source
-        assert f'href="../{illustration}" target="_blank" rel="noopener"' in aula01_source
-        image_bytes = (ROOT / "portal" / illustration).read_bytes()
-        assert (output / illustration).read_bytes() == image_bytes, "Ilustração alterada na publicação"
-        book_figure = re.search(r'<figure class="lesson-figure" id="' + figure_id + r'"[^>]*>.*?</figure>', book_source, re.S)
-        assert book_figure, (figure_id, "Ilustração ausente no livro")
-        embedded_illustration = re.search(r'<img src="data:image/png;base64,([^"]+)"[^>]+alt="([^"]+)"', book_figure[0])
-        assert embedded_illustration and embedded_illustration[2], "Imagem do livro sem conteúdo offline ou descrição"
-        assert base64.b64decode(embedded_illustration[1], validate=True) == image_bytes
     assert aula01_source.index("11. Resumo da aula") < aula01_source.index('id="aula01-revisao-visual"') < aula01_source.index("12. Referências para aprofundamento")
-    assert 'href="../assets/ilustracoes/aula01-guia-visual-orquestracao.png" download' in aula01_source
-    supplement = Sections(aula01_source).sections["aula01-podcast"]
-    assert 'controls preload="none"' in supplement and "autoplay" not in supplement
-    assert f'src="{podcast_url}" type="audio/mp4"' in supplement
-    assert f'href="{podcast_url}" download' in supplement
-    assert not (output / podcast).exists(), "Podcast externo não deve integrar os arquivos de publicação"
-    assert not (ROOT / "portal" / podcast).exists(), "Podcast externo não deve integrar as fontes locais"
-    assert '<audio' not in book_source, "Livro deve manter o áudio como download separado"
-    assert f'href="{podcast_url}" download' in book_source
-    video = "assets/videos/aula01-orquestracao-airflow.mp4"
-    video_supplement = Sections(aula01_source).sections["aula01-video"]
-    players = Document(video_supplement).iframes
-    assert len(players) == 1, "A aula deve incluir um único player YouTube"
-    player = players[0]
-    assert player.get("src") == "https://www.youtube-nocookie.com/embed/Kfq5bwuS3H4?playsinline=1&autoplay=0"
-    assert player.get("loading") == "lazy" and player.get("title")
-    assert player.get("referrerpolicy") == "strict-origin-when-cross-origin", "YouTube exige referenciador HTTP"
-    assert "allowfullscreen" in player and "autoplay" not in player.get("allow", "")
-    assert 'href="https://youtu.be/Kfq5bwuS3H4"' in video_supplement
-    assert not (output / video).exists(), "MP4 externo não deve integrar os arquivos de publicação"
-    assert not (ROOT / "portal" / video).exists(), "MP4 externo não deve integrar as fontes locais"
-    assert video not in aula01_source and video not in book_source
-    assert '<iframe' not in book_source and '<video' not in book_source, "Livro deve manter o vídeo como link on-line"
-    assert 'href="https://youtu.be/Kfq5bwuS3H4"' in book_source
+    aula02_source = (output / "aulas/aula02.html").read_text(encoding="utf-8")
+    assert aula02_source.index("5. Dependências:") < aula02_source.index('id="aula02-dependencias"') < aula02_source.index("6. DAG Run:")
+    assert aula02_source.index("14. Resumo da aula") < aula02_source.index('id="aula02-revisao-visual"') < aula02_source.index("15. Referências oficiais")
+    for lesson_source, filename in ((aula01_source, "aula01-guia-visual-orquestracao.png"),
+                                    (aula02_source, "aula02-dependencias-paralelismo.png"),
+                                    (aula02_source, "aula02-conceitos-fundamentais.png")):
+        assert f'href="../assets/ilustracoes/{filename}" download' in lesson_source
     embedded = re.findall(r'<(?:script|link|img)\b[^>]*\b(?:src|href)="([^"]+)"', book_source)
     assert all(url.startswith("data:") for url in embedded), "Livro depende de recursos externos"
     # As páginas institucionais e os planos antigos também precisam sobreviver à geração.
@@ -207,7 +223,7 @@ def main(output=None):
         json.loads(path.read_text(encoding="utf-8"))
     print(f"OK: {len(files)} HTMLs, links/âncoras locais, IDs, quizzes e scripts.")
     print(f"OK: {original_count} aulas originais e {preserved_code} blocos preservados; {new_count} aulas novas verificadas.")
-    print("OK: diagrama e revisão visual da aula 01; ilustrações incorporadas ao livro offline.")
+    print("OK: quatro ilustrações das aulas 01 e 02 incorporadas ao livro; players e links externos de mídia conferidos.")
     print(f"OK: sintaxe de {len(python_files)} arquivos Python; downloads correspondem às fontes.")
     print("OK: hash do v27 original inalterado. Não foram executados laboratórios Airflow/GCP.")
 
