@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title description">
+  <title id="title">Exemplo de DAG com três extrações independentes</title>
+  <desc id="description">extrair_pedidos, extrair_clientes e extrair_produtos não dependem umas das outras. As três são upstream de consolidar_dados, que é upstream de publicar_gold. As setas representam dependências, não transferência de dados.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 9 5 L 0 10 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="20" fill="#071329"/>
+  <g fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <text x="480" y="34" font-size="18">Três extrações independentes, uma consolidação</text>
+  </g>
+  <g fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path data-upstream="extrair_pedidos" data-downstream="consolidar_dados" d="M 170 138 V 184 H 410 V 228"/>
+    <path data-upstream="extrair_clientes" data-downstream="consolidar_dados" d="M 480 138 V 228"/>
+    <path data-upstream="extrair_produtos" data-downstream="consolidar_dados" d="M 790 138 V 184 H 550 V 228"/>
+    <path data-upstream="consolidar_dados" data-downstream="publicar_gold" d="M 480 304 V 352"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" text-anchor="middle">
+    <g data-task="extrair_pedidos">
+      <rect x="40" y="64" width="260" height="74" rx="14" fill="#102c48" stroke="#38bdf8" stroke-width="2"/>
+      <text x="170" y="109" fill="#e0f2fe">extrair_pedidos</text>
+    </g>
+    <g data-task="extrair_clientes">
+      <rect x="350" y="64" width="260" height="74" rx="14" fill="#102c48" stroke="#38bdf8" stroke-width="2"/>
+      <text x="480" y="109" fill="#e0f2fe">extrair_clientes</text>
+    </g>
+    <g data-task="extrair_produtos">
+      <rect x="660" y="64" width="260" height="74" rx="14" fill="#102c48" stroke="#38bdf8" stroke-width="2"/>
+      <text x="790" y="109" fill="#e0f2fe">extrair_produtos</text>
+    </g>
+    <g data-task="consolidar_dados">
+      <rect x="350" y="230" width="260" height="74" rx="14" fill="#282247" stroke="#a78bfa" stroke-width="2"/>
+      <text x="480" y="275" fill="#ede9fe">consolidar_dados</text>
+    </g>
+    <g data-task="publicar_gold">
+      <rect x="350" y="354" width="260" height="70" rx="14" fill="#3b2c16" stroke="#fbbf24" stroke-width="2"/>
+      <text x="480" y="397" fill="#fef3c7">publicar_gold</text>
+    </g>
+  </g>
+</svg>

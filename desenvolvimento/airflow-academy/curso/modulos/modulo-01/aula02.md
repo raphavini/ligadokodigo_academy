@@ -41,16 +41,21 @@
     <li><b>Acíclico:</b> não pode existir um caminho de dependências que retorne à tarefa de origem. Um ciclo como A → B → C → A não tem uma ordem válida de execução.</li>
    </ul>
    <p>Uma DAG contém tarefas e arestas. As tarefas são os nós; as dependências são as arestas. A DAG não é, por si só, uma sequência rígida e linear: tarefas independentes podem executar em paralelo, desde que existam recursos e limites de concorrência disponíveis.</p>
-   <div class="codebox">             extrair_pedidos
-              /         \\
-             v           v
-      extrair_clientes  extrair_produtos
-             \           /
-              v         v
-           consolidar_dados
-                  |
-                  v
-             publicar_gold</div>
+   <figure class="lesson-figure" id="aula02-dag-exemplo" aria-labelledby="aula02-dag-exemplo-titulo">
+    <h4 id="aula02-dag-exemplo-titulo">Exemplo de DAG: extrações e consolidação</h4>
+    <a href="assets/ilustracoes/aula02-exemplo-dag.svg" target="_blank" rel="noopener" aria-label="Abrir o desenho da DAG em tamanho original, em nova aba">
+     <img src="assets/ilustracoes/aula02-exemplo-dag.svg" width="960" height="460" loading="lazy" decoding="async" alt="Três tarefas independentes, extrair_pedidos, extrair_clientes e extrair_produtos, convergem em consolidar_dados. Depois da consolidação, a tarefa publicar_gold pode executar.">
+    </a>
+    <figcaption>
+     <p><a href="assets/ilustracoes/aula02-exemplo-dag.svg" target="_blank" rel="noopener">Ampliar diagrama (nova aba)</a> · <a href="assets/ilustracoes/aula02-exemplo-dag.svg" download>Baixar diagrama (.svg)</a></p>
+     <details><summary>Descrição textual do fluxo</summary>
+      <p>As três extrações não dependem umas das outras. consolidar_dados depende das três; publicar_gold depende da consolidação. As setas representam dependências entre tarefas.</p>
+      <div class="codebox">extrair_pedidos  ──┐
+extrair_clientes ──┼──&gt; consolidar_dados ──&gt; publicar_gold
+extrair_produtos ──┘</div>
+     </details>
+    </figcaption>
+   </figure>
    <p>Neste exemplo, as três extrações não precisam aguardar umas pelas outras. A consolidação, por outro lado, depende das três. A publicação só pode começar depois da consolidação.</p>
    <h4>O que a DAG define?</h4>
    <ul>

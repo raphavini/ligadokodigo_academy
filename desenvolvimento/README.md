@@ -42,6 +42,8 @@ O verificador permite somente essas duas mudanças visuais, preservando o restan
 
 ### Materiais da aula 02
 
+- Item 3: diagrama SVG com três extrações independentes que convergem em consolidar_dados e seguem para publicar_gold.
+  O desenho em texto fica apenas em Descrição textual do fluxo, recolhida por padrão. A imagem também é incorporada ao livro offline.
 - Item 5: infográfico de dependências e paralelismo, acrescentado após a explicação de XCom e armazenamento externo.
 - Item 14: mapa de revisão dos conceitos, após o resumo e antes das referências.
 - Ambas as figuras têm descrição textual, ampliação e download e são incorporadas ao HTML único.
@@ -54,7 +56,8 @@ O verificador permite somente essas duas mudanças visuais, preservando o restan
 - Os testes conferem a posição das figuras, os bytes das imagens e a incorporação offline, a configuração dos players,
   as URLs externas e a ausência de MP4/M4A nos assets. Não substituem a confirmação de reprodução na hospedagem.
 
-O verificador permite esses dois acréscimos visuais na aula 02, mantendo a comparação de todo o texto e dos exemplos originais.
+O verificador permite a substituição do diagrama do item 3 e os dois acréscimos visuais na aula 02,
+mantendo a comparação do restante do texto e dos exemplos originais. Também confere as cinco tarefas e as quatro arestas do SVG.
 
 O loader GA4 compartilhado é mantido em `assets/analytics.js` neste diretório e copiado pelo gerador
 para os assets públicos da plataforma e do curso. Consulte [GA4: configuração e ativação](ga4.md).

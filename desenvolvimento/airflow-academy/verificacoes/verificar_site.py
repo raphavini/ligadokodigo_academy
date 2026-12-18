@@ -12,6 +12,7 @@ import sys
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
+from xml.etree import ElementTree
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,8 +126,12 @@ def main(output=None):
                 preserved_source = sections[lesson["id"]].replace(figure[0], old_diagram[0], 1).replace(review[0], "", 1)
                 preserved = Document(preserved_source)
             elif lesson["id"] == "aula02":
-                # Acréscimos visuais autorizados nos itens 5 e 14; texto e exemplos intactos.
+                # Diagrama do item 3 substituído; acréscimos visuais nos itens 5 e 14.
                 preserved_source = sections[lesson["id"]]
+                old_diagram = re.search(r'<div class="codebox">\s*extrair_pedidos.*?publicar_gold</div>', originals["aula02"], re.S)
+                figure = re.search(r'<figure class="lesson-figure" id="aula02-dag-exemplo"[^>]*>.*?</figure>', preserved_source, re.S)
+                assert old_diagram and figure, "Diagrama visual da aula 02 ausente"
+                preserved_source = preserved_source.replace(figure[0], old_diagram[0], 1)
                 for figure_id in ("aula02-dependencias", "aula02-revisao-visual"):
                     figure = re.search(r'<figure class="lesson-figure" id="' + figure_id + r'"[^>]*>.*?</figure>', preserved_source, re.S)
                     assert figure, (figure_id, "Infográfico da aula 02 ausente")
@@ -154,7 +159,8 @@ def main(output=None):
         ("aula01", (("aula01-pipeline", "aula01-pipeline-google-cloud.png"),
                     ("aula01-revisao-visual", "aula01-guia-visual-orquestracao.png")),
          "aula01-a-verdadeira-funcao-do-apache-airflow.m4a", "Kfq5bwuS3H4"),
-        ("aula02", (("aula02-dependencias", "aula02-dependencias-paralelismo.png"),
+        ("aula02", (("aula02-dag-exemplo", "aula02-exemplo-dag.svg"),
+                    ("aula02-dependencias", "aula02-dependencias-paralelismo.png"),
                     ("aula02-revisao-visual", "aula02-conceitos-fundamentais.png")),
          "aula02-os-pilares-fundamentais-do-apache-airflow.m4a", "YT_U6nXN-iE"),
     )
@@ -169,7 +175,7 @@ def main(output=None):
             assert (output / illustration).read_bytes() == image_bytes, "Ilustração alterada na publicação"
             book_figure = re.search(r'<figure class="lesson-figure" id="' + figure_id + r'"[^>]*>.*?</figure>', book_source, re.S)
             assert book_figure, (figure_id, "Ilustração ausente no livro")
-            embedded_illustration = re.search(r'<img src="data:image/png;base64,([^"]+)"[^>]+alt="([^"]+)"', book_figure[0])
+            embedded_illustration = re.search(r'<img src="data:image/(?:png|svg\+xml);base64,([^"]+)"[^>]+alt="([^"]+)"', book_figure[0])
             assert embedded_illustration and embedded_illustration[2], "Imagem do livro sem conteúdo offline ou descrição"
             assert base64.b64decode(embedded_illustration[1], validate=True) == image_bytes
         podcast_url = "https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/" + podcast_file
@@ -192,6 +198,16 @@ def main(output=None):
     aula01_source = (output / "aulas/aula01.html").read_text(encoding="utf-8")
     assert aula01_source.index("11. Resumo da aula") < aula01_source.index('id="aula01-revisao-visual"') < aula01_source.index("12. Referências para aprofundamento")
     aula02_source = (output / "aulas/aula02.html").read_text(encoding="utf-8")
+    assert aula02_source.index("3. DAG:") < aula02_source.index('id="aula02-dag-exemplo"') < aula02_source.index("4. Task:")
+    dag_figure = re.search(r'<figure class="lesson-figure" id="aula02-dag-exemplo"[^>]*>.*?</figure>', aula02_source, re.S)[0]
+    assert '<details><summary>Descrição textual do fluxo</summary>' in dag_figure
+    assert dag_figure.index('<details>') < dag_figure.index('<div class="codebox">') < dag_figure.index('</details>')
+    svg = ElementTree.parse(ROOT / "portal/assets/ilustracoes/aula02-exemplo-dag.svg").getroot()
+    assert svg.tag == "{http://www.w3.org/2000/svg}svg"
+    tasks = {node.attrib["data-task"] for node in svg.iter() if "data-task" in node.attrib}
+    assert tasks == {"extrair_pedidos", "extrair_clientes", "extrair_produtos", "consolidar_dados", "publicar_gold"}
+    edges = {(node.attrib["data-upstream"], node.attrib["data-downstream"]) for node in svg.iter() if "data-upstream" in node.attrib}
+    assert edges == {(task, "consolidar_dados") for task in ("extrair_pedidos", "extrair_clientes", "extrair_produtos")} | {("consolidar_dados", "publicar_gold")}
     assert aula02_source.index("5. Dependências:") < aula02_source.index('id="aula02-dependencias"') < aula02_source.index("6. DAG Run:")
     assert aula02_source.index("14. Resumo da aula") < aula02_source.index('id="aula02-revisao-visual"') < aula02_source.index("15. Referências oficiais")
     for lesson_source, filename in ((aula01_source, "aula01-guia-visual-orquestracao.png"),
@@ -223,7 +239,7 @@ def main(output=None):
         json.loads(path.read_text(encoding="utf-8"))
     print(f"OK: {len(files)} HTMLs, links/âncoras locais, IDs, quizzes e scripts.")
     print(f"OK: {original_count} aulas originais e {preserved_code} blocos preservados; {new_count} aulas novas verificadas.")
-    print("OK: quatro ilustrações das aulas 01 e 02 incorporadas ao livro; players e links externos de mídia conferidos.")
+    print("OK: cinco ilustrações das aulas 01 e 02 incorporadas ao livro; grafo SVG, players e links externos conferidos.")
     print(f"OK: sintaxe de {len(python_files)} arquivos Python; downloads correspondem às fontes.")
     print("OK: hash do v27 original inalterado. Não foram executados laboratórios Airflow/GCP.")
 
