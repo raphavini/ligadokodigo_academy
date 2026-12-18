@@ -214,6 +214,21 @@ Triggerer (quando necessário) acompanha tarefas deferred
     <li><strong>Triggerer:</strong> acompanha tarefas deferrable.</li>
     <li><strong>Metadata DB:</strong> mantém o estado operacional do Airflow.</li>
    </ul>
+   <figure class="lesson-figure" id="aula03-revisao-visual" aria-labelledby="aula03-revisao-visual-titulo">
+    <h4 id="aula03-revisao-visual-titulo">Revisão visual: arquitetura do Airflow 3.x</h4>
+    <p>Relacione os componentes à sequência de execução e use o quadro de diagnóstico para revisar por onde começar uma investigação.</p>
+    <a href="assets/ilustracoes/aula03-arquitetura-airflow3.png" target="_blank" rel="noopener" aria-label="Abrir o infográfico de arquitetura do Airflow 3.x em tamanho original, em nova aba">
+     <img src="assets/ilustracoes/aula03-arquitetura-airflow3.png" width="2720" height="1530" loading="lazy" decoding="async" alt="Infográfico sobre a arquitetura do Apache Airflow 3.x: componentes, oito etapas entre descoberta da DAG e conclusão da tarefa, comparação com Airflow 2.x e pontos iniciais para diagnóstico de falhas.">
+    </a>
+    <figcaption>
+     <p><a href="assets/ilustracoes/aula03-arquitetura-airflow3.png" target="_blank" rel="noopener">Ampliar infográfico (nova aba)</a> · <a href="assets/ilustracoes/aula03-arquitetura-airflow3.png" download>Baixar infográfico (.png)</a></p>
+     <p><strong>Como ler o resumo:</strong> DAG Bundles podem oferecer versionamento, conforme a implementação; uma pasta local não garante versões históricas. O parsing no Airflow 2.x podia ser separado em algumas configurações. Na conclusão de uma tarefa, o Scheduler reavalia as downstream: elas só ficam elegíveis quando suas regras de execução e demais condições são atendidas.</p>
+     <details><summary>Descrição textual do infográfico</summary>
+      <p>O DAG Processor lê o código do bundle e disponibiliza a estrutura serializada no Metadata Database. O Scheduler acompanha os DAG Runs e avalia dependências, regras e capacidade. O Executor aplica a estratégia de execução e o ambiente Worker executa a Task Instance. Durante a execução, a Task SDK e a Task Execution API oferecem acesso suportado aos recursos do Airflow, sem acesso direto do código de tarefa ao banco de metadados. O API Server oferece UI e APIs; o Triggerer acompanha esperas assíncronas de tarefas deferrable.</p>
+      <p>Para diagnosticar: DAG ausente ou erro de importação indica investigar DAG Processor e bundle; agendamento parado, Scheduler; tarefa queued, Executor, workers, pools e capacidade; falha durante execução, código, dependências, credenciais e rede; UI ou API indisponível, API Server e sua infraestrutura. São hipóteses iniciais que devem ser correlacionadas aos logs.</p>
+     </details>
+    </figcaption>
+   </figure>
    <h3>12. Referências oficiais</h3>
    <ul>
     <li><a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html" target="_blank" rel="noopener">Architecture Overview — Airflow 3.x</a></li>
@@ -230,4 +245,27 @@ Triggerer (quando necessário) acompanha tarefas deferred
    <div class="aside-card"><b>Critério de conclusão</b><p>Você sabe explicar quem interpreta, quem agenda, quem encaminha, quem executa e quem acompanha o estado de uma tarefa no Airflow 3.x.</p></div>
   </aside>
  </div>
+</section>
+
+<section class="panel lesson-complement" id="aula03-podcast" aria-labelledby="aula03-podcast-titulo">
+ <div class="eyebrow">Material complementar · Aula 03</div>
+ <h2 id="aula03-podcast-titulo">Podcast: Arquitetura interna do Apache Airflow 3</h2>
+ <p>Reforce o papel dos componentes e acompanhe o caminho entre a definição da DAG e a execução das tarefas. Use o áudio para revisar após a leitura.</p>
+ <p class="small">Duração aproximada: 16 min 44 s · Áudio em português</p>
+ <audio class="lesson-podcast-player" controls preload="none" aria-label="Podcast da aula 03: Arquitetura interna do Apache Airflow 3">
+  <source src="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/aula03-arquitetura-interna-do-apache-airflow-3.m4a" type="audio/mp4">
+  Seu navegador não oferece reprodução de áudio. Use o link abaixo para baixar o podcast.
+ </audio>
+ <p><a class="btn alt" href="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/aula03-arquitetura-interna-do-apache-airflow-3.m4a" download target="_blank" rel="noopener">Baixar podcast da aula 03 (.m4a)</a></p>
+ <p class="small">O áudio é carregado da hospedagem e exige conexão. Baixe o podcast para ouvi-lo offline.</p>
+</section>
+
+<section class="panel lesson-complement" id="aula03-video" aria-labelledby="aula03-video-titulo">
+ <div class="eyebrow">Material complementar · Aula 03</div>
+ <h2 id="aula03-video-titulo">Vídeo: Arquitetura do Apache Airflow 3</h2>
+ <p>Assista ao vídeo como complemento ao estudo da aula 03. Pause e retome o infográfico para relacionar cada componente à sua responsabilidade.</p>
+ <p class="small">Duração aproximada: 7 min 53 s · Vídeo no YouTube</p>
+ <iframe class="lesson-video-player" width="560" height="315" src="https://www.youtube-nocookie.com/embed/fw01ry_StqM?playsinline=1&amp;autoplay=0" title="Airflow Aula 03 | Arquitetura do Apache Airflow 3" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+ <p><a class="btn alt" href="https://youtu.be/fw01ry_StqM" target="_blank" rel="noopener">Assistir no YouTube</a></p>
+ <p class="small">A reprodução exige conexão com a internet. Se o player não carregar, use o link para assistir no YouTube.</p>
 </section>

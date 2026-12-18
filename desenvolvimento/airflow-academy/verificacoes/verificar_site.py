@@ -137,6 +137,11 @@ def main(output=None):
                     assert figure, (figure_id, "Infográfico da aula 02 ausente")
                     preserved_source = preserved_source.replace(figure[0], "", 1)
                 preserved = Document(preserved_source)
+            elif lesson["id"] == "aula03":
+                # Acréscimo autorizado: revisão visual após o resumo, sem mudar a aula histórica.
+                figure = re.search(r'<figure class="lesson-figure" id="aula03-revisao-visual"[^>]*>.*?</figure>', sections[lesson["id"]], re.S)
+                assert figure, "Revisão visual da aula 03 ausente"
+                preserved = Document(sections[lesson["id"]].replace(figure[0], "", 1))
             assert preserved.normalized() == expected.normalized(), (lesson["id"], "Texto original alterado fora das substituições autorizadas")
             assert actual.code == expected.code, (lesson["id"], "Código original alterado")
             preserved_code += len(actual.code)
@@ -163,6 +168,8 @@ def main(output=None):
                     ("aula02-dependencias", "aula02-dependencias-paralelismo.png"),
                     ("aula02-revisao-visual", "aula02-conceitos-fundamentais.png")),
          "aula02-os-pilares-fundamentais-do-apache-airflow.m4a", "YT_U6nXN-iE"),
+        ("aula03", (("aula03-revisao-visual", "aula03-arquitetura-airflow3.png"),),
+         "aula03-arquitetura-interna-do-apache-airflow-3.m4a", "fw01ry_StqM"),
     )
     for lesson_id, figures, podcast_file, video_id in media:
         lesson_source = (output / f"aulas/{lesson_id}.html").read_text(encoding="utf-8")
@@ -210,9 +217,16 @@ def main(output=None):
     assert edges == {(task, "consolidar_dados") for task in ("extrair_pedidos", "extrair_clientes", "extrair_produtos")} | {("consolidar_dados", "publicar_gold")}
     assert aula02_source.index("5. Dependências:") < aula02_source.index('id="aula02-dependencias"') < aula02_source.index("6. DAG Run:")
     assert aula02_source.index("14. Resumo da aula") < aula02_source.index('id="aula02-revisao-visual"') < aula02_source.index("15. Referências oficiais")
+    aula03_source = (output / "aulas/aula03.html").read_text(encoding="utf-8")
+    assert aula03_source.index("11. Resumo da aula") < aula03_source.index('id="aula03-revisao-visual"') < aula03_source.index("12. Referências oficiais")
+    aula03_figure = re.search(r'<figure class="lesson-figure" id="aula03-revisao-visual"[^>]*>.*?</figure>', aula03_source, re.S)[0]
+    assert '<details><summary>Descrição textual do infográfico</summary>' in aula03_figure
+    assert "uma pasta local não garante versões históricas" in aula03_figure
+    assert "o Scheduler reavalia as downstream" in aula03_figure
     for lesson_source, filename in ((aula01_source, "aula01-guia-visual-orquestracao.png"),
                                     (aula02_source, "aula02-dependencias-paralelismo.png"),
-                                    (aula02_source, "aula02-conceitos-fundamentais.png")):
+                                    (aula02_source, "aula02-conceitos-fundamentais.png"),
+                                    (aula03_source, "aula03-arquitetura-airflow3.png")):
         assert f'href="../assets/ilustracoes/{filename}" download' in lesson_source
     embedded = re.findall(r'<(?:script|link|img)\b[^>]*\b(?:src|href)="([^"]+)"', book_source)
     assert all(url.startswith("data:") for url in embedded), "Livro depende de recursos externos"
@@ -239,7 +253,7 @@ def main(output=None):
         json.loads(path.read_text(encoding="utf-8"))
     print(f"OK: {len(files)} HTMLs, links/âncoras locais, IDs, quizzes e scripts.")
     print(f"OK: {original_count} aulas originais e {preserved_code} blocos preservados; {new_count} aulas novas verificadas.")
-    print("OK: cinco ilustrações das aulas 01 e 02 incorporadas ao livro; grafo SVG, players e links externos conferidos.")
+    print(f"OK: {sum(len(figures) for _, figures, _, _ in media)} ilustrações das aulas 01 a 03 incorporadas ao livro; grafo SVG, players e links externos conferidos.")
     print(f"OK: sintaxe de {len(python_files)} arquivos Python; downloads correspondem às fontes.")
     print("OK: hash do v27 original inalterado. Não foram executados laboratórios Airflow/GCP.")
 

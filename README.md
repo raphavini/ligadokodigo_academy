@@ -63,6 +63,11 @@ Para a primeira publicação do podcast da aula 02, envie o pacote de mídia sep
 mantendo essa estrutura. Nas atualizações seguintes, preserve os podcasts existentes na hospedagem.
 As imagens das aulas 01 e 02 acompanham o repositório e ficam incorporadas ao HTML único para consulta offline.
 
+A aula 03 também inclui infográfico, [vídeo público no YouTube](https://youtu.be/fw01ry_StqM) e podcast externo em
+`cursos/airflow-academy/assets/podcasts/aula03-arquitetura-interna-do-apache-airflow-3.m4a`.
+Envie o pacote separado desse podcast para a primeira publicação. Nas seguintes, preserve os três áudios já hospedados.
+O infográfico acompanha as páginas e é incorporado à versão HTML única; vídeo e podcast exigem conexão.
+
 Para usar GitHub Pages, é possível selecionar a branch `main` e a pasta `/ (root)` em **Settings → Pages**.
 Também existe um workflow opcional: selecione **GitHub Actions** como origem e execute **Validar e publicar Academy**
 com a opção `publicar`. O workflow verifica e publica as páginas existentes.
