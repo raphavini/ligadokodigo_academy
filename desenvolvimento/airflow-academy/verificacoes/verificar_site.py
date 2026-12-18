@@ -138,10 +138,14 @@ def main(output=None):
                     preserved_source = preserved_source.replace(figure[0], "", 1)
                 preserved = Document(preserved_source)
             elif lesson["id"] == "aula03":
-                # Acréscimo autorizado: revisão visual após o resumo, sem mudar a aula histórica.
+                # Imagem no item 4 com o código original recolhido; revisão após o resumo.
+                flow_figure = re.search(r'<figure class="lesson-figure" id="aula03-fluxo-componentes"[^>]*>.*?</figure>', sections[lesson["id"]], re.S)
+                assert flow_figure, "Fluxo visual da aula 03 ausente"
+                original_flow = re.search(r'<pre class="code-block"><code>Autor publica os arquivos da DAG.*?</code></pre>', flow_figure[0], re.S)
+                assert original_flow, "Descrição textual original do fluxo ausente"
                 figure = re.search(r'<figure class="lesson-figure" id="aula03-revisao-visual"[^>]*>.*?</figure>', sections[lesson["id"]], re.S)
                 assert figure, "Revisão visual da aula 03 ausente"
-                preserved = Document(sections[lesson["id"]].replace(figure[0], "", 1))
+                preserved = Document(sections[lesson["id"]].replace(flow_figure[0], original_flow[0], 1).replace(figure[0], "", 1))
             assert preserved.normalized() == expected.normalized(), (lesson["id"], "Texto original alterado fora das substituições autorizadas")
             assert actual.code == expected.code, (lesson["id"], "Código original alterado")
             preserved_code += len(actual.code)
@@ -168,7 +172,8 @@ def main(output=None):
                     ("aula02-dependencias", "aula02-dependencias-paralelismo.png"),
                     ("aula02-revisao-visual", "aula02-conceitos-fundamentais.png")),
          "aula02-os-pilares-fundamentais-do-apache-airflow.m4a", "YT_U6nXN-iE"),
-        ("aula03", (("aula03-revisao-visual", "aula03-arquitetura-airflow3.png"),),
+        ("aula03", (("aula03-fluxo-componentes", "aula03-fluxo-componentes.jpg"),
+                    ("aula03-revisao-visual", "aula03-arquitetura-airflow3.png")),
          "aula03-arquitetura-interna-do-apache-airflow-3.m4a", "fw01ry_StqM"),
     )
     for lesson_id, figures, podcast_file, video_id in media:
@@ -182,7 +187,7 @@ def main(output=None):
             assert (output / illustration).read_bytes() == image_bytes, "Ilustração alterada na publicação"
             book_figure = re.search(r'<figure class="lesson-figure" id="' + figure_id + r'"[^>]*>.*?</figure>', book_source, re.S)
             assert book_figure, (figure_id, "Ilustração ausente no livro")
-            embedded_illustration = re.search(r'<img src="data:image/(?:png|svg\+xml);base64,([^"]+)"[^>]+alt="([^"]+)"', book_figure[0])
+            embedded_illustration = re.search(r'<img src="data:image/(?:png|jpeg|svg\+xml);base64,([^"]+)"[^>]+alt="([^"]+)"', book_figure[0])
             assert embedded_illustration and embedded_illustration[2], "Imagem do livro sem conteúdo offline ou descrição"
             assert base64.b64decode(embedded_illustration[1], validate=True) == image_bytes
         podcast_url = "https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/" + podcast_file
@@ -218,6 +223,11 @@ def main(output=None):
     assert aula02_source.index("5. Dependências:") < aula02_source.index('id="aula02-dependencias"') < aula02_source.index("6. DAG Run:")
     assert aula02_source.index("14. Resumo da aula") < aula02_source.index('id="aula02-revisao-visual"') < aula02_source.index("15. Referências oficiais")
     aula03_source = (output / "aulas/aula03.html").read_text(encoding="utf-8")
+    assert aula03_source.index("4. Como os componentes trabalham juntos") < aula03_source.index('id="aula03-fluxo-componentes"') < aula03_source.index("5. O ciclo completo")
+    flow_figure = re.search(r'<figure class="lesson-figure" id="aula03-fluxo-componentes"[^>]*>.*?</figure>', aula03_source, re.S)[0]
+    assert '<details><summary>Descrição textual do fluxo</summary>' in flow_figure
+    assert flow_figure.index('<details>') < flow_figure.index('<pre ') < flow_figure.index('</details>')
+    assert flow_figure.count('<pre ') == 1
     assert aula03_source.index("11. Resumo da aula") < aula03_source.index('id="aula03-revisao-visual"') < aula03_source.index("12. Referências oficiais")
     aula03_figure = re.search(r'<figure class="lesson-figure" id="aula03-revisao-visual"[^>]*>.*?</figure>', aula03_source, re.S)[0]
     assert '<details><summary>Descrição textual do infográfico</summary>' in aula03_figure
@@ -226,7 +236,8 @@ def main(output=None):
     for lesson_source, filename in ((aula01_source, "aula01-guia-visual-orquestracao.png"),
                                     (aula02_source, "aula02-dependencias-paralelismo.png"),
                                     (aula02_source, "aula02-conceitos-fundamentais.png"),
-                                    (aula03_source, "aula03-arquitetura-airflow3.png")):
+                                    (aula03_source, "aula03-arquitetura-airflow3.png"),
+                                    (aula03_source, "aula03-fluxo-componentes.jpg")):
         assert f'href="../assets/ilustracoes/{filename}" download' in lesson_source
     embedded = re.findall(r'<(?:script|link|img)\b[^>]*\b(?:src|href)="([^"]+)"', book_source)
     assert all(url.startswith("data:") for url in embedded), "Livro depende de recursos externos"

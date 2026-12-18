@@ -61,10 +61,11 @@ mantendo a comparação do restante do texto e dos exemplos originais. Também c
 
 ### Materiais da aula 03
 
+- Item 4: `aula03-fluxo-componentes.jpg` substitui a apresentação principal do fluxo ASCII. O bloco original fica preservado, recolhido em “Descrição textual do fluxo”. Introdução e explicação final são mantidas. A legenda explicita a serialização no Metadata DB, a seleção pelo Scheduler e o encaminhamento ao Executor, além da sequência das tarefas do exemplo. A imagem acompanha o site e é incorporada ao HTML único.
 - Infográfico `aula03-arquitetura-airflow3.png` após o resumo do item 11 e antes das referências do item 12, com descrição textual recolhida, ampliação e download. A imagem original foi preservada; a legenda esclarece versionamento de bundles, parsing no Airflow 2.x e reavaliação de tarefas downstream sujeita às regras e à capacidade. A figura é incorporada ao HTML único para consulta offline.
 - Podcast: `https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/aula03-arquitetura-interna-do-apache-airflow-3.m4a`, duração aproximada de 16min44s. Enviar o pacote de podcast separado à hospedagem na primeira publicação; preservar os áudios existentes nas atualizações.
 - Vídeo público: `https://youtu.be/fw01ry_StqM`, duração aproximada de 7min53s, título `Airflow Aula 03 | Arquitetura do Apache Airflow 3`, com miniatura padronizada e terceira posição na playlist pública Airflow Academy.
-- MP4/M4A permanecem fora do Git. O HTML único oferece os links de mídia, sem players ativos. O verificador aceita somente a inserção da figura na seção histórica da aula 03 e mantém a comparação do restante do conteúdo e dos blocos de código.
+- MP4/M4A permanecem fora do Git. O HTML único oferece os links de mídia, sem players ativos. O verificador aceita somente as duas figuras na seção histórica da aula 03, restaurando o bloco ASCII do item 4 para comparação, e mantém a comparação do restante do conteúdo e dos blocos de código.
 - Referências utilizadas para conferir as notas do infográfico: [arquitetura](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html), [arquitetura 2.8](https://airflow.apache.org/docs/apache-airflow/2.8.0/core-concepts/overview.html) e [regras de execução](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html).
 
 O loader GA4 compartilhado é mantido em `assets/analytics.js` neste diretório e copiado pelo gerador

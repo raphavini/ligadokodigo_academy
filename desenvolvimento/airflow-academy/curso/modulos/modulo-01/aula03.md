@@ -83,7 +83,16 @@
 
    <h3>4. Como os componentes trabalham juntos</h3>
    <p>Considere uma DAG que extrai dados de uma API, grava arquivos no Cloud Storage e dispara uma transformação no BigQuery. O fluxo conceitual é:</p>
-   <pre class="code-block"><code>Autor publica os arquivos da DAG
+   <figure class="lesson-figure" id="aula03-fluxo-componentes" aria-labelledby="aula03-fluxo-componentes-titulo">
+    <h4 id="aula03-fluxo-componentes-titulo">Da definição da DAG à execução das tarefas</h4>
+    <a href="assets/ilustracoes/aula03-fluxo-componentes.jpg" target="_blank" rel="noopener" aria-label="Abrir o fluxo dos componentes do Airflow em tamanho original, em nova aba">
+     <img src="assets/ilustracoes/aula03-fluxo-componentes.jpg" width="2688" height="1512" loading="lazy" decoding="async" alt="Fluxo conceitual dos componentes do Airflow: autor, DAG Bundle, DAG Processor, Scheduler, Metadata Database, Executor, API Server, Triggerer e Workers; tarefas consultam uma API externa, gravam no Cloud Storage e disparam transformação no BigQuery.">
+    </a>
+    <figcaption>
+     <p><a href="assets/ilustracoes/aula03-fluxo-componentes.jpg" target="_blank" rel="noopener">Ampliar diagrama (nova aba)</a> · <a href="assets/ilustracoes/aula03-fluxo-componentes.jpg" download>Baixar diagrama (.jpg)</a></p>
+     <p><strong>Leitura do fluxo:</strong> o DAG Processor grava a representação serializada no banco de metadados; o Scheduler consulta esse estado, seleciona as Task Instances elegíveis e as entrega ao Executor. O API Server atende a comunicação de execução dos workers. As tarefas do exemplo seguem a sequência API → Cloud Storage → BigQuery, conforme as dependências definidas na DAG.</p>
+     <details><summary>Descrição textual do fluxo</summary>
+      <pre class="code-block"><code>Autor publica os arquivos da DAG
           |
           v
 DAG Bundle (código + versão)
@@ -106,6 +115,9 @@ API Server <------ consulta/ações ------> Scheduler
 
 Triggerer (quando necessário) acompanha tarefas deferred
           e sinaliza a retomada ao Scheduler</code></pre>
+     </details>
+    </figcaption>
+   </figure>
    <p>O desenho é intencionalmente conceitual: os detalhes de comunicação variam conforme o Executor e o tipo de implantação. O ponto essencial é distinguir o plano de controle (definição, agendamento, estado e coordenação) do plano de execução (código da tarefa e chamadas aos sistemas externos).</p>
 
    <h3>5. O ciclo completo de uma Task Instance</h3>
