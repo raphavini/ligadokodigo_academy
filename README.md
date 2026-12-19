@@ -70,6 +70,7 @@ O infográfico acompanha as páginas e é incorporado à versão HTML única; v�
 
 A aula 04 inclui infográfico de revisão e podcast externo em
 `cursos/airflow-academy/assets/podcasts/aula04-a-nova-arquitetura-do-airflow-3.m4a`, enviado no pacote separado de áudio.
+O [vídeo complementar da aula 04](https://youtu.be/TYgSKXNkoow) está público no YouTube e incorporado à página da aula.
 Preserve os podcasts existentes ao atualizar os arquivos do site.
 
 Para usar GitHub Pages, é possível selecionar a branch `main` e a pasta `/ (root)` em **Settings → Pages**.

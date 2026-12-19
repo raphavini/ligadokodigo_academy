@@ -72,7 +72,7 @@ mantendo a comparação do restante do texto e dos exemplos originais. Também c
 
 - Infográfico original `aula04-mudancas-airflow3.png` após o resumo do item 12 e antes das referências, com descrição textual recolhida, ampliação, download e incorporação offline no livro. A legenda esclarece que a comparação 2.x é resumida e distingue versionamento estrutural de reprodução do código; o roteiro de migração inclui providers, ensaio, backup e plano de retorno.
 - Podcast: `https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/aula04-a-nova-arquitetura-do-airflow-3.m4a`, duração aproximada 20min08s. O pacote de áudio separado deve ser enviado à hospedagem na primeira publicação; não contém outros podcasts.
-- Vídeo original `Apache_Airflow_3.mp4`, 7min58s, e capa `materiais-youtube-airflow/aula04-miniatura.png` preparados localmente. Publicação no YouTube ainda pendente de acesso à janela do Studio. Não há player ou URL provisória na aula; incorporar o endereço definitivo após publicar.
+- Vídeo público: `https://youtu.be/TYgSKXNkoow`, título `Airflow Aula 04 | O que mudou no Apache Airflow 3`, duração aproximada de 8 minutos (7min59s na interface do YouTube). Miniatura padronizada aplicada e quarta posição confirmada na playlist pública. A aula inclui player responsivo sem autoplay e link alternativo; o livro oferece somente o link.
 - A verificação preserva o texto e os blocos de código históricos, permitindo somente a nova figura na seção original. MP4/M4A não são versionados.
 - Referências de conferência: [upgrade para Airflow 3](https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html) e [configuração de catchup](https://airflow.apache.org/docs/apache-airflow/stable/configurations-ref.html).
 

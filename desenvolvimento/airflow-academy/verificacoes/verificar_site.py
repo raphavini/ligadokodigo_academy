@@ -181,7 +181,7 @@ def main(output=None):
                     ("aula03-revisao-visual", "aula03-arquitetura-airflow3.png")),
          "aula03-arquitetura-interna-do-apache-airflow-3.m4a", "fw01ry_StqM"),
         ("aula04", (("aula04-revisao-visual", "aula04-mudancas-airflow3.png"),),
-         "aula04-a-nova-arquitetura-do-airflow-3.m4a", None),
+         "aula04-a-nova-arquitetura-do-airflow-3.m4a", "TYgSKXNkoow"),
     )
     for lesson_id, figures, podcast_file, video_id in media:
         lesson_source = (output / f"aulas/{lesson_id}.html").read_text(encoding="utf-8")
@@ -202,9 +202,6 @@ def main(output=None):
         assert 'controls preload="none"' in supplement and "autoplay" not in supplement
         assert f'src="{podcast_url}" type="audio/mp4"' in supplement
         assert f'href="{podcast_url}" download' in supplement and f'href="{podcast_url}" download' in book_source
-        if video_id is None:
-            assert lesson_id + "-video" not in lesson_sections, "Vídeo ainda não publicado não deve ter player provisório"
-            continue
         video_supplement = lesson_sections[lesson_id + "-video"]
         players = Document(video_supplement).iframes
         assert len(players) == 1, "A aula deve incluir um único player YouTube"

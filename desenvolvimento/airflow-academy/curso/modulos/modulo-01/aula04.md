@@ -209,3 +209,13 @@ dados = Asset(
  <p><a class="btn alt" href="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/aula04-a-nova-arquitetura-do-airflow-3.m4a" download target="_blank" rel="noopener">Baixar podcast da aula 04 (.m4a)</a></p>
  <p class="small">O áudio é carregado da hospedagem e exige conexão. Baixe o podcast para ouvi-lo offline.</p>
 </section>
+
+<section class="panel lesson-complement" id="aula04-video" aria-labelledby="aula04-video-titulo">
+ <div class="eyebrow">Material complementar · Aula 04</div>
+ <h2 id="aula04-video-titulo">Vídeo: O que mudou no Apache Airflow 3</h2>
+ <p>Revise as novidades do Airflow 3 e os pontos de atenção para migrar de uma instalação 2.x. Pause o vídeo para relacionar cada mudança ao conteúdo da aula.</p>
+ <p class="small">Duração aproximada: 7 min 58 s · Vídeo no YouTube</p>
+ <iframe class="lesson-video-player" width="560" height="315" src="https://www.youtube-nocookie.com/embed/TYgSKXNkoow?playsinline=1&amp;autoplay=0" title="Airflow Aula 04 | O que mudou no Apache Airflow 3" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+ <p><a class="btn alt" href="https://youtu.be/TYgSKXNkoow" target="_blank" rel="noopener">Assistir no YouTube</a></p>
+ <p class="small">A reprodução exige conexão com a internet. Se o player não carregar, use o link para assistir no YouTube.</p>
+</section>
