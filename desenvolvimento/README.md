@@ -68,6 +68,14 @@ mantendo a comparação do restante do texto e dos exemplos originais. Também c
 - MP4/M4A permanecem fora do Git. O HTML único oferece os links de mídia, sem players ativos. O verificador aceita somente as duas figuras na seção histórica da aula 03, restaurando o bloco ASCII do item 4 para comparação, e mantém a comparação do restante do conteúdo e dos blocos de código.
 - Referências utilizadas para conferir as notas do infográfico: [arquitetura](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html), [arquitetura 2.8](https://airflow.apache.org/docs/apache-airflow/2.8.0/core-concepts/overview.html) e [regras de execução](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html).
 
+### Materiais da aula 04
+
+- Infográfico original `aula04-mudancas-airflow3.png` após o resumo do item 12 e antes das referências, com descrição textual recolhida, ampliação, download e incorporação offline no livro. A legenda esclarece que a comparação 2.x é resumida e distingue versionamento estrutural de reprodução do código; o roteiro de migração inclui providers, ensaio, backup e plano de retorno.
+- Podcast: `https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/aula04-a-nova-arquitetura-do-airflow-3.m4a`, duração aproximada 20min08s. O pacote de áudio separado deve ser enviado à hospedagem na primeira publicação; não contém outros podcasts.
+- Vídeo original `Apache_Airflow_3.mp4`, 7min58s, e capa `materiais-youtube-airflow/aula04-miniatura.png` preparados localmente. Publicação no YouTube ainda pendente de acesso à janela do Studio. Não há player ou URL provisória na aula; incorporar o endereço definitivo após publicar.
+- A verificação preserva o texto e os blocos de código históricos, permitindo somente a nova figura na seção original. MP4/M4A não são versionados.
+- Referências de conferência: [upgrade para Airflow 3](https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html) e [configuração de catchup](https://airflow.apache.org/docs/apache-airflow/stable/configurations-ref.html).
+
 O loader GA4 compartilhado é mantido em `assets/analytics.js` neste diretório e copiado pelo gerador
 para os assets públicos da plataforma e do curso. Consulte [GA4: configuração e ativação](ga4.md).
 

@@ -164,6 +164,22 @@ dados = Asset(
     <li>Migração exige inventário, revisão de compatibilidade, testes e rollout controlado.</li>
    </ul>
 
+   <figure class="lesson-figure" id="aula04-revisao-visual" aria-labelledby="aula04-revisao-visual-titulo">
+    <h4 id="aula04-revisao-visual-titulo">Revisão visual: o que mudou no Airflow 3.x?</h4>
+    <p>Use o mapa para relacionar as novas interfaces, os componentes e os pontos de atenção da migração estudados nesta aula.</p>
+    <a href="assets/ilustracoes/aula04-mudancas-airflow3.png" target="_blank" rel="noopener" aria-label="Abrir o infográfico sobre as mudanças do Airflow 3.x em tamanho original, em nova aba">
+     <img src="assets/ilustracoes/aula04-mudancas-airflow3.png" width="2720" height="1530" loading="lazy" decoding="async" alt="Infográfico das mudanças do Apache Airflow 3.x: airflow.sdk, Task Execution API, Assets, DAG Bundles, versionamento, comparação com Airflow 2.x e etapas de inventário, refatoração, testes e rollout.">
+    </a>
+    <figcaption>
+     <p><a href="assets/ilustracoes/aula04-mudancas-airflow3.png" target="_blank" rel="noopener">Ampliar infográfico (nova aba)</a> · <a href="assets/ilustracoes/aula04-mudancas-airflow3.png" download>Baixar infográfico (.png)</a></p>
+     <p><strong>Como ler o resumo:</strong> a coluna 2.x representa uma topologia tradicional; o parsing já podia ser separado em algumas instalações. O versionamento estrutural registra mudanças da DAG, enquanto a reprodução do código depende também do bundle e das dependências disponíveis. Os três passos de migração condensam o roteiro do item 9: inclua compatibilidade de providers, ensaio isolado, backup e plano de retorno, além da migração do banco.</p>
+     <details><summary>Descrição textual do infográfico</summary>
+      <p>A arquitetura separa responsabilidades de controle, agendamento e execução. A autoria utiliza as interfaces públicas de airflow.sdk, e a Task Execution API oferece ao código das tarefas acesso suportado aos recursos do Airflow sem acessar diretamente o Metadata Database. O API Server substitui o Webserver, e o DAG Processor opera separadamente.</p>
+      <p>Assets ampliam o modelo de agendamento orientado a dados antes representado por Datasets. DAG Bundles organizam a entrega do código; os recursos de versionamento ajudam a acompanhar mudanças. Na migração, revise imports, providers, eventos, comportamento de catchup, datas de contexto, SubDAGs e o mecanismo antigo de SLAs.</p>
+      <p>A sequência resumida é inventariar e auditar, refatorar e testar, depois migrar e acompanhar o rollout. TaskGroups organizam tarefas dentro de uma DAG e não reproduzem automaticamente o isolamento de uma SubDAG. O comando de migração do banco é apenas uma parte do procedimento completo.</p>
+     </details>
+    </figcaption>
+   </figure>
    <h3>Referências oficiais</h3>
    <ul>
     <li><a href="https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html" target="_blank" rel="noopener">Guia oficial de upgrade para Airflow 3</a></li>
@@ -179,4 +195,17 @@ dados = Asset(
    <div class="aside-card"><b>Critério de conclusão</b><p>Você consegue explicar as principais mudanças do Airflow 3 e montar um checklist de migração para um ambiente 2.x.</p></div>
   </aside>
  </div>
+</section>
+
+<section class="panel lesson-complement" id="aula04-podcast" aria-labelledby="aula04-podcast-titulo">
+ <div class="eyebrow">Material complementar · Aula 04</div>
+ <h2 id="aula04-podcast-titulo">Podcast: A nova arquitetura do Airflow 3</h2>
+ <p>Revise as mudanças de arquitetura, as interfaces públicas e os cuidados de migração apresentados na aula 04.</p>
+ <p class="small">Duração aproximada: 20 min 08 s · Áudio em português</p>
+ <audio class="lesson-podcast-player" controls preload="none" aria-label="Podcast da aula 04: A nova arquitetura do Airflow 3">
+  <source src="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/aula04-a-nova-arquitetura-do-airflow-3.m4a" type="audio/mp4">
+  Seu navegador não oferece reprodução de áudio. Use o link abaixo para baixar o podcast.
+ </audio>
+ <p><a class="btn alt" href="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/aula04-a-nova-arquitetura-do-airflow-3.m4a" download target="_blank" rel="noopener">Baixar podcast da aula 04 (.m4a)</a></p>
+ <p class="small">O áudio é carregado da hospedagem e exige conexão. Baixe o podcast para ouvi-lo offline.</p>
 </section>

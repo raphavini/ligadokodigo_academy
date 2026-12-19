@@ -68,6 +68,10 @@ A aula 03 também inclui infográfico, [vídeo público no YouTube](https://yout
 Envie o pacote separado desse podcast para a primeira publicação. Nas seguintes, preserve os três áudios já hospedados.
 O infográfico acompanha as páginas e é incorporado à versão HTML única; vídeo e podcast exigem conexão.
 
+A aula 04 inclui infográfico de revisão e podcast externo em
+`cursos/airflow-academy/assets/podcasts/aula04-a-nova-arquitetura-do-airflow-3.m4a`, enviado no pacote separado de áudio.
+Preserve os podcasts existentes ao atualizar os arquivos do site.
+
 Para usar GitHub Pages, é possível selecionar a branch `main` e a pasta `/ (root)` em **Settings → Pages**.
 Também existe um workflow opcional: selecione **GitHub Actions** como origem e execute **Validar e publicar Academy**
 com a opção `publicar`. O workflow verifica e publica as páginas existentes.

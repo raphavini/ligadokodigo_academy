@@ -146,6 +146,11 @@ def main(output=None):
                 figure = re.search(r'<figure class="lesson-figure" id="aula03-revisao-visual"[^>]*>.*?</figure>', sections[lesson["id"]], re.S)
                 assert figure, "Revisão visual da aula 03 ausente"
                 preserved = Document(sections[lesson["id"]].replace(flow_figure[0], original_flow[0], 1).replace(figure[0], "", 1))
+            elif lesson["id"] == "aula04":
+                # Revisão visual autorizada após o resumo, mantendo o conteúdo histórico.
+                figure = re.search(r'<figure class="lesson-figure" id="aula04-revisao-visual"[^>]*>.*?</figure>', sections[lesson["id"]], re.S)
+                assert figure, "Revisão visual da aula 04 ausente"
+                preserved = Document(sections[lesson["id"]].replace(figure[0], "", 1))
             assert preserved.normalized() == expected.normalized(), (lesson["id"], "Texto original alterado fora das substituições autorizadas")
             assert actual.code == expected.code, (lesson["id"], "Código original alterado")
             preserved_code += len(actual.code)
@@ -175,6 +180,8 @@ def main(output=None):
         ("aula03", (("aula03-fluxo-componentes", "aula03-fluxo-componentes.jpg"),
                     ("aula03-revisao-visual", "aula03-arquitetura-airflow3.png")),
          "aula03-arquitetura-interna-do-apache-airflow-3.m4a", "fw01ry_StqM"),
+        ("aula04", (("aula04-revisao-visual", "aula04-mudancas-airflow3.png"),),
+         "aula04-a-nova-arquitetura-do-airflow-3.m4a", None),
     )
     for lesson_id, figures, podcast_file, video_id in media:
         lesson_source = (output / f"aulas/{lesson_id}.html").read_text(encoding="utf-8")
@@ -195,6 +202,9 @@ def main(output=None):
         assert 'controls preload="none"' in supplement and "autoplay" not in supplement
         assert f'src="{podcast_url}" type="audio/mp4"' in supplement
         assert f'href="{podcast_url}" download' in supplement and f'href="{podcast_url}" download' in book_source
+        if video_id is None:
+            assert lesson_id + "-video" not in lesson_sections, "Vídeo ainda não publicado não deve ter player provisório"
+            continue
         video_supplement = lesson_sections[lesson_id + "-video"]
         players = Document(video_supplement).iframes
         assert len(players) == 1, "A aula deve incluir um único player YouTube"
@@ -233,11 +243,18 @@ def main(output=None):
     assert '<details><summary>Descrição textual do infográfico</summary>' in aula03_figure
     assert "uma pasta local não garante versões históricas" in aula03_figure
     assert "o Scheduler reavalia as downstream" in aula03_figure
+    aula04_source = (output / "aulas/aula04.html").read_text(encoding="utf-8")
+    assert aula04_source.index("12. Resumo da aula") < aula04_source.index('id="aula04-revisao-visual"') < aula04_source.index("<h3>Referências oficiais</h3>")
+    aula04_figure = re.search(r'<figure class="lesson-figure" id="aula04-revisao-visual"[^>]*>.*?</figure>', aula04_source, re.S)[0]
+    assert '<details><summary>Descrição textual do infográfico</summary>' in aula04_figure
+    assert "o parsing já podia ser separado" in aula04_figure
+    assert "backup e plano de retorno" in aula04_figure
     for lesson_source, filename in ((aula01_source, "aula01-guia-visual-orquestracao.png"),
                                     (aula02_source, "aula02-dependencias-paralelismo.png"),
                                     (aula02_source, "aula02-conceitos-fundamentais.png"),
                                     (aula03_source, "aula03-arquitetura-airflow3.png"),
-                                    (aula03_source, "aula03-fluxo-componentes.jpg")):
+                                    (aula03_source, "aula03-fluxo-componentes.jpg"),
+                                    (aula04_source, "aula04-mudancas-airflow3.png")):
         assert f'href="../assets/ilustracoes/{filename}" download' in lesson_source
     embedded = re.findall(r'<(?:script|link|img)\b[^>]*\b(?:src|href)="([^"]+)"', book_source)
     assert all(url.startswith("data:") for url in embedded), "Livro depende de recursos externos"
@@ -264,7 +281,7 @@ def main(output=None):
         json.loads(path.read_text(encoding="utf-8"))
     print(f"OK: {len(files)} HTMLs, links/âncoras locais, IDs, quizzes e scripts.")
     print(f"OK: {original_count} aulas originais e {preserved_code} blocos preservados; {new_count} aulas novas verificadas.")
-    print(f"OK: {sum(len(figures) for _, figures, _, _ in media)} ilustrações das aulas 01 a 03 incorporadas ao livro; grafo SVG, players e links externos conferidos.")
+    print(f"OK: {sum(len(figures) for _, figures, _, _ in media)} ilustrações das aulas 01 a 04 incorporadas ao livro; grafo SVG, players e links externos conferidos.")
     print(f"OK: sintaxe de {len(python_files)} arquivos Python; downloads correspondem às fontes.")
     print("OK: hash do v27 original inalterado. Não foram executados laboratórios Airflow/GCP.")
 
