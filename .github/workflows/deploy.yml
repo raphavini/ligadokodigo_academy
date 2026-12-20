@@ -36,7 +36,11 @@ jobs:
         with:
           node-version: '22'
       - name: Verificar links, preservação e progresso
-        run: python desenvolvimento/ferramentas/verificar.py
+        # Os testes da narração comparam o roteiro às fontes Markdown.
+        # O modelo de voz e seus pacotes não são necessários no CI.
+        run: |
+          python -m pip install -r desenvolvimento/requirements.txt
+          python desenvolvimento/ferramentas/verificar.py
       - name: Copiar o site pronto para publicação
         run: python desenvolvimento/ferramentas/preparar_publicacao.py
       - name: Preparar artefato do Pages

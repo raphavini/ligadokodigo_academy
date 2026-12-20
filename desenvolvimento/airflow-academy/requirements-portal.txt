@@ -1,2 +1,2 @@
-# Necessário apenas para gerar o site; a leitura do site não exige pacotes.
+# Para gerar o site e validar as fontes da narração; a leitura não exige pacotes.
 Markdown==3.10.2
