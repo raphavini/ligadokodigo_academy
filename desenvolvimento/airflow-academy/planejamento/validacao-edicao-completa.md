@@ -48,6 +48,13 @@ Os resultados apresentados nos roteiros são expectativas a verificar durante a 
 
 ## Publicação
 
+### Vídeos das aulas 05 a 08 — 20/12/2026
+
+- Quatro complementos adicionados após o conteúdo histórico, com um player YouTube por página, sem autoplay, e links alternativos preservados no HTML único.
+- IDs: aula05 `neKfcQ4IVyc`, aula06 `Fxm20F1qx6Q`, aula07 `kpnHIOUES_Y`, aula08 `CFNhkOgxdCk`. Studio confirmou as oito aulas públicas na playlist, em ordem 01–08.
+- Construção e verificação completas passaram: 69 HTMLs, links e âncoras locais, 26 aulas históricas, 172 blocos de código, oito ilustrações, 29 scripts por AST, downloads e 30 testes automatizados. O verificador cobre os oito vídeos, incluindo ausência de players no livro.
+- Nenhum laboratório Docker/Airflow/GCP nem revisão integral do conteúdo audiovisual foi executado nesta alteração. A conferência de publicação foi feita no Studio; a hospedagem externa requer upload do pacote atualizado.
+
 As páginas finais estão versionadas em `cursos/airflow-academy/`. Quem clonar o repositório já recebe o site. As fontes e ferramentas em `desenvolvimento/` servem à manutenção do conteúdo; o visitante e a hospedagem estática não precisam executá-las.
 
 O ZIP de hospedagem contém a página inicial, assets, cursos e exemplos para download. Atualizar o GitHub não altera automaticamente uma hospedagem externa mantida por upload manual.

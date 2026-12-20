@@ -440,3 +440,14 @@ def tarefa_com_falha_controlada():
   </aside>
  </div>
 </section>
+
+
+<section class="panel lesson-complement" id="aula06-video" aria-labelledby="aula06-video-titulo">
+ <div class="eyebrow">Material complementar · Aula 06</div>
+ <h2 id="aula06-video-titulo">Vídeo: Sua primeira DAG no Apache Airflow 3</h2>
+ <p>Relacione a definição das tarefas e das dependências ao fluxo de execução da sua primeira DAG.</p>
+ <p class="small">Duração aproximada: 5 min 45 s · Vídeo no YouTube</p>
+ <iframe class="lesson-video-player" width="560" height="315" src="https://www.youtube-nocookie.com/embed/Fxm20F1qx6Q?playsinline=1&amp;autoplay=0" title="Airflow Aula 06 | Sua primeira DAG no Apache Airflow 3" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+ <p><a class="btn alt" href="https://youtu.be/Fxm20F1qx6Q" target="_blank" rel="noopener">Assistir no YouTube</a></p>
+ <p class="small">A reprodução exige conexão com a internet. Se o player não carregar, use o link para assistir no YouTube.</p>
+</section>

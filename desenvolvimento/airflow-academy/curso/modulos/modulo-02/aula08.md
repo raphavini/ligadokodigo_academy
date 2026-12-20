@@ -293,3 +293,14 @@ academy_taskflow_vendas()</code></pre>
   </aside>
  </div>
 </section>
+
+
+<section class="panel lesson-complement" id="aula08-video" aria-labelledby="aula08-video-titulo">
+ <div class="eyebrow">Material complementar · Aula 08</div>
+ <h2 id="aula08-video-titulo">Vídeo: TaskFlow API em profundidade</h2>
+ <p>Aprofunde a relação entre funções Python, tarefas e dependências. Use os exemplos escritos da aula para praticar os conceitos apresentados.</p>
+ <p class="small">Duração aproximada: 7 min 09 s · Vídeo no YouTube</p>
+ <iframe class="lesson-video-player" width="560" height="315" src="https://www.youtube-nocookie.com/embed/CFNhkOgxdCk?playsinline=1&amp;autoplay=0" title="Airflow Aula 08 | TaskFlow API em profundidade" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+ <p><a class="btn alt" href="https://youtu.be/CFNhkOgxdCk" target="_blank" rel="noopener">Assistir no YouTube</a></p>
+ <p class="small">A reprodução exige conexão com a internet. Se o player não carregar, use o link para assistir no YouTube.</p>
+</section>

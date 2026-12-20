@@ -268,3 +268,14 @@ docker compose up -d</code></pre>
   </aside>
  </div>
 </section>
+
+
+<section class="panel lesson-complement" id="aula05-video" aria-labelledby="aula05-video-titulo">
+ <div class="eyebrow">Material complementar · Aula 05</div>
+ <h2 id="aula05-video-titulo">Vídeo: Ambiente local com Docker Compose</h2>
+ <p>Revise a preparação do ambiente local. Acompanhe o roteiro escrito e execute os comandos no seu laboratório.</p>
+ <p class="small">Duração aproximada: 7 min · Vídeo no YouTube</p>
+ <iframe class="lesson-video-player" width="560" height="315" src="https://www.youtube-nocookie.com/embed/neKfcQ4IVyc?playsinline=1&amp;autoplay=0" title="Airflow Aula 05 | Ambiente local com Docker Compose" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+ <p><a class="btn alt" href="https://youtu.be/neKfcQ4IVyc" target="_blank" rel="noopener">Assistir no YouTube</a></p>
+ <p class="small">A reprodução exige conexão com a internet. Se o player não carregar, use o link para assistir no YouTube.</p>
+</section>

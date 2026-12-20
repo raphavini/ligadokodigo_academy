@@ -183,7 +183,7 @@ def main(output=None):
         ("aula04", (("aula04-revisao-visual", "aula04-mudancas-airflow3.png"),),
          "aula04-a-nova-arquitetura-do-airflow-3.m4a", "TYgSKXNkoow"),
     )
-    for lesson_id, figures, podcast_file, video_id in media:
+    for lesson_id, figures, podcast_file, _ in media:
         lesson_source = (output / f"aulas/{lesson_id}.html").read_text(encoding="utf-8")
         lesson_sections = Sections(lesson_source).sections
         for figure_id, filename in figures:
@@ -202,6 +202,16 @@ def main(output=None):
         assert 'controls preload="none"' in supplement and "autoplay" not in supplement
         assert f'src="{podcast_url}" type="audio/mp4"' in supplement
         assert f'href="{podcast_url}" download' in supplement and f'href="{podcast_url}" download' in book_source
+    videos = tuple((lesson_id, video_id) for lesson_id, _, _, video_id in media) + (
+        ("aula05", "neKfcQ4IVyc"),
+        ("aula06", "Fxm20F1qx6Q"),
+        ("aula07", "kpnHIOUES_Y"),
+        ("aula08", "CFNhkOgxdCk"),
+    )
+    for lesson_id, video_id in videos:
+        lesson_source = (output / f"aulas/{lesson_id}.html").read_text(encoding="utf-8")
+        assert len(Document(lesson_source).iframes) == 1, "Player duplicado na página"
+        lesson_sections = Sections(lesson_source).sections
         video_supplement = lesson_sections[lesson_id + "-video"]
         players = Document(video_supplement).iframes
         assert len(players) == 1, "A aula deve incluir um único player YouTube"

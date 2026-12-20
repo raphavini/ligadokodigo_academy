@@ -93,6 +93,11 @@ Consulte o [roteiro de validação e ativação](desenvolvimento/ga4.md), inclui
 
 ## Manutenção
 
+As aulas 05 a 08 incluem vídeos complementares públicos, com player na página e link no HTML único:
+[Docker Compose](https://youtu.be/neKfcQ4IVyc), [primeira DAG](https://youtu.be/Fxm20F1qx6Q),
+[estrutura de projetos](https://youtu.be/kpnHIOUES_Y) e [TaskFlow API](https://youtu.be/CFNhkOgxdCk).
+Os oito vídeos estão na [playlist Airflow Academy](https://www.youtube.com/playlist?list=PLRxNwsewqFaY), em ordem de aula.
+
 Quem deseja apenas estudar ou hospedar pode usar diretamente as páginas prontas.
 As fontes e as ferramentas opcionais para atualizar o conteúdo estão em [desenvolvimento/](desenvolvimento/README.md).
 

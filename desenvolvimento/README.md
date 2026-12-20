@@ -76,6 +76,19 @@ mantendo a comparação do restante do texto e dos exemplos originais. Também c
 - A verificação preserva o texto e os blocos de código históricos, permitindo somente a nova figura na seção original. MP4/M4A não são versionados.
 - Referências de conferência: [upgrade para Airflow 3](https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html) e [configuração de catchup](https://airflow.apache.org/docs/apache-airflow/stable/configurations-ref.html).
 
+### Vídeos das aulas 05 a 08
+
+Publicados em 20/12/2026, com títulos numerados, descrição com link para a aula, miniaturas da Academy e posições 5 a 8 na playlist pública:
+
+| Aula | Vídeo | Duração aproximada |
+| --- | --- | --- |
+| 05 — Ambiente local com Docker Compose | https://youtu.be/neKfcQ4IVyc | 7 min |
+| 06 — Sua primeira DAG no Apache Airflow 3 | https://youtu.be/Fxm20F1qx6Q | 5 min 45 s |
+| 07 — Estrutura de projetos e DAGs | https://youtu.be/kpnHIOUES_Y | 7 min 39 s |
+| 08 — TaskFlow API em profundidade | https://youtu.be/CFNhkOgxdCk | 7 min 09 s |
+
+Os complementos ficam após a seção histórica, preservando texto e código. O verificador confere um único iframe por página, ID correto, configuração sem autoplay e link alternativo também no livro. Não foram adicionados podcasts ou imagens ao conteúdo dessas quatro aulas. MP4s e miniaturas do YouTube ficam fora do site versionado; a hospedagem recebe apenas os HTMLs atualizados.
+
 O loader GA4 compartilhado é mantido em `assets/analytics.js` neste diretório e copiado pelo gerador
 para os assets públicos da plataforma e do curso. Consulte [GA4: configuração e ativação](ga4.md).
 

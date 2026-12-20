@@ -275,3 +275,14 @@ def test_lista_vazia():
   </aside>
  </div>
 </section>
+
+
+<section class="panel lesson-complement" id="aula07-video" aria-labelledby="aula07-video-titulo">
+ <div class="eyebrow">Material complementar · Aula 07</div>
+ <h2 id="aula07-video-titulo">Vídeo: Estrutura de projetos e DAGs</h2>
+ <p>Revise a organização dos arquivos e a definição de DAGs. Compare o vídeo com a estrutura de projeto apresentada na aula.</p>
+ <p class="small">Duração aproximada: 7 min 39 s · Vídeo no YouTube</p>
+ <iframe class="lesson-video-player" width="560" height="315" src="https://www.youtube-nocookie.com/embed/kpnHIOUES_Y?playsinline=1&amp;autoplay=0" title="Airflow Aula 07 | Estrutura de projetos e DAGs" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+ <p><a class="btn alt" href="https://youtu.be/kpnHIOUES_Y" target="_blank" rel="noopener">Assistir no YouTube</a></p>
+ <p class="small">A reprodução exige conexão com a internet. Se o player não carregar, use o link para assistir no YouTube.</p>
+</section>
