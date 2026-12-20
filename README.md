@@ -11,6 +11,8 @@ Ao clonar, você recebe os arquivos HTML, CSS e JavaScript. Não é necessário 
 
 Os cursos estão dentro de `cursos/`, com uma página independente por aula e por seção do menu.
 
+A aula 01 do Airflow também oferece uma narração por IA para validação, com acompanhamento do texto e retomada da posição. O MP3 é hospedado separadamente, como os podcasts. [Geração local e publicação da narração](desenvolvimento/airflow-academy/NARRACAO.md).
+
 ## Cursos
 
 | Curso | Situação |

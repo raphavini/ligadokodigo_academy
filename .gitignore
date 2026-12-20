@@ -13,3 +13,6 @@ Thumbs.db
 # Vídeos publicados no YouTube.
 /cursos/airflow-academy/assets/**/*.mp4
 /desenvolvimento/airflow-academy/portal/assets/**/*.mp4
+# Narrações geradas localmente e enviadas em pacote separado à hospedagem.
+/cursos/airflow-academy/assets/**/*.mp3
+/desenvolvimento/airflow-academy/portal/assets/**/*.mp3

@@ -14,6 +14,7 @@ from pathlib import Path
 from string import Template
 
 import markdown
+from narracao import enhance, book_link
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -193,6 +194,7 @@ def interactive_markup(body):
 
 def rewrite_links(body, current_url, anchors, page_routes, book=False):
     if book:
+        body = book_link(body)
         # O livro mantém a leitura offline sem incorporar arquivos de mídia.
         body = re.sub(r'<audio\b[^>]*class="lesson-podcast-player"[^>]*>.*?</audio>',
                       '<p class="small">Para ouvir este complemento, use o link de download abaixo. O áudio não está incorporado ao HTML único; o download exige conexão.</p>',
@@ -234,12 +236,13 @@ def material_navigation(body, lesson_id):
         return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", text))).strip()
 
     icons = {
+        "Narração": '<path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/>',
         "Vídeo": '<path d="m9 6 9 6-9 6Z"/>',
         "Podcast": '<path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/>',
         "Infográfico": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 5 5 3-3 5 5"/>',
     }
     resources = []
-    for kind, suffix in (("Vídeo", "video"), ("Podcast", "podcast")):
+    for kind, suffix in (("Narração", "narracao"), ("Vídeo", "video"), ("Podcast", "podcast")):
         anchor = lesson_id + "-" + suffix
         section = re.search(r'<section\b[^>]*\bid="' + re.escape(anchor) + r'"[^>]*>(.*?)</section>', body, re.S)
         if section:
@@ -294,6 +297,12 @@ def sidebar(catalog, pages, current):
 def build(output, plataforma=None):
     catalog = json.loads((ROOT / "curso/curso.json").read_text(encoding="utf-8"))
     pages = create_pages(catalog)
+    narration_path = ROOT / "curso/narracoes/aula01.json"
+    if narration_path.exists():
+        spec = json.loads(narration_path.read_text(encoding="utf-8"))
+        for page in pages:
+            if page["id"] == "aula01":
+                page["body"] = enhance(page["body"], spec)
     for page in pages:
         if page["tipo"] == "aula":
             page["body"] = material_navigation(page["body"], page["id"])
@@ -330,8 +339,8 @@ def build(output, plataforma=None):
         data = dict(progress_catalog, pageId=page["id"], book=book)
         rendered = template.substitute(
             title=esc(page["titulo"]), sidebar=nav, body=body,
-            styles=f'<style>{css}</style>' if book else f'<link rel="stylesheet" href="{prefix}assets/original.css"><link rel="stylesheet" href="{prefix}assets/portal.css"><link rel="stylesheet" href="{prefix}assets/brand.css">',
-            script=f'<script>{js}</script>' if book else f'<script src="{prefix}assets/app.js" defer></script>',
+            styles=f'<style>{css}</style>' if book else f'<link rel="stylesheet" href="{prefix}assets/original.css"><link rel="stylesheet" href="{prefix}assets/portal.css"><link rel="stylesheet" href="{prefix}assets/brand.css">' + (f'<link rel="stylesheet" href="{prefix}assets/narracao.css">' if page['id'] == 'aula01' and narration_path.exists() else ''),
+            script=f'<script>{js}</script>' if book else f'<script src="{prefix}assets/app.js" defer></script>' + (f'<script src="{prefix}assets/narracao.js" defer></script>' if page['id'] == 'aula01' and narration_path.exists() else ''),
             analytics="" if book else f'  <script src="{prefix}assets/analytics.js" defer></script>\n',
             data=json_script(data), home="#pagina-inicio" if book else prefix + "index.html",
             breadcrumb=esc(page["titulo"]), body_class="book" if book else "", page_id=esc(page["id"]),

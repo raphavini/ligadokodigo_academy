@@ -1,0 +1,70 @@
+"""Teste opcional: pip install playwright; usa o MP3 local e um Chromium instalado."""
+import json
+from pathlib import Path
+import sys
+import threading
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'ferramentas'))
+from servir_narracao import server
+from playwright.sync_api import sync_playwright
+
+spec = json.loads((ROOT / 'airflow-academy/curso/narracoes/aula01.json').read_text(encoding='utf-8'))
+httpd = server(0)
+threading.Thread(target=httpd.serve_forever, daemon=True).start()
+origin = f'http://127.0.0.1:{httpd.server_port}'
+try:
+    with urlopen(Request(origin + '/__narracao.mp3', headers={'Range': 'bytes=200-299'})) as response:
+        assert response.status == 206 and len(response.read()) == 100
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True, channel='chrome')
+        for mobile in (False, True):
+            context = browser.new_context(viewport={'width':390 if mobile else 1366,'height':844 if mobile else 900}, is_mobile=mobile, has_touch=mobile)
+            context.route('**/*', lambda route: route.continue_() if route.request.url.startswith(origin) else route.abort())
+            page = context.new_page()
+            errors, audio_requests = [], []
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            page.on('request', lambda req: audio_requests.append(req.url) if '__narracao' in req.url else None)
+            page.goto(origin + '/cursos/airflow-academy/aulas/aula01.html', wait_until='networkidle')
+            assert page.locator('.narration-controls').is_visible()
+            assert not audio_requests, 'preload=none deve evitar download antes do gesto'
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Rolagem horizontal'
+            page.locator('[data-narration-action="continue"]').click()
+            page.wait_for_function('document.getElementById("narrationAudio").currentTime > 0.3')
+            assert page.locator('.narration-active').count() == 1
+            page.evaluate('document.getElementById("narrationAudio").pause()')
+            assert page.locator('.narration-active').count() == 0
+            assert 'pausada' in page.locator('#narrationStatus').inner_text()
+            page.locator('[data-narration-action="next"]').click()
+            page.wait_for_function('(time)=>Math.abs(document.getElementById("narrationAudio").currentTime-time)<0.1', arg=spec['blocks'][1]['start'])
+            page.locator('[data-narration-action="previous"]').click()
+            page.wait_for_function('document.getElementById("narrationAudio").currentTime < 0.1')
+            page.locator('#narrationRate').select_option('1.5')
+            assert page.evaluate('document.getElementById("narrationAudio").playbackRate') == 1.5
+            target = spec['blocks'][12]['start']
+            page.evaluate('(time) => {document.getElementById("narrationAudio").currentTime=time}', target)
+            page.wait_for_function('(time)=>JSON.parse(localStorage.getItem("liga-academy:narracao:aula01"))?.time>=time', arg=target)
+            page.reload(wait_until='networkidle')
+            assert page.evaluate('document.getElementById("narrationAudio").playbackRate') == 1.5
+            assert page.locator('[data-narration-action="continue"]').inner_text() == 'Continuar de onde parei'
+            assert page.evaluate('document.getElementById("narrationAudio").paused')
+            page.locator('[data-narration-action="continue"]').click()
+            page.wait_for_function('(time)=>document.getElementById("narrationAudio").currentTime>=time', arg=target)
+            assert page.locator('.narration-active').get_attribute('data-narration-block') == spec['blocks'][12]['id']
+            page.evaluate('document.querySelector("audio.lesson-podcast-player").dispatchEvent(new Event("play"))')
+            assert page.evaluate('document.getElementById("narrationAudio").paused')
+            page.locator('[data-narration-action="restart"]').click()
+            page.wait_for_function('!document.getElementById("narrationAudio").paused && document.getElementById("narrationAudio").currentTime < 2')
+            page.evaluate('document.getElementById("narrationAudio").pause()')
+            page.wait_for_timeout(150)
+            assert 'pausada' in page.locator('#narrationStatus').inner_text()
+            page.locator('#aula01-narracao').screenshot(path=str(ROOT.parent.parent / 'materiais-narracao-airflow' / ('player-celular.png' if mobile else 'player-computador.png')))
+            page.evaluate('document.getElementById("narrationAudio").dispatchEvent(new Event("error"))')
+            assert 'Não foi possível carregar' in page.locator('#narrationStatus').inner_text()
+            assert not errors, errors
+            context.close()
+            print('OK: player, reprodução real, pausa, sincronização, velocidade, retomada, podcast e erro — ' + ('tela móvel' if mobile else 'computador'))
+        browser.close()
+finally:
+    httpd.shutdown()

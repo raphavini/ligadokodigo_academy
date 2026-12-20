@@ -55,6 +55,8 @@ def main():
     course = ROOT / "desenvolvimento/airflow-academy"
     subprocess.run([sys.executable, str(course / "verificacoes/verificar_site.py"), "--saida", str(SITE / "cursos/airflow-academy")], check=True)
     subprocess.run(["node", "--test", str(course / "verificacoes/progresso.test.cjs")], check=True)
+    subprocess.run([sys.executable, str(course / "verificacoes/test_narracao.py")], check=True)
+    subprocess.run(["node", "--test", str(course / "verificacoes/narracao.test.cjs")], check=True)
     subprocess.run(["node", "--test", str(ROOT / "desenvolvimento/verificacoes/analytics.test.cjs")], check=True)
     for folder in (course / "laboratorios/aula45/tests", course / "laboratorios/m04-a02"):
         subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", str(folder), "-p", "test_*.py"], check=True)

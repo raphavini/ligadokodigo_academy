@@ -73,6 +73,9 @@ class Document(HTMLParser):
 
 
 def without_material_navigation(source):
+    source = re.sub(r' data-narration-block="[^"]+"', '', source)
+    source = re.sub(r'<section class="lesson-narration".*?</section><script id="narration-data".*?</script>', '', source, flags=re.S)
+    source = re.sub(r'<section class="lesson-narration-download".*?</section>', '', source, flags=re.S)
     # Exclui apenas os dois menus gerados ao comparar o conteúdo histórico.
     return re.sub(r'<nav class="lesson-(?:resources|resource-menu)"[^>]*>.*?</nav>', '', source, flags=re.S)
 
@@ -113,6 +116,11 @@ def main(output=None):
     original_count = new_count = 0
     for lesson in catalog["aulas"]:
         source = (output / lesson["url"]).read_text(encoding="utf-8")
+        if lesson['id'] == 'aula01':
+            assert source.count('id="narrationAudio"') == 1, 'Narração da aula 01 ausente ou duplicada'
+            assert source.count('src="../assets/narracao.js"') == 1, 'Inicialização da narração ausente ou duplicada'
+        else:
+            assert 'id="narrationAudio"' not in source and 'src="../assets/narracao.js"' not in source, 'Piloto expandido para outra aula'
         has_material = '<figure class="lesson-figure"' in source or bool(re.search(r'<section\b[^>]*id="' + lesson["id"] + r'-(?:podcast|video)"', source))
         if not has_material:
             assert 'class="lesson-resources"' not in source and 'class="lesson-resource-menu"' not in source, "Menu de materiais vazio"
@@ -233,7 +241,7 @@ def main(output=None):
         assert 'controls preload="none"' in supplement and "autoplay" not in supplement
         assert f'src="{podcast_url}" type="audio/mp4"' in supplement
         assert f'href="{podcast_url}" download' in supplement and f'href="{podcast_url}" download' in book_source
-        assert lesson_source.count('<audio ') == 1, "Player de podcast duplicado"
+        assert lesson_source.count('class="lesson-podcast-player"') == 1, "Player de podcast duplicado"
         for markup in (lesson_source, book_source):
             top = re.search(r'<nav class="lesson-resources" id="' + lesson_id + r'-materiais"[^>]*>.*?</nav>', markup, re.S)
             assert top, (lesson_id, "Atalhos iniciais ausentes")
@@ -241,6 +249,8 @@ def main(output=None):
             side = re.search(r'<nav class="lesson-resource-menu"[^>]*>.*?</nav>', unit, re.S)
             assert side, (lesson_id, "Atalhos laterais ausentes")
             expected_targets = {lesson_id + "-podcast", lesson_id + "-video"}
+            if 'id="aula01-narracao"' in lesson_source:
+                expected_targets.add('aula01-narracao')
             for figure_id, _ in dict(illustrations)[lesson_id]:
                 expected_targets.add(figure_id)
             for nav in (top[0], side[0]):

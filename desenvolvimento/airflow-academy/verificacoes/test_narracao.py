@@ -1,0 +1,73 @@
+"""Protege o recorte editorial e a correspondência entre texto e áudio."""
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'ferramentas'))
+from construir import read_markdown
+from narracao import select_aula01, annotate, enhance, book_link, Tree
+from gerar_narracao import chunks
+
+
+class NarracaoTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = read_markdown('curso/modulos/modulo-01/aula01.md', 'aula01')
+        cls.spec = json.loads((ROOT / 'curso/narracoes/aula01.json').read_text(encoding='utf-8'))
+
+    def test_editorial_selection_and_source_match(self):
+        fresh = select_aula01(self.source)
+        self.assertEqual(fresh['source_sha256'], self.spec['source_sha256'])
+        self.assertEqual([b['text'] for b in fresh['blocks']], [b['text'] for b in self.spec['blocks']])
+        sections = {b['section'] for b in fresh['blocks']}
+        self.assertTrue(any(s.startswith('11.') for s in sections))
+        self.assertFalse(any(re.match(r'(9|10|12)\.', s) for s in sections))
+        self.assertEqual(sum(b['kind'] == 'figure' for b in fresh['blocks']), 2)
+        self.assertEqual(sum(b['kind'] == 'table' for b in fresh['blocks']), 2)
+
+    def test_annotation_preserves_content_and_rejects_stale_source(self):
+        marked = annotate(self.source, self.spec)
+        self.assertEqual(re.sub(r' data-narration-block="[^"]+"', '', marked), self.source)
+        with self.assertRaises(ValueError):
+            annotate(self.source.replace('Airflow', 'Alteração', 1), self.spec)
+
+    def test_code_announcement_and_figure_description_once(self):
+        source = '''<section id="aula01"><header class="lesson-hero"><h2>Aula</h2></header>
+        <article class="lesson-content"><h3>1. Teoria</h3><p>Use <code>API</code>.</p>
+        <div class="codebox"><pre>segredo_do_codigo()</pre></div>
+        <figure><img alt="alternativa"><details><summary>Descrição</summary><p>Descrição existente.</p></details></figure>
+        <h3>9. Exercício</h3><p>Não narrar exercício.</p><h3>11. Resumo</h3><p>Resumo.</p></article></section>'''
+        blocks = select_aula01(source)['blocks']
+        text = ' '.join(b['text'] for b in blocks)
+        self.assertIn('API', text)
+        self.assertNotIn('segredo_do_codigo', text)
+        self.assertNotIn('Não narrar', text)
+        self.assertEqual(sum(b['kind'] == 'code' for b in blocks), 1)
+        self.assertEqual(text.count('Descrição existente.'), 1)
+
+    def test_audio_timeline_and_offline_book(self):
+        blocks = self.spec['blocks']
+        self.assertEqual(blocks[0]['start'], 0)
+        self.assertEqual(blocks[-1]['end'], self.spec['duration'])
+        for left, right in zip(blocks, blocks[1:]):
+            self.assertLess(left['start'], left['end'])
+            self.assertAlmostEqual(left['end'], right['start'], places=3)
+        online = enhance(self.source, self.spec)
+        self.assertEqual(online.count('id="narrationAudio"'), 1)
+        book = book_link(online)
+        self.assertNotIn('id="narrationAudio"', book)
+        self.assertNotIn('id="narration-data"', book)
+        self.assertIn(self.spec['audio_url'], book)
+
+    def test_chunks_cover_every_word(self):
+        for block in self.spec['blocks']:
+            pieces = chunks(block['spoken'])
+            self.assertTrue(all(len(p) <= 320 for p in pieces))
+            self.assertEqual(' '.join(pieces), re.sub(r'\s+', ' ', block['spoken']).strip())
+
+
+if __name__ == '__main__':
+    unittest.main()
