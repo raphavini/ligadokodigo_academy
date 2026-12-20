@@ -295,6 +295,27 @@ academy_taskflow_vendas()</code></pre>
 </section>
 
 
+<section class="panel lesson-complement" id="aula08-infografico" aria-labelledby="aula08-revisao-visual-titulo">
+ <div class="eyebrow">Revisão visual · Aula 08</div>
+ <figure class="lesson-figure" id="aula08-revisao-visual" aria-labelledby="aula08-revisao-visual-titulo">
+  <h2 id="aula08-revisao-visual-titulo">TaskFlow API em profundidade</h2>
+  <p>Depois de estudar a aula, use este mapa para revisar os conceitos e relacioná-los ao laboratório.</p>
+  <a href="assets/ilustracoes/aula08-taskflow-api.png" target="_blank" rel="noopener" aria-label="Abrir infográfico da aula 08 em tamanho original, em nova aba">
+   <img src="assets/ilustracoes/aula08-taskflow-api.png" width="2720" height="1530" loading="lazy" decoding="async" alt="Infográfico da TaskFlow API: autoria com dag e task, referências XComArg, dependências implícitas, pequenos metadados e etapas de validação, transformação e diagnóstico.">
+  </a>
+  <figcaption>
+   <p><a href="assets/ilustracoes/aula08-taskflow-api.png" target="_blank" rel="noopener">Ampliar infográfico (nova aba)</a> · <a href="assets/ilustracoes/aula08-taskflow-api.png" download>Baixar infográfico (.png)</a></p>
+   <p><strong>Como ler o resumo:</strong> Os desenhos de código com @python() são simbólicos: nos exemplos Python desta aula, use @dag e @task importados de airflow.sdk. TaskFlow não limita automaticamente o tamanho dos retornos: o código da tarefa roda durante a execução, e seus valores podem ser gravados em XCom. Prefira pequenos valores ou URIs; multiple_outputs=True separa saídas de dicionário e não torna dados grandes adequados para XCom.</p>
+   <details><summary>Descrição textual do infográfico</summary>
+    <p>Ao montar a DAG, a chamada de uma função decorada com task cria uma tarefa e retorna uma referência XComArg, sem executar imediatamente o corpo da função. Usar essa referência como entrada de outra tarefa estabelece uma dependência.</p>
+    <p>Durante a execução, as tarefas produzem e consomem valores via XCom. Mantenha esses valores pequenos e use armazenamento externo para conjuntos de dados maiores.</p>
+    <p>O laboratório combina extração e validação das entradas, cálculo de métricas, saídas de dicionário e publicação de resumos. Inspecione os logs e simule falhas controladas para observar tentativas e estados.</p>
+   </details>
+   <p class="small">Para conferir os detalhes: <a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/taskflow.html" target="_blank" rel="noopener">TaskFlow API</a> · <a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/xcoms.html" target="_blank" rel="noopener">Valores e backends de XCom</a>.</p>
+  </figcaption>
+ </figure>
+</section>
+
 <section class="panel lesson-complement" id="aula08-video" aria-labelledby="aula08-video-titulo">
  <div class="eyebrow">Material complementar · Aula 08</div>
  <h2 id="aula08-video-titulo">Vídeo: TaskFlow API em profundidade</h2>

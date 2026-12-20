@@ -48,6 +48,13 @@ Os resultados apresentados nos roteiros são expectativas a verificar durante a 
 
 ## Publicação
 
+### Infográficos das aulas 05 a 08 — 20/12/2026
+
+- Quatro PNGs originais de 2720 × 1530 adicionados sem edição, como revisão após o conteúdo histórico e antes dos vídeos. Texto alternativo, descrição recolhida, notas técnicas, ampliação e download em cada figura; incorporação offline no livro.
+- Notas conferidas nas referências oficiais do Airflow e Docker: persistência e remoção de volumes, idempotência, distribuição de pacotes, fluxo de serialização e tamanho dos valores de XCom. Os links ficam nas legendas; a imagem da aula08 usa código ilustrativo e a nota indica os decorators corretos.
+- Construção e verificação completas passaram: 69 HTMLs, 12 ilustrações com bytes conferidos entre fontes, publicação e livro, 26 aulas históricas e 172 blocos preservados, downloads, 29 scripts por AST e 30 testes. A checagem também exige a revisão fora da seção histórica e antes do vídeo.
+- Não executados Docker/Airflow/GCP nem nova validação do site hospedado nesta alteração. É necessário subir o novo pacote para a hospedagem externa.
+
 ### Vídeos das aulas 05 a 08 — 20/12/2026
 
 - Quatro complementos adicionados após o conteúdo histórico, com um player YouTube por página, sem autoplay, e links alternativos preservados no HTML único.

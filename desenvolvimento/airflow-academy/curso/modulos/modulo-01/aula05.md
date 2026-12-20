@@ -270,6 +270,27 @@ docker compose up -d</code></pre>
 </section>
 
 
+<section class="panel lesson-complement" id="aula05-infografico" aria-labelledby="aula05-revisao-visual-titulo">
+ <div class="eyebrow">Revisão visual · Aula 05</div>
+ <figure class="lesson-figure" id="aula05-revisao-visual" aria-labelledby="aula05-revisao-visual-titulo">
+  <h2 id="aula05-revisao-visual-titulo">Ambiente local com Docker Compose</h2>
+  <p>Depois de estudar a aula, use este mapa para revisar os conceitos e relacioná-los ao laboratório.</p>
+  <a href="assets/ilustracoes/aula05-ambiente-docker-compose.png" target="_blank" rel="noopener" aria-label="Abrir infográfico da aula 05 em tamanho original, em nova aba">
+   <img src="assets/ilustracoes/aula05-ambiente-docker-compose.png" width="2720" height="1530" loading="lazy" decoding="async" alt="Infográfico em três colunas: preparação do ambiente e diretórios; serviços Airflow, PostgreSQL e Redis; persistência, publicação da DAG e diagnóstico.">
+  </a>
+  <figcaption>
+   <p><a href="assets/ilustracoes/aula05-ambiente-docker-compose.png" target="_blank" rel="noopener">Ampliar infográfico (nova aba)</a> · <a href="assets/ilustracoes/aula05-ambiente-docker-compose.png" download>Baixar infográfico (.png)</a></p>
+   <p><strong>Como ler o resumo:</strong> A arquitetura com Celery e Redis corresponde ao quick-start desta aula; outros Executors usam topologias diferentes. Reserve ao menos 4 GB para o Docker, idealmente 8 GB. A remoção de dados citada na imagem refere-se a docker compose down --volumes: ele remove volumes nomeados do projeto e anônimos, mas não apaga diretórios do host montados por bind mount nem volumes externos.</p>
+   <details><summary>Descrição textual do infográfico</summary>
+    <p>Prepare Docker Compose v2, memória disponível e as pastas dags, logs, plugins e config, com o arquivo .env na raiz.</p>
+    <p>Inicialize o banco com airflow-init antes de subir os serviços. API Server, Scheduler, DAG Processor e workers têm funções diferentes; PostgreSQL guarda metadados e Redis atua como broker na topologia Celery.</p>
+    <p>Confira a saúde dos serviços, coloque a DAG na pasta configurada e acompanhe a execução pela interface e pelos logs. Revise a configuração dos volumes antes de remover o ambiente: o banco local pode ser perdido.</p>
+   </details>
+   <p class="small">Para conferir os detalhes: <a href="https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/" target="_blank" rel="noopener">Docker Compose do Airflow</a> · <a href="https://docs.docker.com/reference/cli/docker/compose/down/" target="_blank" rel="noopener">Remoção de volumes no Compose</a>.</p>
+  </figcaption>
+ </figure>
+</section>
+
 <section class="panel lesson-complement" id="aula05-video" aria-labelledby="aula05-video-titulo">
  <div class="eyebrow">Material complementar · Aula 05</div>
  <h2 id="aula05-video-titulo">Vídeo: Ambiente local com Docker Compose</h2>

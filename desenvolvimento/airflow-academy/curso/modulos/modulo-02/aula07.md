@@ -277,6 +277,27 @@ def test_lista_vazia():
 </section>
 
 
+<section class="panel lesson-complement" id="aula07-infografico" aria-labelledby="aula07-revisao-visual-titulo">
+ <div class="eyebrow">Revisão visual · Aula 07</div>
+ <figure class="lesson-figure" id="aula07-revisao-visual" aria-labelledby="aula07-revisao-visual-titulo">
+  <h2 id="aula07-revisao-visual-titulo">Organização e arquitetura de projetos</h2>
+  <p>Depois de estudar a aula, use este mapa para revisar os conceitos e relacioná-los ao laboratório.</p>
+  <a href="assets/ilustracoes/aula07-arquitetura-projetos.png" target="_blank" rel="noopener" aria-label="Abrir infográfico da aula 07 em tamanho original, em nova aba">
+   <img src="assets/ilustracoes/aula07-arquitetura-projetos.png" width="2720" height="1530" loading="lazy" decoding="async" alt="Infográfico de organização de projetos Airflow: DAG como camada fina, pastas dags, src, include e tests, parsing, metadados, IDs estáveis e validação.">
+  </a>
+  <figcaption>
+   <p><a href="assets/ilustracoes/aula07-arquitetura-projetos.png" target="_blank" rel="noopener">Ampliar infográfico (nova aba)</a> · <a href="assets/ilustracoes/aula07-arquitetura-projetos.png" download>Baixar infográfico (.png)</a></p>
+   <p><strong>Como ler o resumo:</strong> A estrutura de pastas é uma convenção de projeto. Criar src/ não instala o pacote: disponibilize código e dependências nos componentes que fazem parsing e execução. O DAG Processor grava a representação serializada no Metadata DB, que é consultado pelo Scheduler; não há envio direto da DAG ao Scheduler como o desenho pode sugerir. Compilação e testes unitários devem ser complementados por testes de importação e de execução no ambiente Airflow.</p>
+   <details><summary>Descrição textual do infográfico</summary>
+    <p>Mantenha definições de DAGs e auxiliares de orquestração em dags/. Separe lógica de domínio reutilizável em pacotes Python, recursos em include/ e verificações em tests/.</p>
+    <p>O DAG Processor interpreta os arquivos do bundle e persiste a estrutura serializada no banco de metadados. O Scheduler consulta essa estrutura para agendar tarefas.</p>
+    <p>Evite HTTP, consultas a bancos e leitura de arquivos pesados no escopo global. Use identificadores estáveis, configuração externa e gestão de segredos. Valide os pacotes, imports e tarefas antes da publicação.</p>
+   </details>
+   <p class="small">Para conferir os detalhes: <a href="https://airflow.apache.org/docs/apache-airflow/stable/concepts/overview.html" target="_blank" rel="noopener">Arquitetura do Airflow</a> · <a href="https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/modules_management.html" target="_blank" rel="noopener">Gestão de módulos Python</a>.</p>
+  </figcaption>
+ </figure>
+</section>
+
 <section class="panel lesson-complement" id="aula07-video" aria-labelledby="aula07-video-titulo">
  <div class="eyebrow">Material complementar · Aula 07</div>
  <h2 id="aula07-video-titulo">Vídeo: Estrutura de projetos e DAGs</h2>

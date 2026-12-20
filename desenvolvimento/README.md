@@ -87,7 +87,20 @@ Publicados em 20/12/2026, com títulos numerados, descrição com link para a au
 | 07 — Estrutura de projetos e DAGs | https://youtu.be/kpnHIOUES_Y | 7 min 39 s |
 | 08 — TaskFlow API em profundidade | https://youtu.be/CFNhkOgxdCk | 7 min 09 s |
 
-Os complementos ficam após a seção histórica, preservando texto e código. O verificador confere um único iframe por página, ID correto, configuração sem autoplay e link alternativo também no livro. Não foram adicionados podcasts ou imagens ao conteúdo dessas quatro aulas. MP4s e miniaturas do YouTube ficam fora do site versionado; a hospedagem recebe apenas os HTMLs atualizados.
+Os complementos ficam após a seção histórica, preservando texto e código. O verificador confere um único iframe por página, ID correto, configuração sem autoplay e link alternativo também no livro. Não foram adicionados podcasts nessas quatro aulas. MP4s e miniaturas do YouTube ficam fora do site versionado.
+
+### Infográficos das aulas 05 a 08
+
+Os quatro PNGs fornecidos pelo autor em 20/12/2026 foram preservados byte a byte, todos com 2720 × 1530 pixels. As fontes ficam em `airflow-academy/portal/assets/ilustracoes/`, com cópias públicas em `../cursos/airflow-academy/assets/ilustracoes/`:
+
+- `aula05-ambiente-docker-compose.png`: preparação, serviços e operação local.
+- `aula06-primeira-dag-resiliente.png`: primeira DAG e pipeline de vendas.
+- `aula07-arquitetura-projetos.png`: organização de código e parsing.
+- `aula08-taskflow-api.png`: autoria, XComArg e uso de XCom.
+
+As seções `aulaNN-infografico` ficam após o conteúdo histórico e antes do vídeo, com figuras `aulaNN-revisao-visual`, texto alternativo, descrição recolhida, ampliação e download. O livro incorpora as imagens em base64. A publicação precisa incluir as imagens e os HTMLs atualizados.
+
+As legendas esclarecem as simplificações dos originais: remoção de volumes pelo Compose, idempotência versus logs, instalação dos pacotes de `src/`, serialização via Metadata DB e limites de XCom. O código `@python()` no desenho da aula08 é simbólico; a legenda orienta usar os decorators públicos de `airflow.sdk`. As fontes oficiais estão linkadas junto das figuras. Nenhum texto ou bloco de código anterior foi substituído.
 
 O loader GA4 compartilhado é mantido em `assets/analytics.js` neste diretório e copiado pelo gerador
 para os assets públicos da plataforma e do curso. Consulte [GA4: configuração e ativação](ga4.md).

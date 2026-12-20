@@ -183,7 +183,14 @@ def main(output=None):
         ("aula04", (("aula04-revisao-visual", "aula04-mudancas-airflow3.png"),),
          "aula04-a-nova-arquitetura-do-airflow-3.m4a", "TYgSKXNkoow"),
     )
-    for lesson_id, figures, podcast_file, _ in media:
+    review_figures = (
+        ("aula05", (("aula05-revisao-visual", "aula05-ambiente-docker-compose.png"),)),
+        ("aula06", (("aula06-revisao-visual", "aula06-primeira-dag-resiliente.png"),)),
+        ("aula07", (("aula07-revisao-visual", "aula07-arquitetura-projetos.png"),)),
+        ("aula08", (("aula08-revisao-visual", "aula08-taskflow-api.png"),)),
+    )
+    illustrations = tuple((lesson_id, figures) for lesson_id, figures, _, _ in media) + review_figures
+    for lesson_id, figures in illustrations:
         lesson_source = (output / f"aulas/{lesson_id}.html").read_text(encoding="utf-8")
         lesson_sections = Sections(lesson_source).sections
         for figure_id, filename in figures:
@@ -197,6 +204,16 @@ def main(output=None):
             embedded_illustration = re.search(r'<img src="data:image/(?:png|jpeg|svg\+xml);base64,([^"]+)"[^>]+alt="([^"]+)"', book_figure[0])
             assert embedded_illustration and embedded_illustration[2], "Imagem do livro sem conteúdo offline ou descrição"
             assert base64.b64decode(embedded_illustration[1], validate=True) == image_bytes
+        if (lesson_id, figures) in review_figures:
+            assert f'href="../{illustration}" download' in lesson_source
+            figure = re.search(r'<figure class="lesson-figure" id="' + lesson_id + r'-revisao-visual"[^>]*>.*?</figure>', lesson_source, re.S)
+            assert figure and '<details><summary>Descrição textual do infográfico</summary>' in figure[0]
+            assert 'loading="lazy" decoding="async"' in figure[0]
+            assert lesson_source.index(f'id="{lesson_id}-infografico"') < lesson_source.index(f'id="{lesson_id}-video"')
+            assert lesson_id + "-revisao-visual" not in Sections(lesson_source).sections[lesson_id], "Revisão deve preservar a seção histórica"
+    for lesson_id, _, podcast_file, _ in media:
+        lesson_source = (output / f"aulas/{lesson_id}.html").read_text(encoding="utf-8")
+        lesson_sections = Sections(lesson_source).sections
         podcast_url = "https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/" + podcast_file
         supplement = lesson_sections[lesson_id + "-podcast"]
         assert 'controls preload="none"' in supplement and "autoplay" not in supplement
@@ -288,7 +305,7 @@ def main(output=None):
         json.loads(path.read_text(encoding="utf-8"))
     print(f"OK: {len(files)} HTMLs, links/âncoras locais, IDs, quizzes e scripts.")
     print(f"OK: {original_count} aulas originais e {preserved_code} blocos preservados; {new_count} aulas novas verificadas.")
-    print(f"OK: {sum(len(figures) for _, figures, _, _ in media)} ilustrações das aulas 01 a 04 incorporadas ao livro; grafo SVG, players e links externos conferidos.")
+    print(f"OK: {sum(len(figures) for _, figures in illustrations)} ilustrações das aulas 01 a 08 incorporadas ao livro; grafo SVG, players e links externos conferidos.")
     print(f"OK: sintaxe de {len(python_files)} arquivos Python; downloads correspondem às fontes.")
     print("OK: hash do v27 original inalterado. Não foram executados laboratórios Airflow/GCP.")
 

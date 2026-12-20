@@ -442,6 +442,27 @@ def tarefa_com_falha_controlada():
 </section>
 
 
+<section class="panel lesson-complement" id="aula06-infografico" aria-labelledby="aula06-revisao-visual-titulo">
+ <div class="eyebrow">Revisão visual · Aula 06</div>
+ <figure class="lesson-figure" id="aula06-revisao-visual" aria-labelledby="aula06-revisao-visual-titulo">
+  <h2 id="aula06-revisao-visual-titulo">Sua primeira DAG e boas práticas</h2>
+  <p>Depois de estudar a aula, use este mapa para revisar os conceitos e relacioná-los ao laboratório.</p>
+  <a href="assets/ilustracoes/aula06-primeira-dag-resiliente.png" target="_blank" rel="noopener" aria-label="Abrir infográfico da aula 06 em tamanho original, em nova aba">
+   <img src="assets/ilustracoes/aula06-primeira-dag-resiliente.png" width="2720" height="1530" loading="lazy" decoding="async" alt="Infográfico da primeira DAG: airflow.sdk, parsing leve, retries, pequenos XComs e pipeline extrair_vendas, validar_vendas, transformar_vendas e publicar_resumo.">
+  </a>
+  <figcaption>
+   <p><a href="assets/ilustracoes/aula06-primeira-dag-resiliente.png" target="_blank" rel="noopener">Ampliar infográfico (nova aba)</a> · <a href="assets/ilustracoes/aula06-primeira-dag-resiliente.png" download>Baixar infográfico (.png)</a></p>
+   <p><strong>Como ler o resumo:</strong> Exibir um resumo nos logs não garante idempotência. Ela depende de as leituras, gravações e demais efeitos produzirem resultados consistentes nas reexecuções, sem duplicações indevidas. A lista de vendas do exemplo é pequena e didática; para dados volumosos, armazene os registros externamente e passe apenas referências entre tarefas.</p>
+   <details><summary>Descrição textual do infográfico</summary>
+    <p>Use dag e task da interface pública airflow.sdk. Mantenha o escopo global leve e execute chamadas externas e processamento dentro das tarefas.</p>
+    <p>O exemplo percorre quatro tarefas: extrair vendas, validar os campos, calcular faturamento, quantidade de itens e ticket médio, depois publicar um resumo.</p>
+    <p>Configure tentativas e limites adequados. Use XCom para pequenos valores serializáveis, como métricas e referências; a recuperação de falhas exige também planejar os efeitos de cada tarefa.</p>
+   </details>
+   <p class="small">Para conferir os detalhes: <a href="https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html" target="_blank" rel="noopener">Boas práticas de tarefas</a> · <a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/xcoms.html" target="_blank" rel="noopener">XComs</a>.</p>
+  </figcaption>
+ </figure>
+</section>
+
 <section class="panel lesson-complement" id="aula06-video" aria-labelledby="aula06-video-titulo">
  <div class="eyebrow">Material complementar · Aula 06</div>
  <h2 id="aula06-video-titulo">Vídeo: Sua primeira DAG no Apache Airflow 3</h2>
