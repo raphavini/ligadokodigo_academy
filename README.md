@@ -73,6 +73,19 @@ A aula 04 inclui infográfico de revisão e podcast externo em
 O [vídeo complementar da aula 04](https://youtu.be/TYgSKXNkoow) está público no YouTube e incorporado à página da aula.
 Preserve os podcasts existentes ao atualizar os arquivos do site.
 
+As aulas 05 a 08 também incluem podcasts hospedados externamente. Os nomes esperados em
+`cursos/airflow-academy/assets/podcasts/` são:
+
+- `aula05-airflow-3-no-docker-compose-do-zero.m4a` — 16min13s.
+- `aula06-como-criar-dags-resilientes-no-airflow-3.m4a` — 14min44s.
+- `aula07-como-nao-derrubar-seu-cluster-no-airflow.m4a` — 21min58s.
+- `aula08-a-nova-taskflow-api-no-airflow-3.m4a` — 22min31s.
+
+Envie o pacote separado desses quatro áudios na primeira publicação. Eles não integram o Git nem o ZIP regular do site.
+As aulas com complementos oferecem ícones e links após a apresentação, antes do conteúdo, além de atalhos no menu
+lateral direito. Os atalhos incluem as durações dos vídeos e podcasts e levam diretamente ao material na mesma página.
+No fim dos complementos, um link permite voltar aos atalhos. O HTML único mantém essa navegação e oferece os áudios como links.
+
 Para usar GitHub Pages, é possível selecionar a branch `main` e a pasta `/ (root)` em **Settings → Pages**.
 Também existe um workflow opcional: selecione **GitHub Actions** como origem e execute **Validar e publicar Academy**
 com a opção `publicar`. O workflow verifica e publica as páginas existentes.

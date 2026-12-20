@@ -228,6 +228,47 @@ def rewrite_links(body, current_url, anchors, page_routes, book=False):
     return re.sub(r'(<(?:a|audio|video|source|img)\b[^>]*?\b(?:href|src)=")([^"]*)(")', replace, body)
 
 
+def material_navigation(body, lesson_id):
+    """Cria atalhos estáticos somente para os complementos presentes na aula."""
+    def plain(text):
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", text))).strip()
+
+    icons = {
+        "Vídeo": '<path d="m9 6 9 6-9 6Z"/>',
+        "Podcast": '<path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/>',
+        "Infográfico": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 5 5 3-3 5 5"/>',
+    }
+    resources = []
+    for kind, suffix in (("Vídeo", "video"), ("Podcast", "podcast")):
+        anchor = lesson_id + "-" + suffix
+        section = re.search(r'<section\b[^>]*\bid="' + re.escape(anchor) + r'"[^>]*>(.*?)</section>', body, re.S)
+        if section:
+            duration = re.search(r'Duração aproximada:\s*([^<·]+)', section[1])
+            resources.append((anchor, kind, duration[1].strip() if duration else "Complemento da aula"))
+    for figure in re.finditer(r'<figure class="lesson-figure" id="([^"]+)"[^>]*>(.*?)</figure>', body, re.S):
+        title = re.search(r'<h[2-4][^>]*>(.*?)</h[2-4]>', figure[2], re.S)
+        resources.append((figure[1], "Infográfico", plain(title[1]) if title else "Diagrama do pipeline"))
+    if not resources:
+        return body
+
+    def links():
+        result = []
+        for anchor, kind, detail in resources:
+            icon = '<svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + icons[kind] + '</svg>'
+            result.append(f'<a href="#{esc(anchor)}">{icon}<span><strong>{kind}</strong><small>{esc(detail)}</small></span></a>')
+        return "".join(result)
+
+    top = (f'<nav class="lesson-resources" id="{lesson_id}-materiais" aria-label="Materiais de apoio da aula">'
+           '<p><b>Materiais de apoio</b><span>Escolha um complemento para revisar ou aprofundar a aula.</span></p>'
+           '<div class="resource-links">' + links() + '</div></nav>')
+    side = ('<nav class="lesson-resource-menu" aria-label="Atalhos de materiais de apoio">'
+            '<h3>Materiais de apoio</h3>' + links() + '</nav>')
+    assert '<div class="lesson-layout">' in body and '<aside class="lesson-aside">' in body
+    body = body.replace('<div class="lesson-layout">', top + '\n <div class="lesson-layout">', 1)
+    body = body.replace('<aside class="lesson-aside">', '<aside class="lesson-aside">' + side, 1)
+    return body + f'<p class="resource-return"><a href="#{lesson_id}-materiais">↑ Voltar aos materiais de apoio</a></p>'
+
+
 def sidebar(catalog, pages, current):
     menu_ids = [p["id"] for p in catalog["paginas"]] + ["progresso", "downloads"]
     links = []
@@ -253,6 +294,9 @@ def sidebar(catalog, pages, current):
 def build(output, plataforma=None):
     catalog = json.loads((ROOT / "curso/curso.json").read_text(encoding="utf-8"))
     pages = create_pages(catalog)
+    for page in pages:
+        if page["tipo"] == "aula":
+            page["body"] = material_navigation(page["body"], page["id"])
     anchors = {}
     for page in pages:
         for anchor in Ids(page["body"]).ids:

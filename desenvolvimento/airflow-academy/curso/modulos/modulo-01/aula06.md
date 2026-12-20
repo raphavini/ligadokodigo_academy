@@ -472,3 +472,17 @@ def tarefa_com_falha_controlada():
  <p><a class="btn alt" href="https://youtu.be/Fxm20F1qx6Q" target="_blank" rel="noopener">Assistir no YouTube</a></p>
  <p class="small">A reprodução exige conexão com a internet. Se o player não carregar, use o link para assistir no YouTube.</p>
 </section>
+
+
+<section class="panel lesson-complement" id="aula06-podcast" aria-labelledby="aula06-podcast-titulo">
+ <div class="eyebrow">Material complementar · Aula 06</div>
+ <h2 id="aula06-podcast-titulo">Podcast: Como criar DAGs resilientes no Airflow 3</h2>
+ <p>Use o áudio para revisar os conceitos da aula e retome o roteiro escrito para praticar os exemplos.</p>
+ <p class="small">Duração aproximada: 14 min 44 s · Áudio em português</p>
+ <audio class="lesson-podcast-player" controls preload="none" aria-label="Podcast da aula 06: Como criar DAGs resilientes no Airflow 3">
+  <source src="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/aula06-como-criar-dags-resilientes-no-airflow-3.m4a" type="audio/mp4">
+  Seu navegador não oferece reprodução de áudio. Use o link abaixo para baixar o podcast.
+ </audio>
+ <p><a class="btn alt" href="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/aula06-como-criar-dags-resilientes-no-airflow-3.m4a" download target="_blank" rel="noopener">Baixar podcast da aula 06 (.m4a)</a></p>
+ <p class="small">O áudio é carregado da hospedagem e exige conexão. Baixe o podcast para ouvi-lo offline.</p>
+</section>

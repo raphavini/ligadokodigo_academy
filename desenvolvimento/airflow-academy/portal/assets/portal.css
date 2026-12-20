@@ -1,4 +1,16 @@
 /* Ajustes da edição em páginas. O conteúdo didático original permanece intacto. */
+.lesson-resources,.lesson-resource-menu{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card,#101c32);margin:18px 0 24px;min-width:0}
+.lesson-resources>p{margin:0 0 14px}.lesson-resources>p b{display:block;font-size:16px}.lesson-resources>p>span{display:block;font-size:13px;margin-top:5px;color:var(--muted,#9caecb)}
+.resource-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.resource-links a,.lesson-resource-menu a{display:flex;gap:11px;align-items:center;min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;background:rgba(65,111,218,.08)}
+.resource-links a:hover,.lesson-resource-menu a:hover{border-color:#6d9eff;background:rgba(65,111,218,.18)}
+.resource-icon{width:23px;height:23px;flex:0 0 23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:#83b8ff}
+.resource-links a span,.lesson-resource-menu a span{min-width:0}.resource-links strong,.lesson-resource-menu strong{display:block;font-size:14px}.resource-links small,.lesson-resource-menu small{display:block;font-size:12px;line-height:1.5;margin-top:3px;overflow-wrap:anywhere}
+.lesson-resource-menu{margin:0;padding:14px}.lesson-resource-menu h3{font-size:14px;margin:0 0 12px}.lesson-resource-menu a+a{margin-top:8px}.lesson-resource-menu a{padding:10px}.resource-return{margin:24px 0}.resource-return a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none}
+[id$="-materiais"],[id$="-podcast"],[id$="-video"],.lesson-figure{scroll-margin-top:90px}
+@media(max-width:1100px){.lesson-resource-menu{grid-column:1/-1}.lesson-resource-menu a{display:inline-flex;margin:4px!important;vertical-align:top;max-width:100%}}
+@media(max-width:650px){.lesson-resources{padding:14px}.resource-links{grid-template-columns:1fr}.lesson-resource-menu a{display:flex;margin:8px 0!important}}
+@media print{.lesson-resources,.lesson-resource-menu,.resource-return{display:none!important}}
 :root{--blue:#416fda}
 body{font-size:16px}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #b07800;outline-offset:4px}
 .brand{text-decoration:none}.top-left{display:flex;gap:12px;align-items:center;min-width:0}.crumb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

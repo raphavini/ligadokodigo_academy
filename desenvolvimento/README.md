@@ -87,7 +87,24 @@ Publicados em 20/12/2026, com títulos numerados, descrição com link para a au
 | 07 — Estrutura de projetos e DAGs | https://youtu.be/kpnHIOUES_Y | 7 min 39 s |
 | 08 — TaskFlow API em profundidade | https://youtu.be/CFNhkOgxdCk | 7 min 09 s |
 
-Os complementos ficam após a seção histórica, preservando texto e código. O verificador confere um único iframe por página, ID correto, configuração sem autoplay e link alternativo também no livro. Não foram adicionados podcasts nessas quatro aulas. MP4s e miniaturas do YouTube ficam fora do site versionado.
+Os complementos ficam após a seção histórica, preservando texto e código. O verificador confere um único iframe por página, ID correto, configuração sem autoplay e link alternativo também no livro. MP4s e miniaturas do YouTube ficam fora do site versionado.
+
+### Podcasts e acesso aos materiais — aulas 01 a 08
+
+As aulas05–08 receberam podcasts com duração lida dos metadados dos arquivos originais:
+
+| Aula | Arquivo em `assets/podcasts/` na hospedagem | Duração |
+| --- | --- | --- |
+| 05 | `aula05-airflow-3-no-docker-compose-do-zero.m4a` | 16:13 |
+| 06 | `aula06-como-criar-dags-resilientes-no-airflow-3.m4a` | 14:44 |
+| 07 | `aula07-como-nao-derrubar-seu-cluster-no-airflow.m4a` | 21:58 |
+| 08 | `aula08-a-nova-taskflow-api-no-airflow-3.m4a` | 22:31 |
+
+Os players usam `preload=none`, controles nativos e nenhum autoplay. Os M4A não são versionados; publique o pacote separado na raiz da hospedagem sem apagar os áudios anteriores. O livro contém links de download, sem players ou áudios incorporados.
+
+`material_navigation()` em `airflow-academy/ferramentas/construir.py` identifica automaticamente as seções de vídeo/podcast e figuras existentes em cada aula. Antes de montar o mapa de âncoras, injeta navegação com ícones SVG e duração após o hero, antes de `lesson-layout`, e links no início de `lesson-aside`. Após os complementos, acrescenta retorno para `#aulaNN-materiais`. Sem complementos, não gera menus vazios. A navegação funciona sem JavaScript e no livro; CSS inclui adaptação para telas estreitas e oculta os atalhos na impressão.
+
+O verificador remove somente os dois blocos de navegação gerados ao comparar a prosa histórica. Verificações separadas exigem os atalhos iniciais e laterais, os destinos exatos e o retorno nas oito aulas, além da integridade dos podcasts, vídeos e imagens. O conteúdo histórico das fontes permanece inalterado.
 
 ### Infográficos das aulas 05 a 08
 

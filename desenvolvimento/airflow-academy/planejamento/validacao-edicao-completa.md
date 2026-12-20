@@ -48,6 +48,13 @@ Os resultados apresentados nos roteiros são expectativas a verificar durante a 
 
 ## Publicação
 
+### Podcasts 05–08 e navegação dos complementos — 20/12/2026
+
+- Quatro novos podcasts com URLs externas, controles nativos, carregamento sob demanda e links de download. Durações: 16:13, 14:44, 21:58 e 22:31. Pacote separado validado byte a byte contra os originais; nenhum M4A no Git ou no ZIP regular do site.
+- Atalhos estáticos com ícones e duração após a apresentação e antes do conteúdo, e links no menu lateral direito, nas aulas01–08. Figuras existentes também são listadas. Retorno aos atalhos após os complementos, funcionamento sem JavaScript e no livro. Aulas sem materiais não recebem menus vazios.
+- Construção e verificação completas passaram: links/âncoras, igualdade de conteúdo entre site/livro, comparação histórica, 12 ilustrações, oito podcasts e vídeos, downloads e 30 testes. A comparação histórica ignora somente os dois menus gerados, que são validados separadamente.
+- A ferramenta de navegação não iniciou nesta sessão; não foi possível conferir visualmente o layout renderizado. Foram verificadas a estrutura HTML, regras responsivas e âncoras. Nenhum upload à hospedagem, teste de reprodução dos novos áudios em produção ou laboratório Docker/Airflow/GCP foi executado nesta alteração.
+
 ### Infográficos das aulas 05 a 08 — 20/12/2026
 
 - Quatro PNGs originais de 2720 × 1530 adicionados sem edição, como revisão após o conteúdo histórico e antes dos vídeos. Texto alternativo, descrição recolhida, notas técnicas, ampliação e download em cada figura; incorporação offline no livro.

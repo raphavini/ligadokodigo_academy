@@ -300,3 +300,17 @@ docker compose up -d</code></pre>
  <p><a class="btn alt" href="https://youtu.be/neKfcQ4IVyc" target="_blank" rel="noopener">Assistir no YouTube</a></p>
  <p class="small">A reprodução exige conexão com a internet. Se o player não carregar, use o link para assistir no YouTube.</p>
 </section>
+
+
+<section class="panel lesson-complement" id="aula05-podcast" aria-labelledby="aula05-podcast-titulo">
+ <div class="eyebrow">Material complementar · Aula 05</div>
+ <h2 id="aula05-podcast-titulo">Podcast: Airflow 3 no Docker Compose do zero</h2>
+ <p>Use o áudio para revisar os conceitos da aula e retome o roteiro escrito para praticar os exemplos.</p>
+ <p class="small">Duração aproximada: 16 min 13 s · Áudio em português</p>
+ <audio class="lesson-podcast-player" controls preload="none" aria-label="Podcast da aula 05: Airflow 3 no Docker Compose do zero">
+  <source src="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/aula05-airflow-3-no-docker-compose-do-zero.m4a" type="audio/mp4">
+  Seu navegador não oferece reprodução de áudio. Use o link abaixo para baixar o podcast.
+ </audio>
+ <p><a class="btn alt" href="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/aula05-airflow-3-no-docker-compose-do-zero.m4a" download target="_blank" rel="noopener">Baixar podcast da aula 05 (.m4a)</a></p>
+ <p class="small">O áudio é carregado da hospedagem e exige conexão. Baixe o podcast para ouvi-lo offline.</p>
+</section>

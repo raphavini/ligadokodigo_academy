@@ -72,6 +72,11 @@ class Document(HTMLParser):
         return re.sub(r"\s+", " ", " ".join(self.text)).strip()
 
 
+def without_material_navigation(source):
+    # Exclui apenas os dois menus gerados ao comparar o conteúdo histórico.
+    return re.sub(r'<nav class="lesson-(?:resources|resource-menu)"[^>]*>.*?</nav>', '', source, flags=re.S)
+
+
 def main(output=None):
     output = (output or ROOT / "dist").resolve()
     catalog = json.loads((ROOT / "curso/curso.json").read_text(encoding="utf-8"))
@@ -103,12 +108,15 @@ def main(output=None):
                 assert unquote(parsed.fragment) in target_doc.ids, (path, "Âncora inexistente", link)
     book_path = (output / "downloads/airflow-academy-completo.html").resolve()
     book_source = book_path.read_text(encoding="utf-8")
-    book_sections = Sections(book_source).sections
+    book_sections = Sections(without_material_navigation(book_source)).sections
     preserved_code = 0
     original_count = new_count = 0
     for lesson in catalog["aulas"]:
         source = (output / lesson["url"]).read_text(encoding="utf-8")
-        sections = Sections(source).sections
+        has_material = '<figure class="lesson-figure"' in source or bool(re.search(r'<section\b[^>]*id="' + lesson["id"] + r'-(?:podcast|video)"', source))
+        if not has_material:
+            assert 'class="lesson-resources"' not in source and 'class="lesson-resource-menu"' not in source, "Menu de materiais vazio"
+        sections = Sections(without_material_navigation(source)).sections
         actual = Document(sections[lesson["id"]])
         standalone = Document(book_sections[lesson["id"]])
         assert actual.normalized() == standalone.normalized(), (lesson["id"], "Site e livro divergentes")
@@ -210,8 +218,14 @@ def main(output=None):
             assert figure and '<details><summary>Descrição textual do infográfico</summary>' in figure[0]
             assert 'loading="lazy" decoding="async"' in figure[0]
             assert lesson_source.index(f'id="{lesson_id}-infografico"') < lesson_source.index(f'id="{lesson_id}-video"')
-            assert lesson_id + "-revisao-visual" not in Sections(lesson_source).sections[lesson_id], "Revisão deve preservar a seção histórica"
-    for lesson_id, _, podcast_file, _ in media:
+            assert f'id="{lesson_id}-revisao-visual"' not in Sections(lesson_source).sections[lesson_id], "Revisão deve preservar a seção histórica"
+    podcasts = tuple((lesson_id, podcast_file) for lesson_id, _, podcast_file, _ in media) + (
+        ("aula05", "aula05-airflow-3-no-docker-compose-do-zero.m4a"),
+        ("aula06", "aula06-como-criar-dags-resilientes-no-airflow-3.m4a"),
+        ("aula07", "aula07-como-nao-derrubar-seu-cluster-no-airflow.m4a"),
+        ("aula08", "aula08-a-nova-taskflow-api-no-airflow-3.m4a"),
+    )
+    for lesson_id, podcast_file in podcasts:
         lesson_source = (output / f"aulas/{lesson_id}.html").read_text(encoding="utf-8")
         lesson_sections = Sections(lesson_source).sections
         podcast_url = "https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/podcasts/" + podcast_file
@@ -219,6 +233,20 @@ def main(output=None):
         assert 'controls preload="none"' in supplement and "autoplay" not in supplement
         assert f'src="{podcast_url}" type="audio/mp4"' in supplement
         assert f'href="{podcast_url}" download' in supplement and f'href="{podcast_url}" download' in book_source
+        assert lesson_source.count('<audio ') == 1, "Player de podcast duplicado"
+        for markup in (lesson_source, book_source):
+            top = re.search(r'<nav class="lesson-resources" id="' + lesson_id + r'-materiais"[^>]*>.*?</nav>', markup, re.S)
+            assert top, (lesson_id, "Atalhos iniciais ausentes")
+            unit = Sections(markup).sections[lesson_id]
+            side = re.search(r'<nav class="lesson-resource-menu"[^>]*>.*?</nav>', unit, re.S)
+            assert side, (lesson_id, "Atalhos laterais ausentes")
+            expected_targets = {lesson_id + "-podcast", lesson_id + "-video"}
+            for figure_id, _ in dict(illustrations)[lesson_id]:
+                expected_targets.add(figure_id)
+            for nav in (top[0], side[0]):
+                assert set(Document(nav).links) == {"#" + target for target in expected_targets}, (lesson_id, "Atalhos incorretos")
+            assert unit.index('class="lesson-resources"') < unit.index('class="lesson-layout"'), "Atalhos devem preceder o conteúdo"
+            assert f'href="#{lesson_id}-materiais">↑ Voltar aos materiais de apoio</a>' in markup
     videos = tuple((lesson_id, video_id) for lesson_id, _, _, video_id in media) + (
         ("aula05", "neKfcQ4IVyc"),
         ("aula06", "Fxm20F1qx6Q"),
