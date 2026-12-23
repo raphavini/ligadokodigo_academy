@@ -12,7 +12,7 @@ from servir_narracao import server
 from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--aula', choices=('aula01', 'aula02'), default='aula01')
+parser.add_argument('--aula', choices=('aula01', 'aula02', 'aula03'), default='aula01')
 lesson = parser.parse_args().aula
 spec = json.loads((ROOT / f'airflow-academy/curso/narracoes/{lesson}.json').read_text(encoding='utf-8'))
 httpd = server(0, lesson=lesson)

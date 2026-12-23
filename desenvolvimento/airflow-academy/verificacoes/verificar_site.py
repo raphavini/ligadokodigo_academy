@@ -116,7 +116,7 @@ def main(output=None):
     original_count = new_count = 0
     for lesson in catalog["aulas"]:
         source = (output / lesson["url"]).read_text(encoding="utf-8")
-        if lesson['id'] in ('aula01', 'aula02'):
+        if lesson['id'] in ('aula01', 'aula02', 'aula03'):
             assert source.count(f'id="{lesson["id"]}-narrationAudio"') == 1, 'Narração ausente ou duplicada: ' + lesson['id']
             assert source.count('src="../assets/narracao.js?') == 1, 'Inicialização da narração ausente ou duplicada'
         else:
@@ -294,7 +294,7 @@ def main(output=None):
     assert edges == {(task, "consolidar_dados") for task in ("extrair_pedidos", "extrair_clientes", "extrair_produtos")} | {("consolidar_dados", "publicar_gold")}
     assert aula02_source.index("5. Dependências:") < aula02_source.index('id="aula02-dependencias"') < aula02_source.index("6. DAG Run:")
     assert aula02_source.index("14. Resumo da aula") < aula02_source.index('id="aula02-revisao-visual"') < aula02_source.index("15. Referências oficiais")
-    aula03_source = (output / "aulas/aula03.html").read_text(encoding="utf-8")
+    aula03_source = without_material_navigation((output / "aulas/aula03.html").read_text(encoding="utf-8"))
     assert aula03_source.index("4. Como os componentes trabalham juntos") < aula03_source.index('id="aula03-fluxo-componentes"') < aula03_source.index("5. O ciclo completo")
     flow_figure = re.search(r'<figure class="lesson-figure" id="aula03-fluxo-componentes"[^>]*>.*?</figure>', aula03_source, re.S)[0]
     assert '<details><summary>Descrição textual do fluxo</summary>' in flow_figure

@@ -20,7 +20,7 @@
     } catch (_) { return null; }
   }
   function validSpec(spec) {
-    return ["aula01", "aula02"].includes(spec?.lesson) && Number.isFinite(spec.duration) && spec.duration > 0 &&
+    return ["aula01", "aula02", "aula03"].includes(spec?.lesson) && Number.isFinite(spec.duration) && spec.duration > 0 &&
       typeof spec.revision === "string" && Array.isArray(spec.blocks) && spec.blocks.length > 0 &&
       spec.blocks.every((block, i, blocks) => new RegExp("^" + spec.lesson + "-voz-\\d+$").test(block.id) && typeof block.text === "string" &&
         Number.isFinite(block.start) && Number.isFinite(block.end) && block.start >= 0 && block.end > block.start &&

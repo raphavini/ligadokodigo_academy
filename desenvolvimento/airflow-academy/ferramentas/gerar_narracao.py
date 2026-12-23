@@ -1,4 +1,4 @@
-"""Prepara e gera localmente as narrações das aulas 01 e 02 (Kokoro/CPU)."""
+"""Prepara e gera localmente as narrações autorizadas (Kokoro/CPU)."""
 from __future__ import annotations
 
 import argparse
@@ -47,14 +47,39 @@ GLOSSARY_AULA02 = {
 }
 
 
+GLOSSARY_AULA03 = GLOSSARY_AULA02 | {
+    'Task Execution API': 'tásqui éxecúxion a pê i',
+    'Metadata Database': 'méta dêita dêita bêise', 'Metadata DB': 'méta dêita dê bê',
+    'DAG Processor': 'dág prócessor', 'DAG Bundles': 'dág bândous', 'DAG Bundle': 'dág bândou',
+    'API Server': 'a pê i sérver', 'Triggerer': 'tríguerrer',
+    'LocalExecutor': 'lôucal execútor', 'CeleryExecutor': 'sélery execútor',
+    'KubernetesExecutor': 'cubernétis execútor', 'Kubernetes': 'cubernétis', 'Celery': 'sélery',
+    'Task SDK': 'tásqui ésse dê cá', 'deferrable': 'diférabol', 'deferred': 'difêrd',
+    'triggers': 'tríguers', 'trigger': 'tríguer', 'defer': 'difêr',
+    'bundle': 'bândou', 'bundles': 'bândous', 'MySQL': 'mai ésse quê éle',
+    'REST': 'rést', 'UI': 'u i', 'GCP': 'gê cê pê', 'S3': 'ésse três',
+    'DataFrames': 'dêita frêims', 'providers': 'prováiders', 'plugins': 'plâguins',
+    'deployments': 'diplóiments', 'storage': 'estórage', 'parsing': 'párssing',
+    'Git': 'guit', 'timetable': 'táim têibol', 'pods': 'póds',
+}
+
+
+def glossary_for(lesson):
+    extra = {'aula02': GLOSSARY_AULA02, 'aula03': GLOSSARY_AULA03}.get(lesson, {})
+    return GLOSSARY | extra
+
+
 def spoken(text, lesson='aula01'):
     text = re.sub(r'^\d+\.\s*', '', text)
-    glossary = GLOSSARY | (GLOSSARY_AULA02 if lesson == 'aula02' else {})
+    if lesson == 'aula03':
+        text = re.sub(r'^\d+\s+', '', text)
+        text = re.sub(r'\b([23])\.x\b', r'\1 ponto xis', text)
+    glossary = glossary_for(lesson)
     for original, pronunciation in sorted(glossary.items(), key=lambda item: -len(item[0])):
         text = re.sub(r'(?<!\w)' + re.escape(original) + r'(?!\w)', lambda _: pronunciation, text, flags=re.I)
     text = text.replace('→', ', depois, ').replace('—', '. ').replace('/', ' ou ')
     text = text.replace('_', ' ')
-    if lesson == 'aula02':
+    if lesson in ('aula02', 'aula03'):
         text = text.replace('`', '').replace('>>', ', depois, ').replace('@', 'arroba ')
     text = re.sub(r'\b02h\b', 'duas horas', text)
     return re.sub(r'\s+', ' ', text).strip()
@@ -69,7 +94,7 @@ def prepare(lesson='aula01'):
     spec = select_lesson(read_markdown(source, lesson), lesson)
     for block in spec['blocks']:
         block['spoken'] = spoken(block['text'], lesson)
-    spec['glossary'] = GLOSSARY | (GLOSSARY_AULA02 if lesson == 'aula02' else {})
+    spec['glossary'] = glossary_for(lesson)
     script.parent.mkdir(parents=True, exist_ok=True)
     script.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Roteiro: {len(spec["blocks"])} trechos, {sum(len(b["spoken"]) for b in spec["blocks"])} caracteres', flush=True)

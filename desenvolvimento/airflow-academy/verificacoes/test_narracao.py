@@ -120,5 +120,59 @@ class Aula02Tests(unittest.TestCase):
             self.assertEqual(' '.join(pieces), re.sub(r'\s+', ' ', block['spoken']).strip())
 
 
+class Aula03Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = read_markdown('curso/modulos/modulo-01/aula03.md', 'aula03')
+        cls.spec = json.loads((ROOT / 'curso/narracoes/aula03.json').read_text(encoding='utf-8'))
+
+    def test_recorte_preserva_legendas_callouts_e_exclui_exercicios(self):
+        fresh = select_lesson(self.source, 'aula03')
+        self.assertEqual(fresh['source_sha256'], self.spec['source_sha256'])
+        self.assertEqual([b['text'] for b in fresh['blocks']], [b['text'] for b in self.spec['blocks']])
+        sections = {int(b['section'].split('.')[0]) for b in fresh['blocks'] if b['section'] != 'Apresentação'}
+        self.assertEqual(sections, {*range(1, 9), 11})
+        text = ' '.join(b['text'] for b in fresh['blocks'])
+        self.assertIn('Modelo mental:', text)
+        self.assertIn('Aplicação no projeto integrador GCP:', text)
+        self.assertNotIn('carga_clientes_diaria', text)
+        self.assertNotIn('Qual componente interpreta os arquivos', text)
+        figures = [b for b in fresh['blocks'] if b['kind'] == 'figure']
+        self.assertEqual(len(figures), 2)
+        self.assertEqual(sum(b['kind'] == 'table' for b in fresh['blocks']), 2)
+        self.assertIn('Leitura do fluxo:', figures[0]['text'])
+        self.assertIn('Consulte-o na página.', figures[0]['text'])
+        self.assertNotIn('Worker(s)', figures[0]['text'])
+        self.assertNotIn('+----', figures[0]['text'])
+        self.assertIn('uma pasta local não garante versões históricas', figures[1]['text'])
+        self.assertIn('Para diagnosticar:', figures[1]['text'])
+
+    def test_html_preservado_e_livro_sem_player(self):
+        marked = annotate(self.source, self.spec)
+        self.assertEqual(re.sub(r' data-narration-block="[^"]+"', '', marked), self.source)
+        online = enhance(self.source, self.spec)
+        self.assertEqual(online.count('id="aula03-narrationAudio"'), 1)
+        book = book_link(online)
+        self.assertIn('id="aula03-narracao"', book)
+        self.assertIn(self.spec['audio_url'], book)
+        self.assertNotIn('-narrationAudio"', book)
+        self.assertNotIn('-narration-data"', book)
+        with self.assertRaises(ValueError):
+            annotate(self.source.replace('Airflow', 'Alteração', 1), self.spec)
+
+    def test_timeline_e_cobertura(self):
+        blocks = self.spec['blocks']
+        self.assertEqual(blocks[0]['start'], 0)
+        self.assertEqual(blocks[-1]['end'], self.spec['duration'])
+        for i, block in enumerate(blocks):
+            self.assertEqual(block['id'], f'aula03-voz-{i+1:03d}')
+            self.assertLess(block['start'], block['end'])
+            if i:
+                self.assertAlmostEqual(blocks[i-1]['end'], block['start'], places=3)
+            pieces = chunks(block['spoken'])
+            self.assertTrue(all(len(p) <= 320 for p in pieces))
+            self.assertEqual(' '.join(pieces), re.sub(r'\s+', ' ', block['spoken']).strip())
+
+
 if __name__ == '__main__':
     unittest.main()
