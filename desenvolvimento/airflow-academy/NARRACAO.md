@@ -19,6 +19,14 @@ O player oferece controles nativos, velocidade, seleção de seção, trechos an
 
 Nas aulas 05 e 06, o infográfico de revisão fica depois do conteúdo principal. Ele também integra o hash do roteiro; alterações nessa figura bloqueiam a publicação de uma narração antiga. Cada alvo da sincronização é conferido por posição, tag e hash, inclusive fora da seção principal.
 
+## Controles flutuantes
+
+Nas aulas 01 a 06, uma barra compacta aparece no rodapé após iniciar a narração, quando o controle de áudio principal sai da área visível. Ela mostra aula e tempo, permite pausar/retomar e oferece o botão **Player completo**, que retorna ao painel e posiciona o foco em seu controle de leitura.
+
+A barra permanece disponível durante uma pausa. Ela se recolhe ao retornar ao player principal, parar ou concluir a narração, ocorrer um erro ou iniciar o podcast. No celular, respeita a área inferior da tela e sai da frente quando o menu de navegação é aberto. A impressão não inclui a barra. Não há reprodução automática ao abrir ou trocar de aula.
+
+Os dois conjuntos de controles usam o mesmo elemento de áudio, com a mesma posição e velocidade. A implementação usa os MP3 existentes. A publicação exige atualizar as páginas e os arquivos `narracao.js` e `narracao.css`; as URLs de ambos recebem uma versão derivada dos arquivos para atualizar o cache.
+
 ## Geração local gratuita no Windows
 
 Ambiente isolado fora do repositório, Python 3.12; geração por CPU. Executar a partir da pasta `Estudos`:

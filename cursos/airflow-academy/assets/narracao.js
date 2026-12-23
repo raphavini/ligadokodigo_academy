@@ -26,7 +26,11 @@
         Number.isFinite(block.start) && Number.isFinite(block.end) && block.start >= 0 && block.end > block.start &&
         block.end <= spec.duration + .01 && (i === 0 || block.start >= blocks[i - 1].end - .01));
   }
-  const api = { blockAt, savedPosition, validSpec };
+  function formatTime(seconds) {
+    const value = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+    return Math.floor(value / 60) + ":" + String(value % 60).padStart(2, "0");
+  }
+  const api = { blockAt, savedPosition, validSpec, formatTime };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
   const root = document.querySelector(".lesson-narration");
@@ -49,6 +53,53 @@
   try { raw = localStorage.getItem(storageKey); } catch (_) { storageUnavailable = true; }
   const saved = savedPosition(raw, spec);
   let pendingTime = saved?.time || 0, active = -1, highlighted = null, lastWrite = 0;
+  let engaged = false, dockFrame = null;
+  const dock = document.createElement("div");
+  dock.className = "narration-dock";
+  dock.hidden = true;
+  dock.setAttribute("role", "region");
+  dock.setAttribute("aria-label", "Controles flutuantes da narração");
+  dock.innerHTML = '<div class="narration-dock-info"><strong></strong><span class="narration-dock-time"></span></div><button type="button" class="narration-dock-toggle">Pausar</button><button type="button" class="narration-dock-open">Player completo</button>';
+  dock.querySelector("strong").textContent = "Narração · Aula " + spec.lesson.replace("aula", "");
+  const dockToggle = dock.querySelector(".narration-dock-toggle");
+  const dockOpen = dock.querySelector(".narration-dock-open");
+  dockToggle.setAttribute("aria-controls", audio.id);
+  dockOpen.setAttribute("aria-controls", root.id);
+  document.body.append(dock);
+
+  function updateDock() {
+    const bounds = audio.getBoundingClientRect();
+    const visibleHeight = Math.max(0, Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 90));
+    const mainVisible = bounds.height > 0 && visibleHeight >= Math.min(bounds.height / 2, 24);
+    const menuOpen = document.getElementById("sidebar")?.classList.contains("open");
+    const show = engaged && !audio.ended && !audio.error && !mainVisible && !menuOpen;
+    const restoreFocus = !show && !dock.hidden && dock.contains(document.activeElement) && !menuOpen;
+    dock.hidden = !show;
+    document.body.classList.toggle("narration-docked", show);
+    dockToggle.textContent = audio.paused ? "Reproduzir" : "Pausar";
+    dockToggle.setAttribute("aria-label", audio.paused ? "Retomar narração" : "Pausar narração");
+    dock.querySelector(".narration-dock-time").textContent = formatTime(pendingTime ?? audio.currentTime) + " / " + formatTime(spec.duration);
+    if (restoreFocus) resume.focus({ preventScroll: true });
+  }
+  function scheduleDock() {
+    if (dockFrame !== null) return;
+    dockFrame = window.requestAnimationFrame(() => { dockFrame = null; updateDock(); });
+  }
+  dockToggle.addEventListener("click", () => {
+    if (audio.paused) seek(pendingTime ?? audio.currentTime, true);
+    else audio.pause();
+  });
+  dockOpen.addEventListener("click", () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    root.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+    resume.focus({ preventScroll: true });
+    scheduleDock();
+  });
+  window.addEventListener("scroll", scheduleDock, { passive: true });
+  window.addEventListener("resize", scheduleDock);
+  const sidebar = document.getElementById("sidebar");
+  if (sidebar) new MutationObserver(scheduleDock).observe(sidebar, { attributes: true, attributeFilter: ["class"] });
+  scheduleDock();
   if (saved) { audio.playbackRate = saved.rate; rate.value = String(saved.rate); }
   if (pendingTime) {
     resume.textContent = "Continuar de onde parei";
@@ -120,7 +171,7 @@
       case "restart": seek(0, true); break;
       case "previous": seek(spec.blocks[Math.max(0, index - 1)].start); break;
       case "next": seek(spec.blocks[Math.min(spec.blocks.length - 1, index + 1)].start); break;
-      case "stop": audio.pause(); seek(0); save(true); break;
+      case "stop": engaged = false; audio.pause(); seek(0); save(true); updateDock(); break;
     }
   });
   rate.addEventListener("change", () => { audio.playbackRate = Number(rate.value); save(true); });
@@ -128,21 +179,24 @@
   follow.addEventListener("change", () => update(true));
   audio.addEventListener("loadedmetadata", applyPending);
   audio.addEventListener("play", () => {
+    engaged = true;
     applyPending();
     document.querySelectorAll("audio").forEach((other) => { if (other !== audio) other.pause(); });
     status.textContent = "Narração em reprodução. Acompanhe o trecho destacado ou o texto neste painel.";
     resume.textContent = "Continuar leitura";
     update(true);
+    updateDock();
   });
-  document.querySelectorAll("audio.lesson-podcast-player").forEach((podcast) => podcast.addEventListener("play", () => audio.pause()));
+  document.querySelectorAll("audio.lesson-podcast-player").forEach((podcast) => podcast.addEventListener("play", () => { engaged = false; audio.pause(); updateDock(); }));
   audio.addEventListener("pause", () => {
     highlighted?.classList.remove("narration-active");
     if (!audio.ended && !audio.error) status.textContent = "Leitura pausada. Você pode continuar de onde parou.";
     save(true);
+    updateDock();
   });
-  audio.addEventListener("timeupdate", () => { update(); save(); });
-  audio.addEventListener("seeked", () => { update(true); save(true); });
-  audio.addEventListener("ended", () => { status.textContent = "Narração concluída. Você pode recomeçar ou continuar o estudo na página."; save(true); });
-  audio.addEventListener("error", () => { status.textContent = "Não foi possível carregar a narração. Tente novamente ou use o link para baixar o áudio."; });
+  audio.addEventListener("timeupdate", () => { update(); save(); updateDock(); });
+  audio.addEventListener("seeked", () => { update(true); save(true); updateDock(); });
+  audio.addEventListener("ended", () => { engaged = false; status.textContent = "Narração concluída. Você pode recomeçar ou continuar o estudo na página."; save(true); updateDock(); });
+  audio.addEventListener("error", () => { engaged = false; status.textContent = "Não foi possível carregar a narração. Tente novamente ou use o link para baixar o áudio."; updateDock(); });
   window.addEventListener("pagehide", () => { save(true); audio.pause(); });
 })();

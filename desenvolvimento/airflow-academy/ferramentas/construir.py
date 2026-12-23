@@ -320,7 +320,7 @@ def build(output, plataforma=None):
     css = "\n".join((ROOT / f"portal/assets/{name}").read_text(encoding="utf-8") for name in ("original.css", "portal.css", "brand.css"))
     logo_data = "data:image/png;base64," + base64.b64encode((ROOT / "portal/assets/logo-liga-do-kodigo.png").read_bytes()).decode("ascii")
     js = (ROOT / "portal/assets/app.js").read_text(encoding="utf-8")
-    narration_version = hashlib.sha256((ROOT / 'portal/assets/narracao.js').read_bytes()).hexdigest()[:12]
+    narration_version = hashlib.sha256(b''.join((ROOT / ('portal/assets/' + name)).read_bytes() for name in ('narracao.js', 'narracao.css'))).hexdigest()[:12]
     progress_catalog = {
         "topics": [dict(t, module=m["numero"]) for m in catalog["modulos"] for t in m["topicos"]],
         "lessons": [a["id"] for a in catalog["aulas"]],
@@ -341,7 +341,7 @@ def build(output, plataforma=None):
         data = dict(progress_catalog, pageId=page["id"], book=book)
         rendered = template.substitute(
             title=esc(page["titulo"]), sidebar=nav, body=body,
-            styles=f'<style>{css}</style>' if book else f'<link rel="stylesheet" href="{prefix}assets/original.css"><link rel="stylesheet" href="{prefix}assets/portal.css"><link rel="stylesheet" href="{prefix}assets/brand.css">' + (f'<link rel="stylesheet" href="{prefix}assets/narracao.css">' if page['id'] in narrations else ''),
+            styles=f'<style>{css}</style>' if book else f'<link rel="stylesheet" href="{prefix}assets/original.css"><link rel="stylesheet" href="{prefix}assets/portal.css"><link rel="stylesheet" href="{prefix}assets/brand.css">' + (f'<link rel="stylesheet" href="{prefix}assets/narracao.css?v={narration_version}">' if page['id'] in narrations else ''),
             script=f'<script>{js}</script>' if book else f'<script src="{prefix}assets/app.js" defer></script>' + (f'<script src="{prefix}assets/narracao.js?v={narration_version}" defer></script>' if page['id'] in narrations else ''),
             analytics="" if book else f'  <script src="{prefix}assets/analytics.js" defer></script>\n',
             data=json_script(data), home="#pagina-inicio" if book else prefix + "index.html",

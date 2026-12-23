@@ -2,7 +2,14 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {blockAt, savedPosition, validSpec} = require('../portal/assets/narracao.js');
+const {blockAt, savedPosition, validSpec, formatTime} = require('../portal/assets/narracao.js');
+test('tempo do player flutuante permanece legível em pausas e durações longas', () => {
+  assert.equal(formatTime(0), '0:00');
+  assert.equal(formatTime(754.395), '12:34');
+  assert.equal(formatTime(3601), '60:01');
+  assert.equal(formatTime(-1), '0:00');
+  assert.equal(formatTime(NaN), '0:00');
+});
 for (const lesson of ['aula01', 'aula02', 'aula03', 'aula04', 'aula05', 'aula06']) {
 const spec = JSON.parse(fs.readFileSync(path.join(__dirname, `../curso/narracoes/${lesson}.json`)));
 
