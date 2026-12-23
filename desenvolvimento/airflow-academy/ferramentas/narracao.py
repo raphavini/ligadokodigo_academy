@@ -1,4 +1,4 @@
-"""Seleção e marcação da narração piloto, sem reescrever o texto da aula."""
+"""Seleção e marcação das narrações autorizadas, sem reescrever o texto das aulas."""
 from __future__ import annotations
 
 import hashlib
@@ -83,12 +83,17 @@ def sha(value):
     return hashlib.sha256(value.encode('utf-8')).hexdigest()
 
 
-def select_aula01(source):
-    """Revisão editorial explícita: teoria 1–8 e resumo 11, nunca exercícios 9–10."""
+SECTIONS = {'aula01': (*range(1, 9), 11), 'aula02': (*range(1, 12), 14)}
+
+
+def select_lesson(source, lesson):
+    """Recorte editorial explícito por aula; exercícios e quizzes ficam de fora."""
+    if lesson not in SECTIONS:
+        raise ValueError('Aula sem recorte editorial de narração: ' + lesson)
     tree = Tree(source)
-    unit = tree.root.find(id='aula01')
+    unit = tree.root.find(id=lesson)
     if not unit:
-        raise ValueError('Aula 01 não encontrada')
+        raise ValueError('Aula não encontrada: ' + lesson)
     article = unit.find(tag='article', cls='lesson-content')
     hero = unit.find(cls='lesson-hero')
     blocks = []
@@ -99,7 +104,7 @@ def select_aula01(source):
         if not value:
             return
         blocks.append({
-            'id': f'aula01-voz-{len(blocks) + 1:03d}',
+            'id': f'{lesson}-voz-{len(blocks) + 1:03d}',
             'section': section,
             'kind': kind,
             'text': value,
@@ -117,7 +122,15 @@ def select_aula01(source):
         if node.tag == 'figure':
             details = node.find(tag='details')
             if details:
-                description = ' '.join(child.text() for child in details.children if child.tag != 'summary')
+                def describe(child):
+                    if child.tag == 'summary':
+                        return ''
+                    if child.tag == 'pre' or set(child.attrs.get('class', '').split()) & {'codebox', 'code-block'}:
+                        return 'Esta figura também contém um exemplo textual de código ou diagrama. Consulte-o na página.'
+                    if child.tag in ('p', 'li'):
+                        return child.text()
+                    return ' '.join(filter(None, (describe(part) for part in child.children)))
+                description = ' '.join(filter(None, (describe(child) for child in details.children)))
             else:
                 caption = node.find(tag='figcaption')
                 description = ' '.join(child.text() for child in caption.children if child.tag == 'p' and not child.find(tag='a')) if caption else ''
@@ -140,19 +153,23 @@ def select_aula01(source):
         if node.tag == 'h3':
             match = re.match(r'(\d+)\.', node.text())
             number = int(match[1]) if match else 0
-            allowed = number in (*range(1, 9), 11)
+            allowed = number in SECTIONS[lesson]
             section = node.text()
             if allowed:
                 add(node)
         elif allowed:
             walk(node)
-    return {'lesson': 'aula01', 'source_sha256': sha(source[unit.start:unit.end]), 'blocks': blocks}
+    return {'lesson': lesson, 'source_sha256': sha(source[unit.start:unit.end]), 'blocks': blocks}
+
+
+def select_aula01(source):
+    return select_lesson(source, 'aula01')
 
 
 def annotate(source, spec):
     unit = Tree(source).root.find(id=spec['lesson'])
     if not unit or sha(source[unit.start:unit.end]) != spec['source_sha256']:
-        raise ValueError('O conteúdo da aula 01 mudou. Revise o roteiro e regenere a narração antes de publicar.')
+        raise ValueError(f'O conteúdo de {spec["lesson"]} mudou. Revise o roteiro e regenere a narração antes de publicar.')
     edits = []
     for block in spec['blocks']:
         start = unit.start + block['offset']
@@ -166,33 +183,35 @@ def annotate(source, spec):
 
 
 def panel(spec):
+    lesson = spec['lesson']
+    number = lesson.removeprefix('aula')
     url = html.escape(spec['audio_url'], quote=True)
     minutes, seconds = divmod(round(spec['duration']), 60)
     data = {key: spec[key] for key in ('lesson', 'revision', 'duration')}
     # Hashes e offsets só servem ao gerador; não expor detalhes editoriais no player.
     data['blocks'] = [{key: block[key] for key in ('id', 'section', 'kind', 'text', 'start', 'end')} for block in spec['blocks']]
     encoded = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
-    return f'''<section class="lesson-narration" id="aula01-narracao" aria-labelledby="aula01-narracao-titulo">
- <div class="eyebrow">Ouvir e acompanhar · Aula 01</div>
- <h2 id="aula01-narracao-titulo">Ouvir o texto da aula</h2>
+    return f'''<section class="lesson-narration" id="{lesson}-narracao" aria-labelledby="{lesson}-narracao-titulo">
+ <div class="eyebrow">Ouvir e acompanhar · Aula {number}</div>
+ <h2 id="{lesson}-narracao-titulo">Ouvir o texto da aula</h2>
  <p>Narração por inteligência artificial · Voz {html.escape(spec['voice_label'])} · {minutes} min {seconds:02d} s · Versão para validação.</p>
  <p class="small">Explicações da aula, com as descrições das figuras. Exercícios e respostas ficam para consulta na página.</p>
- <audio id="narrationAudio" controls preload="none" aria-label="Narração do texto da aula 01"><source src="{url}" type="audio/mpeg">Seu navegador não reproduz áudio. Use o link para baixar a narração.</audio>
+ <audio id="{lesson}-narrationAudio" controls preload="none" aria-label="Narração do texto da aula {number}"><source src="{url}" type="audio/mpeg">Seu navegador não reproduz áudio. Use o link para baixar a narração.</audio>
  <div class="narration-controls" hidden>
   <button type="button" class="btn" data-narration-action="continue">Ouvir do início</button>
   <button type="button" class="btn alt" data-narration-action="restart">Recomeçar</button>
   <button type="button" class="btn alt" data-narration-action="previous">Trecho anterior</button>
   <button type="button" class="btn alt" data-narration-action="next">Próximo trecho</button>
   <button type="button" class="btn alt" data-narration-action="stop">Parar</button>
-  <label>Velocidade <select id="narrationRate" aria-label="Velocidade da narração"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label>
-  <label><input type="checkbox" id="narrationFollow"> Acompanhar rolagem</label>
-  <label>Ir para a seção <select id="narrationSection" aria-label="Seção da narração"></select></label>
+  <label>Velocidade <select id="{lesson}-narrationRate" aria-label="Velocidade da narração"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label>
+  <label><input type="checkbox" id="{lesson}-narrationFollow"> Acompanhar rolagem</label>
+  <label>Ir para a seção <select id="{lesson}-narrationSection" aria-label="Seção da narração"></select></label>
  </div>
- <p id="narrationStatus" class="small" role="status" aria-live="polite">Áudio pronto para reprodução.</p>
- <div class="narration-current" hidden><b>Trecho em leitura</b><p id="narrationCurrentText"></p></div>
- <p><a class="btn alt" href="{url}" download target="_blank" rel="noopener">Baixar narração da aula 01 (.mp3)</a></p>
+ <p id="{lesson}-narrationStatus" class="small" role="status" aria-live="polite">Áudio pronto para reprodução.</p>
+ <div class="narration-current" hidden><b>Trecho em leitura</b><p id="{lesson}-narrationCurrentText"></p></div>
+ <p><a class="btn alt" href="{url}" download target="_blank" rel="noopener">Baixar narração da aula {number} (.mp3)</a></p>
  <p class="small">O áudio é carregado da hospedagem. A posição fica neste navegador; a conclusão da aula continua sendo sua autoavaliação.</p>
-</section><script id="narration-data" type="application/json">{encoded}</script>'''
+</section><script id="{lesson}-narration-data" type="application/json" data-narration>{encoded}</script>'''
 
 
 def enhance(source, spec):
@@ -203,6 +222,8 @@ def enhance(source, spec):
 def book_link(source):
     def link(match):
         audio = re.search(r'<source src="([^"]+)"', match[0])
-        return ('<section class="lesson-narration-download" id="aula01-narracao"><h2>Ouvir o texto da aula 01</h2>'
+        lesson = re.search(r'id="(aula\d+)-narracao"', match[0])[1]
+        number = lesson.removeprefix('aula')
+        return (f'<section class="lesson-narration-download" id="{lesson}-narracao"><h2>Ouvir o texto da aula {number}</h2>'
                 f'<p><a href="{audio[1]}" download target="_blank" rel="noopener">Ouvir ou baixar a narração (.mp3)</a>. A reprodução exige conexão; o áudio não está incorporado a este arquivo.</p></section>')
-    return re.sub(r'<section class="lesson-narration".*?</section><script id="narration-data".*?</script>', link, source, flags=re.S)
+    return re.sub(r'<section class="lesson-narration".*?</section><script id="aula\d+-narration-data".*?</script>', link, source, flags=re.S)

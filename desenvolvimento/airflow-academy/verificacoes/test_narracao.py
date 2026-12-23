@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'ferramentas'))
 from construir import read_markdown
-from narracao import select_aula01, annotate, enhance, book_link, Tree
+from narracao import select_aula01, select_lesson, annotate, enhance, book_link, Tree
 from gerar_narracao import chunks
 
 
@@ -56,14 +56,65 @@ class NarracaoTests(unittest.TestCase):
             self.assertLess(left['start'], left['end'])
             self.assertAlmostEqual(left['end'], right['start'], places=3)
         online = enhance(self.source, self.spec)
-        self.assertEqual(online.count('id="narrationAudio"'), 1)
+        self.assertEqual(online.count('id="aula01-narrationAudio"'), 1)
         book = book_link(online)
-        self.assertNotIn('id="narrationAudio"', book)
-        self.assertNotIn('id="narration-data"', book)
+        self.assertNotIn('-narrationAudio"', book)
+        self.assertNotIn('-narration-data"', book)
         self.assertIn(self.spec['audio_url'], book)
 
     def test_chunks_cover_every_word(self):
         for block in self.spec['blocks']:
+            pieces = chunks(block['spoken'])
+            self.assertTrue(all(len(p) <= 320 for p in pieces))
+            self.assertEqual(' '.join(pieces), re.sub(r'\s+', ' ', block['spoken']).strip())
+
+
+class Aula02Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = read_markdown('curso/modulos/modulo-01/aula02.md', 'aula02')
+        cls.spec = json.loads((ROOT / 'curso/narracoes/aula02.json').read_text(encoding='utf-8'))
+
+    def test_recorte_exclui_exercicios_quiz_e_codigo_das_figuras(self):
+        fresh = select_lesson(self.source, 'aula02')
+        self.assertEqual(fresh['source_sha256'], self.spec['source_sha256'])
+        self.assertEqual([b['text'] for b in fresh['blocks']], [b['text'] for b in self.spec['blocks']])
+        sections = {int(b['section'].split('.')[0]) for b in fresh['blocks'] if b['section'] != 'Apresentação'}
+        self.assertEqual(sections, {*range(1, 12), 14})
+        text = ' '.join(b['text'] for b in fresh['blocks'])
+        self.assertNotIn('import pendulum', text)
+        self.assertNotIn('Gabarito comentado', text)
+        self.assertNotIn('─', text)
+        self.assertEqual(sum(b['kind'] == 'figure' for b in fresh['blocks']), 3)
+        self.assertEqual(sum(b['kind'] == 'table' for b in fresh['blocks']), 4)
+        self.assertEqual(sum(b['kind'] == 'code' for b in fresh['blocks']), 4)
+        figure = next(b for b in fresh['blocks'] if b['kind'] == 'figure')
+        self.assertIn('As três extrações não dependem', figure['text'])
+        self.assertIn('Consulte-o na página', figure['text'])
+
+    def test_anotacao_preserva_texto_e_livro_tem_link_correto(self):
+        marked = annotate(self.source, self.spec)
+        self.assertEqual(re.sub(r' data-narration-block="[^"]+"', '', marked), self.source)
+        online = enhance(self.source, self.spec)
+        self.assertIn('id="aula02-narracao"', online)
+        self.assertNotIn('id="aula01-narracao"', online)
+        book = book_link(online)
+        self.assertIn('id="aula02-narracao"', book)
+        self.assertIn(self.spec['audio_url'], book)
+        self.assertNotIn('-narrationAudio"', book)
+        self.assertNotIn('-narration-data"', book)
+        with self.assertRaises(ValueError):
+            annotate(self.source.replace('Airflow', 'Alteração', 1), self.spec)
+
+    def test_todos_trechos_cobertos_sem_sobreposicao(self):
+        blocks = self.spec['blocks']
+        self.assertEqual(blocks[0]['start'], 0)
+        self.assertEqual(blocks[-1]['end'], self.spec['duration'])
+        for i, block in enumerate(blocks):
+            self.assertEqual(block['id'], f'aula02-voz-{i+1:03d}')
+            self.assertLess(block['start'], block['end'])
+            if i:
+                self.assertAlmostEqual(blocks[i-1]['end'], block['start'], places=3)
             pieces = chunks(block['spoken'])
             self.assertTrue(all(len(p) <= 320 for p in pieces))
             self.assertEqual(' '.join(pieces), re.sub(r'\s+', ' ', block['spoken']).strip())

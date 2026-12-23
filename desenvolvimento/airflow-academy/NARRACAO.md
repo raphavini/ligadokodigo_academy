@@ -1,14 +1,17 @@
-# Narração da aula 01 — versão para validação
+# Narração das aulas 01 e 02
 
-Somente a aula 01 recebe narração pré-gerada. O navegador reproduz um MP3; não há síntese de voz, API paga ou geração durante a visita. A voz inicial é Dora, do Kokoro 82M, em português brasileiro. A qualidade da voz e a pronúncia dos termos técnicos aguardam validação editorial do Raphael.
+As aulas 01 e 02 recebem narração pré-gerada. O navegador reproduz um MP3; não há síntese de voz, API paga ou geração durante a visita. A voz Dora, do Kokoro 82M, em português brasileiro, foi escolhida pelo Raphael após o piloto da aula 01. A narração da aula 01 é preservada; a aula 02 usa a mesma voz e velocidade de geração. Revisar pronúncias técnicas ao avaliar novos áudios.
 
 ## Recorte e funcionamento
 
-O roteiro inclui apresentação, seções explicativas 1 a 8 e resumo da seção 11. Exclui exercício, quiz, respostas, referências e materiais complementares. Lê descrições existentes das duas figuras. Como as duas tabelas não têm descrição textual, anuncia a presença e orienta a consulta na página. Blocos de código são anunciados e pulados; termos técnicos no corpo do texto continuam na leitura.
+- Aula 01: apresentação, seções explicativas 1 a 8 e resumo 11; duas figuras e duas tabelas.
+- Aula 02: apresentação, seções explicativas 1 a 11 e resumo 14; três figuras, quatro tabelas e quatro exemplos em blocos de código. Exercício 12, quiz 13, referências 15 e complementos ficam fora.
 
-`curso/narracoes/aula01-roteiro.json` guarda texto original, texto falado e alvos. `aula01.json` acrescenta os tempos medidos do áudio e seu hash. A marcação não altera o texto original. O gerador bloqueia a publicação se o conteúdo mudar sem atualizar a narração. O destaque corresponde a parágrafos, títulos, listas ou figuras, não a palavras individuais.
+As figuras usam suas descrições existentes; o diagrama ASCII recolhido da aula 02 é anunciado sem ler os caracteres. As tabelas dessas aulas não têm descrição textual: o áudio anuncia a presença e orienta a consulta na página. Blocos de código são anunciados e pulados; termos técnicos no corpo do texto e a explicação do exemplo da seção 9 da aula 02 continuam na leitura. Exercícios, respostas e quizzes nunca entram no áudio.
 
-O player oferece controles nativos, velocidade, seleção de seção, trechos anterior/seguinte, parada e rolagem opcional. A posição é salva em `localStorage`, separada do progresso do curso e vinculada à versão do áudio. Ao retornar, o aluno escolhe continuar ou recomeçar; não há reprodução automática. Podcast e narração pausam um ao outro. A retomada depende do armazenamento do navegador; abas ou dispositivos diferentes não compartilham a posição. O HTML único contém somente um link para o áudio on-line.
+`curso/narracoes/aulaNN-roteiro.json` guarda texto original, texto falado e alvos. `aulaNN.json` acrescenta os tempos medidos do áudio e seu hash. A marcação não altera o texto original. O gerador bloqueia a publicação se o conteúdo mudar sem atualizar a narração. O destaque corresponde a parágrafos, títulos, listas ou figuras, não a palavras individuais. O recorte editorial é explícito por aula; adicionar um manifesto de outra aula não a habilita automaticamente.
+
+O player oferece controles nativos, velocidade, seleção de seção, trechos anterior/seguinte, parada e rolagem opcional. A posição é salva em `localStorage`, separada por aula e vinculada à versão do áudio, sem alterar o progresso do curso. Ao retornar, o aluno escolhe continuar ou recomeçar; não há reprodução automática. Podcast e narração pausam um ao outro. Abas da mesma origem e perfil do navegador compartilham a posição salva, mas a reprodução não é sincronizada entre elas; dispositivos diferentes não compartilham a posição. O HTML único contém somente links para os áudios on-line.
 
 ## Geração local gratuita no Windows
 
@@ -18,9 +21,8 @@ Ambiente isolado fora do repositório, Python 3.12; geração por CPU. Executar 
 python -m venv .venv-narracao
 & .\.venv-narracao\Scripts\python.exe -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 & .\.venv-narracao\Scripts\python.exe -m pip install kokoro==0.9.4 'transformers==4.57.6' soundfile==0.14.0 imageio-ffmpeg==0.8.2 espeakng-loader==0.2.4 markdown==3.10.2
-& .\.venv-narracao\Scripts\python.exe ligadokodigo_academy/desenvolvimento/airflow-academy/ferramentas/gerar_narracao.py prepare
-& .\.venv-narracao\Scripts\python.exe ligadokodigo_academy/desenvolvimento/airflow-academy/ferramentas/gerar_narracao.py samples
-& .\.venv-narracao\Scripts\python.exe ligadokodigo_academy/desenvolvimento/airflow-academy/ferramentas/gerar_narracao.py generate --voice pf_dora
+& .\.venv-narracao\Scripts\python.exe ligadokodigo_academy/desenvolvimento/airflow-academy/ferramentas/gerar_narracao.py prepare --aula aula02
+& .\.venv-narracao\Scripts\python.exe ligadokodigo_academy/desenvolvimento/airflow-academy/ferramentas/gerar_narracao.py generate --aula aula02 --voice pf_dora
 ```
 
 O primeiro uso baixa o modelo público e as vozes do Hugging Face. O texto é processado localmente. Modelo, caches, WAVs e MP3 ficam em `Estudos/materiais-narracao-airflow`, fora do Git. Não é necessário instalar eSpeak globalmente: a DLL fica no ambiente virtual. Os trechos têm limite explícito e verificação de cobertura/fonemas para evitar truncamento. O glossário só altera o roteiro falado. Revisar as pronúncias ao mudar a voz.
@@ -30,10 +32,10 @@ Após gerar, na raiz do repositório:
 ```powershell
 python desenvolvimento/ferramentas/construir.py
 python desenvolvimento/ferramentas/verificar.py
-python desenvolvimento/ferramentas/servir_narracao.py
+python desenvolvimento/ferramentas/servir_narracao.py --aula aula02
 ```
 
-Abrir `http://127.0.0.1:8765/cursos/airflow-academy/aulas/aula01.html`. Esse servidor troca a URL do MP3 apenas na resposta de preview, suporta requisições parciais e não muda os arquivos públicos. Analytics permanece inativo em localhost.
+Abrir `http://127.0.0.1:8765/cursos/airflow-academy/aulas/aula02.html`. Esse servidor troca a URL do MP3 apenas na resposta de preview, suporta requisições parciais e não muda os arquivos públicos. Analytics permanece inativo em localhost. Para aula 01, usar `--aula aula01`. O teste opcional `verificacoes/narracao_browser.py --aula aula02` requer Playwright e Chrome; os testes do CI não precisam deles nem do modelo de voz.
 
 ## Hospedagem
 
@@ -48,4 +50,4 @@ Após o upload, testar reprodução, avanço, pausa/retomada após recarregar, v
 - Fonemização: eSpeak NG, via espeakng-loader 0.2.4 e phonemizer-fork 3.3.2, somente na ferramenta local. Consultar os avisos das dependências no ambiente instalado; não são distribuídas com o site.
 - Codificação: FFmpeg/libmp3lame incluído no imageio-ffmpeg, usado somente localmente.
 
-As licenças do modelo e o registro do ambiente ficam junto aos arquivos de geração locais. Não atribuir autoria humana à voz sintética. Não expandir o piloto sem nova solicitação.
+As licenças do modelo e o registro do ambiente ficam junto aos arquivos de geração locais. Não atribuir autoria humana à voz sintética. Não expandir para outras aulas sem nova solicitação.

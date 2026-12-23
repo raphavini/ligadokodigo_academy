@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 class Preview(SimpleHTTPRequestHandler):
     def do_GET(self):
         route = self.path.split('?', 1)[0]
-        if route == '/cursos/airflow-academy/aulas/aula01.html':
+        if route == f'/cursos/airflow-academy/aulas/{self.server.lesson}.html':
             content = (ROOT / route.lstrip('/')).read_text(encoding='utf-8')
             content = content.replace(self.server.audio_url, '/__narracao.mp3').encode('utf-8')
             self.send_response(200)
@@ -60,13 +60,16 @@ class Preview(SimpleHTTPRequestHandler):
             super().do_GET()
 
 
-def server(port=8765, audio=None):
-    spec = json.loads((ROOT / 'desenvolvimento/airflow-academy/curso/narracoes/aula01.json').read_text(encoding='utf-8'))
-    audio = audio or ROOT.parent / 'materiais-narracao-airflow/aula01' / spec['audio_file']
+def server(port=8765, audio=None, lesson='aula01'):
+    if lesson not in ('aula01', 'aula02'):
+        raise ValueError('Aula sem narração')
+    spec = json.loads((ROOT / f'desenvolvimento/airflow-academy/curso/narracoes/{lesson}.json').read_text(encoding='utf-8'))
+    audio = audio or ROOT.parent / 'materiais-narracao-airflow' / lesson / spec['audio_file']
     if not audio.is_file():
         raise FileNotFoundError(audio)
     httpd = ThreadingHTTPServer(('127.0.0.1', port), partial(Preview, directory=str(ROOT)))
     httpd.audio_url, httpd.audio_file = spec['audio_url'], audio
+    httpd.lesson = lesson
     return httpd
 
 
@@ -74,6 +77,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--porta', type=int, default=8765)
     parser.add_argument('--audio', type=Path)
+    parser.add_argument('--aula', choices=('aula01', 'aula02'), default='aula01')
     args = parser.parse_args()
-    print(f'Preview: http://127.0.0.1:{args.porta}/cursos/airflow-academy/aulas/aula01.html', flush=True)
-    server(args.porta, args.audio).serve_forever()
+    print(f'Preview: http://127.0.0.1:{args.porta}/cursos/airflow-academy/aulas/{args.aula}.html', flush=True)
+    server(args.porta, args.audio, args.aula).serve_forever()

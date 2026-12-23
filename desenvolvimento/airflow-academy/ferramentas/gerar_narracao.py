@@ -1,4 +1,4 @@
-"""Prepara e gera localmente somente a narração piloto da aula 01 (Kokoro/CPU)."""
+"""Prepara e gera localmente as narrações das aulas 01 e 02 (Kokoro/CPU)."""
 from __future__ import annotations
 
 import argparse
@@ -11,12 +11,9 @@ import subprocess
 import time
 
 from construir import read_markdown
-from narracao import select_aula01
+from narracao import select_lesson, SECTIONS
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = 'curso/modulos/modulo-01/aula01.md'
-SCRIPT = ROOT / 'curso/narracoes/aula01-roteiro.json'
-MANIFEST = ROOT / 'curso/narracoes/aula01.json'
 VOICES = {'pf_dora': 'Dora', 'pm_alex': 'Alex', 'pm_santa': 'Santa'}
 GLOSSARY = {
     'Apache Airflow': 'Apache Érflou', 'Airflow': 'Érflou',
@@ -32,24 +29,49 @@ GLOSSARY = {
     'logs': 'lógues', 'jobs': 'djóbs', 'cloud': 'cláud',
 }
 
+GLOSSARY_AULA02 = {
+    'airflow.sdk': 'Érflou ponto ésse dê cá',
+    'Task Instances': 'tásqui ínstansis', 'Task Instance': 'tásqui ínstans',
+    'DAG Runs': 'dág râns', 'DAG Run': 'dág rân', 'DAGs': 'dáguis', 'DAG': 'dág',
+    'TaskFlow': 'tásqui flou', 'Tasks': 'tásquis', 'Task': 'tásqui',
+    'upstream': 'âpstrím', 'downstream': 'dáunstrím', 'Scheduler': 'esquéduler',
+    'workers': 'uôrquers', 'worker': 'uôrquer', 'Operators': 'óperêitors', 'Operator': 'óperêitor',
+    'Sensors': 'sênsors', 'Sensor': 'sensor', 'logical_date': 'lódjical dêit',
+    'logical date': 'lódjical dêit', 'data_interval_start': 'dêita ínterval start',
+    'data_interval_end': 'dêita ínterval énd', 'data interval': 'dêita ínterval',
+    'up_for_retry': 'âp fór ritrài', 'scheduled': 'esquéduld', 'success': 'sacséss',
+    'Task SDK': 'tásqui ésse dê cá', 'SDK': 'ésse dê cá', 'API': 'a pê i',
+    'backfills': 'bécfils', 'retry': 'ritrài', 'Retries': 'ritràis',
+    'runs': 'râns', 'Run': 'rân', 'DataFrames': 'dêita frêims', 'DataFrame': 'dêita frêim',
+    'URI': 'u érre i', 'trigger rules': 'tríguer rúls',
+}
 
-def spoken(text):
+
+def spoken(text, lesson='aula01'):
     text = re.sub(r'^\d+\.\s*', '', text)
-    for original, pronunciation in sorted(GLOSSARY.items(), key=lambda item: -len(item[0])):
+    glossary = GLOSSARY | (GLOSSARY_AULA02 if lesson == 'aula02' else {})
+    for original, pronunciation in sorted(glossary.items(), key=lambda item: -len(item[0])):
         text = re.sub(r'(?<!\w)' + re.escape(original) + r'(?!\w)', lambda _: pronunciation, text, flags=re.I)
     text = text.replace('→', ', depois, ').replace('—', '. ').replace('/', ' ou ')
     text = text.replace('_', ' ')
+    if lesson == 'aula02':
+        text = text.replace('`', '').replace('>>', ', depois, ').replace('@', 'arroba ')
     text = re.sub(r'\b02h\b', 'duas horas', text)
     return re.sub(r'\s+', ' ', text).strip()
 
 
-def prepare():
-    spec = select_aula01(read_markdown(SOURCE, 'aula01'))
+def paths(lesson):
+    return (f'curso/modulos/modulo-01/{lesson}.md', ROOT / f'curso/narracoes/{lesson}-roteiro.json', ROOT / f'curso/narracoes/{lesson}.json')
+
+
+def prepare(lesson='aula01'):
+    source, script, _ = paths(lesson)
+    spec = select_lesson(read_markdown(source, lesson), lesson)
     for block in spec['blocks']:
-        block['spoken'] = spoken(block['text'])
-    spec['glossary'] = GLOSSARY
-    SCRIPT.parent.mkdir(parents=True, exist_ok=True)
-    SCRIPT.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        block['spoken'] = spoken(block['text'], lesson)
+    spec['glossary'] = GLOSSARY | (GLOSSARY_AULA02 if lesson == 'aula02' else {})
+    script.parent.mkdir(parents=True, exist_ok=True)
+    script.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Roteiro: {len(spec["blocks"])} trechos, {sum(len(b["spoken"]) for b in spec["blocks"])} caracteres', flush=True)
     return spec
 
@@ -77,7 +99,7 @@ def chunks(text, limit=320):
     return result
 
 
-def generate(output, voice, samples=False):
+def generate(output, voice, samples=False, lesson='aula01'):
     output.mkdir(parents=True, exist_ok=True)
     os.environ['HF_HOME'] = str(output / 'modelos')
     os.environ['HF_HUB_DISABLE_IMPLICIT_TOKEN'] = '1'
@@ -123,16 +145,17 @@ def generate(output, voice, samples=False):
         for selected_voice, name in VOICES.items():
             started = time.monotonic()
             audio = render(text, selected_voice)
-            path = output / f'amostra-aula01-{name.lower()}.wav'
+            path = output / f'amostra-{lesson}-{name.lower()}.wav'
             sf.write(path, audio, rate, subtype='PCM_16')
             mp3(path, path.with_suffix('.mp3'))
             print(f'Amostra {name}: {len(audio)/rate:.1f}s; geração {time.monotonic()-started:.1f}s; {path}', flush=True)
         return
 
-    spec = json.loads(SCRIPT.read_text(encoding='utf-8'))
-    current = select_aula01(read_markdown(SOURCE, 'aula01'))
+    source, script, manifest = paths(lesson)
+    spec = json.loads(script.read_text(encoding='utf-8'))
+    current = select_lesson(read_markdown(source, lesson), lesson)
     assert current['source_sha256'] == spec['source_sha256'], 'Roteiro desatualizado'
-    folder = output / 'aula01'
+    folder = output / lesson
     cache = folder / 'trechos'
     cache.mkdir(parents=True, exist_ok=True)
     assembled, cursor = [], 0
@@ -153,12 +176,12 @@ def generate(output, voice, samples=False):
         cursor += len(audio) + len(pause)
         block['end'] = round(cursor / rate, 4)
         print(f'{index}/{len(spec["blocks"])} {block["id"]} {block["end"]:.1f}s [{time.monotonic()-started:.0f}s]', flush=True)
-    wav = folder / f'aula01-narracao-{voice}.wav'
+    wav = folder / f'{lesson}-narracao-{voice}.wav'
     sf.write(wav, np.concatenate(assembled), rate, subtype='PCM_16')
-    temporary = folder / f'aula01-narracao-{voice}.mp3'
+    temporary = folder / f'{lesson}-narracao-{voice}.mp3'
     mp3(wav, temporary)
     audio_hash = hashlib.sha256(temporary.read_bytes()).hexdigest()
-    filename = f'aula01-narracao-{voice.replace("_", "-")}-{audio_hash[:12]}.mp3'
+    filename = f'{lesson}-narracao-{voice.replace("_", "-")}-{audio_hash[:12]}.mp3'
     target = folder / filename
     temporary.replace(target)
     spec.update({
@@ -167,7 +190,7 @@ def generate(output, voice, samples=False):
         'sample_rate': rate, 'voice': voice, 'voice_label': VOICES[voice],
         'model': 'hexgrad/Kokoro-82M', 'model_revision': model_revision, 'engine': 'kokoro-0.9.4', 'revision': audio_hash[:16],
     })
-    MANIFEST.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    manifest.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Concluído: {target}; {spec["duration"]:.1f}s; tempo de geração {time.monotonic()-started:.1f}s', flush=True)
 
 
@@ -175,9 +198,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('prepare', 'samples', 'generate'))
     parser.add_argument('--voice', choices=VOICES, default='pf_dora')
+    parser.add_argument('--aula', choices=SECTIONS, default='aula01')
     parser.add_argument('--output', type=Path, default=ROOT.parents[2] / 'materiais-narracao-airflow')
     args = parser.parse_args()
     if args.action == 'prepare':
-        prepare()
+        prepare(args.aula)
     else:
-        generate(args.output, args.voice, args.action == 'samples')
+        generate(args.output, args.voice, args.action == 'samples', args.aula)

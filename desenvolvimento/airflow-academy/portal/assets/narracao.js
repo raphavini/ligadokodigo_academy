@@ -1,4 +1,4 @@
-/* Narração pré-gerada da aula 01. O navegador somente reproduz o MP3. */
+/* Narrações pré-geradas. O navegador somente reproduz o MP3 da aula atual. */
 (function () {
   "use strict";
   function blockAt(blocks, time) {
@@ -20,29 +20,29 @@
     } catch (_) { return null; }
   }
   function validSpec(spec) {
-    return spec?.lesson === "aula01" && Number.isFinite(spec.duration) && spec.duration > 0 &&
+    return ["aula01", "aula02"].includes(spec?.lesson) && Number.isFinite(spec.duration) && spec.duration > 0 &&
       typeof spec.revision === "string" && Array.isArray(spec.blocks) && spec.blocks.length > 0 &&
-      spec.blocks.every((block, i, blocks) => /^aula01-voz-\d+$/.test(block.id) && typeof block.text === "string" &&
+      spec.blocks.every((block, i, blocks) => new RegExp("^" + spec.lesson + "-voz-\\d+$").test(block.id) && typeof block.text === "string" &&
         Number.isFinite(block.start) && Number.isFinite(block.end) && block.start >= 0 && block.end > block.start &&
         block.end <= spec.duration + .01 && (i === 0 || block.start >= blocks[i - 1].end - .01));
   }
   const api = { blockAt, savedPosition, validSpec };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
-  const root = document.getElementById("aula01-narracao");
-  const data = document.getElementById("narration-data");
+  const root = document.querySelector(".lesson-narration");
+  const data = document.querySelector("script[data-narration]");
   if (!root || !data || root.dataset.narrationReady) return;
   let spec;
   try { spec = JSON.parse(data.textContent); } catch (_) { return; }
-  if (!validSpec(spec)) return;
+  if (!validSpec(spec) || root.id !== spec.lesson + "-narracao") return;
   root.dataset.narrationReady = "true";
   const audio = root.querySelector("audio");
   const controls = root.querySelector(".narration-controls");
-  const status = root.querySelector("#narrationStatus");
-  const rate = root.querySelector("#narrationRate");
-  const follow = root.querySelector("#narrationFollow");
-  const section = root.querySelector("#narrationSection");
-  const transcript = root.querySelector("#narrationCurrentText");
+  const status = root.querySelector("#" + spec.lesson + "-narrationStatus");
+  const rate = root.querySelector("#" + spec.lesson + "-narrationRate");
+  const follow = root.querySelector("#" + spec.lesson + "-narrationFollow");
+  const section = root.querySelector("#" + spec.lesson + "-narrationSection");
+  const transcript = root.querySelector("#" + spec.lesson + "-narrationCurrentText");
   const resume = root.querySelector('[data-narration-action="continue"]');
   const storageKey = "liga-academy:narracao:" + spec.lesson;
   let raw = null, storageUnavailable = false;

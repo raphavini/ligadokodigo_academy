@@ -1,5 +1,6 @@
 """Teste opcional: pip install playwright; usa o MP3 local e um Chromium instalado."""
 import json
+import argparse
 from pathlib import Path
 import sys
 import threading
@@ -10,8 +11,11 @@ sys.path.insert(0, str(ROOT / 'ferramentas'))
 from servir_narracao import server
 from playwright.sync_api import sync_playwright
 
-spec = json.loads((ROOT / 'airflow-academy/curso/narracoes/aula01.json').read_text(encoding='utf-8'))
-httpd = server(0)
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--aula', choices=('aula01', 'aula02'), default='aula01')
+lesson = parser.parse_args().aula
+spec = json.loads((ROOT / f'airflow-academy/curso/narracoes/{lesson}.json').read_text(encoding='utf-8'))
+httpd = server(0, lesson=lesson)
 threading.Thread(target=httpd.serve_forever, daemon=True).start()
 origin = f'http://127.0.0.1:{httpd.server_port}'
 try:
@@ -26,42 +30,47 @@ try:
             errors, audio_requests = [], []
             page.on('pageerror', lambda error: errors.append(str(error)))
             page.on('request', lambda req: audio_requests.append(req.url) if '__narracao' in req.url else None)
-            page.goto(origin + '/cursos/airflow-academy/aulas/aula01.html', wait_until='networkidle')
+            page.goto(origin + f'/cursos/airflow-academy/aulas/{lesson}.html', wait_until='networkidle')
             assert page.locator('.narration-controls').is_visible()
             assert not audio_requests, 'preload=none deve evitar download antes do gesto'
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Rolagem horizontal'
             page.locator('[data-narration-action="continue"]').click()
-            page.wait_for_function('document.getElementById("narrationAudio").currentTime > 0.3')
+            page.wait_for_function('document.querySelector(".lesson-narration audio").currentTime > 0.3')
             assert page.locator('.narration-active').count() == 1
-            page.evaluate('document.getElementById("narrationAudio").pause()')
+            page.evaluate('document.querySelector(".lesson-narration audio").pause()')
             assert page.locator('.narration-active').count() == 0
-            assert 'pausada' in page.locator('#narrationStatus').inner_text()
+            assert 'pausada' in page.locator('#' + lesson + '-narrationStatus').inner_text()
             page.locator('[data-narration-action="next"]').click()
-            page.wait_for_function('(time)=>Math.abs(document.getElementById("narrationAudio").currentTime-time)<0.1', arg=spec['blocks'][1]['start'])
+            page.wait_for_function('(time)=>Math.abs(document.querySelector(".lesson-narration audio").currentTime-time)<0.1', arg=spec['blocks'][1]['start'])
             page.locator('[data-narration-action="previous"]').click()
-            page.wait_for_function('document.getElementById("narrationAudio").currentTime < 0.1')
-            page.locator('#narrationRate').select_option('1.5')
-            assert page.evaluate('document.getElementById("narrationAudio").playbackRate') == 1.5
+            page.wait_for_function('document.querySelector(".lesson-narration audio").currentTime < 0.1')
+            page.locator('#' + lesson + '-narrationRate').select_option('1.5')
+            assert page.evaluate('document.querySelector(".lesson-narration audio").playbackRate') == 1.5
             target = spec['blocks'][12]['start']
-            page.evaluate('(time) => {document.getElementById("narrationAudio").currentTime=time}', target)
-            page.wait_for_function('(time)=>JSON.parse(localStorage.getItem("liga-academy:narracao:aula01"))?.time>=time', arg=target)
+            page.evaluate('(time) => {document.querySelector(".lesson-narration audio").currentTime=time}', target)
+            page.wait_for_function('([lesson,time])=>JSON.parse(localStorage.getItem("liga-academy:narracao:"+lesson))?.time>=time', arg=[lesson,target])
             page.reload(wait_until='networkidle')
-            assert page.evaluate('document.getElementById("narrationAudio").playbackRate') == 1.5
+            assert page.evaluate('document.querySelector(".lesson-narration audio").playbackRate') == 1.5
             assert page.locator('[data-narration-action="continue"]').inner_text() == 'Continuar de onde parei'
-            assert page.evaluate('document.getElementById("narrationAudio").paused')
+            assert page.evaluate('document.querySelector(".lesson-narration audio").paused')
             page.locator('[data-narration-action="continue"]').click()
-            page.wait_for_function('(time)=>document.getElementById("narrationAudio").currentTime>=time', arg=target)
+            page.wait_for_function('(time)=>document.querySelector(".lesson-narration audio").currentTime>=time', arg=target)
             assert page.locator('.narration-active').get_attribute('data-narration-block') == spec['blocks'][12]['id']
             page.evaluate('document.querySelector("audio.lesson-podcast-player").dispatchEvent(new Event("play"))')
-            assert page.evaluate('document.getElementById("narrationAudio").paused')
+            assert page.evaluate('document.querySelector(".lesson-narration audio").paused')
             page.locator('[data-narration-action="restart"]').click()
-            page.wait_for_function('!document.getElementById("narrationAudio").paused && document.getElementById("narrationAudio").currentTime < 2')
-            page.evaluate('document.getElementById("narrationAudio").pause()')
+            page.wait_for_function('!document.querySelector(".lesson-narration audio").paused && document.querySelector(".lesson-narration audio").currentTime < 2')
+            page.evaluate('document.querySelector(".lesson-narration audio").pause()')
             page.wait_for_timeout(150)
-            assert 'pausada' in page.locator('#narrationStatus').inner_text()
-            page.locator('#aula01-narracao').screenshot(path=str(ROOT.parent.parent / 'materiais-narracao-airflow' / ('player-celular.png' if mobile else 'player-computador.png')))
-            page.evaluate('document.getElementById("narrationAudio").dispatchEvent(new Event("error"))')
-            assert 'Não foi possível carregar' in page.locator('#narrationStatus').inner_text()
+            assert 'pausada' in page.locator('#' + lesson + '-narrationStatus').inner_text()
+            page.locator('#' + lesson + '-narracao').screenshot(path=str(ROOT.parent.parent / 'materiais-narracao-airflow' / (lesson + ('-player-celular.png' if mobile else '-player-computador.png'))))
+            page.evaluate('document.querySelector(".lesson-narration audio").dispatchEvent(new Event("error"))')
+            assert 'Não foi possível carregar' in page.locator('#' + lesson + '-narrationStatus').inner_text()
+            other = 'aula02' if lesson == 'aula01' else 'aula01'
+            page.goto(origin + f'/cursos/airflow-academy/aulas/{other}.html', wait_until='networkidle')
+            assert page.locator('[data-narration-action="continue"]').inner_text() == 'Ouvir do início', 'Posição de outra aula foi reutilizada'
+            assert page.evaluate('document.querySelector(".lesson-narration audio").paused')
+            assert page.evaluate('document.querySelector(".lesson-narration audio").playbackRate') == 1
             assert not errors, errors
             context.close()
             print('OK: player, reprodução real, pausa, sincronização, velocidade, retomada, podcast e erro — ' + ('tela móvel' if mobile else 'computador'))

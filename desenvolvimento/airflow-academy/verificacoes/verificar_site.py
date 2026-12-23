@@ -74,7 +74,7 @@ class Document(HTMLParser):
 
 def without_material_navigation(source):
     source = re.sub(r' data-narration-block="[^"]+"', '', source)
-    source = re.sub(r'<section class="lesson-narration".*?</section><script id="narration-data".*?</script>', '', source, flags=re.S)
+    source = re.sub(r'<section class="lesson-narration".*?</section><script id="aula\d+-narration-data".*?</script>', '', source, flags=re.S)
     source = re.sub(r'<section class="lesson-narration-download".*?</section>', '', source, flags=re.S)
     # Exclui apenas os dois menus gerados ao comparar o conteúdo histórico.
     return re.sub(r'<nav class="lesson-(?:resources|resource-menu)"[^>]*>.*?</nav>', '', source, flags=re.S)
@@ -116,11 +116,11 @@ def main(output=None):
     original_count = new_count = 0
     for lesson in catalog["aulas"]:
         source = (output / lesson["url"]).read_text(encoding="utf-8")
-        if lesson['id'] == 'aula01':
-            assert source.count('id="narrationAudio"') == 1, 'Narração da aula 01 ausente ou duplicada'
-            assert source.count('src="../assets/narracao.js"') == 1, 'Inicialização da narração ausente ou duplicada'
+        if lesson['id'] in ('aula01', 'aula02'):
+            assert source.count(f'id="{lesson["id"]}-narrationAudio"') == 1, 'Narração ausente ou duplicada: ' + lesson['id']
+            assert source.count('src="../assets/narracao.js?') == 1, 'Inicialização da narração ausente ou duplicada'
         else:
-            assert 'id="narrationAudio"' not in source and 'src="../assets/narracao.js"' not in source, 'Piloto expandido para outra aula'
+            assert not re.search(r'<audio\b[^>]*\bid="aula\d+-narrationAudio"', source) and 'src="../assets/narracao.js' not in source, 'Narração expandida para aula não autorizada'
         has_material = '<figure class="lesson-figure"' in source or bool(re.search(r'<section\b[^>]*id="' + lesson["id"] + r'-(?:podcast|video)"', source))
         if not has_material:
             assert 'class="lesson-resources"' not in source and 'class="lesson-resource-menu"' not in source, "Menu de materiais vazio"
@@ -249,8 +249,8 @@ def main(output=None):
             side = re.search(r'<nav class="lesson-resource-menu"[^>]*>.*?</nav>', unit, re.S)
             assert side, (lesson_id, "Atalhos laterais ausentes")
             expected_targets = {lesson_id + "-podcast", lesson_id + "-video"}
-            if 'id="aula01-narracao"' in lesson_source:
-                expected_targets.add('aula01-narracao')
+            if f'id="{lesson_id}-narracao"' in lesson_source:
+                expected_targets.add(lesson_id + '-narracao')
             for figure_id, _ in dict(illustrations)[lesson_id]:
                 expected_targets.add(figure_id)
             for nav in (top[0], side[0]):
@@ -277,11 +277,11 @@ def main(output=None):
         assert "allowfullscreen" in player and "autoplay" not in player.get("allow", "")
         assert f'href="https://youtu.be/{video_id}"' in video_supplement and f'href="https://youtu.be/{video_id}"' in book_source
     for assets_folder in (output / "assets", ROOT / "portal/assets"):
-        assert not any(p.suffix.lower() in (".mp4", ".m4a") for p in assets_folder.rglob("*")), "Mídias externas não devem integrar os assets versionados"
+        assert not any(p.suffix.lower() in (".mp4", ".m4a", ".mp3", ".wav") for p in assets_folder.rglob("*")), "Mídias externas não devem integrar os assets versionados"
     assert '<audio' not in book_source and '<iframe' not in book_source and '<video' not in book_source, "Livro deve manter as mídias como links on-line"
-    aula01_source = (output / "aulas/aula01.html").read_text(encoding="utf-8")
+    aula01_source = without_material_navigation((output / "aulas/aula01.html").read_text(encoding="utf-8"))
     assert aula01_source.index("11. Resumo da aula") < aula01_source.index('id="aula01-revisao-visual"') < aula01_source.index("12. Referências para aprofundamento")
-    aula02_source = (output / "aulas/aula02.html").read_text(encoding="utf-8")
+    aula02_source = without_material_navigation((output / "aulas/aula02.html").read_text(encoding="utf-8"))
     assert aula02_source.index("3. DAG:") < aula02_source.index('id="aula02-dag-exemplo"') < aula02_source.index("4. Task:")
     dag_figure = re.search(r'<figure class="lesson-figure" id="aula02-dag-exemplo"[^>]*>.*?</figure>', aula02_source, re.S)[0]
     assert '<details><summary>Descrição textual do fluxo</summary>' in dag_figure
