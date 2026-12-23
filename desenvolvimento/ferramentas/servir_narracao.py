@@ -61,7 +61,7 @@ class Preview(SimpleHTTPRequestHandler):
 
 
 def server(port=8765, audio=None, lesson='aula01'):
-    if lesson not in ('aula01', 'aula02', 'aula03', 'aula04'):
+    if lesson not in ('aula01', 'aula02', 'aula03', 'aula04', 'aula05'):
         raise ValueError('Aula sem narração')
     spec = json.loads((ROOT / f'desenvolvimento/airflow-academy/curso/narracoes/{lesson}.json').read_text(encoding='utf-8'))
     audio = audio or ROOT.parent / 'materiais-narracao-airflow' / lesson / spec['audio_file']
@@ -77,7 +77,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--porta', type=int, default=8765)
     parser.add_argument('--audio', type=Path)
-    parser.add_argument('--aula', choices=('aula01', 'aula02', 'aula03', 'aula04'), default='aula01')
+    parser.add_argument('--aula', choices=('aula01', 'aula02', 'aula03', 'aula04', 'aula05'), default='aula01')
     args = parser.parse_args()
     print(f'Preview: http://127.0.0.1:{args.porta}/cursos/airflow-academy/aulas/{args.aula}.html', flush=True)
     server(args.porta, args.audio, args.aula).serve_forever()

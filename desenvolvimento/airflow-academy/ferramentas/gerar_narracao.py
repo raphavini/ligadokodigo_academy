@@ -81,14 +81,33 @@ GLOSSARY_AULA04 = GLOSSARY_AULA03 | {
 }
 
 
+GLOSSARY_AULA05 = GLOSSARY_AULA04 | {
+    'Docker Compose': 'dóquer compôuz', 'Docker Desktop': 'dóquer désquitóp',
+    'Docker Engine': 'dóquer éndjin', 'quick-start': 'quíqui start',
+    'WSL': 'dáblio ésse éle', 'macOS': 'méqui ó ésse', 'Linux': 'línux',
+    'Redis': 'rédiss', 'broker': 'brôuquer', 'containers': 'contêiners', 'container': 'contêiner',
+    'healthchecks': 'rélth chéques', 'healthcheck': 'rélth chéqu', 'healthy': 'rélthi',
+    'x-airflow-common': 'équis Érflou cómon', 'depends_on': 'dipénds on',
+    'http://localhost:8080': 'endereço local, porta oito mil e oitenta',
+    'dags/aula05_primeira_dag.py': 'pasta dáguis, arquivo aula zero cinco primeira dág ponto pai',
+    'aula05_primeira_dag': 'aula zero cinco primeira dág',
+    'docker-compose.yaml': 'dóquer compôuz ponto iámol', '.env': 'ponto éne vê',
+    'docker-compose': 'dóquer hífen compôuz', 'docker compose': 'dóquer compôuz',
+    'YAML': 'iámol', 'AIRFLOW_UID': 'Érflou u i dê',
+    'UID/GID': 'u i dê e gê i dê', 'WSL 2': 'dáblio ésse éle dois',
+    'schedule=None': 'esquédul igual a nân', '--volumes': 'opção volumes',
+    'Graph': 'gréf', 'Grid': 'gríd', 'bind mount': 'báind máunt',
+}
+
+
 def glossary_for(lesson):
-    extra = {'aula02': GLOSSARY_AULA02, 'aula03': GLOSSARY_AULA03, 'aula04': GLOSSARY_AULA04}.get(lesson, {})
+    extra = {'aula02': GLOSSARY_AULA02, 'aula03': GLOSSARY_AULA03, 'aula04': GLOSSARY_AULA04, 'aula05': GLOSSARY_AULA05}.get(lesson, {})
     return GLOSSARY | extra
 
 
 def spoken(text, lesson='aula01'):
     text = re.sub(r'^\d+\.\s*', '', text)
-    if lesson in ('aula03', 'aula04'):
+    if lesson in ('aula03', 'aula04', 'aula05'):
         text = re.sub(r'^\d+\s+', '', text)
         text = re.sub(r'\b([23])\.x\b', r'\1 ponto xis', text)
     glossary = glossary_for(lesson)
@@ -96,7 +115,7 @@ def spoken(text, lesson='aula01'):
         text = re.sub(r'(?<!\w)' + re.escape(original) + r'(?!\w)', lambda _: pronunciation, text, flags=re.I)
     text = text.replace('→', ', depois, ').replace('—', '. ').replace('/', ' ou ')
     text = text.replace('_', ' ')
-    if lesson in ('aula02', 'aula03', 'aula04'):
+    if lesson in ('aula02', 'aula03', 'aula04', 'aula05'):
         text = text.replace('`', '').replace('>>', ', depois, ').replace('@', 'arroba ')
     text = re.sub(r'\b02h\b', 'duas horas', text)
     return re.sub(r'\s+', ' ', text).strip()

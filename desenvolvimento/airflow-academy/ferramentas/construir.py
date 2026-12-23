@@ -299,7 +299,7 @@ def build(output, plataforma=None):
     catalog = json.loads((ROOT / "curso/curso.json").read_text(encoding="utf-8"))
     pages = create_pages(catalog)
     narrations = {lesson: json.loads(path.read_text(encoding="utf-8"))
-                  for lesson in ('aula01', 'aula02', 'aula03', 'aula04')
+                  for lesson in ('aula01', 'aula02', 'aula03', 'aula04', 'aula05')
                   if (path := ROOT / f"curso/narracoes/{lesson}.json").exists()}
     for page in pages:
         if page['id'] in narrations:

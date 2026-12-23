@@ -11,7 +11,7 @@ Ao clonar, você recebe os arquivos HTML, CSS e JavaScript. Não é necessário 
 
 Os cursos estão dentro de `cursos/`, com uma página independente por aula e por seção do menu.
 
-As aulas 01 a 04 do Airflow também oferecem narração por IA com a voz Dora, acompanhamento do texto e retomada da posição por aula. Os MP3 são hospedados separadamente, como os podcasts. [Geração local e publicação da narração](desenvolvimento/airflow-academy/NARRACAO.md).
+As aulas 01 a 05 do Airflow também oferecem narração por IA com a voz Dora, acompanhamento do texto e retomada da posição por aula. Os MP3 são hospedados separadamente, como os podcasts. [Geração local e publicação da narração](desenvolvimento/airflow-academy/NARRACAO.md).
 
 ## Cursos
 

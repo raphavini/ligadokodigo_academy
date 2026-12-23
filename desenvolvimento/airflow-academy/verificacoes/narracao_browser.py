@@ -12,7 +12,7 @@ from servir_narracao import server
 from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--aula', choices=('aula01', 'aula02', 'aula03', 'aula04'), default='aula01')
+parser.add_argument('--aula', choices=('aula01', 'aula02', 'aula03', 'aula04', 'aula05'), default='aula01')
 lesson = parser.parse_args().aula
 spec = json.loads((ROOT / f'airflow-academy/curso/narracoes/{lesson}.json').read_text(encoding='utf-8'))
 httpd = server(0, lesson=lesson)
@@ -56,6 +56,11 @@ try:
             page.locator('[data-narration-action="continue"]').click()
             page.wait_for_function('(time)=>document.querySelector(".lesson-narration audio").currentTime>=time', arg=target)
             assert page.locator('.narration-active').get_attribute('data-narration-block') == spec['blocks'][12]['id']
+            if lesson == 'aula05':
+                page.locator('#aula05-narrationFollow').check()
+                page.evaluate('(time)=>{document.querySelector(".lesson-narration audio").currentTime=time}', spec['blocks'][-1]['start'])
+                page.wait_for_function('document.getElementById("aula05-revisao-visual").classList.contains("narration-active")')
+                assert page.locator('#aula05-revisao-visual details').evaluate_all('(nodes)=>nodes.every(node=>node.open)'), 'Descrição da figura não acompanhou a leitura'
             page.evaluate('document.querySelector("audio.lesson-podcast-player").dispatchEvent(new Event("play"))')
             assert page.evaluate('document.querySelector(".lesson-narration audio").paused')
             page.locator('[data-narration-action="restart"]').click()

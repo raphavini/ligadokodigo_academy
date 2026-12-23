@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {blockAt, savedPosition, validSpec} = require('../portal/assets/narracao.js');
-for (const lesson of ['aula01', 'aula02', 'aula03', 'aula04']) {
+for (const lesson of ['aula01', 'aula02', 'aula03', 'aula04', 'aula05']) {
 const spec = JSON.parse(fs.readFileSync(path.join(__dirname, `../curso/narracoes/${lesson}.json`)));
 
 test(lesson + ': sincronização seleciona o trecho correto nas transições e na retomada', () => {

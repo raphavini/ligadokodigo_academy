@@ -116,7 +116,7 @@ def main(output=None):
     original_count = new_count = 0
     for lesson in catalog["aulas"]:
         source = (output / lesson["url"]).read_text(encoding="utf-8")
-        if lesson['id'] in ('aula01', 'aula02', 'aula03', 'aula04'):
+        if lesson['id'] in ('aula01', 'aula02', 'aula03', 'aula04', 'aula05'):
             assert source.count(f'id="{lesson["id"]}-narrationAudio"') == 1, 'Narração ausente ou duplicada: ' + lesson['id']
             assert source.count('src="../assets/narracao.js?') == 1, 'Inicialização da narração ausente ou duplicada'
         else:

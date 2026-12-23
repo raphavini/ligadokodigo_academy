@@ -228,5 +228,65 @@ class Aula04Tests(unittest.TestCase):
             self.assertEqual(' '.join(pieces), re.sub(r'\s+', ' ', block['spoken']).strip())
 
 
+class Aula05Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = read_markdown('curso/modulos/modulo-01/aula05.md', 'aula05')
+        cls.spec = json.loads((ROOT / 'curso/narracoes/aula05.json').read_text(encoding='utf-8'))
+
+    def test_recorte_exclui_exercicio_referencias_e_comandos_em_bloco(self):
+        fresh = select_lesson(self.source, 'aula05')
+        self.assertEqual(fresh['source_sha256'], self.spec['source_sha256'])
+        self.assertEqual([b['text'] for b in fresh['blocks']], [b['text'] for b in self.spec['blocks']])
+        sections = {int(b['section'].split('.')[0]) for b in fresh['blocks'] if re.match(r'^\d+\.', b['section'])}
+        self.assertEqual(sections, {*range(1, 12), 14})
+        text = ' '.join(b['text'] for b in fresh['blocks'])
+        self.assertIn('Componentes Airflow', text)
+        self.assertIn('Cuidado com volumes', text)
+        self.assertNotIn('docker --version', text)
+        self.assertNotIn('from airflow.sdk import dag', text)
+        self.assertNotIn('Resposta:', text)
+        self.assertNotIn('Execute o laboratório do início ao fim', text)
+        self.assertNotIn('Documentação oficial — Running Airflow', text)
+        self.assertNotIn('Arquivo docker-compose.yaml oficial', text)
+        self.assertEqual(sum(b['kind'] == 'code' for b in fresh['blocks']), 10)
+        self.assertEqual(sum(b['kind'] == 'table' for b in fresh['blocks']), 3)
+        figures = [b for b in fresh['blocks'] if b['kind'] == 'figure']
+        self.assertEqual(len(figures), 1)
+        self.assertIn('bind mount', figures[0]['text'])
+        self.assertIn('Inicialize o banco com airflow-init', figures[0]['text'])
+
+    def test_figura_externa_e_html_preservados_com_bloqueio_de_roteiro_antigo(self):
+        marked = annotate(self.source, self.spec)
+        self.assertEqual(re.sub(r' data-narration-block="[^"]+"', '', marked), self.source)
+        online = enhance(self.source, self.spec)
+        self.assertEqual(online.count('id="aula05-narrationAudio"'), 1)
+        book = book_link(online)
+        self.assertIn('id="aula05-narracao"', book)
+        self.assertIn(self.spec['audio_url'], book)
+        self.assertNotIn('-narrationAudio"', book)
+        self.assertNotIn('-narration-data"', book)
+        with self.assertRaises(ValueError):
+            annotate(self.source.replace('Airflow', 'Alteração', 1), self.spec)
+        with self.assertRaises(ValueError):
+            annotate(self.source.replace('Inicialize o banco com airflow-init', 'Alteração na descrição da figura'), self.spec)
+        with self.assertRaises(ValueError):
+            annotate(self.source.replace('<section class="panel lesson-complement" id="aula05-infografico"', '<p>Texto acrescentado antes da figura.</p><section class="panel lesson-complement" id="aula05-infografico"'), self.spec)
+
+    def test_timeline_cobre_o_roteiro_incluindo_revisao_visual(self):
+        blocks = self.spec['blocks']
+        self.assertEqual(blocks[0]['start'], 0)
+        self.assertEqual(blocks[-1]['kind'], 'figure')
+        self.assertEqual(blocks[-1]['end'], self.spec['duration'])
+        for i, block in enumerate(blocks):
+            self.assertEqual(block['id'], f'aula05-voz-{i+1:03d}')
+            self.assertLess(block['start'], block['end'])
+            if i:
+                self.assertAlmostEqual(blocks[i-1]['end'], block['start'], places=3)
+            pieces = chunks(block['spoken'])
+            self.assertTrue(all(len(p) <= 320 for p in pieces))
+            self.assertEqual(' '.join(pieces), re.sub(r'\s+', ' ', block['spoken']).strip())
+
+
 if __name__ == '__main__':
     unittest.main()
