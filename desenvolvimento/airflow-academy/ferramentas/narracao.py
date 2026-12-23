@@ -83,7 +83,7 @@ def sha(value):
     return hashlib.sha256(value.encode('utf-8')).hexdigest()
 
 
-SECTIONS = {'aula01': (*range(1, 9), 11), 'aula02': (*range(1, 12), 14), 'aula03': (*range(1, 9), 11)}
+SECTIONS = {'aula01': (*range(1, 9), 11), 'aula02': (*range(1, 12), 14), 'aula03': (*range(1, 9), 11), 'aula04': (*range(1, 10), 12)}
 
 
 def select_lesson(source, lesson):
@@ -131,7 +131,7 @@ def select_lesson(source, lesson):
                         return child.text()
                     return ' '.join(filter(None, (describe(part) for part in child.children)))
                 description = ' '.join(filter(None, (describe(child) for child in details.children)))
-                if lesson == 'aula03':
+                if lesson in ('aula03', 'aula04'):
                     caption = node.find(tag='figcaption')
                     prose = ' '.join(child.text() for child in caption.children if child.tag == 'p' and not child.find(tag='a')) if caption else ''
                     description = (prose + ' ' + description).strip()
@@ -141,8 +141,14 @@ def select_lesson(source, lesson):
                 image = node.find(tag='img')
                 description = description or (image.attrs.get('alt', '') if image else '')
             add(node, 'figure', description or 'Há uma imagem nesta seção. Consulte-a na página.')
-        elif lesson == 'aula03' and set(classes) & {'callout', 'keybox'}:
+        elif lesson in ('aula03', 'aula04') and set(classes) & {'callout', 'keybox'}:
             add(node)
+        elif lesson == 'aula04' and 'compare-card' in classes:
+            for child in node.children:
+                if child.tag in ('b', 'strong'):
+                    add(child)
+                else:
+                    walk(child)
         elif node.tag == 'table':
             caption = node.find(tag='caption')
             add(node, 'table', caption.text() if caption else 'Há uma tabela nesta seção. Consulte-a na página.')

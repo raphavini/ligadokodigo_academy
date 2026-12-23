@@ -1,12 +1,13 @@
-# Narração das aulas 01, 02 e 03
+# Narração das aulas 01 a 04
 
-As aulas 01, 02 e 03 recebem narração pré-gerada. O navegador reproduz um MP3; não há síntese de voz, API paga ou geração durante a visita. A voz Dora, do Kokoro 82M, em português brasileiro, foi escolhida pelo Raphael após o piloto da aula 01. Os áudios aprovados das aulas anteriores são preservados; as novas aulas usam a mesma voz e velocidade de geração. Revisar pronúncias técnicas ao avaliar novos áudios.
+As aulas 01 a 04 recebem narração pré-gerada. O navegador reproduz um MP3; não há síntese de voz, API paga ou geração durante a visita. A voz Dora, do Kokoro 82M, em português brasileiro, foi escolhida pelo Raphael após o piloto da aula 01. Os áudios aprovados das aulas anteriores são preservados; as novas aulas usam a mesma voz e velocidade de geração. Revisar pronúncias técnicas ao avaliar novos áudios.
 
 ## Recorte e funcionamento
 
 - Aula 01: apresentação, seções explicativas 1 a 8 e resumo 11; duas figuras e duas tabelas.
 - Aula 02: apresentação, seções explicativas 1 a 11 e resumo 14; três figuras, quatro tabelas e quatro exemplos em blocos de código. Exercício 12, quiz 13, referências 15 e complementos ficam fora.
 - Aula 03: apresentação, seções explicativas 1 a 8 e resumo 11; duas figuras e duas tabelas. Exercício 9, avaliação 10, referências 12 e complementos ficam fora. Inclui os destaques explicativos e as legendas de leitura do fluxo e do infográfico; o desenho ASCII é anunciado e pulado.
+- Aula 04: apresentação, seções explicativas 1 a 9 e resumo 12; uma figura, uma tabela e cinco blocos de código anunciados e pulados. Inclui os títulos das comparações, os destaques e a descrição/observações do infográfico. Laboratório 10, avaliação 11, referências e complementos ficam fora.
 
 As figuras usam suas descrições existentes; os diagramas ASCII recolhidos são anunciados sem ler os caracteres. As tabelas dessas aulas não têm descrição textual: o áudio anuncia a presença e orienta a consulta na página. Blocos de código são anunciados e pulados; termos técnicos no corpo do texto e a explicação do exemplo da seção 9 da aula 02 continuam na leitura. Exercícios, respostas e quizzes nunca entram no áudio.
 
@@ -22,8 +23,8 @@ Ambiente isolado fora do repositório, Python 3.12; geração por CPU. Executar 
 python -m venv .venv-narracao
 & .\.venv-narracao\Scripts\python.exe -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 & .\.venv-narracao\Scripts\python.exe -m pip install kokoro==0.9.4 'transformers==4.57.6' soundfile==0.14.0 imageio-ffmpeg==0.8.2 espeakng-loader==0.2.4 markdown==3.10.2
-& .\.venv-narracao\Scripts\python.exe ligadokodigo_academy/desenvolvimento/airflow-academy/ferramentas/gerar_narracao.py prepare --aula aula03
-& .\.venv-narracao\Scripts\python.exe ligadokodigo_academy/desenvolvimento/airflow-academy/ferramentas/gerar_narracao.py generate --aula aula03 --voice pf_dora
+& .\.venv-narracao\Scripts\python.exe ligadokodigo_academy/desenvolvimento/airflow-academy/ferramentas/gerar_narracao.py prepare --aula aula04
+& .\.venv-narracao\Scripts\python.exe ligadokodigo_academy/desenvolvimento/airflow-academy/ferramentas/gerar_narracao.py generate --aula aula04 --voice pf_dora
 ```
 
 O primeiro uso baixa o modelo público e as vozes do Hugging Face. O texto é processado localmente. Modelo, caches, WAVs e MP3 ficam em `Estudos/materiais-narracao-airflow`, fora do Git. Não é necessário instalar eSpeak globalmente: a DLL fica no ambiente virtual. Os trechos têm limite explícito e verificação de cobertura/fonemas para evitar truncamento. O glossário só altera o roteiro falado. Revisar as pronúncias ao mudar a voz.
@@ -33,10 +34,10 @@ Após gerar, na raiz do repositório:
 ```powershell
 python desenvolvimento/ferramentas/construir.py
 python desenvolvimento/ferramentas/verificar.py
-python desenvolvimento/ferramentas/servir_narracao.py --aula aula03
+python desenvolvimento/ferramentas/servir_narracao.py --aula aula04
 ```
 
-Abrir `http://127.0.0.1:8765/cursos/airflow-academy/aulas/aula03.html`. Esse servidor troca a URL do MP3 apenas na resposta de preview, suporta requisições parciais e não muda os arquivos públicos. Analytics permanece inativo em localhost. Para outras aulas habilitadas, usar `--aula aula01` ou `--aula aula02`. O teste opcional `verificacoes/narracao_browser.py --aula aula03` requer Playwright e Chrome; os testes do CI não precisam deles nem do modelo de voz.
+Abrir `http://127.0.0.1:8765/cursos/airflow-academy/aulas/aula04.html`. Esse servidor troca a URL do MP3 apenas na resposta de preview, suporta requisições parciais e não muda os arquivos públicos. Analytics permanece inativo em localhost. Para outras aulas habilitadas, usar `--aula aula01`, `--aula aula02` ou `--aula aula03`. O teste opcional `verificacoes/narracao_browser.py --aula aula04` requer Playwright e Chrome; os testes do CI não precisam deles nem do modelo de voz.
 
 ## Hospedagem
 

@@ -116,7 +116,7 @@ def main(output=None):
     original_count = new_count = 0
     for lesson in catalog["aulas"]:
         source = (output / lesson["url"]).read_text(encoding="utf-8")
-        if lesson['id'] in ('aula01', 'aula02', 'aula03'):
+        if lesson['id'] in ('aula01', 'aula02', 'aula03', 'aula04'):
             assert source.count(f'id="{lesson["id"]}-narrationAudio"') == 1, 'Narração ausente ou duplicada: ' + lesson['id']
             assert source.count('src="../assets/narracao.js?') == 1, 'Inicialização da narração ausente ou duplicada'
         else:
@@ -305,7 +305,7 @@ def main(output=None):
     assert '<details><summary>Descrição textual do infográfico</summary>' in aula03_figure
     assert "uma pasta local não garante versões históricas" in aula03_figure
     assert "o Scheduler reavalia as downstream" in aula03_figure
-    aula04_source = (output / "aulas/aula04.html").read_text(encoding="utf-8")
+    aula04_source = without_material_navigation((output / "aulas/aula04.html").read_text(encoding="utf-8"))
     assert aula04_source.index("12. Resumo da aula") < aula04_source.index('id="aula04-revisao-visual"') < aula04_source.index("<h3>Referências oficiais</h3>")
     aula04_figure = re.search(r'<figure class="lesson-figure" id="aula04-revisao-visual"[^>]*>.*?</figure>', aula04_source, re.S)[0]
     assert '<details><summary>Descrição textual do infográfico</summary>' in aula04_figure

@@ -64,14 +64,31 @@ GLOSSARY_AULA03 = GLOSSARY_AULA02 | {
 }
 
 
+GLOSSARY_AULA04 = GLOSSARY_AULA03 | {
+    'Assets': 'ássets', 'Asset': 'ásset', 'Datasets': 'dêita séts', 'Dataset': 'dêita sét',
+    'SubDAGs': 'sâb dáguis', 'SubDAG': 'sâb dág', 'TaskGroups': 'tásqui grúps', 'TaskGroup': 'tásqui grúp',
+    'airflow.models': 'Érflou ponto módels', 'airflow.decorators': 'Érflou ponto décoreitors',
+    'airflowctl': 'Érflou cê tê éle', 'CLI': 'cê éle i', 'SQLAlchemy': 'ésse quê éle álquemi',
+    'catchup_by_default': 'kétchap bai difólt', 'catchup': 'kétchap',
+    'execution_date': 'execúxion dêit', 'False': 'fóls', 'SLAs': 'ésse éle ás',
+    'Standard Provider': 'estândard prováider', 'Standard': 'estândard', 'provider': 'prováider',
+    'Webserver': 'uéb sérver', 'namespace': 'nêim spêis', 'core': 'cór',
+    'decorator': 'décoreitor', 'runtime': 'rân táim', 'heartbeat': 'hárt bit', 'XComs': 'équis cons',
+    'outlets': 'áutlets', 'inlets': 'ínlets', 'rollout': 'rôul áut', 'rollback': 'rôul bék',
+    'backup': 'bécap', 'upgrade': 'âp grêid', 'downgrade': 'dáun grêid',
+    'Docker': 'dóquer', 'hooks': 'rúcs', 'Timetables': 'táim têibols',
+    'deployment': 'diplóiment', 'endpoints': 'énd póints',
+}
+
+
 def glossary_for(lesson):
-    extra = {'aula02': GLOSSARY_AULA02, 'aula03': GLOSSARY_AULA03}.get(lesson, {})
+    extra = {'aula02': GLOSSARY_AULA02, 'aula03': GLOSSARY_AULA03, 'aula04': GLOSSARY_AULA04}.get(lesson, {})
     return GLOSSARY | extra
 
 
 def spoken(text, lesson='aula01'):
     text = re.sub(r'^\d+\.\s*', '', text)
-    if lesson == 'aula03':
+    if lesson in ('aula03', 'aula04'):
         text = re.sub(r'^\d+\s+', '', text)
         text = re.sub(r'\b([23])\.x\b', r'\1 ponto xis', text)
     glossary = glossary_for(lesson)
@@ -79,7 +96,7 @@ def spoken(text, lesson='aula01'):
         text = re.sub(r'(?<!\w)' + re.escape(original) + r'(?!\w)', lambda _: pronunciation, text, flags=re.I)
     text = text.replace('→', ', depois, ').replace('—', '. ').replace('/', ' ou ')
     text = text.replace('_', ' ')
-    if lesson in ('aula02', 'aula03'):
+    if lesson in ('aula02', 'aula03', 'aula04'):
         text = text.replace('`', '').replace('>>', ', depois, ').replace('@', 'arroba ')
     text = re.sub(r'\b02h\b', 'duas horas', text)
     return re.sub(r'\s+', ' ', text).strip()
