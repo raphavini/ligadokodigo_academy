@@ -83,7 +83,7 @@ def sha(value):
     return hashlib.sha256(value.encode('utf-8')).hexdigest()
 
 
-SECTIONS = {'aula01': (*range(1, 9), 11), 'aula02': (*range(1, 12), 14), 'aula03': (*range(1, 9), 11), 'aula04': (*range(1, 10), 12), 'aula05': (*range(1, 12), 14)}
+SECTIONS = {'aula01': (*range(1, 9), 11), 'aula02': (*range(1, 12), 14), 'aula03': (*range(1, 9), 11), 'aula04': (*range(1, 10), 12), 'aula05': (*range(1, 12), 14), 'aula06': (*range(1, 15), 17)}
 
 
 def select_lesson(source, lesson):
@@ -131,7 +131,7 @@ def select_lesson(source, lesson):
                         return child.text()
                     return ' '.join(filter(None, (describe(part) for part in child.children)))
                 description = ' '.join(filter(None, (describe(child) for child in details.children)))
-                if lesson in ('aula03', 'aula04', 'aula05'):
+                if lesson in ('aula03', 'aula04', 'aula05', 'aula06'):
                     caption = node.find(tag='figcaption')
                     prose = ' '.join(child.text() for child in caption.children if child.tag == 'p' and not child.find(tag='a')) if caption else ''
                     description = (prose + ' ' + description).strip()
@@ -141,9 +141,9 @@ def select_lesson(source, lesson):
                 image = node.find(tag='img')
                 description = description or (image.attrs.get('alt', '') if image else '')
             add(node, 'figure', description or 'Há uma imagem nesta seção. Consulte-a na página.')
-        elif lesson in ('aula03', 'aula04', 'aula05') and set(classes) & {'callout', 'keybox'}:
+        elif lesson in ('aula03', 'aula04', 'aula05', 'aula06') and set(classes) & {'callout', 'keybox'}:
             add(node)
-        elif lesson in ('aula04', 'aula05') and 'compare-card' in classes:
+        elif lesson in ('aula04', 'aula05', 'aula06') and 'compare-card' in classes:
             for child in node.children:
                 if child.tag in ('b', 'strong'):
                     add(child)
@@ -170,15 +170,15 @@ def select_lesson(source, lesson):
             if allowed:
                 add(node)
         elif allowed:
-            if lesson == 'aula05' and section.startswith('14.') and node.tag == 'ul' and node.children and all(child.find(tag='a') for child in node.children):
+            if lesson in ('aula05', 'aula06') and section.startswith({'aula05': '14.', 'aula06': '17.'}[lesson]) and node.tag == 'ul' and node.children and all(child.find(tag='a') for child in node.children):
                 continue  # Lista de referências separada do resumo, sob o mesmo título.
             walk(node)
     fingerprint = source[unit.start:unit.end]
-    if lesson == 'aula05':
-        figure = tree.root.find(tag='figure', id='aula05-revisao-visual')
+    if lesson in ('aula05', 'aula06'):
+        figure = tree.root.find(tag='figure', id=lesson + '-revisao-visual')
         if not figure:
-            raise ValueError('Infográfico da aula 05 ausente')
-        section = 'Revisão visual: ambiente local com Docker Compose'
+            raise ValueError('Infográfico ausente: ' + lesson)
+        section = {'aula05': 'Revisão visual: ambiente local com Docker Compose', 'aula06': 'Revisão visual: sua primeira DAG e boas práticas'}[lesson]
         walk(figure)
         fingerprint += source[figure.start:figure.end]
     return {'lesson': lesson, 'source_sha256': sha(fingerprint), 'blocks': blocks}

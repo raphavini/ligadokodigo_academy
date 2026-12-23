@@ -288,5 +288,67 @@ class Aula05Tests(unittest.TestCase):
             self.assertEqual(' '.join(pieces), re.sub(r'\s+', ' ', block['spoken']).strip())
 
 
+class Aula06Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = read_markdown('curso/modulos/modulo-01/aula06.md', 'aula06')
+        cls.spec = json.loads((ROOT / 'curso/narracoes/aula06.json').read_text(encoding='utf-8'))
+
+    def test_recorte_codigo_referencias_e_infografico(self):
+        fresh = select_lesson(self.source, 'aula06')
+        self.assertEqual(fresh['source_sha256'], self.spec['source_sha256'])
+        self.assertEqual([b['text'] for b in fresh['blocks']], [b['text'] for b in self.spec['blocks']])
+        sections = {int(b['section'].split('.')[0]) for b in fresh['blocks'] if re.match(r'^\d+\.', b['section'])}
+        self.assertEqual(sections, {*range(1, 15), 17})
+        text = ' '.join(b['text'] for b in fresh['blocks'])
+        self.assertIn('Evite no nível global', text)
+        self.assertIn('Prefira dentro da task', text)
+        self.assertIn('Não transporte grandes volumes com XCom', text)
+        self.assertNotIn('import requests', text)
+        self.assertNotIn('def pipeline_vendas', text)
+        self.assertNotIn('Amplie o pipeline de vendas', text)
+        self.assertNotIn('Resposta:', text)
+        self.assertNotIn('TaskFlow API — Airflow 3.4.1', text)
+        self.assertNotIn('CLI Reference — comandos Airflow', text)
+        self.assertEqual(sum(b['kind'] == 'code' for b in fresh['blocks']), 15)
+        self.assertEqual(sum(b['kind'] == 'table' for b in fresh['blocks']), 0)
+        figures = [b for b in fresh['blocks'] if b['kind'] == 'figure']
+        self.assertEqual(len(figures), 1)
+        self.assertIn('Exibir um resumo nos logs não garante idempotência', figures[0]['text'])
+        money = next(b for b in self.spec['blocks'] if 'R$ 4.020,00' in b['text'])
+        self.assertIn('quatro mil e vinte reais', money['spoken'])
+        self.assertIn('mil trezentos e quarenta reais', money['spoken'])
+
+    def test_preserva_html_e_rejeita_mudanca_na_figura(self):
+        marked = annotate(self.source, self.spec)
+        self.assertEqual(re.sub(r' data-narration-block="[^"]+"', '', marked), self.source)
+        online = enhance(self.source, self.spec)
+        self.assertEqual(online.count('id="aula06-narrationAudio"'), 1)
+        book = book_link(online)
+        self.assertIn('id="aula06-narracao"', book)
+        self.assertIn(self.spec['audio_url'], book)
+        self.assertNotIn('-narrationAudio"', book)
+        self.assertNotIn('-narration-data"', book)
+        for changed in (self.source.replace('Airflow', 'Alteração', 1),
+                        self.source.replace('Exibir um resumo nos logs não garante idempotência', 'Descrição alterada'),
+                        self.source.replace('<section class="panel lesson-complement" id="aula06-infografico"', '<p>Texto novo.</p><section class="panel lesson-complement" id="aula06-infografico"')):
+            with self.assertRaises(ValueError):
+                annotate(changed, self.spec)
+
+    def test_timeline_e_cobertura_ate_revisao_visual(self):
+        blocks = self.spec['blocks']
+        self.assertEqual(blocks[0]['start'], 0)
+        self.assertEqual(blocks[-1]['kind'], 'figure')
+        self.assertEqual(blocks[-1]['end'], self.spec['duration'])
+        for i, block in enumerate(blocks):
+            self.assertEqual(block['id'], f'aula06-voz-{i+1:03d}')
+            self.assertLess(block['start'], block['end'])
+            if i:
+                self.assertAlmostEqual(blocks[i-1]['end'], block['start'], places=3)
+            pieces = chunks(block['spoken'])
+            self.assertTrue(all(len(p) <= 320 for p in pieces))
+            self.assertEqual(' '.join(pieces), re.sub(r'\s+', ' ', block['spoken']).strip())
+
+
 if __name__ == '__main__':
     unittest.main()

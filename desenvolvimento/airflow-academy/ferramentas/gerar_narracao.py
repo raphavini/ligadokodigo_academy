@@ -100,14 +100,28 @@ GLOSSARY_AULA05 = GLOSSARY_AULA04 | {
 }
 
 
+GLOSSARY_AULA06 = GLOSSARY_AULA05 | {
+    'dags/aula06_pipeline_vendas.py': 'pasta dáguis, arquivo aula zero seis páiplaine vendas ponto pai',
+    'aula06_pipeline_vendas': 'aula zero seis páiplaine vendas',
+    'R$ 4.020,00': 'quatro mil e vinte reais', 'R$ 1.340,00': 'mil trezentos e quarenta reais',
+    'retry_delay': 'ritrài dilêi', 'execution_timeout': 'execúxion táim áut',
+    'start_date': 'start dêit', 'dag_id': 'dág ai dê', 'catchup=False': 'kétchap igual a fóls',
+    'pipeline_vendas()': 'páiplaine vendas', 'payload': 'pêilôud',
+    'Secrets Backend': 'sícrets béquend', 'Connections': 'conéctions',
+    'XComArg': 'équis com árg', 'timezone': 'táim zôun', 'timeout': 'táim áut',
+    'Timeouts': 'táim áuts', 'staging': 'estêidjing', 'merge': 'mêrdj',
+    'airflow dags test': 'Érflou dáguis tést',
+}
+
+
 def glossary_for(lesson):
-    extra = {'aula02': GLOSSARY_AULA02, 'aula03': GLOSSARY_AULA03, 'aula04': GLOSSARY_AULA04, 'aula05': GLOSSARY_AULA05}.get(lesson, {})
+    extra = {'aula02': GLOSSARY_AULA02, 'aula03': GLOSSARY_AULA03, 'aula04': GLOSSARY_AULA04, 'aula05': GLOSSARY_AULA05, 'aula06': GLOSSARY_AULA06}.get(lesson, {})
     return GLOSSARY | extra
 
 
 def spoken(text, lesson='aula01'):
     text = re.sub(r'^\d+\.\s*', '', text)
-    if lesson in ('aula03', 'aula04', 'aula05'):
+    if lesson in ('aula03', 'aula04', 'aula05', 'aula06'):
         text = re.sub(r'^\d+\s+', '', text)
         text = re.sub(r'\b([23])\.x\b', r'\1 ponto xis', text)
     glossary = glossary_for(lesson)
@@ -115,7 +129,7 @@ def spoken(text, lesson='aula01'):
         text = re.sub(r'(?<!\w)' + re.escape(original) + r'(?!\w)', lambda _: pronunciation, text, flags=re.I)
     text = text.replace('→', ', depois, ').replace('—', '. ').replace('/', ' ou ')
     text = text.replace('_', ' ')
-    if lesson in ('aula02', 'aula03', 'aula04', 'aula05'):
+    if lesson in ('aula02', 'aula03', 'aula04', 'aula05', 'aula06'):
         text = text.replace('`', '').replace('>>', ', depois, ').replace('@', 'arroba ')
     text = re.sub(r'\b02h\b', 'duas horas', text)
     return re.sub(r'\s+', ' ', text).strip()
