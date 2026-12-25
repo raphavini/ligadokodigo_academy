@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Databricks Academy: Como uma aplicação Spark é executada. Apache Spark, arquitetura distribuída e execução interna."><meta name="theme-color" content="#07111f"><title>Aula 11 · Como uma aplicação Spark é executada · Databricks Academy</title><link rel="stylesheet" href="../assets/portal.css"></head>
+<body><div class="shell"><header class="top"><a class="brand" href="../index.html"><span class="brand-mark">DK</span><span>LIGA DO KÓDIGO<small>ACADEMY · DATABRICKS</small></span></a><a class="back" href="../modulos/modulo02.html">← Módulo 02</a></header>
+<main class="lesson"><span class="eyebrow">Módulo 02 · Aula 11</span><h1>Como uma aplicação Spark é executada</h1><p class="meta">Nível: fundamental · Tempo estimado: 50–65 minutos · Core Apache Spark</p><div class="toc"><strong>Nesta aula</strong><a href="#objetivos">1. Objetivos</a><a href="#app">2. Aplicação Spark</a><a href="#sparkcontext">3. SparkSession e SparkContext</a><a href="#ciclo">4. Ciclo de execução</a><a href="#exemplo">5. Exemplo prático</a><a href="#conceitos">6. Conceitos importantes</a><a href="#fixacao">7. Fixação</a></div><h2 id="objetivos">1. Objetivos de aprendizagem</h2><ul><li>Entender o que caracteriza uma aplicação Spark.</li><li>Identificar os componentes que participam da execução.</li><li>Compreender a função da SparkSession e do contexto de execução.</li><li>Reconhecer o fluxo entre código, plano de execução e processamento distribuído.</li></ul>
+<h2 id="app">2. O que é uma aplicação Spark?</h2><p>Uma aplicação Spark é um programa que utiliza as APIs do Apache Spark para processar dados. Ela pode ser escrita em Python, Scala, Java ou R, e executa operações sobre estruturas como RDDs, DataFrames e Datasets (quando disponíveis na linguagem).</p><p>Em um ambiente distribuído, o programa não significa que cada linha de código será enviada integralmente para todos os nós. O processo coordenador organiza o trabalho, prepara operações e distribui unidades de execução para processos executores.</p>
+<h2 id="sparkcontext">3. SparkSession e SparkContext</h2><p><code>SparkSession</code> é o ponto de entrada moderno para trabalhar com DataFrames, SQL e recursos do Spark. Em muitas aplicações, ela disponibiliza acesso ao contexto Spark subjacente. O <code>SparkContext</code> representa a conexão da aplicação com as capacidades centrais de execução distribuída e ainda é relevante em APIs de mais baixo nível.</p><pre><code>from pyspark.sql import SparkSession
+
+spark = (
+    SparkSession.builder
+    .appName("estudo-arquitetura-spark")
+    .getOrCreate()
+)
+
+df = spark.range(1, 1001)
+print(df.count())</code></pre><p>Em notebooks Databricks, a sessão normalmente já está disponível no contexto do notebook. Em scripts externos, o ciclo de criação e encerramento deve ser controlado pela aplicação.</p>
+<h2 id="ciclo">4. Ciclo simplificado de execução</h2><ol><li>O programa cria ou obtém uma SparkSession.</li><li>O código declara fontes, transformações e ações.</li><li>As operações são analisadas e um plano de execução é construído.</li><li>Uma ação solicita a execução do plano.</li><li>O driver coordena jobs e unidades de trabalho.</li><li>Executors processam partições em paralelo.</li><li>Resultados são retornados ao driver ou gravados em destinos distribuídos.</li></ol><p>O fluxo exato varia entre APIs, versões, tipos de cluster e serviços gerenciados. O diagrama mental, porém, ajuda a separar declaração de operações e execução efetiva.</p>
+<h2 id="exemplo">5. Exemplo: declaração versus execução</h2><pre><code>vendas = spark.read.parquet("/dados/vendas")
+
+vendas_validas = vendas.filter("valor &gt; 0")
+vendas_por_loja = (
+    vendas_validas
+    .groupBy("loja_id")
+    .sum("valor")
+)
+
+# A ação solicita o resultado
+vendas_por_loja.show()</code></pre><p>As chamadas de leitura e transformação normalmente constroem uma descrição do trabalho. A ação <code>show()</code> exige que Spark produza linhas para exibição e, portanto, dispara execução. A semântica detalhada depende da API e de operações que podem executar trabalho auxiliar.</p>
+<h2 id="conceitos">6. Conceitos importantes</h2><ul><li><strong>Aplicação:</strong> programa Spark em execução.</li><li><strong>Driver:</strong> processo coordenador da aplicação.</li><li><strong>Executor:</strong> processo que executa tarefas e pode manter dados em memória ou disco.</li><li><strong>Cluster:</strong> conjunto de recursos computacionais que hospeda processos da aplicação.</li><li><strong>Job:</strong> unidade de execução geralmente associada a uma ação.</li></ul><p>Não confunda aplicação com job: uma aplicação pode executar vários jobs durante seu ciclo de vida.</p>
+<h2 id="fixacao">7. Atividade de fixação</h2><ol><li>Qual é a função da SparkSession?</li><li>Por que uma aplicação pode executar mais de um job?</li><li>O que muda entre declarar uma transformação e solicitar uma ação?</li><li>Onde ocorre o processamento paralelo?</li></ol><h3>Desafio</h3><p>Execute o exemplo em um ambiente Spark disponível. Registre quais linhas apenas declaram operações e qual linha solicita o resultado. Em seguida, substitua <code>show()</code> por <code>count()</code> e observe a saída.</p><div class="callout"><strong>Ideia-chave:</strong> Spark separa a descrição do processamento da execução distribuída. Entender essa separação é o primeiro passo para interpretar jobs e planos.</div><div class="actions"><a class="button secondary" href="../aulas/aula10.html">← Aula anterior</a><a class="button" href="aula12.html">Próxima aula →</a></div></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Aula 11</footer></div></body></html>
