@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Laboratório 09: pipeline declarativo de varejo com Lakeflow."><meta name="theme-color" content="#07111f"><title>Laboratório 09 · Pipeline declarativo de varejo · Databricks Academy</title><link rel="stylesheet" href="../assets/portal.css"></head><body><div class="shell"><header class="top"><a class="brand" href="../index.html"><span class="brand-mark">DK</span><span>LIGA DO KÓDIGO<small>ACADEMY · DATABRICKS</small></span></a><a class="back" href="../modulos/modulo09.html">← Módulo 09</a></header><main class="lesson"><span class="eyebrow">Módulo 09 · Laboratório 09</span><h1>Pipeline declarativo de varejo com Lakeflow</h1><p class="meta">Nível: intermediário/avançado · Tempo estimado: 5–7 horas · SDP, Lakeflow, SQL, Python, qualidade e CDC</p><div class="callout"><strong>Objetivo:</strong> construir pipeline Medallion declarativo para a empresa fictícia Varejo Horizonte. Recursos Lakeflow dependem da edição, região e workspace. Se não estiverem disponíveis, execute transformações PySpark/SQL localmente e documente quais recursos gerenciados ficaram como blueprint.</div>
+<h2>1. Cenário e arquitetura</h2><p>Pedidos chegam como arquivos JSON, clientes como eventos CDC e produtos como tabela de referência. O pipeline cria Bronze rastreável, Silver validada e Gold analítica.</p><pre><code>landing/orders → orders_bronze → orders_silver → sales_gold
+CDC customers → customers_current
+products_ref → products_clean</code></pre>
+<h2>2. Preparação</h2><ul><li>Use workspace Databricks com suporte a Lakeflow pipelines e Unity Catalog quando disponível.</li><li>Crie catálogo/schema de laboratório e prepare dados sintéticos.</li><li>Defina paths, permissões e owners.</li><li>Comece com execução triggered; continuous só se a latência justificar.</li></ul>
+<h2>3. Dados sintéticos</h2><pre><code>{"order_id":"O-2001","customer_id":"C-10","order_ts":"2026-12-24T14:20:00Z","amount":199.90,"status":"PAID"}
+{"order_id":"O-2002","customer_id":"C-11","order_ts":"2026-12-24T14:23:00Z","amount":-10.00,"status":"CREATED"}
+{"order_id":null,"customer_id":"C-12","order_ts":"2026-12-24T14:25:00Z","amount":49.90,"status":"PAID"}</code></pre><p>Inclua alterações de cliente com sequências 101, 103 e uma atualização atrasada 102. Crie produtos com categoria e preço válidos.</p>
+<h2>4. Parte A — SQL declarativo</h2><pre><code>CREATE OR REFRESH STREAMING TABLE orders_bronze AS
+SELECT *, current_timestamp() AS ingested_at
+FROM STREAM read_files(
+  '/Volumes/&lt;catalog&gt;/&lt;schema&gt;/&lt;volume&gt;/orders',
+  format => 'json'
+);
+
+CREATE OR REFRESH STREAMING TABLE orders_silver (
+  CONSTRAINT valid_order_id
+    EXPECT (order_id IS NOT NULL) ON VIOLATION DROP ROW,
+  CONSTRAINT non_negative_amount
+    EXPECT (amount >= 0) ON VIOLATION DROP ROW
+) AS
+SELECT order_id, customer_id,
+       CAST(order_ts AS TIMESTAMP) AS order_ts,
+       CAST(amount AS DECIMAL(18,2)) AS amount, status
+FROM STREAM(orders_bronze);</code></pre><p>Ajuste o path e valide a sintaxe para o Runtime. Registre métricas de expectations e compare entradas com saídas. Acrescente regra para status permitido e decida se ela deve warn, drop ou fail.</p>
+<h2>5. Parte B — Python declarativo</h2><pre><code>from pyspark import pipelines as dp
+from pyspark.sql.functions import col
+
+@dp.materialized_view(name="products_clean")
+def products_clean():
+    return (
+        spark.read.table("products_source")
+        .filter(col("product_id").isNotNull())
+        .filter(col("price") >= 0)
+    )</code></pre><p>Adicione normalização de texto, tipagem explícita e validação. A função declarativa retorna DataFrame; não execute writes manuais dentro dela.</p>
+<h2>6. Parte C — Gold e materialized view</h2><pre><code>CREATE OR REFRESH MATERIALIZED VIEW sales_by_day AS
+SELECT DATE(order_ts) AS order_date, status,
+       COUNT(*) AS order_count,
+       SUM(amount) AS gross_amount
+FROM orders_silver
+GROUP BY DATE(order_ts), status;</code></pre><p>Defina granularidade, moeda e timezone. Compare com consulta SQL independente e explique por que agregação pode ser materialized view enquanto ingestão append-oriented é streaming table.</p>
+<h2>7. Parte D — CDC com AUTO CDC</h2><pre><code>from pyspark import pipelines as dp
+
+dp.create_streaming_table("customers_current")
+
+dp.create_auto_cdc_flow(
+    target="customers_current",
+    source="customers_cdc_source",
+    keys=["customer_id"],
+    sequence_by="source_sequence",
+    stored_as_scd_type=1
+)</code></pre><p>O exemplo demonstra o padrão conceitual. Ajuste a fonte, campo de operação, sequência e opções ao payload real. Implemente variante SCD Type 2 se o ambiente suportar. Documente deletes e teste sequências 101, 103 e 102.</p>
+<h2>8. Parte E — Expectations</h2><p>Defina ao menos quatro regras: chave obrigatória, valor não negativo, status permitido e timestamp válido. Use warn, drop e fail em regras diferentes. Explique a escolha e onde registros rejeitados podem ser auditados ou recuperados.</p>
+<h2>9. Parte F — Event log e observabilidade</h2><p>Execute o pipeline e capture status do update, DAG, duração dos flows, registros processados, métricas de expectations e erros. Consulte event log pela interface ou função SQL documentada no workspace. Não fixe IDs de pipeline no código versionado.</p>
+<h2>10. Parte G — Testes e falhas</h2><ul><li>Adicione arquivo novo e confirme atualização incremental.</li><li>Reexecute sem gerar duplicidade indevida.</li><li>Insira linha inválida e confira a expectation.</li><li>Simule mudança aditiva de schema.</li><li>Introduza evento CDC fora de ordem.</li><li>Altere dataset upstream e observe atualização downstream.</li><li>Provoque falha controlada e registre diagnóstico.</li></ul>
+<h2>11. Parte H — Arquitetura e operação</h2><p>Documente tipos de datasets, flows, dependências do DAG, modo de execução, permissões, custos, backfill e resposta a falhas.</p>
+<h2>12. Alternativa sem Lakeflow</h2><p>Se o workspace não disponibilizar Lakeflow pipelines, execute transformações com DataFrames e SQL em PySpark convencional, organizando a sequência explicitamente. Entregue os arquivos declarativos como blueprint e marque claramente o que não foi executado. Não simule event log nem declare AUTO CDC validado sem o recurso real.</p>
+<h2>13. Segurança, custos e teardown</h2><ul><li>Use dados sintéticos e identidades de menor privilégio.</li><li>Não grave tokens, chaves ou secrets no código.</li><li>Estime compute/DBUs, storage, refresh e continuous versus triggered.</li><li>Desligue compute e interrompa pipelines após a prática.</li><li>Remova recursos temporários e permissões exclusivas do laboratório.</li><li>Preserve apenas evidências não sensíveis.</li></ul>
+<h2>14. Entrega e avaliação</h2><p>Entregue SQL/Python, diagrama do DAG, definição de datasets, regras de qualidade, evidência de CDC, métricas do event log ou alternativa documentada, testes, runbook e estimativa de custo. Avaliação: arquitetura declarativa (15), datasets e flows (20), qualidade (15), CDC (20), observabilidade (15), testes/segurança/FinOps (15). Total: 100 pontos.</p>
+<h2>15. Defesa técnica</h2><ol><li>Qual a diferença entre streaming table e materialized view?</li><li>O que pertence ao SDP aberto e o que é extensão Lakeflow?</li><li>Como escolher warn, drop ou fail?</li><li>Por que AUTO CDC precisa de chave e sequência?</li><li>Quando triggered é melhor que continuous?</li></ol>
+<div class="callout"><strong>Resultado esperado:</strong> pipeline declarativo legível e reproduzível, com datasets bem tipados, dependências inferidas, regras de qualidade, tratamento de mudanças e evidências operacionais.</div><div class="actions"><a class="button secondary" href="../aulas/aula74.html">← Aula 74</a><a class="button" href="../modulos.html">Voltar aos módulos →</a></div></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Laboratório 09</footer></div></body></html>
