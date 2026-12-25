@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Databricks Academy: UDFs, Pandas UDFs e alternativas nativas. Desenvolvimento avançado com PySpark."><meta name="theme-color" content="#07111f"><title>Aula 24 · UDFs, Pandas UDFs e alternativas nativas · Databricks Academy</title><link rel="stylesheet" href="../assets/portal.css"></head><body><div class="shell"><header class="top"><a class="brand" href="../index.html"><span class="brand-mark">DK</span><span>LIGA DO KÓDIGO<small>ACADEMY · DATABRICKS</small></span></a><a class="back" href="../modulos/modulo03.html">← Módulo 03</a></header><main class="lesson"><span class="eyebrow">Módulo 03 · Aula 24</span><h1>UDFs, Pandas UDFs e alternativas nativas</h1><p class="meta">Nível: avançado · Tempo estimado: 65–85 minutos · PySpark DataFrame API</p><div class="toc"><strong>Nesta aula</strong><a href="#objetivos">1. Objetivos</a><a href="#udf">2. UDF escalar</a><a href="#alternativas">3. Funções nativas</a><a href="#pandas">4. Pandas UDF</a><a href="#arrow">5. Arrow</a><a href="#cuidados">6. Cuidados</a><a href="#decisao">7. Árvore de decisão</a><a href="#fixacao">8. Fixação</a></div><h2 id="objetivos">1. Objetivos de aprendizagem</h2><ul><li>Entender o custo e as limitações das UDFs Python.</li><li>Priorizar expressões nativas do Spark.</li><li>Reconhecer quando Pandas UDFs ou Arrow podem ser adequados.</li><li>Definir schemas e testar funções personalizadas.</li></ul>
+<h2 id="udf">2. UDF escalar</h2><p>Uma UDF permite aplicar lógica personalizada que não está expressa facilmente nas funções nativas. Uma UDF Python escalar tradicional pode envolver serialização e troca de dados entre JVM e Python, com overhead relevante. O comportamento exato depende do modo de execução, da versão e da configuração.</p><pre><code>from pyspark.sql.functions import udf
+from pyspark.sql.types import StringType
+
+def classificar(codigo):
+    if codigo is None:
+        return "INDEFINIDO"
+    return codigo.strip().upper()
+
+classificar_udf = udf(classificar, StringType())
+resultado = df.withColumn("codigo_norm", classificar_udf("codigo"))</code></pre>
+<h2 id="alternativas">3. Prefira funções nativas</h2><pre><code>resultado = df.withColumn(
+    "codigo_norm",
+    F.upper(F.trim(F.col("codigo")))
+)</code></pre><p>Quando a regra pode ser expressa com funções nativas, elas normalmente permitem ao Catalyst analisar e otimizar melhor o plano. Antes de criar UDF, pesquise a API de funções do Spark SQL.</p>
+<h2 id="pandas">4. Pandas UDF</h2><p>Pandas UDFs utilizam Apache Arrow para transferência colunar e trabalham com pandas Series ou DataFrames em lotes, conforme o tipo de UDF. Podem ser úteis para algoritmos vetorizados já existentes em Python, mas adicionam dependências, requisitos de memória e custos de conversão.</p><pre><code>from pyspark.sql.functions import pandas_udf
+import pandas as pd
+
+@pandas_udf("double")
+def normalizar_lote(s: pd.Series) -> pd.Series:
+    return (s - s.mean()) / s.std()
+
+resultado = df.withColumn("valor_z", normalizar_lote("valor"))</code></pre><p>Este exemplo é didático: a média e o desvio são calculados por lote recebido pela função, não necessariamente sobre a população global. Para estatísticas globais, utilize agregações/window ou outra estratégia distribuída apropriada.</p>
+<h2 id="arrow">5. Arrow e limites</h2><p>Arrow reduz parte do overhead de serialização ao transferir dados em formato colunar. Não elimina custo de execução Python, não torna qualquer função automaticamente eficiente e não elimina pressão de memória. O tamanho dos batches, tipos suportados e comportamento variam com versão e configuração.</p>
+<h2 id="cuidados">6. Cuidados de produção</h2><ul><li>Declare schema de retorno corretamente.</li><li>Trate nulos, tipos inesperados e exceções.</li><li>Evite estado global e dependência de ordem de execução.</li><li>Garanta que a função seja determinística quando a regra exigir.</li><li>Meça tempo, memória e volume em dados representativos.</li><li>Verifique compatibilidade de Python, pandas e PyArrow no runtime.</li></ul>
+<h2 id="decisao">7. Árvore de decisão</h2><ol><li>A regra existe em funções nativas Spark SQL? Use a função nativa.</li><li>É uma transformação de lote vetorizável que exige biblioteca Python? Avalie Pandas UDF ou APIs Arrow.</li><li>É lógica realmente não expressável de outra forma? Avalie UDF escalar, mensurando o custo.</li><li>É um algoritmo global ou precisa de estado entre partições? Reavalie a arquitetura; UDF por linha pode ser inadequada.</li></ol>
+<h2 id="fixacao">8. Atividade de fixação</h2><ol><li>Por que UDF Python pode ser mais lenta que funções nativas?</li><li>Qual o papel do Arrow?</li><li>Por que a média em Pandas UDF por lote não é necessariamente global?</li><li>Quais dependências precisam ser verificadas?</li></ol><h3>Desafio</h3><p>Implemente uma normalização de texto usando função nativa e uma UDF. Compare planos e tempo com dados sintéticos. Documente as condições do experimento e explique por que o resultado não deve ser generalizado sem testes adicionais.</p><div class="callout"><strong>Ideia-chave:</strong> UDF é uma ferramenta de extensão, não o primeiro recurso. Priorize o motor nativo e escolha execução Python personalizada com evidências.</div>
+<p><strong>Referência oficial:</strong> <a href="https://spark.apache.org/docs/latest/api/python/user_guide/udfandudtf.html" target="_blank" rel="noopener">PySpark UDFs e UDTFs</a>.</p><div class="actions"><a class="button secondary" href="aula23.html">← Aula anterior</a><a class="button" href="aula25.html">Próxima aula →</a></div></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Aula 24</footer></div></body></html>
