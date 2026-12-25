@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Databricks Academy: DataFrames, schemas e contratos de dados. Desenvolvimento avançado com PySpark."><meta name="theme-color" content="#07111f"><title>Aula 19 · DataFrames, schemas e contratos de dados · Databricks Academy</title><link rel="stylesheet" href="../assets/portal.css"></head><body><div class="shell"><header class="top"><a class="brand" href="../index.html"><span class="brand-mark">DK</span><span>LIGA DO KÓDIGO<small>ACADEMY · DATABRICKS</small></span></a><a class="back" href="../modulos/modulo03.html">← Módulo 03</a></header><main class="lesson"><span class="eyebrow">Módulo 03 · Aula 19</span><h1>DataFrames, schemas e contratos de dados</h1><p class="meta">Nível: fundamental · Tempo estimado: 55–70 minutos · PySpark DataFrame API</p><div class="toc"><strong>Nesta aula</strong><a href="#objetivos">1. Objetivos</a><a href="#dataframe">2. DataFrame</a><a href="#schema">3. Schema explícito</a><a href="#tipos">4. Tipos e contratos</a><a href="#leitura">5. Leitura robusta</a><a href="#boas">6. Boas práticas</a><a href="#fixacao">7. Fixação</a></div><h2 id="objetivos">1. Objetivos de aprendizagem</h2><ul><li>Compreender DataFrame como estrutura distribuída e tabular.</li><li>Definir schemas explícitos com tipos adequados.</li><li>Evitar inferência desnecessária e conversões ambíguas.</li><li>Tratar schema como contrato entre produtores e consumidores.</li></ul>
+<h2 id="dataframe">2. DataFrame em PySpark</h2><p>Um DataFrame é uma coleção distribuída de dados organizada em colunas nomeadas. A API permite declarar transformações de forma expressiva, enquanto Spark SQL constrói e otimiza o plano de execução. Prefira DataFrames e funções nativas para transformações estruturadas; RDDs permanecem úteis em casos específicos de baixo nível, mas não são a escolha padrão para ETL tabular.</p>
+<h2 id="schema">3. Definindo schema explícito</h2><pre><code>from pyspark.sql.types import (
+    StructType, StructField, StringType,
+    IntegerType, DecimalType, TimestampType
+)
+
+pedido_schema = StructType([
+    StructField("pedido_id", StringType(), nullable=False),
+    StructField("cliente_id", StringType(), nullable=False),
+    StructField("loja_id", IntegerType(), nullable=True),
+    StructField("valor_total", DecimalType(18, 2), nullable=True),
+    StructField("criado_em", TimestampType(), nullable=True)
+])
+
+pedidos = spark.read.schema(pedido_schema).json("/dados/pedidos")</code></pre><p>O schema explícito documenta tipos esperados e reduz ambiguidades da inferência. Ele não substitui validação: dados incompatíveis, campos ausentes e valores inválidos ainda precisam de uma estratégia definida para cada fonte e formato.</p>
+<h2 id="tipos">4. Tipos e contratos</h2><p>Escolha tipos de acordo com a semântica do domínio. Valores monetários devem usar tipos decimais com precisão e escala definidas, não ponto flutuante binário como padrão. Identificadores frequentemente devem ser strings para preservar zeros à esquerda e evitar operações aritméticas indevidas. Datas e timestamps precisam de regras explícitas de fuso e interpretação.</p><ul><li><strong>Nullable:</strong> descreve se o campo pode estar ausente/nulo no schema; não valida sozinho a regra de negócio.</li><li><strong>Decimal:</strong> adequado para valores financeiros com precisão definida.</li><li><strong>Timestamp:</strong> documente timezone, origem e semântica do instante.</li><li><strong>String:</strong> útil para códigos, chaves externas e identificadores.</li></ul>
+<h2 id="leitura">5. Leitura robusta</h2><pre><code>from pyspark.sql import functions as F
+
+raw = (
+    spark.read
+    .option("mode", "PERMISSIVE")
+    .schema(pedido_schema)
+    .json("/dados/pedidos")
+)
+
+validos = raw.filter(
+    F.col("pedido_id").isNotNull() &
+    F.col("cliente_id").isNotNull()
+)</code></pre><p>Modos de leitura e tratamento de registros malformados variam por formato e conector. Defina se o processo deve falhar, descartar, capturar em coluna de corrupção ou encaminhar registros inválidos para quarentena. Não silencie erros de parsing sem observabilidade.</p>
+<h2 id="boas">6. Boas práticas</h2><ul><li>Versione schemas importantes junto ao código.</li><li>Documente campos, unidades, domínios e nulabilidade.</li><li>Valide compatibilidade antes de publicar mudanças.</li><li>Separe schema técnico de regras de qualidade de negócio.</li><li>Evite depender de inferência automática em pipelines críticos.</li></ul>
+<h2 id="fixacao">7. Atividade de fixação</h2><ol><li>Por que um identificador com zeros à esquerda pode ser string?</li><li>Qual a vantagem de DecimalType para valores monetários?</li><li>O que o atributo nullable garante e o que ele não garante?</li><li>Como você trataria registros com schema inválido?</li></ol><h3>Desafio</h3><p>Crie um schema para itens de pedido com identificador, produto, quantidade, preço unitário e instante de atualização. Justifique cada tipo e defina quais campos são obrigatórios. Em seguida, construa uma validação para quantidade positiva e preço não negativo.</p><div class="callout"><strong>Ideia-chave:</strong> schema é um contrato técnico. Em produção, ele precisa ser explícito, versionado, observado e acompanhado por regras de qualidade.</div><div class="actions"><a class="button secondary" href="../aulas/aula18.html">← Aula anterior</a><a class="button" href="aula20.html">Próxima aula →</a></div></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Aula 19</footer></div></body></html>
