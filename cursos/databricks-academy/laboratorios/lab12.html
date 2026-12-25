@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Laboratório 12: governança corporativa com Unity Catalog."><meta name="theme-color" content="#07111f"><title>Laboratório 12 · Governança corporativa com Unity Catalog · Databricks Academy</title><link rel="stylesheet" href="../assets/portal.css"></head><body><div class="shell"><header class="top"><a class="brand" href="../index.html"><span class="brand-mark">DK</span><span>LIGA DO KÓDIGO<small>ACADEMY · DATABRICKS</small></span></a><a class="back" href="../modulos/modulo12.html">← Módulo 12</a></header><main class="lesson"><span class="eyebrow">Módulo 12 · Laboratório 12</span><h1>Governança corporativa com Unity Catalog</h1><p class="meta">Nível: avançado · Tempo estimado: 6–8 horas · Catálogos, storage, grants, ABAC, lineage, auditoria e sharing</p><div class="callout"><strong>Objetivo:</strong> implementar um blueprint de governança para a empresa fictícia Varejo Horizonte. O laboratório exige workspace com Unity Catalog para executar comandos de governança. Recursos avançados como ABAC, classificação automática e Delta Sharing dependem de disponibilidade, privilégios e configuração; quando não disponíveis, documente o desenho e execute as partes compatíveis. Não é necessário provisionar três clouds pagas.</div>
+<h2>1. Cenário e requisitos</h2><p>A empresa possui domínios sales, customer e finance, ambientes dev e prod, equipes de engenharia, analytics, stewardship e auditoria. Dados incluem PII, transações e métricas comerciais. O objetivo é impedir acesso indevido e manter rastreabilidade.</p><pre><code>Metastore regional
+  ├── retail_dev
+  │    ├── sales_bronze / sales_silver / sales_gold
+  │    └── customer / finance
+  └── retail_prod
+       ├── sales_bronze / sales_silver / sales_gold
+       └── customer / finance</code></pre><p>Esse desenho é ponto de partida didático. Decida se catálogo por ambiente ou por domínio é mais adequado e justifique.</p>
+<h2>2. Parte A — Inventário e namespace</h2><p>Inspecione metastore e objetos existentes. Registre região, workspaces associados, owners, catálogo default e objetos Hive legados. Crie catálogo e schemas somente com aprovação e privilégio apropriado.</p><pre><code>CREATE CATALOG IF NOT EXISTS retail_dev;
+CREATE SCHEMA IF NOT EXISTS retail_dev.sales_bronze;
+CREATE SCHEMA IF NOT EXISTS retail_dev.sales_silver;
+CREATE SCHEMA IF NOT EXISTS retail_dev.sales_gold;
+CREATE SCHEMA IF NOT EXISTS retail_dev.customer;
+CREATE SCHEMA IF NOT EXISTS retail_dev.finance;</code></pre><p>Repita o desenho para produção apenas em ambiente isolado e autorizado. Documente nomes totalmente qualificados.</p>
+<h2>3. Parte B — Dados sintéticos e objetos</h2><pre><code>CREATE TABLE IF NOT EXISTS retail_dev.sales_gold.daily_sales (
+  sale_date DATE,
+  store_id STRING,
+  gross_sales DECIMAL(18,2),
+  order_count BIGINT
+);
+CREATE TABLE IF NOT EXISTS retail_dev.customer.customer_profile (
+  customer_id STRING,
+  full_name STRING,
+  email STRING,
+  region STRING
+);</code></pre><p>Insira dados fictícios. Classifique email e full_name como dados pessoais e registre owner, descrição, domínio, SLA e finalidade.</p>
+<h2>4. Parte C — RBAC e grants</h2><p>Use grupos corporativos previamente provisionados. Exemplo ilustrativo:</p><pre><code>GRANT USE CATALOG ON CATALOG retail_dev TO grp_analysts;
+GRANT USE SCHEMA ON SCHEMA retail_dev.sales_gold TO grp_analysts;
+GRANT SELECT ON SCHEMA retail_dev.sales_gold TO grp_analysts;
+GRANT USE CATALOG ON CATALOG retail_dev TO grp_engineers;
+GRANT USE SCHEMA ON SCHEMA retail_dev.sales_silver TO grp_engineers;
+GRANT SELECT, MODIFY ON SCHEMA retail_dev.sales_silver TO grp_engineers;</code></pre><p>Adapte privilégios ao que o principal precisa. Teste acesso positivo e negativo com usuários de cada grupo. Não conceda ALL PRIVILEGES em catálogo como atalho.</p>
+<h2>5. Parte D — Managed e external storage</h2><p>Desenhe storage credential para cloud escolhida, external location e managed storage por catálogo. Use identidade de máquina e path dedicado. Se não tiver privilégio de administrador cloud/metastore, entregue diagrama e matriz de políticas sem criar credenciais.</p><pre><code>-- Exemplo conceitual; nome e parâmetros variam por cloud.
+CREATE EXTERNAL LOCATION retail_landing
+URL 's3://&lt;bucket&gt;/retail/landing'
+WITH (STORAGE CREDENTIAL retail_storage_credential);</code></pre><p>Para Azure use URI ADLS Gen2 e para GCP URI GCS suportado no ambiente. Não copie literalmente o exemplo S3 para outras clouds. Conceda READ FILES/WRITE FILES apenas aos grupos necessários.</p>
+<h2>6. Parte E — Workspace bindings</h2><p>Se houver workspaces dev/prod, restrinja catálogos e credenciais ao workspace adequado. Teste se workspace dev não consegue usar credencial ou localização de produção. Documente quais objetos exigem binding e quais grants continuam necessários.</p>
+<h2>7. Parte F — Governed tags e classificação</h2><p>Defina taxonomia padronizada: sensitivity=public/internal/confidential/restricted, domain=sales/customer/finance e data_owner. Se governed tags estiverem disponíveis, crie tag policies e limite ASSIGN. Aplique tags em tabelas e colunas. Se data classification estiver habilitada, compare detecções com classificação manual e registre falsos positivos/negativos.</p>
+<h2>8. Parte G — Row filter e column mask</h2><p>Crie política para que analistas regionais vejam apenas sua região e e-mail seja mascarado. O exemplo abaixo ilustra o desenho, não uma implementação universal pronta: adapte função de identidade, permissões e sintaxe à versão/feature habilitada.</p><pre><code>-- Esboço conceitual: implementar função autorizada
+-- e aplicar row filter / column mask no objeto-alvo.
+-- Validar com principals distintos e consultas negativas.</code></pre><p>Se ABAC estiver disponível, aplique política baseada em governed tags no escopo definido. Caso contrário, implemente mecanismo por tabela suportado, como row filters, masks ou views controladas. Registre limitações e evidências.</p>
+<h2>9. Parte H — Lineage e auditoria</h2><p>Execute transformação de tabela Bronze para Silver e Gold usando Spark SQL ou DataFrame API em objetos UC. Consulte lineage no Catalog Explorer. Verifique eventos de auditoria disponíveis e, se autorizado, consulte system tables relevantes. Restrinja acesso a logs e evite exportar dados pessoais sem necessidade.</p>
+<h2>10. Parte I — Delta Sharing</h2><p>Modele provider, share e recipient para compartilhar vendas agregadas com uma franquia. Crie view sem PII, documente contrato, frequência de atualização, destinatário, revogação e auditoria. Se Delta Sharing não estiver habilitado, entregue blueprint e não declare sharing executado.</p>
+<h2>11. Parte J — Testes de segurança</h2><ul><li>Analista acessa Gold, mas não Bronze.</li><li>Engenheiro não acessa finance restrito sem autorização.</li><li>Workspace dev não usa credencial prod.</li><li>Coluna PII é mascarada para grupo sem privilégio.</li><li>Row filter restringe a região correta.</li><li>Usuário sem BROWSE/SELECT não lê objeto indevido conforme política.</li><li>Recipient externo acessa somente share autorizado.</li></ul><p>Registre identidade usada, consulta, resultado esperado e resultado observado. A validação deve incluir cenários negativos.</p>
+<h2>12. Parte K — Operating model e métricas</h2><p>Defina owners e stewards por domínio, processo de aprovação, periodicidade de revisão de grants, classificação, lineage, auditoria, retenção e revogação. Métricas sugeridas: ativos com owner, ativos classificados, grants amplos, objetos sem uso, dados sensíveis sem proteção e tempo de revogação.</p>
+<h2>13. Entrega e avaliação</h2><ul><li>Diagrama de metastore, workspaces, catálogos e schemas.</li><li>Matriz RBAC e evidência de testes negativos.</li><li>Desenho de managed/external storage e credenciais cloud.</li><li>Workspace bindings e segregação dev/prod.</li><li>Taxonomia de tags e política ABAC ou alternativa suportada.</li><li>Lineage, auditoria e inventário de ativos.</li><li>Blueprint ou execução de Delta Sharing.</li><li>Runbook, owners, métricas e plano de revisão periódica.</li></ul>
+<h2>14. Segurança, custos e teardown</h2><ul><li>Use apenas dados sintéticos; nunca coloque PII real no laboratório.</li><li>Não grave secrets, tokens ou chaves em notebooks/repositório.</li><li>Crie objetos em catálogo de laboratório e com privilégio mínimo.</li><li>Não altere bindings, credenciais ou grants de produção sem aprovação.</li><li>Remova objetos temporários somente após validar ownership e impacto.</li><li>Não exclua buckets ou paths externos como parte de teardown genérico.</li></ul>
+<div class="callout"><strong>Importante:</strong> managed e external têm ciclos de vida diferentes. Revogar acesso no Unity Catalog não remove automaticamente todas as permissões diretas no provedor cloud. Valide ambas as camadas e não confunda blueprint com configuração efetivamente aplicada.</div><div class="actions"><a class="button secondary" href="../aulas/aula98.html">← Aula 98</a><a class="button" href="../modulos.html">Concluir Módulo 12 →</a></div></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Laboratório 12</footer></div></body></html>
