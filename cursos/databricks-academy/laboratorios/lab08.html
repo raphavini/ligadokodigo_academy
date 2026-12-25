@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Laboratório 08: pipeline de aquisição incremental de dados."><meta name="theme-color" content="#07111f"><title>Laboratório 08 · Pipeline de aquisição incremental · Databricks Academy</title><link rel="stylesheet" href="../assets/portal.css"></head><body><div class="shell"><header class="top"><a class="brand" href="../index.html"><span class="brand-mark">DK</span><span>LIGA DO KÓDIGO<small>ACADEMY · DATABRICKS</small></span></a><a class="back" href="../modulos/modulo08.html">← Módulo 08</a></header><main class="lesson"><span class="eyebrow">Módulo 08 · Laboratório 08</span><h1>Pipeline de aquisição incremental de dados</h1><p class="meta">Nível: intermediário/avançado · Tempo estimado: 4–6 horas · Arquivos, API, CDC, Delta e confiabilidade</p><div class="callout"><strong>Objetivo:</strong> construir um pipeline didático de ingestão para uma empresa fictícia de varejo. O laboratório separa o que será executado em Spark/Databricks do que será representado por blueprint cloud. Não exige provisionar serviços pagos nem usar dados pessoais reais.</div>
+<h2>1. Cenário</h2><p>A Varejo Horizonte recebe pedidos em arquivos JSON, dados de clientes por API REST, alterações de clientes por eventos CDC e estoque de um banco relacional. O objetivo é construir uma aquisição confiável para a camada Bronze, com rastreabilidade, deduplicação inicial, quarentena e métricas de reconciliação.</p>
+<h2>2. Estrutura de trabalho</h2><pre><code>lab08/
+  data/
+    orders/
+      batch_001.json
+      batch_002.json
+    customers_api/
+      page_001.json
+      page_002.json
+    customers_cdc/
+      changes_001.json
+  notebooks/
+    01_file_ingestion.py
+    02_api_ingestion.py
+    03_cdc_ingestion.py
+    04_reconciliation.py
+  contracts/
+    orders.yaml
+    customers_api.yaml
+    customers_cdc.yaml
+  docs/
+    architecture.md
+    runbook.md
+    adr.md</code></pre><p>Você pode criar os arquivos localmente, em um volume Unity Catalog ou em um diretório de laboratório no workspace. Ajuste os paths ao ambiente real e nunca comite credenciais.</p>
+<h2>3. Dados sintéticos</h2><p>Crie arquivos JSON com pedidos. Exemplo:</p><pre><code>{"order_id":"O-1001","customer_id":"C-10","order_ts":"2026-12-20T10:15:00Z","amount":149.90,"status":"PAID"}
+{"order_id":"O-1002","customer_id":"C-11","order_ts":"2026-12-20T10:17:00Z","amount":89.50,"status":"CREATED"}</code></pre><p>Adicione em outro lote um novo campo opcional, como <code>discount</code>, e uma linha inválida para testar schema drift e quarentena. Inclua um pedido repetido para testar deduplicação por chave e regra de precedência.</p>
+<h2>4. Entregável A — contratos</h2><p>Para cada fonte, documente owner, formato, schema, chave, cursor, semântica de delete, timezone, frequência, SLA, volume, retenção, classificação, compatibilidade e contato operacional. O contrato deve explicar o que fazer com campos novos, ausentes e tipos incompatíveis.</p>
+<h2>5. Entregável B — ingestão de arquivos com Auto Loader</h2><p>Em workspace Databricks compatível, configure cloudFiles para JSON e grave a Bronze. Exemplo de referência:</p><pre><code>source_path = "&lt;landing_path&gt;/orders/"
+schema_path = "&lt;state_path&gt;/orders/schema"
+checkpoint_path = "&lt;state_path&gt;/orders/checkpoint"
+
+orders_stream = (
+    spark.readStream
+      .format("cloudFiles")
+      .option("cloudFiles.format", "json")
+      .option("cloudFiles.schemaLocation", schema_path)
+      .option("cloudFiles.inferColumnTypes", "true")
+      .load(source_path)
+)
+
+(orders_stream
+  .withColumn("_ingested_at", current_timestamp())
+  .withColumn("_source_file", input_file_name())
+  .writeStream
+  .option("checkpointLocation", checkpoint_path)
+  .trigger(availableNow=True)
+  .toTable("&lt;catalog&gt;.bronze.orders_raw"))</code></pre><p>Importe as funções necessárias de <code>pyspark.sql.functions</code>. Defina catálogo/schema e paths reais. Em Lakeflow pipelines, prefira a gestão de schema/checkpoint oferecida pelo pipeline quando aplicável. Teste reinício com o mesmo checkpoint e chegada de novos arquivos.</p>
+<h2>6. Entregável C — COPY INTO</h2><p>Crie uma tabela de destino e execute COPY INTO para uma pasta de arquivos estáticos. Compare tempo, operação, controle de subset e evolução de schema com Auto Loader. Não use o mesmo destino de produção dos testes sem planejar duplicidade e histórico.</p><pre><code>COPY INTO &lt;catalog&gt;.bronze.orders_copy
+FROM '&lt;external_location_path&gt;/orders/'
+FILEFORMAT = JSON
+FORMAT_OPTIONS ('multiLine' = 'false');</code></pre>
+<h2>7. Entregável D — API REST simulada</h2><p>Use os arquivos page_001.json e page_002.json como respostas de uma API paginada. Implemente uma função que recebe o token de continuação, valida a resposta, grava o payload bruto e retorna o próximo token. Em uma integração real, adicione autenticação por secret, timeout, 429/Retry-After, backoff com jitter e limites de concorrência. Não coloque token em notebook ou log.</p><p>O checkpoint de paginação deve avançar somente depois que a página estiver gravada com sucesso. Inclua chave de desempate para registros com mesmo updated_at e janela de sobreposição para dados atrasados.</p>
+<h2>8. Entregável E — CDC</h2><p>Crie eventos sintéticos com operation = INSERT, UPDATE e DELETE, customer_id e source_sequence. Ordene pelo campo de sequência, não pelo horário de chegada. Preserve deletes/tombstones e demonstre como um evento antigo atrasado não sobrescreve um estado mais recente. Documente como esse formato seria alimentado por Debezium, DMS ou Lakeflow Connect, conforme a origem.</p>
+<h2>9. Entregável F — Bronze, quarentena e reconciliação</h2><p>Grave payload bruto e metadados de origem na Bronze. Separe registros inválidos em quarentena com motivo, referência à origem e timestamp. Gere métricas: arquivos recebidos/processados, registros lidos, aceitos, rejeitados, chaves distintas, duplicatas, menor/maior timestamp e lag. Compare com totais esperados dos lotes.</p>
+<h2>10. Testes obrigatórios</h2><ul><li>Reexecutar o mesmo lote sem duplicar o estado final.</li><li>Reiniciar o Auto Loader com checkpoint persistente.</li><li>Adicionar uma coluna opcional e validar a política de evolução.</li><li>Incluir uma linha malformada e demonstrar quarentena/rescued data.</li><li>Simular API 429 e timeout sem perder cursor ou gerar retry infinito.</li><li>Reentregar evento CDC e provar idempotência.</li><li>Entregar evento atrasado e preservar a versão correta.</li><li>Executar reconciliação e explicar qualquer divergência.</li></ul>
+<h2>11. Alternativa sem workspace pago</h2><p>Se não houver workspace Databricks disponível, execute a lógica de parsing, deduplicação, contratos e reconciliação em PySpark local com arquivos sintéticos. Registre os trechos Auto Loader e COPY INTO como implementação-alvo e identifique explicitamente o que não foi executado. Não afirme que conectividade cloud ou comportamento gerenciado foi validado em ambiente local.</p>
+<h2>12. Segurança, custos e teardown</h2><ul><li>Use apenas dados fictícios e paths de laboratório.</li><li>Não armazene secrets, tokens ou chaves no repositório.</li><li>Estime DBUs, compute, storage, requests e tráfego de rede.</li><li>Desligue compute e jobs temporários.</li><li>Remova recursos e permissões temporárias após validar os resultados.</li><li>Preserve apenas artefatos e evidências não sensíveis.</li></ul>
+<h2>13. Entrega e avaliação</h2><p>Entregue notebooks/scripts, contratos, diagrama, resultados de testes, métricas de reconciliação, runbook e ADR. A avaliação considera: estratégia e contratos (15), arquivos e schema (20), API (15), CDC e idempotência (20), qualidade/reconciliação (15), segurança/observabilidade/teardown (15). Total: 100 pontos.</p>
+<h2>14. Defesa técnica</h2><ol><li>Quando você escolheria COPY INTO em vez de Auto Loader?</li><li>Por que exatamente uma vez no checkpoint não garante exatamente uma vez em efeitos externos?</li><li>Como evitar perder registros com o mesmo updated_at em uma API?</li><li>Qual a diferença entre snapshot JDBC, watermark e CDC?</li><li>Como comprovar completude após replay ou backfill?</li></ol>
+<div class="callout"><strong>Resultado esperado:</strong> uma camada Bronze reproduzível, com contratos claros, estado persistente, tratamento de erros, trilha de auditoria e plano de recuperação. O objetivo não é apenas carregar dados: é conseguir provar o que entrou, o que faltou e como recuperar.</div><div class="actions"><a class="button secondary" href="../aulas/aula66.html">← Aula 66</a><a class="button" href="../modulos.html">Voltar aos módulos →</a></div></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Laboratório 08</footer></div></body></html>
