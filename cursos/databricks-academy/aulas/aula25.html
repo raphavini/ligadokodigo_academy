@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Databricks Academy: Código PySpark reutilizável, modular e testável. Desenvolvimento avançado com PySpark."><meta name="theme-color" content="#07111f"><title>Aula 25 · Código PySpark reutilizável, modular e testável · Databricks Academy</title><link rel="stylesheet" href="../assets/portal.css"></head><body><div class="shell"><header class="top"><a class="brand" href="../index.html"><span class="brand-mark">DK</span><span>LIGA DO KÓDIGO<small>ACADEMY · DATABRICKS</small></span></a><a class="back" href="../modulos/modulo03.html">← Módulo 03</a></header><main class="lesson"><span class="eyebrow">Módulo 03 · Aula 25</span><h1>Código PySpark reutilizável, modular e testável</h1><p class="meta">Nível: avançado · Tempo estimado: 65–80 minutos · PySpark DataFrame API</p><div class="toc"><strong>Nesta aula</strong><a href="#objetivos">1. Objetivos</a><a href="#design">2. Design de transformações</a><a href="#modulos">3. Modularização</a><a href="#testes">4. Testes unitários</a><a href="#assertions">5. Assertions e qualidade</a><a href="#ambientes">6. Configuração</a><a href="#fixacao">7. Fixação</a></div><h2 id="objetivos">1. Objetivos de aprendizagem</h2><ul><li>Separar regras de negócio, I/O e orquestração.</li><li>Construir funções que recebem e retornam DataFrames.</li><li>Testar transformações com dados pequenos e determinísticos.</li><li>Evitar dependências ocultas de sessão e ambiente.</li></ul>
+<h2 id="design">2. Design de transformações</h2><p>Uma função de transformação deve preferencialmente receber um DataFrame e retornar outro DataFrame, sem executar efeitos colaterais inesperados. Leitura e escrita ficam em módulos próprios ou na camada de orquestração. Isso facilita testes, reutilização e execução em diferentes ambientes.</p><pre><code>from pyspark.sql import DataFrame
+from pyspark.sql import functions as F
+
+def normalizar_clientes(df: DataFrame) -> DataFrame:
+    return (
+        df
+        .withColumn("nome", F.initcap(F.trim("nome")))
+        .withColumn("email", F.lower(F.trim("email")))
+        .filter(F.col("cliente_id").isNotNull())
+    )</code></pre>
+<h2 id="modulos">3. Modularização</h2><p>Uma estrutura simples pode separar <code>src/transformations</code>, <code>src/io</code>, <code>src/quality</code>, <code>jobs</code> e <code>tests</code>. Evite módulos enormes e funções que misturam leitura, transformação, gravação, logging e decisões de ambiente.</p><pre><code>project/
+├── src/
+│   ├── transformations/
+│   │   └── clientes.py
+│   ├── quality/
+│   │   └── rules.py
+│   └── io/
+│       └── readers.py
+├── jobs/
+│   └── clientes_job.py
+└── tests/
+    └── test_clientes.py</code></pre>
+<h2 id="testes">4. Testes unitários</h2><p>PySpark fornece utilitários para comparar DataFrames em testes. Crie SparkSession de teste conforme a infraestrutura de CI, mantenha fixtures pequenas e controle a ordem quando a comparação exigir resultado ordenado.</p><pre><code>from pyspark.testing import assertDataFrameEqual
+
+def test_normalizar_clientes(spark):
+    entrada = spark.createDataFrame(
+        [(1, "  maria silva ", " MARIA@EXEMPLO.COM "), (None, "x", "x")],
+        ["cliente_id", "nome", "email"]
+    )
+
+    esperado = spark.createDataFrame(
+        [(1, "Maria Silva", "maria@exemplo.com")],
+        ["cliente_id", "nome", "email"]
+    )
+
+    obtido = normalizar_clientes(entrada)
+    assertDataFrameEqual(obtido, esperado)</code></pre><p>Confira as opções e disponibilidade do utilitário na versão de PySpark adotada. Para comparação semântica, ordene explicitamente quando a ordem fizer parte do contrato; DataFrames não garantem ordenação sem operação de sort.</p>
+<h2 id="assertions">5. Assertions e qualidade</h2><p>Além de comparar saída esperada, teste invariantes: chave não nula, ausência de duplicidade, domínio permitido, contagem mínima, soma reconciliada e limites. Assertions devem falhar com mensagens úteis e ser integradas ao fluxo de execução, não apenas executadas manualmente em notebooks.</p>
+<h2 id="ambientes">6. Configuração e dependências</h2><ul><li>Parametrize paths, catálogos e ambientes.</li><li>Não codifique credenciais no código.</li><li>Registre versões de Python, PySpark e dependências.</li><li>Evite lógica de negócio condicionada ao nome do workspace.</li><li>Separe configuração de desenvolvimento, teste e produção.</li></ul>
+<h2 id="fixacao">7. Atividade de fixação</h2><ol><li>Por que transformação pura é mais fácil de testar?</li><li>Por que não se deve assumir ordem em DataFrame?</li><li>Quais invariantes você testaria em uma dimensão de clientes?</li><li>Por que paths e credenciais não devem ficar fixos na função de negócio?</li></ol><h3>Desafio</h3><p>Transforme um notebook monolítico em funções de transformação e um job de orquestração. Escreva testes para pelo menos três regras, incluindo uma regra de nulos e uma de duplicidade.</p><div class="callout"><strong>Ideia-chave:</strong> código PySpark profissional precisa ser modular, testável e independente de detalhes do ambiente. Notebook é interface de desenvolvimento, não precisa ser o limite da arquitetura.</div>
+<p><strong>Referência oficial:</strong> <a href="https://spark.apache.org/docs/latest/api/python/getting_started/testing_pyspark.html" target="_blank" rel="noopener">Testing PySpark</a>.</p><div class="actions"><a class="button secondary" href="aula24.html">← Aula anterior</a><a class="button" href="aula26.html">Próxima aula →</a></div></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Aula 25</footer></div></body></html>
