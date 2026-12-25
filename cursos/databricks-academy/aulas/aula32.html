@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Databricks Academy: SQL e DataFrame API: interoperabilidade e boas práticas."><meta name="theme-color" content="#07111f"><title>Aula 32 · SQL e DataFrame API: interoperabilidade e boas práticas · Databricks Academy</title><link rel="stylesheet" href="../assets/portal.css"></head><body><div class="shell"><header class="top"><a class="brand" href="../index.html"><span class="brand-mark">DK</span><span>LIGA DO KÓDIGO<small>ACADEMY · DATABRICKS</small></span></a><a class="back" href="../modulos/modulo04.html">← Módulo 04</a></header><main class="lesson"><span class="eyebrow">Módulo 04 · Aula 32</span><h1>SQL e DataFrame API: interoperabilidade e boas práticas</h1><p class="meta">Nível: intermediário/avançado · Tempo estimado: 55–75 minutos · Duas interfaces, um plano de execução</p><div class="toc"><strong>Nesta aula</strong><a href="#sec1">1. Objetivos</a><a href="#sec2">2. Interoperabilidade</a><a href="#sec3">3. Exemplo híbrido</a><a href="#sec4">4. Quando escolher SQL</a><a href="#sec5">5. Evitar antipadrões</a><a href="#sec6">6. Testabilidade e contratos</a><a href="#sec7">7. Fixação</a></div><h2 id="sec1">1. Objetivos</h2><p>Combinar SQL e PySpark sem duplicar lógica, escolher a API adequada e manter legibilidade, testes e contratos.</p>
+<h2 id="sec2">2. Interoperabilidade</h2><p>Um DataFrame pode ser registrado como view e consultado por SQL; o resultado de <code>spark.sql()</code> é um DataFrame. Isso permite dividir responsabilidades: SQL para regras declarativas e PySpark para composição programática, parametrização e integração com bibliotecas.</p>
+<h2 id="sec3">3. Exemplo híbrido</h2><p><pre><code>base = spark.read.table("silver.pedidos")
+base.createOrReplaceTempView("pedidos")
+
+analitico = spark.sql("""
+ SELECT loja_id, date_trunc('MONTH', data_pedido) AS mes,
+        SUM(valor_total) AS receita
+ FROM pedidos
+ WHERE status = 'APROVADO'
+ GROUP BY loja_id, date_trunc('MONTH', data_pedido)
+""")
+
+saida = analitico.filter("receita > 10000")</code></pre> O exemplo é ilustrativo: funções de data e sintaxe podem variar entre versões e dialetos.</p>
+<h2 id="sec4">4. Quando escolher SQL</h2><p>SQL costuma ser excelente para transformações relacionais, agregações, janelas e consultas revisáveis por analistas. DataFrame API facilita composição dinâmica, abstrações reutilizáveis e integração com código Python. Não escolha pela preferência pessoal: considere equipe, manutenção, testes e compatibilidade.</p>
+<h2 id="sec5">5. Evitar antipadrões</h2><p>Não misture strings SQL construídas com entrada não confiável. Use parâmetros/valores vinculados quando disponíveis no ambiente, valide identificadores dinamicamente e evite UDFs Python para operações que já existem como funções nativas.</p>
+<h2 id="sec6">6. Testabilidade e contratos</h2><p>Teste o schema, tipos, nulabilidade relevante, cardinalidade, regras de negócio e resultados de borda. SQL também deve ser versionado, revisado e executado em ambientes controlados. Evite lógica duplicada entre notebooks, views e jobs.</p>
+<h2 id="sec7">7. Fixação</h2><p>Quais vantagens da API DataFrame? Quando SQL facilita revisão? Como evitar injeção ou SQL dinâmico inseguro? Como testar um resultado SQL?</p><div class="callout"><strong>Prática profissional:</strong> valide sintaxe, comportamento e disponibilidade na versão do Apache Spark ou Databricks Runtime utilizada. Diferencie recursos do engine Spark de extensões específicas da plataforma.</div><div class="actions"><a class="button secondary" href="aula31.html">← Aula anterior</a><a class="button" href="aula33.html">Próxima aula →</a></div></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Aula 32</footer></div></body></html>
