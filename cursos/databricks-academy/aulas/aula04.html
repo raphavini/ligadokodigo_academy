@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Organização do repositório GitHub, padrão de notebooks e estrutura dos laboratórios da Databricks Academy."><meta name="theme-color" content="#07111f"><title>Aula 04 · GitHub e laboratórios · Databricks Academy</title><link rel="stylesheet" href="../assets/portal.css"></head>
+<body><div class="shell"><header class="top"><a class="brand" href="../index.html"><span class="brand-mark">DK</span><span>LIGA DO CÓDIGO<small>ACADEMY · DATABRICKS</small></span></a><a class="back" href="../modulos/modulo00.html">← Módulo 00</a></header>
+<main class="lesson"><span class="eyebrow">Módulo 00 · Aula 04</span><h1>Organização do GitHub e padrão dos laboratórios</h1><p class="meta">Nível: introdutório · Tempo estimado: 35–50 minutos · Tipo: aula prática de organização</p>
+<div class="toc"><strong>Nesta aula</strong><a href="#objetivos">1. Objetivos</a><a href="#repositorio">2. Repositório da formação</a><a href="#estrutura">3. Organização dos artefatos</a><a href="#fluxo">4. Fluxo Git</a><a href="#padrao">5. Padrão de laboratório</a><a href="#nomenclatura">6. Convenções</a><a href="#entrega">7. Entrega</a></div>
+<h2 id="objetivos">1. Objetivos de aprendizagem</h2><ul><li>Localizar os materiais da Databricks Academy no repositório da Liga do Kódigo.</li><li>Entender a diferença entre material publicado e artefato produzido pelo aluno.</li><li>Organizar notebooks, scripts, dados sintéticos e evidências.</li><li>Versionar alterações sem publicar segredos ou dados inadequados.</li></ul>
+<h2 id="repositorio">2. Repositório da formação</h2><p>O repositório oficial da trilha é <a href="https://github.com/raphavini/ligadokodigo_academy" target="_blank" rel="noopener">raphavini/ligadokodigo_academy</a>. A área da Databricks Academy contém as páginas HTML publicadas, documentação complementar e diretórios de laboratórios e projetos.</p><p>O conteúdo publicado no site é material de referência. Você pode criar uma cópia pessoal do repositório ou um repositório próprio para seus exercícios. Não altere o material original como se fosse sua área de trabalho.</p>
+<h2 id="estrutura">3. Organização dos artefatos</h2><pre><code>ligadokodigo_academy/
+└── cursos/
+    └── databricks-academy/
+        ├── index.html
+        ├── modulos.html
+        ├── aulas/
+        ├── modulos/
+        ├── docs/
+        ├── laboratorios/
+        ├── projetos/
+        └── avaliacoes/</code></pre><p>Para seus próprios estudos, recomendamos uma estrutura separada e simples:</p><pre><code>databricks-estudos/
+├── README.md
+├── notebooks/
+│   ├── modulo00/
+│   ├── modulo01/
+│   └── ...
+├── scripts/
+├── dados/
+│   ├── raw/
+│   └── processed/
+├── evidencias/
+└── .gitignore</code></pre><p>Os diretórios <code>dados/</code> e <code>evidencias/</code> devem conter apenas arquivos pequenos, sintéticos e adequados para versionamento. Para conjuntos grandes, utilize armazenamento apropriado e documente como obtê-los.</p>
+<h2 id="fluxo">4. Fluxo Git recomendado</h2><p>Comece clonando o repositório e criando uma pasta de trabalho própria. Para exercícios pessoais, você pode iniciar um repositório separado:</p><pre><code>mkdir databricks-estudos
+cd databricks-estudos
+git init
+git status</code></pre><p>O ciclo de trabalho mais comum é:</p><ol><li>Consultar o enunciado e os critérios de conclusão.</li><li>Preparar o notebook ou script local.</li><li>Executar e validar os resultados.</li><li>Revisar arquivos modificados com <code>git status</code> e <code>git diff</code>.</li><li>Adicionar somente os arquivos desejados com <code>git add</code>.</li><li>Criar um commit com mensagem clara.</li><li>Enviar para seu repositório remoto, se desejar.</li></ol><pre><code>git status
+git diff
+git add notebooks/modulo00/
+git commit -m "feat: adicionar primeiro notebook Databricks"</code></pre>
+<h2 id="padrao">5. Padrão de laboratório</h2><p>Todos os laboratórios da formação seguirão uma estrutura consistente para facilitar reprodução, avaliação e comparação entre ambientes.</p><table><thead><tr><th>Seção</th><th>O que deve conter</th></tr></thead><tbody><tr><td>Contexto</td><td>Problema de negócio e cenário técnico.</td></tr><tr><td>Objetivos</td><td>Competências que serão demonstradas.</td></tr><tr><td>Ambiente</td><td>Edição, provedor, região e recursos necessários.</td></tr><tr><td>Custos e permissões</td><td>Recursos cobrados, permissões e limites conhecidos.</td></tr><tr><td>Execução</td><td>Passos, código, consultas e resultados esperados.</td></tr><tr><td>Validação</td><td>Testes e critérios objetivos de sucesso.</td></tr><tr><td>Limpeza</td><td>Como interromper compute e remover recursos criados.</td></tr><tr><td>Desafio</td><td>Variação para resolver sem copiar o passo a passo.</td></tr></tbody></table><p>Quando um laboratório depender de AWS, Azure ou GCP, o material identificará a implementação validada e suas limitações. Não será presumida equivalência entre serviços dos provedores.</p>
+<h2 id="nomenclatura">6. Convenções de nomenclatura e segurança</h2><ul><li>Use nomes curtos e descritivos, com módulo e objetivo: <code>m00_ambiente_databricks</code>.</li><li>Separe dados de entrada, dados produzidos e código.</li><li>Prefira dados sintéticos ou datasets públicos autorizados.</li><li>Não inclua tokens, senhas, chaves, certificados, arquivos <code>.env</code> ou configurações privadas.</li><li>Adicione regras ao <code>.gitignore</code> para arquivos locais e temporários.</li><li>Documente dependências e passos de reprodução no <code>README.md</code>.</li></ul>
+<h2 id="entrega">7. Entrega desta aula</h2><p>Prepare uma pasta local chamada <code>databricks-estudos</code> com:</p><ol><li>Um <code>README.md</code> com seu objetivo de aprendizagem e ambiente utilizado.</li><li>As pastas <code>notebooks/</code>, <code>scripts/</code> e <code>evidencias/</code>.</li><li>Um arquivo <code>.gitignore</code> que evite versionar arquivos de ambiente e segredos.</li><li>Um commit inicial com a estrutura.</li></ol><p>Exemplo mínimo de <code>.gitignore</code>:</p><pre><code>.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store</code></pre>
+<div class="callout"><strong>Conclusão:</strong> ao manter material didático, código, dados e evidências organizados, você consegue reproduzir experimentos, comparar resultados e apresentar seu trabalho com clareza.</div>
+<div class="actions"><a class="button secondary" href="aula03.html">← Aula 03</a><a class="button" href="../laboratorios/lab00.html">Iniciar Laboratório 00 →</a></div></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Aula 04</footer></div></body></html>
