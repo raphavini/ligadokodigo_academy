@@ -1,6 +1,14 @@
 # Databricks Academy
 
-Formação em Engenharia de Dados com Databricks, Apache Spark e Google Cloud Platform, publicada como parte da Liga do Kódigo Academy.
+Formação multicloud em Engenharia de Dados com Databricks, Apache Spark e arquitetura Lakehouse, publicada como parte da Liga do Kódigo Academy.
+
+## Abrangência
+
+- AWS (Amazon Web Services)
+- Microsoft Azure
+- Google Cloud Platform (GCP)
+
+O curso não é centrado em um único provedor. Os fundamentos da plataforma e do processamento de dados serão apresentados como core comum; depois, as integrações e decisões de infraestrutura serão comparadas nos três ecossistemas.
 
 ## Acessar o curso
 
@@ -11,8 +19,9 @@ A experiência de aprendizagem para os alunos começa em [Visão geral do curso]
 - Conteúdo em português.
 - Formação do básico ao avançado.
 - Apache Spark aprofundado.
-- Google Cloud Platform como nuvem principal.
+- Databricks e Lakehouse em AWS, Azure e GCP.
 - Aulas práticas, laboratórios, exercícios e projeto integrador.
+- Comparação de armazenamento, identidade, rede, ingestão, governança e custos.
 - Preparação para as certificações Data Engineer Associate e Professional.
 
 ## Estrutura
@@ -33,8 +42,8 @@ As páginas HTML são os arquivos finais consumidos diretamente pelo site estát
 
 ## Cuidados com cloud
 
-Cada laboratório deve identificar pré-requisitos, permissões, recursos que podem gerar custos, procedimento de limpeza e limitações da edição gratuita. Nunca versionar credenciais, tokens ou secrets.
+Cada laboratório deve identificar provedor, região, permissões, recursos que podem gerar custos, procedimento de limpeza e limitações da edição/workspace. Não é obrigatório manter contas pagas nos três provedores. Nunca versionar credenciais, tokens ou secrets.
 
 ## Atualização
 
-Registrar nas aulas as versões, recursos e datas de validação relevantes. A disponibilidade depende da edição, região, configuração do workspace e evolução dos serviços Databricks e Google Cloud.
+Registrar nas aulas as versões, recursos e datas de validação relevantes. A disponibilidade depende da edição, provedor, região, configuração do workspace e evolução dos serviços Databricks e cloud.
