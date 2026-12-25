@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Laboratório 11: orquestração de um Lakehouse corporativo com Lakeflow Jobs."><meta name="theme-color" content="#07111f"><title>Laboratório 11 · Orquestração de um Lakehouse corporativo · Databricks Academy</title><link rel="stylesheet" href="../assets/portal.css"></head><body><div class="shell"><header class="top"><a class="brand" href="../index.html"><span class="brand-mark">DK</span><span>LIGA DO KÓDIGO<small>ACADEMY · DATABRICKS</small></span></a><a class="back" href="../modulos/modulo11.html">← Módulo 11</a></header><main class="lesson"><span class="eyebrow">Módulo 11 · Laboratório 11</span><h1>Orquestração de um Lakehouse corporativo</h1><p class="meta">Nível: avançado · Tempo estimado: 5–7 horas · Lakeflow Jobs, DAG, parâmetros, triggers, retries, monitoramento e bundles</p><div class="callout"><strong>Objetivo:</strong> criar workflow para a empresa fictícia Varejo Horizonte, coordenando ingestão, pipeline declarativo, validação de qualidade, publicação e relatório. O laboratório pode ser desenhado e validado em workspace Databricks compatível; recursos pagos e serverless são opcionais. Não é necessário provisionar contas em AWS, Azure e GCP simultaneamente.</div>
+<h2>1. Cenário e requisitos</h2><p>Todos os dias, pedidos chegam em arquivos; o pipeline atualiza Bronze/Silver/Gold; uma etapa de qualidade decide se a publicação pode prosseguir; o relatório registra contagens e status. O workflow deve aceitar data de negócio e ambiente como parâmetros, executar tarefas independentes em paralelo, alertar falhas e permitir recuperação seletiva.</p>
+<pre><code>start
+  └── ingest_orders
+        ├── ingest_customers
+        └── update_lakeflow_pipeline
+              └── quality_gate
+                    ├── publish_gold (se aprovado)
+                    └── quarantine_report (se reprovado)
+                          └── notify_summary</code></pre>
+<p>Adapte o DAG para que tarefas paralelas não disputem o mesmo recurso ou atualizem a mesma pipeline ao mesmo tempo. O diagrama representa intenção lógica, não um grafo pronto para importar.</p>
+<h2>2. Preparação</h2><ul><li>Workspace Databricks com permissão para criar Jobs e executar tarefas compatíveis.</li><li>Pipeline declarativo criado nos módulos anteriores, ou pipeline simulado para a alternativa.</li><li>Catálogo/schema separados para dev e produção.</li><li>Service principal ou identidade de execução aprovada para ambiente de produção.</li><li>Dados sintéticos de pedidos e clientes.</li></ul>
+<h2>3. Parte A — Criar tarefas</h2><p>Crie tarefas com nomes estáveis: ingest_orders, ingest_customers, update_pipeline, quality_gate, publish_gold e notify_summary. Escolha Notebook, Python script, Pipeline ou SQL task conforme artefato. Documente entrada, saída, timeout, compute e owner de cada tarefa.</p>
+<h2>4. Parte B — Dependências e paralelismo</h2><p>Configure ingest_orders e ingest_customers para execução paralela se não houver dependência entre elas. update_pipeline deve aguardar as duas quando ambas alimentarem o pipeline. quality_gate depende da atualização. publish_gold executa somente com qualidade aprovada. A notificação final deve cobrir sucesso e falha sem mascarar erro.</p>
+<h2>5. Parte C — Parâmetros do Job</h2><p>Crie parâmetros:</p><pre><code>environment = dev
+business_date = 2026-12-25
+source_catalog = retail_dev
+target_catalog = analytics_dev</code></pre><p>Use defaults não sensíveis. Permita override para backfill. Valide data e catálogo por allowlist. Não use parâmetro para armazenar credencial.</p>
+<h2>6. Parte D — Parâmetros e task values</h2><p>Leia parâmetros no notebook por widgets:</p><pre><code>dbutils.widgets.text("business_date", "")
+dbutils.widgets.text("environment", "dev")
+business_date = dbutils.widgets.get("business_date")
+environment = dbutils.widgets.get("environment")
+if not business_date:
+    raise ValueError("business_date é obrigatório")</code></pre><p>Na tarefa de ingestão, publique contagem de registros:</p><pre><code>dbutils.jobs.taskValues.set(
+  key="rows_ingested",
+  value=int(rows_ingested)
+)</code></pre><p>Use referência dinâmica para fornecer valor ao quality_gate. Task values carregam metadados pequenos, não DataFrames.</p>
+<h2>7. Parte E — Controle de fluxo</h2><p>Implemente If/else para separar aprovação e quarentena. Simule contagem de inválidos acima do limite e confirme que publish_gold não executa. Se usar For each, processe uma lista pequena de regiões e controle a concorrência. Documente condição Run if e o comportamento em falhas.</p>
+<h2>8. Parte F — Trigger e concorrência</h2><p>Configure schedule diário com timezone de negócio ou trigger por evento se a fonte justificar. Defina maximum concurrent runs, queueing e política para backfill. Simule duas execuções sobrepostas e confirme que não há sobrescrita de partição ou concorrência indevida na pipeline.</p>
+<h2>9. Parte G — Retry, timeout e Repair</h2><ul><li>Configure retry limitado para falhas transitórias.</li><li>Defina timeout com base em histórico ou SLA.</li><li>Introduza erro controlado em publish_gold após gravação e avalie idempotência.</li><li>Use Repair run para reexecutar etapa falha e dependentes necessários.</li><li>Compare com Run now completo e registre diferenças.</li></ul>
+<h2>10. Parte H — Notificações e observabilidade</h2><p>Configure notificação de falha e duração excedida. Registre run_id, task_key, business_date, ambiente, contagens, status de qualidade e destino publicado. Crie painel com taxa de sucesso, duração p95, atrasos e retries. Se System Tables não estiverem disponíveis, use Run history como evidência e documente a limitação.</p>
+<h2>11. Parte I — Job como código</h2><p>Crie estrutura de bundle:</p><pre><code>databricks.yml
+resources/jobs/retail_daily_job.yml
+src/ingest_orders.py
+src/ingest_customers.py
+src/quality_gate.py
+src/publish_gold.py</code></pre><p>Declare recursos e targets dev/prod. Valide bundle, execute testes e faça deploy em ambiente de desenvolvimento. Revise o diff antes de qualquer deploy em produção. Ajuste o YAML à versão do CLI e ao schema de recurso suportado.</p>
+<h2>12. Parte J — Falhas e testes</h2><ul><li>Ingestão falha por arquivo ausente.</li><li>Pipeline falha por schema inválido.</li><li>Quality gate reprova registros.</li><li>Notificação externa fica indisponível.</li><li>Duas execuções disputam a mesma data.</li><li>Parâmetro de catálogo não permitido é informado.</li><li>Uma tarefa falha após efeito externo e é repetida.</li></ul><p>Para cada cenário, documente status esperado, tarefa afetada, ação automática, ação humana e evidência.</p>
+<h2>13. Parte K — Runbook e FinOps</h2><p>Documente owner, severidade, SLA, RTO, retry, repair, backfill, rollback, service principal, permissões, tags de centro de custo, compute, duração e teardown. Compare serverless e job cluster quando ambos forem suportados. Desligue recursos e schedules de laboratório após a avaliação.</p>
+<h2>14. Entrega e avaliação</h2><ul><li>Diagrama do DAG e configuração das tarefas.</li><li>Parâmetros de Job e task values.</li><li>Branching, dependências e paralelismo testados.</li><li>Trigger, timezone, concorrência e queueing.</li><li>Retries, timeout e evidência de Repair run.</li><li>Notificações, painel ou Run history.</li><li>Bundle versionado, validação e deploy dev.</li><li>Runbook, SLO, segurança e estimativa de custo.</li></ul>
+<div class="callout"><strong>Importante:</strong> não assuma que retry garante execução segura. Toda tarefa com efeito externo deve ser idempotente ou possuir mecanismo explícito de deduplicação. O Job orquestra o workflow; a aplicação deve garantir integridade dos dados.</div><div class="actions"><a class="button secondary" href="../aulas/aula90.html">← Aula 90</a><a class="button" href="../modulos.html">Concluir Módulo 11 →</a></div></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Laboratório 11</footer></div></body></html>
