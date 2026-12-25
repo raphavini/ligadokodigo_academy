@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Laboratório introdutório para preparar o ambiente Databricks e executar seu primeiro notebook com Python e SQL."><meta name="theme-color" content="#07111f"><title>Laboratório 00 · Preparando o ambiente · Databricks Academy</title><link rel="stylesheet" href="../assets/portal.css"></head>
+<body><div class="shell"><header class="top"><a class="brand" href="../index.html"><span class="brand-mark">DK</span><span>LIGA DO KÓDIGO<small>ACADEMY · DATABRICKS</small></span></a><a class="back" href="../modulos/modulo00.html">← Módulo 00</a></header>
+<main class="lesson"><span class="eyebrow">Módulo 00 · Laboratório 00</span><h1>Preparando seu ambiente de aprendizagem</h1><p class="meta">Nível: introdutório · Tempo estimado: 35–50 minutos · Tipo: laboratório guiado · Custo previsto: sem custo de assinatura usando Free Edition, sujeito a limites de uso</p>
+<div class="callout"><strong>Escopo:</strong> este laboratório utiliza Databricks Free Edition e dados sintéticos criados no próprio notebook. Não exige conta AWS, Azure ou GCP, bucket externo, cartão de crédito ou recurso cloud pago. A Free Edition possui cotas e limitações próprias.</div>
+<h2>1. Objetivos</h2><ul><li>Acessar um workspace Databricks para estudos.</li><li>Criar e executar um notebook Python.</li><li>Criar um DataFrame Spark com dados sintéticos.</li><li>Executar uma consulta SQL simples.</li><li>Registrar evidências e organizar os artefatos.</li></ul>
+<h2>2. Pré-requisitos</h2><ul><li>Concluir as Aulas 01 a 04 do Módulo 00.</li><li>Ter acesso à Databricks Free Edition, conforme disponibilidade e condições vigentes.</li><li>Ter uma conta GitHub (opcional para o exercício na plataforma, recomendada para organizar os materiais).</li></ul>
+<h2>3. Preparação</h2><ol><li>Acesse <a href="https://www.databricks.com/learn/free-edition" target="_blank" rel="noopener">Databricks Free Edition</a> e conclua o cadastro, caso ainda não tenha feito.</li><li>Entre no workspace.</li><li>Crie um notebook Python com o nome <code>m00_lab00_primeiro_notebook</code>.</li><li>Salve-o em sua pasta pessoal.</li><li>Se o ambiente solicitar uma sessão de compute, siga as opções disponíveis na Free Edition. Não tente criar recursos cloud externos para este laboratório.</li></ol>
+<h2>4. Etapa A — Verificar o ambiente Python</h2><p>Execute a célula abaixo:</p><pre><code>print("Databricks Academy - Laboratorio 00")
+print("Python pronto para executar")</code></pre><p>Agora inspecione algumas informações do runtime:</p><pre><code>import sys
+print("Versao do Python:", sys.version)
+print("Executavel:", sys.executable)</code></pre><p><strong>Validação:</strong> as duas células devem executar sem erro e apresentar texto e informações do interpretador.</p>
+<h2>5. Etapa B — Criar um DataFrame Spark</h2><p>Crie um conjunto pequeno de pedidos fictícios. Os dados são criados em memória e não representam clientes reais.</p><pre><code>pedidos = [
+    (1001, "Ana", "RJ", 250.00, "aprovado"),
+    (1002, "Bruno", "SP", 180.50, "aprovado"),
+    (1003, "Carla", "RJ", 99.90, "pendente"),
+    (1004, "Diego", "MG", 420.00, "aprovado"),
+    (1005, "Eva", "SP", 75.00, "cancelado"),
+]
+
+colunas = [
+    "pedido_id",
+    "cliente",
+    "estado",
+    "valor",
+    "status"
+]
+
+df_pedidos = spark.createDataFrame(pedidos, colunas)
+display(df_pedidos)</code></pre><p>Observe o resultado. Identifique quantas linhas existem, quais são as colunas e quais tipos de informação cada coluna representa.</p>
+<h2>6. Etapa C — Explorar e transformar</h2><p>Exiba o schema e filtre pedidos aprovados:</p><pre><code>df_pedidos.printSchema()
+
+aprovados = df_pedidos.filter(
+    df_pedidos.status == "aprovado"
+)
+
+display(aprovados)</code></pre><p>Calcule a quantidade e o valor total dos pedidos aprovados:</p><pre><code>from pyspark.sql import functions as F
+
+resumo = (
+    df_pedidos
+    .filter(F.col("status") == "aprovado")
+    .agg(
+        F.count("*").alias("quantidade_pedidos"),
+        F.sum("valor").alias("valor_total")
+    )
+)
+
+display(resumo)</code></pre>
+<h2>7. Etapa D — Consultar com SQL</h2><p>Crie uma view temporária a partir do DataFrame:</p><pre><code>df_pedidos.createOrReplaceTempView("pedidos_lab00")</code></pre><p>Em uma célula SQL do notebook, execute:</p><pre><code>SELECT
+    estado,
+    COUNT(*) AS quantidade,
+    ROUND(SUM(valor), 2) AS valor_total
+FROM pedidos_lab00
+WHERE status = 'aprovado'
+GROUP BY estado
+ORDER BY valor_total DESC;</code></pre><p>Compare o resultado SQL com o resultado calculado em PySpark. Eles devem refletir o mesmo conjunto de pedidos aprovados, embora estejam agrupados de formas diferentes.</p>
+<h2>8. Etapa E — Registrar evidências</h2><p>Registre em seu README ou diário de estudos:</p><ul><li>Nome do workspace e tipo de edição utilizado (não inclua URL privada ou identificadores sensíveis).</li><li>Nome do notebook criado.</li><li>Versão do Python exibida.</li><li>Schema do DataFrame.</li><li>Resultado da agregação em PySpark e da consulta SQL.</li><li>Uma dificuldade encontrada e como você a resolveu.</li></ul>
+<h2>9. Desafio</h2><p>Altere os dados sintéticos para incluir pelo menos dois pedidos aprovados adicionais em estados diferentes. Depois:</p><ol><li>Calcule o ticket médio dos pedidos aprovados.</li><li>Encontre o estado com maior faturamento aprovado.</li><li>Reproduza os resultados com PySpark e SQL.</li><li>Explique por que o resultado muda quando pedidos pendentes e cancelados são excluídos.</li></ol>
+<h2>10. Critérios de conclusão</h2><ul><li>Notebook criado e salvo.</li><li>Células Python executadas com sucesso.</li><li>DataFrame criado e schema inspecionado.</li><li>Transformação PySpark executada.</li><li>Consulta SQL executada e interpretada.</li><li>README ou registro de evidências atualizado.</li></ul>
+<h2>11. Limpeza e cuidados</h2><p>Este laboratório não cria recursos em AWS, Azure ou GCP. Ao terminar, salve o notebook e encerre a sessão se a interface oferecer essa opção. A Free Edition aplica limites de uso e pode suspender temporariamente o compute quando as cotas forem atingidas. Não inclua dados pessoais ou credenciais nas células.</p>
+<h2>Referências oficiais</h2><ul><li><a href="https://docs.databricks.com/aws/pt/getting-started/free-edition" target="_blank" rel="noopener">Databricks Free Edition — inscrição e visão geral</a>.</li><li><a href="https://docs.databricks.com/aws/pt/getting-started/free-edition-limitations" target="_blank" rel="noopener">Databricks Free Edition — limitações</a>.</li><li><a href="https://docs.databricks.com/aws/pt/notebooks/notebooks-manage" target="_blank" rel="noopener">Gerenciar notebooks Databricks</a>.</li></ul>
+<div class="actions"><a class="button secondary" href="../aulas/aula04.html">← Aula 04</a><a class="button" href="../modulos/modulo00.html">Concluir Módulo 00</a></div></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Laboratório 00</footer></div></body></html>
