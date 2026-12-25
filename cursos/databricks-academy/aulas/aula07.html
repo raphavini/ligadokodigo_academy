@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Databricks Academy: Control Plane e Compute Plane: como a plataforma funciona. Arquitetura e fundamentos da plataforma em AWS, Azure e GCP."><meta name="theme-color" content="#07111f"><title>Aula 07 · Control Plane e Compute Plane: como a plataforma funciona · Databricks Academy</title><link rel="stylesheet" href="../assets/portal.css"></head>
+<body><div class="shell"><header class="top"><a class="brand" href="../index.html"><span class="brand-mark">DK</span><span>LIGA DO KÓDIGO<small>ACADEMY · DATABRICKS</small></span></a><a class="back" href="../modulos/modulo01.html">← Módulo 01</a></header>
+<main class="lesson"><span class="eyebrow">Módulo 01 · Aula 07</span><h1>Control Plane e Compute Plane: como a plataforma funciona</h1><p class="meta">Nível: intermediário · Tempo estimado: 60–75 minutos · Tipo: aula técnica com arquitetura</p>
+<div class="toc"><strong>Nesta aula</strong><a href="#objetivos">1. Objetivos</a><a href="#planos">2. Dois planos</a><a href="#control">3. Control Plane</a><a href="#compute">4. Compute Plane</a><a href="#classic">5. Classic compute</a><a href="#serverless">6. Serverless compute</a><a href="#fluxo">7. Caminho de execução</a><a href="#dados">8. Tráfego e dados</a><a href="#fixacao">9. Fixação</a></div>
+<h2 id="objetivos">1. Objetivos de aprendizagem</h2><ul><li>Distinguir Control Plane e Compute Plane.</li><li>Entender onde ficam os serviços de gestão e onde o processamento ocorre.</li><li>Comparar compute clássico e serverless em alto nível.</li><li>Identificar implicações de segurança, rede e residência de dados.</li></ul>
+<h2 id="planos">2. Arquitetura em dois planos</h2><p>Databricks separa a camada de controle da camada de processamento. Essa separação permite que a plataforma gerencie a experiência e os serviços de workspace enquanto os workloads executam em um plano de compute.</p><pre><code>              USUÁRIO / API / CLIENTE
+                       |
+                       v
+             +---------------------+
+             |     CONTROL PLANE   |
+             | UI, APIs, metadados,|
+             | coordenação e gestão|
+             +---------------------+
+                       |
+              solicita / coordena
+                       |
+                       v
+             +---------------------+
+             |     COMPUTE PLANE   |
+             | driver, workers,     |
+             | execução de código   |
+             +---------------------+
+                       |
+                 lê / grava
+                       |
+                       v
+             +---------------------+
+             | STORAGE / FONTES    |
+             | S3 / ADLS / GCS      |
+             | bancos, eventos etc. |
+             +---------------------+</code></pre><p>O diagrama simplifica a arquitetura para fins didáticos. Caminhos reais de rede, serviços intermediários e fluxos de dados variam com o produto, o tipo de compute e a configuração de segurança.</p>
+<h2 id="control">3. Control Plane</h2><p>O Control Plane contém serviços de backend gerenciados pela Databricks para a conta e o workspace, incluindo a aplicação web e funcionalidades de gestão e coordenação. Ele trata aspectos como configuração do workspace, interação com notebooks e orquestração de operações da plataforma.</p><p>O Control Plane não é o local em que o processamento Spark de um job clássico é executado. Também não deve ser tratado como o bucket ou data lake da empresa.</p>
+<h2 id="compute">4. Compute Plane</h2><p>O Compute Plane é onde os recursos de processamento executam workloads e processam os dados. Sua localização e responsabilidade operacional dependem do tipo de compute.</p><h3>Dois modelos gerais</h3><ul><li><strong>Classic compute plane:</strong> recursos de compute são provisionados no ambiente cloud do cliente, conforme o modelo do provedor.</li><li><strong>Serverless compute plane:</strong> recursos serverless são executados em um plano gerenciado pela Databricks, com isolamento e controles próprios.</li></ul>
+<h2 id="classic">5. Classic compute</h2><p>No modelo clássico, o compute utiliza recursos da conta cloud do cliente. Isso aproxima a infraestrutura de processamento da rede e dos serviços de dados da organização, mas também significa que a arquitetura exige planejamento de rede, permissões, políticas, limites, quotas e custos do provedor.</p><p>Em termos de operação, equipes de plataforma precisam compreender a topologia de rede, conectividade com fontes privadas, políticas de saída, acesso ao storage, configuração de identidade e controles de segurança.</p>
+<h2 id="serverless">6. Serverless compute</h2><p>No modelo serverless, a Databricks gerencia a infraestrutura de compute dentro do plano serverless associado ao workspace. O cliente reduz a necessidade de administrar diretamente a infraestrutura de cluster, mas continua responsável por governança, permissões, dados, configuração de acesso e políticas de uso.</p><p>Serverless não significa ausência de infraestrutura, ausência de custos ou ausência de controles. Significa que a infraestrutura subjacente é provisionada e gerenciada pela Databricks dentro do modelo do serviço. Disponibilidade, conectividade, limites e requisitos variam por workload, provedor, região e edição.</p>
+<h2 id="fluxo">7. Caminho de execução simplificado</h2><ol><li>O usuário abre o workspace e cria ou seleciona um notebook.</li><li>Uma instrução é submetida pela interface ao serviço da plataforma.</li><li>O workspace encaminha a operação para o recurso de compute configurado.</li><li>O driver coordena a execução distribuída e os executores processam partições quando aplicável.</li><li>O compute lê fontes e grava resultados no storage autorizado.</li><li>O resultado e os metadados relevantes são apresentados no workspace.</li></ol><p>O detalhamento de driver, executors, DAG, jobs, stages, tasks e shuffle será aprofundado no Módulo 02 de Apache Spark.</p>
+<h2 id="dados">8. Tráfego, dados e segurança</h2><p>Uma decisão arquitetural crítica é compreender quais dados trafegam entre os planos e quais operações acessam diretamente o storage. Não assuma que todo dado passa pelo Control Plane nem que nenhuma informação operacional passa por ele. Diferencie conteúdo de dados, metadados, comandos, logs e telemetria.</p><ul><li>Identifique os endpoints e fluxos necessários ao workload.</li><li>Defina o caminho de acesso ao armazenamento e às fontes externas.</li><li>Restrinja acesso por identidade e menor privilégio.</li><li>Valide criptografia, chaves, logs e requisitos de residência de dados.</li><li>Revise documentação específica de conectividade e serverless para a nuvem utilizada.</li></ul>
+<h2 id="fixacao">9. Atividade de fixação</h2><ol><li>Qual é a responsabilidade principal do Control Plane?</li><li>Onde ocorre o processamento dos dados?</li><li>Qual é a diferença de responsabilidade entre classic e serverless?</li><li>Por que serverless não significa ausência de custos ou controles?</li><li>Quais tipos de tráfego precisam ser considerados em uma arquitetura segura?</li></ol><h3>Desafio</h3><p>Considere uma organização com dados privados em um bucket cloud e exigência de conectividade restrita. Liste perguntas que você faria antes de escolher classic ou serverless compute. Não escolha uma opção sem conhecer requisitos de rede, recursos suportados e disponibilidade na região.</p>
+<div class="callout"><strong>Conclusão:</strong> a separação entre controle e processamento é um dos conceitos centrais da arquitetura Databricks. A escolha do tipo de compute afeta rede, responsabilidade operacional, segurança e custos.</div>
+<div class="actions"><a class="button secondary" href="aula06.html">← Aula anterior</a><a class="button" href="aula08.html">Próxima aula →</a></div></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Aula 07</footer></div></body></html>
