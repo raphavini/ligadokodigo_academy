@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Laboratório 10: pipeline de eventos de pedidos com Structured Streaming."><meta name="theme-color" content="#07111f"><title>Laboratório 10 · Pipeline de eventos em streaming · Databricks Academy</title><link rel="stylesheet" href="../assets/portal.css"></head><body><div class="shell"><header class="top"><a class="brand" href="../index.html"><span class="brand-mark">DK</span><span>LIGA DO KÓDIGO<small>ACADEMY · DATABRICKS</small></span></a><a class="back" href="../modulos/modulo10.html">← Módulo 10</a></header><main class="lesson"><span class="eyebrow">Módulo 10 · Laboratório 10</span><h1>Pipeline de eventos de pedidos em streaming</h1><p class="meta">Nível: avançado · Tempo estimado: 5–7 horas · Structured Streaming, event time, watermark, estado, checkpoint e Delta</p><div class="callout"><strong>Objetivo:</strong> construir e operar um pipeline near-real-time de pedidos para a empresa fictícia Varejo Horizonte. O laboratório pode ser executado com Spark local e dados sintéticos; Kafka e workspace Databricks são extensões opcionais. Não é necessário provisionar serviços pagos nas três clouds.</div>
+<h2>1. Cenário e arquitetura</h2><p>Os sistemas de loja publicam eventos de pedido. A plataforma precisa calcular vendas por loja e janela de cinco minutos, tolerar atraso de eventos, eliminar duplicatas e manter histórico auditável.</p><pre><code>Gerador de eventos → Source (rate / arquivos / Kafka opcional)
+                  → parsing e validação
+                  → deduplicação + watermark
+                  → agregação por event time
+                  → Delta sink
+                  → métricas e reconciliação</code></pre>
+<h2>2. Contrato de evento</h2><pre><code>{"event_id":"evt-0001","order_id":"O-1001","store_id":"S-01","event_type":"ORDER_PAID","event_ts":"2026-12-25T10:02:00Z","amount":149.90,"source":"store-app","schema_version":1}</code></pre><p>Campos obrigatórios: event_id, order_id, store_id, event_type, event_ts, amount, source e schema_version. event_id deve ser estável e único na origem. Preserve ingestion_ts e metadados de origem na Bronze.</p>
+<h2>3. Preparação do ambiente</h2><ul><li>Use Spark compatível com Structured Streaming e Delta Lake, ou Databricks Runtime suportado.</li><li>Crie diretórios de entrada, saída e checkpoint separados.</li><li>Defina um checkpoint exclusivo para cada query.</li><li>Em workspace Databricks, prefira armazenamento durável autorizado, como volume/catalogo ou cloud storage governado.</li><li>Não use /tmp local como checkpoint de produção.</li></ul>
+<h2>4. Parte A — Gerar e ler eventos</h2><p>Comece pelo rate source para exercitar a API sem broker:</p><pre><code>from pyspark.sql.functions import col, current_timestamp, expr
+
+raw = (spark.readStream
+  .format("rate")
+  .option("rowsPerSecond", 20)
+  .load())
+
+events = raw.select(
+  col("value").cast("string").alias("event_id"),
+  (current_timestamp() - expr("INTERVAL 1 MINUTE")).alias("event_ts"),
+  expr("concat('S-', lpad(cast(value % 5 as string), 2, '0'))").alias("store_id"),
+  (col("value") % 500 + 1).cast("decimal(12,2)").alias("amount")
+)</code></pre><p>Alternativamente, gere arquivos JSON em lotes e use readStream com formato json. Explique a diferença entre fonte rate sintética e evento real publicado pelo produtor.</p>
+<h2>5. Parte B — Parsing e qualidade</h2><p>Defina schema explícito para JSON. Separe registros válidos e inválidos. Valide chave, timestamp, valor não negativo e tipo de evento. Preserve inválidos em quarentena com motivo, sem descartá-los silenciosamente. Converta timestamps para timezone de referência do negócio.</p>
+<h2>6. Parte C — Deduplicação e watermark</h2><pre><code>from pyspark.sql.functions import col
+
+valid = (events
+  .filter(col("event_id").isNotNull())
+  .filter(col("event_ts").isNotNull())
+  .filter(col("amount") >= 0)
+  .withWatermark("event_ts", "15 minutes")
+  .dropDuplicatesWithinWatermark(["event_id"]))</code></pre><p>Se a versão não oferecer dropDuplicatesWithinWatermark, use a API de deduplicação com watermark suportada pelo Runtime e documente o horizonte. Gere IDs repetidos dentro e fora da tolerância e observe o resultado.</p>
+<h2>7. Parte D — Agregação por janela</h2><pre><code>from pyspark.sql.functions import window, sum, count
+
+sales = (valid
+  .groupBy(window("event_ts", "5 minutes"), "store_id")
+  .agg(count("event_id").alias("orders"),
+       sum("amount").alias("gross_sales")))</code></pre><p>Compare janelas tumbling de cinco minutos com sliding de cinco minutos a cada um minuto. Explique o custo de sobreposição e o momento em que o resultado pode ser considerado final.</p>
+<h2>8. Parte E — Persistência Delta e checkpoint</h2><pre><code>query = (sales.writeStream
+  .format("delta")
+  .outputMode("append")
+  .option("checkpointLocation", checkpoint_path)
+  .toTable("analytics.sales_5min"))</code></pre><p>O exemplo pressupõe tabela e permissões preparadas. Em Spark OSS, adapte para path Delta e .start(path). Valide compatibilidade de append com a agregação e watermark. Não compartilhe checkpoint com outra consulta.</p>
+<h2>9. Parte F — Teste de recuperação</h2><ol><li>Inicie a query e gere eventos.</li><li>Registre batch IDs, offsets/progresso e contagem no sink.</li><li>Interrompa a aplicação de forma controlada.</li><li>Reinicie usando exatamente o mesmo checkpoint.</li><li>Compare contagens, chaves e valores agregados.</li><li>Documente o que ocorre se o checkpoint for removido e por que isso não é uma correção genérica.</li></ol>
+<h2>10. Parte G — foreachBatch opcional</h2><pre><code>def write_batch(batch_df, batch_id):
+    if batch_df.isEmpty():
+        return
+    # Exemplo didático: em produção, implemente MERGE
+    # determinístico ou controle transacional/idempotente.
+    (batch_df.write
+      .format("delta")
+      .mode("append")
+      .saveAsTable("analytics.sales_batches"))
+
+query2 = (sales.writeStream
+  .foreachBatch(write_batch)
+  .option("checkpointLocation", checkpoint_batch)
+  .start())</code></pre><p>Provoque retry e demonstre por que o batch pode ser reapresentado. Projete chave de idempotência usando batch_id e chave de negócio. Explique que foreachBatch é at-least-once por padrão e não faz transação atômica entre destinos.</p>
+<h2>11. Parte H — Kafka e provedores cloud (opcional)</h2><p>Se houver broker Kafka, leia tópico com o conector oficial, faça parsing de key/value e publique eventos de saída. Documente bootstrap servers, TLS/SASL, tópicos, offsets, retenção e credenciais via secret manager. Como alternativas gerenciadas, avalie AWS MSK/Kinesis, Azure Event Hubs e Google Pub/Sub; valide conector, região, autenticação, semântica e custo no ambiente real. Não assuma que todos são Kafka nem que possuem garantias idênticas.</p>
+<h2>12. Parte I — Observabilidade</h2><p>Capture inputRowsPerSecond, processedRowsPerSecond, batchDuration, schedulingDelay, atraso de event time, backlog, taxa de registros inválidos, duplicatas removidas e tamanho do estado. Defina alertas para throughput abaixo da chegada, freshness acima do SLO, falhas repetidas e crescimento contínuo de state store.</p>
+<h2>13. Desafios avançados</h2><ul><li>Introduza eventos fora de ordem em 3, 10 e 20 minutos.</li><li>Compare watermark de 5, 15 e 30 minutos.</li><li>Simule uma loja com volume muito superior às demais e investigue skew.</li><li>Implemente reconciliação batch entre Bronze e Gold.</li><li>Adicione schema_version e teste evolução compatível.</li><li>Projete alerta de pedido suspeito e publicação Kafka idempotente.</li></ul>
+<h2>14. Entrega e critérios de avaliação</h2><ul><li>Código executável e instruções de ambiente.</li><li>Contrato do evento e diagrama da arquitetura.</li><li>Schema, validação e política de quarentena.</li><li>Deduplicação, watermark e agregação temporal.</li><li>Checkpoint e evidência de recuperação.</li><li>Sink Delta e análise de idempotência.</li><li>Métricas, SLO, runbook e estimativa de custo.</li><li>Blueprint de integração para AWS, Azure e GCP, destacando diferenças.</li></ul>
+<h2>15. Segurança, custos e teardown</h2><ul><li>Use apenas dados sintéticos e credenciais de privilégio mínimo.</li><li>Não coloque secrets em notebooks, logs ou repositório.</li><li>Estime compute, armazenamento, broker, tráfego e retenção.</li><li>Interrompa queries e compute ao terminar.</li><li>Remova tópicos, diretórios e recursos temporários conforme política do ambiente.</li><li>Preserve checkpoints apenas se forem necessários para avaliação e autorizados.</li></ul>
+<div class="callout"><strong>Importante:</strong> checkpoint é parte do contrato operacional da query. Alterações em fontes, sinks e operadores stateful podem exigir novo checkpoint. Exactly-once depende da combinação origem-engine-sink; valide o comportamento de cada conector e da lógica da aplicação.</div><div class="actions"><a class="button secondary" href="../aulas/aula82.html">← Aula 82</a><a class="button" href="../modulos.html">Concluir Módulo 10 →</a></div></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Laboratório 10</footer></div></body></html>
