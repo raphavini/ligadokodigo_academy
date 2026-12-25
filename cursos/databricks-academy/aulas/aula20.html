@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Databricks Academy: Expressões, funções nativas, nulls e tratamento de dados. Desenvolvimento avançado com PySpark."><meta name="theme-color" content="#07111f"><title>Aula 20 · Expressões, funções nativas, nulls e tratamento de dados · Databricks Academy</title><link rel="stylesheet" href="../assets/portal.css"></head><body><div class="shell"><header class="top"><a class="brand" href="../index.html"><span class="brand-mark">DK</span><span>LIGA DO KÓDIGO<small>ACADEMY · DATABRICKS</small></span></a><a class="back" href="../modulos/modulo03.html">← Módulo 03</a></header><main class="lesson"><span class="eyebrow">Módulo 03 · Aula 20</span><h1>Expressões, funções nativas, nulls e tratamento de dados</h1><p class="meta">Nível: intermediário · Tempo estimado: 60–75 minutos · PySpark DataFrame API</p><div class="toc"><strong>Nesta aula</strong><a href="#objetivos">1. Objetivos</a><a href="#expressions">2. Column expressions</a><a href="#functions">3. Funções nativas</a><a href="#nulls">4. Semântica de NULL</a><a href="#casts">5. Casts e parsing</a><a href="#quality">6. Regras de qualidade</a><a href="#fixacao">7. Fixação</a></div><h2 id="objetivos">1. Objetivos de aprendizagem</h2><ul><li>Construir transformações com expressões Column.</li><li>Utilizar funções nativas em vez de lógica Python linha a linha.</li><li>Tratar nulos, tipos inválidos e valores ausentes.</li><li>Construir colunas derivadas com regras legíveis e testáveis.</li></ul>
+<h2 id="expressions">2. Column expressions</h2><p>Em PySpark, expressões como <code>col("valor") * 1.1</code> representam operações declarativas sobre colunas distribuídas. Elas não são equivalentes a executar uma função Python comum sobre cada registro no driver. Combine expressões com <code>select</code>, <code>withColumn</code>, <code>filter</code> e <code>when</code>.</p><pre><code>from pyspark.sql import functions as F
+
+tratado = (
+    df
+    .withColumn("valor", F.col("valor").cast("decimal(18,2)"))
+    .withColumn(
+        "faixa",
+        F.when(F.col("valor") >= 1000, "ALTO")
+         .when(F.col("valor") >= 300, "MEDIO")
+         .otherwise("BAIXO")
+    )
+)</code></pre>
+<h2 id="functions">3. Funções nativas</h2><p>Prefira funções nativas de <code>pyspark.sql.functions</code> para operações comuns: strings, datas, arrays, mapas, JSON, condicionais, agregações e matemática. O motor Spark conhece essas expressões e pode analisá-las, otimizá-las e executá-las de forma distribuída.</p><pre><code>normalizado = df.select(
+    F.trim(F.upper("nome")).alias("nome"),
+    F.to_date("data_texto", "yyyy-MM-dd").alias("data"),
+    F.regexp_replace("telefone", r"\D", "").alias("telefone_limpo"),
+    F.coalesce("cidade", F.lit("NAO INFORMADA")).alias("cidade")
+)</code></pre>
+<h2 id="nulls">4. Semântica de NULL</h2><p>NULL representa ausência/desconhecimento de valor e não é igual a zero, string vazia ou falso. Comparações comuns com NULL resultam em valor desconhecido; utilize <code>isNull()</code>, <code>isNotNull()</code>, <code>coalesce()</code> e funções específicas para expressar a regra desejada.</p><pre><code>resultado = df.withColumn(
+    "valor_final",
+    F.when(F.col("desconto").isNull(), F.col("valor"))
+     .otherwise(F.col("valor") - F.col("desconto"))
+)</code></pre><p>Tenha cuidado com joins, filtros e agregações envolvendo nulos. A semântica SQL de três valores pode fazer com que linhas não sejam selecionadas quando a condição resulta em UNKNOWN.</p>
+<h2 id="casts">5. Casts e parsing</h2><p>Converter um campo não garante que o valor de origem seja válido. Defina comportamento para strings vazias, formatos inesperados, separador decimal, datas ambíguas e overflow. Em versões compatíveis, funções de parsing tolerantes a erros podem ser apropriadas, mas devem ser escolhidas conforme a versão do runtime e a política de qualidade.</p><pre><code>normalizado = (
+    df
+    .withColumn("quantidade", F.col("quantidade_txt").cast("int"))
+    .withColumn("valor", F.col("valor_txt").cast("decimal(18,2)"))
+)
+
+invalidos = normalizado.filter(
+    F.col("quantidade").isNull() | F.col("valor").isNull()
+)</code></pre>
+<h2 id="quality">6. Regras de qualidade</h2><ul><li>Expresse regras de domínio como colunas booleanas nomeadas.</li><li>Separe registros aceitos e rejeitados.</li><li>Registre contagem e motivo de rejeição.</li><li>Evite substituir nulos por valores artificiais sem decisão de negócio.</li><li>Teste limites, valores extremos e formatos inválidos.</li></ul>
+<h2 id="fixacao">7. Atividade de fixação</h2><ol><li>Por que funções nativas geralmente são preferíveis a funções Python personalizadas?</li><li>Qual a diferença entre NULL, zero e string vazia?</li><li>Por que um cast não substitui validação?</li><li>Como registrar a causa de rejeição de um registro?</li></ol><h3>Desafio</h3><p>Normalize uma coluna de telefone, converta data textual, trate valor ausente e crie uma coluna de status de qualidade. Gere dois DataFrames: registros válidos e inválidos com motivo.</p><div class="callout"><strong>Ideia-chave:</strong> escreva transformações como expressões Spark, trate explicitamente a semântica de nulos e faça parsing com critérios verificáveis.</div><div class="actions"><a class="button secondary" href="aula19.html">← Aula anterior</a><a class="button" href="aula21.html">Próxima aula →</a></div></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Aula 20</footer></div></body></html>
