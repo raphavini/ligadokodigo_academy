@@ -22,6 +22,7 @@ As aulas 01 a 06 do Airflow também oferecem narração por IA com a voz Dora, a
 | SQL Academy | Planejado, ainda sem aulas |
 | GCP Academy | Planejado, ainda sem aulas |
 | Data Engineering Academy | Planejado, ainda sem aulas |
+| [Databricks Academy](cursos/databricks-academy/index.html) | Em desenvolvimento · 20 módulos planejados |
 
 ## Estrutura do site
 
