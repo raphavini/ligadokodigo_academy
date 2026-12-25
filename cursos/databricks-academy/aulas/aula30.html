@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Databricks Academy: Window Functions em SQL e análise temporal."><meta name="theme-color" content="#07111f"><title>Aula 30 · Window Functions em SQL e análise temporal · Databricks Academy</title><link rel="stylesheet" href="../assets/portal.css"></head><body><div class="shell"><header class="top"><a class="brand" href="../index.html"><span class="brand-mark">DK</span><span>LIGA DO KÓDIGO<small>ACADEMY · DATABRICKS</small></span></a><a class="back" href="../modulos/modulo04.html">← Módulo 04</a></header><main class="lesson"><span class="eyebrow">Módulo 04 · Aula 30</span><h1>Window Functions em SQL e análise temporal</h1><p class="meta">Nível: intermediário/avançado · Tempo estimado: 55–75 minutos · Análise sem colapsar granularidade</p><div class="toc"><strong>Nesta aula</strong><a href="#sec1">1. Objetivos</a><a href="#sec2">2. Anatomia de uma janela</a><a href="#sec3">3. Ranking e deduplicação</a><a href="#sec4">4. LAG, LEAD e comparação</a><a href="#sec5">5. Frames e acumulados</a><a href="#sec6">6. Tempo de negócio</a><a href="#sec7">7. Fixação</a></div><h2 id="sec1">1. Objetivos</h2><p>Usar funções de janela para ranking, navegação, acumulados e análise temporal preservando as linhas originais.</p>
+<h2 id="sec2">2. Anatomia de uma janela</h2><p><pre><code>OVER (
+  PARTITION BY cliente_id
+  ORDER BY data_pedido, pedido_id
+  ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+)</code></pre> PARTITION BY define grupos independentes; ORDER BY define a sequência; o frame define quais linhas participam do cálculo para cada linha atual.</p>
+<h2 id="sec3">3. Ranking e deduplicação</h2><p><pre><code>WITH classificados AS (
+ SELECT *, ROW_NUMBER() OVER (
+   PARTITION BY pedido_id
+   ORDER BY atualizado_em DESC, ingestao_id DESC
+ ) AS rn
+ FROM bronze.pedidos
+)
+SELECT * FROM classificados WHERE rn = 1</code></pre> O desempate precisa ser determinístico. Sem uma ordenação completa, a linha escolhida pode variar.</p>
+<h2 id="sec4">4. LAG, LEAD e comparação</h2><p><pre><code>SELECT cliente_id, data_pedido, valor_total,
+ LAG(valor_total) OVER (
+   PARTITION BY cliente_id ORDER BY data_pedido, pedido_id
+ ) AS valor_anterior
+FROM silver.pedidos</code></pre> LAG e LEAD permitem comparar com linhas anteriores ou seguintes, úteis para variação, recorrência e detecção de eventos.</p>
+<h2 id="sec5">5. Frames e acumulados</h2><p>ROWS trabalha com quantidade física de linhas; RANGE considera valores da ordenação e pode incluir pares com o mesmo valor. Defina explicitamente o frame para evitar resultados inesperados. Acumulados e médias móveis dependem da janela temporal e do tratamento de empates.</p>
+<h2 id="sec6">6. Tempo de negócio</h2><p>Diferencie timestamp de evento, data de processamento e data de ingestão. Fuso horário, horário de verão e dados atrasados podem alterar agregações diárias. Normalize a referência temporal e documente se o relatório usa UTC ou horário de negócio.</p>
+<h2 id="sec7">7. Fixação</h2><p>Quando ROW_NUMBER é preferível a RANK para deduplicação? O que muda entre ROWS e RANGE? Por que uma ordenação sem desempate pode ser não determinística?</p><div class="callout"><strong>Prática profissional:</strong> valide sintaxe, comportamento e disponibilidade na versão do Apache Spark ou Databricks Runtime utilizada. Diferencie recursos do engine Spark de extensões específicas da plataforma.</div><div class="actions"><a class="button secondary" href="aula29.html">← Aula anterior</a><a class="button" href="aula31.html">Próxima aula →</a></div></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Aula 30</footer></div></body></html>
