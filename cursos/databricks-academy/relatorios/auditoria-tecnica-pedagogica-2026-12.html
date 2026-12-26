@@ -82,6 +82,7 @@
 </ol>
 <h2>12. Revisão pedagógica e técnica dos 20 laboratórios — 26 de dezembro de 2026</h2>
 <p><span class="status ok">Revisão estática concluída</span> — os 20 roteiros (Lab00–Lab19) foram examinados quanto à sequência didática, pré-requisitos, consistência entre objetivos/entregáveis/rubricas, exemplos de código e SQL, referências, compatibilidade de plataforma e ligação com as aulas finais de cada módulo. A revisão foi cruzada com a documentação oficial atual da Databricks e do Apache Spark nos pontos de API e sintaxe sensíveis.</p>
+<p><span class="status ok">Validação estática concluída</span> — após as correções, o workflow “Validate Databricks Academy” terminou com sucesso no commit <code>12da5f305bda180b3e13ed215aec5f9e3c7a2f16</code>. <a href="https://github.com/raphavini/ligadokodigo_academy/actions/runs/51995027977">Consultar execução do GitHub Actions</a>. O resultado valida a integridade HTML e a navegação cobertas pelo script; não comprova execução de workloads Databricks.</p>
 <p><strong>Correções aplicadas diretamente nos laboratórios:</strong></p>
 <ul>
 <li><strong>Lab02 e Lab14:</strong> removido o uso de <code>DataFrame.rdd</code> para contar partições, incompatível com Spark Connect em compute Serverless/Standard. Os exemplos agora contam partições ocupadas com <code>spark_partition_id()</code> pela DataFrame API.</li>
