@@ -41,13 +41,13 @@
 <li>O Lab 00 oferece preparação inicial e referências oficiais, enquanto os laboratórios finais têm entregáveis e critérios de avaliação.</li>
 </ul>
 <h2>4. Achados e recomendações priorizadas</h2>
-<h3><span class="warn">P1 — Prioridade alta</span> · Reforçar o Módulo 16 (aulas 123–130)</h3>
-<p>As páginas examinadas deste bloco são sensivelmente mais curtas (aproximadamente 2,5–3 KB) do que várias aulas dos módulos técnicos anteriores e posteriores. Na amostra das aulas 123, 124, 127 e 129, não foram encontrados blocos <code>&lt;pre&gt;</code> com exemplos completos. Os conceitos estão corretos em alto nível, mas não sustentam, isoladamente, o tempo estimado de 60–90 minutos nem a profundidade profissional anunciada.</p>
+<h3><span class="ok">P1 — Concluído</span> · Reforçar o Módulo 16 (aulas 123–130)</h3>
+<p>Achado histórico da primeira auditoria. As aulas 123–130 foram posteriormente ampliadas com exemplos, configuração, exercícios, troubleshooting e critérios verificáveis, conforme registrado na atualização de execução e no workflow de CI.</p>
 <p><strong>Recomendação:</strong> enriquecer cada aula com pelo menos um exemplo trabalhado (Git branching/PR, estrutura Python e pytest, configuração <code>databricks.yml</code>, CLI e profiles, Terraform, workflow GitHub Actions com validação/deploy, promoção entre ambientes e rollback), explicando pré-requisitos, saída esperada, erros comuns e exercício com critérios verificáveis. Incluir exemplos completos sem credenciais e diferenciar OIDC/federação de identidade das alternativas por secret.</p>
-<h3><span class="warn">P2 — Prioridade média</span> · Tornar os pré-requisitos e limites de plataforma explícitos por laboratório</h3>
+<h3><span class="ok">P2 — Concluído</span> · Tornar os pré-requisitos e limites de plataforma explícitos por laboratório</h3>
 <p>Manter em cada laboratório uma matriz curta: execução local gratuita, workspace/edição exigida, permissões, serviços cloud opcionais, regiões/limitações relevantes, estimativa de custo, teardown e alternativa sem recurso pago. O Lab 00 já apresenta referências da Free Edition; padronizar esse nível de transparência nos labs que envolvem streaming, conectores, rede privada, compute e CI/CD.</p>
-<h3><span class="warn">P2 — Prioridade média</span> · Adicionar testes automatizados de navegação e integridade</h3>
-<p>O inventário confirma a existência das páginas e a amostra confirma a navegação principal. Recomenda-se automatizar em CI: resolução de todos os links relativos, existência de IDs referenciados, duplicidade de IDs, imagens e folhas de estilo ausentes, títulos/DOCTYPE, links externos quebrados e sequência anterior/próxima. O teste deve falhar o workflow quando houver referência interna inexistente.</p>
+<h3><span class="ok">P2 — Concluído</span> · Adicionar testes automatizados de navegação e integridade</h3>
+<p>O verificador em CI agora resolve links relativos e âncoras internas, detecta IDs duplicados, verifica DOCTYPE/título e sequência de módulos, aulas e laboratórios. Links externos e inspeção visual continuam fora do escopo do script.</p>
 <h3><span class="warn">P3 — Prioridade média/baixa</span> · Aumentar evidências práticas por aula</h3>
 <p>Padronizar as aulas avançadas com objetivos mensuráveis, explicação, exemplo reproduzível, exercício guiado, desafio, solução comentada ou critérios de validação, troubleshooting e referências oficiais. Nas aulas de arquitetura, incluir diagramas, trade-offs, ADRs e critérios de decisão; nas aulas de operação, incluir consultas, métricas e runbooks concretos.</p>
 <h3><span class="ok">Sem correção necessária na amostra</span> · Nomenclatura e orientação atual do ecossistema</h3>
