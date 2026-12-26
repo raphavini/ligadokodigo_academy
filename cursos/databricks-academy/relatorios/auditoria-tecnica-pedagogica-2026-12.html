@@ -62,7 +62,11 @@
 <li><a href="https://docs.databricks.com/aws/en/dev-tools/ci-cd/flows">CI/CD workflows on Databricks</a> — fluxo recomendado de testes, validação, deploy e integração.</li>
 <li><a href="https://www.databricks.com/sites/default/files/2026-03/databricks-certified-data-engineer-associate-exam-guide-may-4-2026.pdf">Data Engineer Associate Exam Guide (4 maio 2026)</a> — referência para atualizar a trilha de certificação.</li>
 </ul>
-<h2>7. Plano de ação recomendado</h2>
+<h2>8. Atualização de execução — 26 de dezembro de 2026</h2>
+<p><span class="status ok">Implementado no repositório</span> — as aulas 123–130 foram ampliadas com exemplos de comandos e configuração, exercícios verificáveis, critérios de qualidade e troubleshooting. Os temas cobertos incluem fluxo Git/PR, estrutura Python e testes, Databricks Connect, CLI e autenticação, Declarative Automation Bundles, Terraform, GitHub Actions, OIDC/federação e rollback de código versus recuperação de dados.</p>
+<p><span class="status ok">CI de integridade adicionada</span> — <code>scripts/verify_course.py</code> verifica DOCTYPE, título, IDs duplicados, links e recursos relativos, âncoras internas e sequências de 20 módulos, 154 aulas e 20 laboratórios. O workflow <code>.github/workflows/validate-databricks-academy.yml</code> executa o verificador em push, pull request e acionamento manual, sem alterar o workflow de deploy existente.</p>
+<p><strong>Limite da validação nesta atualização:</strong> os arquivos e commits foram gravados e recuperados do GitHub, mas o script ainda depende da execução do GitHub Actions para comprovar o resultado em runner. Links externos não são consultados pelo verificador; os laboratórios não foram executados em workspaces Databricks nesta etapa.</p>
+<h2>9. Plano de ação recomendado</h2>
 <ol>
 <li>Expandir as aulas 123–130 e incluir exemplos executáveis e exercícios de CI/CD.</li>
 <li>Adicionar um verificador de links e estrutura HTML ao workflow de CI.</li>
