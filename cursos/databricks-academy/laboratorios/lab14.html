@@ -13,13 +13,21 @@ baseline = (sales
          F.countDistinct("order_id").alias("orders")))
 
 baseline.explain("formatted")
-baseline.write.mode("overwrite").format("delta").saveAsTable("sandbox.performance_baseline")</code></pre><p>Adapte nomes e schemas. Se a fato estiver no nível de item, confirme que joins não multiplicam linhas e que COUNT DISTINCT representa pedidos.</p><h2>3. Estabelecer baseline</h2><p>Execute em condições controladas. Registre volume lido, número de arquivos, duração total, duração por stage/task, shuffle read/write, spill, bytes de saída, CPU, retries e custo aproximado. Repita execuções e reporte mediana e dispersão. Separe execução fria e aquecida quando cache interferir.</p><h2>4. Diagnosticar</h2><ul><li>Leia Jobs, Stages e Tasks na Spark UI quando disponível.</li><li>Inspecione plano físico com <code>explain("formatted")</code> e SQL EXPLAIN.</li><li>Localize exchanges, sorts, joins, scans, spill e tasks outliers.</li><li>Verifique estatísticas e cardinalidade das chaves.</li><li>Formule ao menos três hipóteses e identifique a métrica que as confirma.</li></ul><h2>5. Experimento de partições e shuffle</h2><p>Compare distribuição inicial, repartition e coalesce em cópias de teste. Não use valores arbitrários em produção. Observe número de tasks, duração máxima/média, shuffle, spill e overhead. Registre quando AQE coalesceu partições.</p><pre><code># Exemplos para experimento controlado, não valores universais
+baseline.write.mode("overwrite").format("delta").saveAsTable("sandbox.performance_baseline")</code></pre><p>Adapte nomes e schemas. Se a fato estiver no nível de item, confirme que joins não multiplicam linhas e que COUNT DISTINCT representa pedidos.</p><h2>3. Estabelecer baseline</h2><p>Execute em condições controladas. Registre volume lido, número de arquivos, duração total, duração por stage/task, shuffle read/write, spill, bytes de saída, CPU, retries e custo aproximado. Repita execuções e reporte mediana e dispersão. Separe execução fria e aquecida quando cache interferir.</p><h2>4. Diagnosticar</h2><ul><li>Leia Jobs, Stages e Tasks na Spark UI quando disponível.</li><li>Inspecione plano físico com <code>explain("formatted")</code> e SQL EXPLAIN.</li><li>Localize exchanges, sorts, joins, scans, spill e tasks outliers.</li><li>Verifique estatísticas e cardinalidade das chaves.</li><li>Formule ao menos três hipóteses e identifique a métrica que as confirma.</li></ul><h2>5. Experimento de partições e shuffle</h2><p>Compare distribuição inicial, repartition e coalesce em cópias de teste. Não use valores arbitrários em produção. Observe número de tasks, duração máxima/média, shuffle, spill e overhead. Registre quando AQE coalesceu partições.</p><pre><code># Exemplos para experimento controlado, não valores universais.
+# DataFrame.rdd não está disponível em Spark Connect/Serverless/Standard.
+def particoes_em_uso(df):
+    return (
+        df.select(F.spark_partition_id().alias("partition_id"))
+          .distinct()
+          .count()
+    )
+
 repartitioned = sales.repartition(16, "region")
 reduced = sales.coalesce(8)
 
-print("partitions:", sales.rdd.getNumPartitions())
-print("repartitioned:", repartitioned.rdd.getNumPartitions())
-print("coalesced:", reduced.rdd.getNumPartitions())</code></pre><h2>6. Join e data skew</h2><p>Compare join original, broadcast quando a dimensão for pequena e segura, e uma estratégia de mitigação de skew. Verifique se AQE já está atuando antes de adicionar salting ou hints. Meça shuffle, tasks outliers e custo; valide resultados e cardinalidade.</p><pre><code>from pyspark.sql.functions import broadcast
+print("partitions em uso:", particoes_em_uso(sales))
+print("repartitioned em uso:", particoes_em_uso(repartitioned))
+print("coalesced em uso:", particoes_em_uso(reduced))</code></pre><h2>6. Join e data skew</h2><p>Compare join original, broadcast quando a dimensão for pequena e segura, e uma estratégia de mitigação de skew. Verifique se AQE já está atuando antes de adicionar salting ou hints. Meça shuffle, tasks outliers e custo; valide resultados e cardinalidade.</p><pre><code>from pyspark.sql.functions import broadcast
 
 optimized_join = sales.join(broadcast(products), "product_id", "inner")
 optimized_join.explain("formatted")</code></pre><p>Use broadcast apenas se tamanho, memória e tipo de join permitirem. Para salting, documente como a dimensão é replicada e como a agregação é recomposta sem duplicar medidas.</p><h2>7. Estatísticas e AQE</h2><p>Compare planos e resultados com estatísticas atualizadas, quando permitido. Em tabelas compatíveis, avalie <code>ANALYZE TABLE ... COMPUTE STATISTICS</code>. Observe plano inicial e plano final adaptativo na ferramenta disponível. Não desative AQE como primeira tentativa.</p><pre><code>-- Ajuste o nome da tabela e as permissões
