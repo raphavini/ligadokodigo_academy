@@ -53,6 +53,12 @@ ligadokodigo_academy/
 Copie `index.html`, `.nojekyll`, `assets/` e `cursos/` para uma hospedagem estática, mantendo a estrutura.
 São os próprios arquivos finais versionados. Não existe etapa de geração obrigatória para publicar ou estudar.
 
+A publicação automática na HostGator ocorre após a validação das atualizações da
+branch `main`, incluindo merges de PRs. Cadastre os secrets deste repositório
+conforme o [guia de configuração da HostGator](desenvolvimento/PUBLICACAO_HOSTGATOR.md).
+O envio preserva os áudios hospedados separadamente e os demais arquivos remotos
+que não fazem parte do artefato.
+
 O podcast da aula 01 é carregado da hospedagem por URL e requer conexão, inclusive em cópias locais do site.
 O M4A é mantido separadamente dos arquivos versionados. Ao atualizar a hospedagem, preserve o arquivo existente
 em `cursos/airflow-academy/assets/podcasts/aula01-a-verdadeira-funcao-do-apache-airflow.m4a`; ele não acompanha os novos ZIPs.
