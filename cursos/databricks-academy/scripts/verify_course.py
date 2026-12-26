@@ -96,9 +96,9 @@ def main() -> int:
         fail("Nenhum HTML encontrado")
     for page in HTML_FILES:
         check_page(page)
-    check_sequence(r"modulo(\\d+)\\.html", list(range(20)), "Módulos")
-    check_sequence(r"aula(\\d+)\\.html", list(range(1, 155)), "Aulas")
-    check_sequence(r"lab(\\d+)\\.html", list(range(20)), "Laboratórios")
+    check_sequence(r"modulo(\d+)\.html", list(range(20)), "Módulos")
+    check_sequence(r"aula(\d+)\.html", list(range(1, 155)), "Aulas")
+    check_sequence(r"lab(\d+)\.html", list(range(20)), "Laboratórios")
     if ERRORS:
         print(f"FALHA: {len(ERRORS)} problema(s) encontrado(s)")
         for error in ERRORS:
