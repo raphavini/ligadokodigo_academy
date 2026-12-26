@@ -23,7 +23,8 @@ targets:
   staging:
     mode: production
   prod:
-    mode: production</code></pre><p>Valide com a CLI:</p><pre><code>databricks bundle validate -t dev
+    mode: production</code></pre><p>Instale a Databricks CLI moderna (não o pacote Python legado <code>databricks-cli</code>) e confira a versão:</p><pre><code>curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+databricks version</code></pre><p>Valide com a CLI. O comando <code>bundle run orders_pipeline</code> pressupõe que um recurso com essa chave esteja definido em um dos arquivos incluídos em <code>resources/*.yml</code>; crie esse recurso antes de executar:</p><pre><code>databricks bundle validate -t dev
 databricks bundle deploy -t dev
 databricks bundle run orders_pipeline -t dev</code></pre><h2>5. Terraform e ownership</h2><p>Use Terraform para recursos cloud/plataforma suportados: storage, rede, identidade e workspaces. Use bundles para jobs, pipelines e código. Defina backend remoto, locking e revisão do plan.</p><pre><code>terraform fmt -check
 terraform init
