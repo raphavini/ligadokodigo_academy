@@ -63,7 +63,6 @@ def check_page(path: Path) -> None:
     for item in duplicates:
         fail(f"{rel}: id duplicado: #{item}")
 
-    known_ids = set(parser.ids)
     for attr, value in parser.links:
         parsed = urlsplit(value.strip())
         if parsed.scheme or parsed.netloc or value.startswith(("mailto:", "tel:", "data:", "javascript:")):
