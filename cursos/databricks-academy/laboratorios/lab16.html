@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Laboratório 16 · CI/CD de um Lakehouse corporativo · Databricks Academy</title><link rel="stylesheet" href="../assets/portal.css"></head><body><div class="shell"><header class="top"><a class="brand" href="../index.html"><span class="brand-mark">DK</span><span>LIGA DO KÓDIGO<small>ACADEMY · DATABRICKS</small></span></a><a class="back" href="../modulos/modulo16.html">← Módulo 16</a></header><main class="lesson"><span class="eyebrow">Módulo 16 · Laboratório 16</span><h1>CI/CD de um Lakehouse corporativo</h1><p class="meta">Nível: avançado · Tempo estimado: 6–8 horas · Git, testes, bundles, IaC e GitHub Actions</p><p>Você integra a equipe de plataforma da Varejo Horizonte. Sua missão é transformar o Lakehouse em um projeto repetível de desenvolvimento, testes, implantação e promoção entre ambientes.</p><div class="callout"><strong>Custos e segurança:</strong> Git, lint, unit tests e validação estática podem ser feitos localmente sem workspace pago. Deploy, execução remota e infraestrutura cloud exigem contas e permissões e podem gerar custos. Use ambiente de laboratório e dados sintéticos. Nunca versione credenciais reais.</div><h2>1. Arquitetura do projeto</h2><p>Organize código Python, testes, definições de jobs/pipelines, bundle, workflows e infraestrutura.</p><pre><code>retail-lakehouse/
+├── databricks.yml
+├── pyproject.toml
+├── src/retail_lakehouse/
+├── tests/unit/
+├── tests/integration/
+├── resources/jobs.yml
+├── infra/terraform/
+└── .github/workflows/</code></pre><h2>2. Git e colaboração</h2><p>Crie branch feature/retail-ci-cd. Configure .gitignore, README, CODEOWNERS e proteção de main. Exija PR, revisão e checks. O template deve registrar objetivo, impacto, testes, risco e rollback.</p><pre><code>git switch -c feature/retail-ci-cd
+git status
+git add src/ tests/ resources/
+git commit -m &quot;feat: add retail quality checks&quot;
+git push -u origin feature/retail-ci-cd</code></pre><h2>3. Código e testes</h2><p>Implemente funções determinísticas para normalizar pedidos. Teste entradas válidas, inválidas, nulas, duplicadas e limites. Use pytest e Ruff. Separe testes unitários de integração que exigem Spark ou workspace.</p><pre><code>python -m pip install -e &quot;.[dev]&quot;
+ruff check .
+pytest -q</code></pre><h2>4. Declarative Automation Bundle</h2><p>Crie databricks.yml, resources e targets dev/staging/prod. Inclua workspace.host e variáveis específicas. Não armazene secrets no YAML.</p><pre><code>bundle:
+  name: retail_lakehouse
+include:
+  - resources/*.yml
+targets:
+  dev:
+    mode: development
+    default: true
+  staging:
+    mode: production
+  prod:
+    mode: production</code></pre><p>Valide com a CLI:</p><pre><code>databricks bundle validate -t dev
+databricks bundle deploy -t dev
+databricks bundle run orders_pipeline -t dev</code></pre><h2>5. Terraform e ownership</h2><p>Use Terraform para recursos cloud/plataforma suportados: storage, rede, identidade e workspaces. Use bundles para jobs, pipelines e código. Defina backend remoto, locking e revisão do plan.</p><pre><code>terraform fmt -check
+terraform init
+terraform validate
+terraform plan -out=tfplan</code></pre><p>Entregue blueprint específico para S3/IAM, ADLS/Entra e GCS/Cloud IAM. Não presuma equivalência de recursos.</p><h2>6. Workflow de Pull Request</h2><p>O PR executa lint, testes, type checks e validação do bundle. Não implante produção a partir de pull request nem exponha secrets a forks.</p><pre><code>name: pull-request
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: &quot;3.12&quot;
+      - run: pip install -e &quot;.[dev]&quot;
+      - run: ruff check .
+      - run: pytest -q</code></pre><h2>7. Deploy e identidade</h2><p>Após merge, implante em dev e execute smoke tests. Promova para staging e produção com GitHub Environments e reviewers. Use workload identity federation/OIDC quando suportada e configurada com claims restritas. id-token: write sozinho não autentica no Databricks. Como alternativa, OAuth M2M com secret protegido e rotação.</p><pre><code>permissions:
+  contents: read
+  id-token: write
+# Configure federação no Databricks e/ou cloud.
+# Validação e deploy são etapas distintas.
+- name: Validate bundle
+  run: databricks bundle validate -t dev
+- name: Deploy bundle
+  run: databricks bundle deploy -t dev</code></pre><h2>8. Smoke tests e promoção</h2><p>Valide recursos, permissões, execução mínima, parâmetros, freshness, contagens e qualidade. Registre commit SHA, target, versão CLI, identidade, horário, run ID e resultado. Promova o mesmo commit testado.</p><h2>9. Rollback e recuperação</h2><p>Documente reimplantação da release anterior para rollback de código. Para dados, defina RESTORE quando aplicável, replay, reconstrução ou compensação. Avalie checkpoints, schema changes, CDF e efeitos externos. Reverter código não desfaz writes realizados.</p><h2>10. Desafio multicloud</h2><p>Implemente em uma cloud e documente blueprints para as outras duas. Compare storage, identidade, rede, federação, compute, observabilidade e custos. Identifique capacidades comuns e módulos específicos.</p><h2>11. Entregáveis</h2><ol><li>Repositório com estrutura e política Git.</li><li>Pacote Python com testes automatizados.</li><li>Bundle com targets dev/staging/prod.</li><li>Terraform com state e ownership documentados.</li><li>Workflows de PR e deploy.</li><li>Autenticação segura e matriz de permissões.</li><li>Smoke tests, evidências e runbook de rollback.</li><li>Blueprint multicloud e análise de custos.</li></ol><h2>12. Avaliação</h2><ul><li>Git e estrutura: 10%.</li><li>Qualidade e testes: 20%.</li><li>Bundle: 20%.</li><li>Terraform: 10%.</li><li>CI/CD e segurança: 20%.</li><li>Promoção e rollback: 15%.</li><li>Multicloud: 5%.</li></ul><div class="actions"><a class="button secondary" href="../aulas/aula130.html">← Aula 130</a><a class="button" href="../modulos.html">Concluir Módulo 16 →</a></div></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Laboratório 16</footer></div></body></html>
