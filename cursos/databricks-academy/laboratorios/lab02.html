@@ -28,13 +28,23 @@ aprovadas.explain("formatted")
 # A action solicita o resultado
 total = aprovadas.count()
 print(total)</code></pre><p>Registre quais operações são transformations e qual é a action. Descreva o que aparece no plano físico.</p>
-<h2>4. Parte B — Partições</h2><pre><code>print("Originais:", vendas.rdd.getNumPartitions())
+<h2>4. Parte B — Partições</h2><pre><code># Em Spark Connect (incluindo compute Serverless/Standard), DataFrame.rdd
+# não está disponível. Conte as partições que efetivamente contêm linhas
+# usando a função SQL spark_partition_id().
+def particoes_em_uso(df):
+    return (
+        df.select(F.spark_partition_id().alias("partition_id"))
+          .distinct()
+          .count()
+    )
+
+print("Originais:", particoes_em_uso(vendas))
 
 reparticionadas = vendas.repartition(16, "loja_id")
-print("Repartition:", reparticionadas.rdd.getNumPartitions())
+print("Repartition:", particoes_em_uso(reparticionadas))
 
 coalescidas = reparticionadas.coalesce(4)
-print("Coalesce:", coalescidas.rdd.getNumPartitions())</code></pre><p>Compare os números e explique a diferença entre redistribuir dados e reduzir partições. O número inicial depende do ambiente e não deve ser presumido.</p>
+print("Coalesce:", particoes_em_uso(coalescidas))</code></pre><p>Compare as partições que contêm linhas e explique a diferença entre redistribuir dados e reduzir partições. O resultado depende do plano e do volume; não confunda partições efetivamente ocupadas com partições configuradas. A contagem usa uma action e pode executar o plano.</p>
 <h2>5. Parte C — Shuffle e agregação</h2><pre><code>por_loja = (
     vendas
     .groupBy("loja_id")
