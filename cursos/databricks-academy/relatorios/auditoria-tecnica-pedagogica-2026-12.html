@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoria técnica e pedagógica · Databricks Academy</title>
+<link rel="stylesheet" href="../assets/portal.css">
+<style>
+.audit{max-width:980px;margin:0 auto;padding:2rem 1rem 4rem}.audit h1{margin:.5rem 0 1rem}.audit h2{margin-top:2rem}.audit table{width:100%;border-collapse:collapse}.audit th,.audit td{padding:.7rem;border-bottom:1px solid var(--border,#ddd);text-align:left;vertical-align:top}.status{font-weight:700}.ok{color:#16803c}.warn{color:#a66a00}.muted{opacity:.8}.audit code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main class="audit">
+<p><a href="../index.html">← Databricks Academy</a> · <a href="../modulos.html">Módulos</a></p>
+<p class="muted">Auditoria estática do repositório · 26 de dezembro de 2026</p>
+<h1>Auditoria técnica e pedagógica</h1>
+<p>Escopo: <code>cursos/databricks-academy/</code>, branch padrão <code>main</code>, repositório Liga do Kódigo Academy. A auditoria combina inventário da árvore Git, inspeção de páginas representativas, navegação entre módulos/aulas/laboratórios e confronto de nomenclaturas com documentação oficial consultada nesta data.</p>
+<h2>1. Resultado executivo</h2>
+<table><tbody>
+<tr><th>Estrutura curricular</th><td><span class="status ok">Aprovada</span> — módulos 00 a 19 presentes.</td></tr>
+<tr><th>Aulas</th><td><span class="status ok">Aprovada no inventário</span> — 154 arquivos, numeração contínua de 01 a 154.</td></tr>
+<tr><th>Laboratórios</th><td><span class="status ok">Aprovada no inventário</span> — 20 arquivos, do Lab 00 ao Lab 19.</td></tr>
+<tr><th>HTML</th><td><span class="status ok">Aprovada na amostra</span> — páginas examinadas possuem DOCTYPE e título.</td></tr>
+<tr><th>Conteúdo técnico</th><td><span class="status warn">Aprimoramento recomendado</span> — há variação de profundidade; o Módulo 16 merece revisão prioritária.</td></tr>
+<tr><th>Validação executável</th><td><span class="status warn">Parcial</span> — não foi executado o conteúdo dos labs em workspaces Databricks nem feita inspeção visual cross-browser.</td></tr>
+</tbody></table>
+<h2>2. Inventário estrutural</h2>
+<ul>
+<li>20 páginas de módulo: <code>modulo00.html</code> a <code>modulo19.html</code>.</li>
+<li>154 páginas de aula: <code>aula01.html</code> a <code>aula154.html</code>, sem lacunas na sequência.</li>
+<li>20 laboratórios: <code>lab00.html</code> a <code>lab19.html</code>.</li>
+<li>208 arquivos no diretório do curso, incluindo páginas, documentação e recursos.</li>
+<li>O catálogo <code>modulos.html</code> inclui links para todos os módulos 00–19; a página do Módulo 19 aponta para as aulas 147–154 e Lab 19.</li>
+</ul>
+<h2>3. Pontos positivos</h2>
+<ul>
+<li>Progressão curricular coerente: fundamentos e Spark, PySpark/SQL, Delta/Medallion, ingestão e streaming, Lakeflow, Unity Catalog, consumo analítico, performance, segurança, DevOps, observabilidade, arquitetura corporativa e capstone.</li>
+<li>O projeto final usa um cenário empresarial consistente (Varejo Horizonte) e conecta ingestão, qualidade, camadas, CDC/streaming, governança, BI, CI/CD, observabilidade, FinOps e DR.</li>
+<li>A trilha multicloud distingue AWS, Azure e GCP, evitando pressupor equivalência total entre serviços.</li>
+<li>Aula 127 usa o nome atual Declarative Automation Bundles e informa o nome anterior; Aula 153 esclarece que o comando continua usando <code>databricks bundle</code>.</li>
+<li>O Lab 00 oferece preparação inicial e referências oficiais, enquanto os laboratórios finais têm entregáveis e critérios de avaliação.</li>
+</ul>
+<h2>4. Achados e recomendações priorizadas</h2>
+<h3><span class="warn">P1 — Prioridade alta</span> · Reforçar o Módulo 16 (aulas 123–130)</h3>
+<p>As páginas examinadas deste bloco são sensivelmente mais curtas (aproximadamente 2,5–3 KB) do que várias aulas dos módulos técnicos anteriores e posteriores. Na amostra das aulas 123, 124, 127 e 129, não foram encontrados blocos <code>&lt;pre&gt;</code> com exemplos completos. Os conceitos estão corretos em alto nível, mas não sustentam, isoladamente, o tempo estimado de 60–90 minutos nem a profundidade profissional anunciada.</p>
+<p><strong>Recomendação:</strong> enriquecer cada aula com pelo menos um exemplo trabalhado (Git branching/PR, estrutura Python e pytest, configuração <code>databricks.yml</code>, CLI e profiles, Terraform, workflow GitHub Actions com validação/deploy, promoção entre ambientes e rollback), explicando pré-requisitos, saída esperada, erros comuns e exercício com critérios verificáveis. Incluir exemplos completos sem credenciais e diferenciar OIDC/federação de identidade das alternativas por secret.</p>
+<h3><span class="warn">P2 — Prioridade média</span> · Tornar os pré-requisitos e limites de plataforma explícitos por laboratório</h3>
+<p>Manter em cada laboratório uma matriz curta: execução local gratuita, workspace/edição exigida, permissões, serviços cloud opcionais, regiões/limitações relevantes, estimativa de custo, teardown e alternativa sem recurso pago. O Lab 00 já apresenta referências da Free Edition; padronizar esse nível de transparência nos labs que envolvem streaming, conectores, rede privada, compute e CI/CD.</p>
+<h3><span class="warn">P2 — Prioridade média</span> · Adicionar testes automatizados de navegação e integridade</h3>
+<p>O inventário confirma a existência das páginas e a amostra confirma a navegação principal. Recomenda-se automatizar em CI: resolução de todos os links relativos, existência de IDs referenciados, duplicidade de IDs, imagens e folhas de estilo ausentes, títulos/DOCTYPE, links externos quebrados e sequência anterior/próxima. O teste deve falhar o workflow quando houver referência interna inexistente.</p>
+<h3><span class="warn">P3 — Prioridade média/baixa</span> · Aumentar evidências práticas por aula</h3>
+<p>Padronizar as aulas avançadas com objetivos mensuráveis, explicação, exemplo reproduzível, exercício guiado, desafio, solução comentada ou critérios de validação, troubleshooting e referências oficiais. Nas aulas de arquitetura, incluir diagramas, trade-offs, ADRs e critérios de decisão; nas aulas de operação, incluir consultas, métricas e runbooks concretos.</p>
+<h3><span class="ok">Sem correção necessária na amostra</span> · Nomenclatura e orientação atual do ecossistema</h3>
+<p>A distinção entre Apache Spark Declarative Pipelines (framework aberto) e Lakeflow Pipelines (produto gerenciado Databricks) está alinhada com a documentação atual. O padrão Python documentado é <code>from pyspark import pipelines as dp</code>; extensões como AUTO CDC e expectations gerenciadas não devem ser apresentadas como APIs universais do Spark aberto. Declarative Automation Bundles é o nome atual, enquanto Databricks Asset Bundles é o nome anterior.</p>
+<h2>5. Navegação e amostras inspecionadas</h2>
+<p>Foram inspecionados o catálogo, a página inicial, módulos 00, 01, 16, 17, 18 e 19; aulas 40, 74, 123–130, 138, 146–148, 153 e 154; e laboratórios 00, 16, 17 e 19. A amostra confirma a presença de navegação anterior/próxima e links para os respectivos módulos/labs. A verificação de todos os links de todas as 208 páginas ainda deve ser automatizada; portanto, não se declara ausência total de links quebrados.</p>
+<h2>6. Referências oficiais consultadas</h2>
+<ul>
+<li><a href="https://docs.databricks.com/aws/en/ldp">Spark Declarative Pipelines on Lakeflow</a> — arquitetura e relação entre SDP e Lakeflow.</li>
+<li><a href="https://docs.databricks.com/aws/en/ldp/developer/python-dev">Desenvolver código de pipelines com Python</a> — módulo <code>pyspark.pipelines</code> e import <code>dp</code>.</li>
+<li><a href="https://docs.databricks.com/aws/en/dev-tools/bundles">Declarative Automation Bundles</a> — nome atual, ciclo de vida e requisitos de CLI.</li>
+<li><a href="https://docs.databricks.com/aws/en/dev-tools/ci-cd/flows">CI/CD workflows on Databricks</a> — fluxo recomendado de testes, validação, deploy e integração.</li>
+<li><a href="https://www.databricks.com/sites/default/files/2026-03/databricks-certified-data-engineer-associate-exam-guide-may-4-2026.pdf">Data Engineer Associate Exam Guide (4 maio 2026)</a> — referência para atualizar a trilha de certificação.</li>
+</ul>
+<h2>7. Plano de ação recomendado</h2>
+<ol>
+<li>Expandir as aulas 123–130 e incluir exemplos executáveis e exercícios de CI/CD.</li>
+<li>Adicionar um verificador de links e estrutura HTML ao workflow de CI.</li>
+<li>Padronizar a ficha de pré-requisitos/custos/limpeza nos laboratórios.</li>
+<li>Executar labs em ambiente local e em pelo menos um workspace Databricks; registrar versões, permissões e resultados reais.</li>
+<li>Fazer inspeção visual em desktop e mobile e revisar acessibilidade básica (contraste, foco, semântica e navegação por teclado).</li>
+<li>Revalidar os guias oficiais de certificação antes de qualquer agendamento de prova.</li>
+</ol>
+<p class="muted">Limitações: auditoria estática baseada na árvore Git e inspeção de amostras representativas. Não equivale a execução integral de 154 aulas/20 laboratórios, teste de browser, validação de todos os links ou confirmação de publicação no domínio de produção.</p>
+<p><a href="../modulos.html">Voltar ao catálogo de módulos →</a></p>
+</main>
+</body>
+</html>
