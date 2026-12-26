@@ -27,7 +27,7 @@
 <h2>3. Dados sintéticos</h2><p>Crie arquivos JSON com pedidos. Exemplo:</p><pre><code>{"order_id":"O-1001","customer_id":"C-10","order_ts":"2026-12-20T10:15:00Z","amount":149.90,"status":"PAID"}
 {"order_id":"O-1002","customer_id":"C-11","order_ts":"2026-12-20T10:17:00Z","amount":89.50,"status":"CREATED"}</code></pre><p>Adicione em outro lote um novo campo opcional, como <code>discount</code>, e uma linha inválida para testar schema drift e quarentena. Inclua um pedido repetido para testar deduplicação por chave e regra de precedência.</p>
 <h2>4. Entregável A — contratos</h2><p>Para cada fonte, documente owner, formato, schema, chave, cursor, semântica de delete, timezone, frequência, SLA, volume, retenção, classificação, compatibilidade e contato operacional. O contrato deve explicar o que fazer com campos novos, ausentes e tipos incompatíveis.</p>
-<h2>5. Entregável B — ingestão de arquivos com Auto Loader</h2><p>Em workspace Databricks compatível, configure cloudFiles para JSON e grave a Bronze. Exemplo de referência:</p><pre><code>from pyspark.sql import functions as F
+<h2>5. Entregável B — ingestão de arquivos com Auto Loader</h2><p>Em workspace Databricks compatível, configure cloudFiles para JSON e grave a Bronze. Antes, confirme que o catálogo existe, crie o schema <code>bronze</code> e use um Volume Unity Catalog ou external location com grants de leitura/escrita adequados. Exemplo de referência:</p><pre><code>from pyspark.sql import functions as F
 
 source_path = "&lt;landing_path&gt;/orders/"
 schema_path = "&lt;state_path&gt;/orders/schema"
