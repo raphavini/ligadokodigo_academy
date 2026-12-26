@@ -99,6 +99,16 @@ def main() -> int:
     check_sequence(r"modulo(\d+)\.html", list(range(20)), "Módulos")
     check_sequence(r"aula(\d+)\.html", list(range(1, 155)), "Aulas")
     check_sequence(r"lab(\d+)\.html", list(range(20)), "Laboratórios")
+    lab_pages = [ROOT / "laboratorios" / f"lab{i:02d}.html" for i in range(20)]
+    for lab in lab_pages:
+        if not lab.exists():
+            fail(f"Laboratório ausente: {lab.relative_to(REPO)}")
+            continue
+        content = lab.read_text(encoding="utf-8")
+        if 'id="ficha-tecnica-execucao"' not in content:
+            fail(f"{lab.relative_to(REPO)}: ficha técnica de execução ausente")
+        if "<table>" not in content or "Teardown e alternativa" not in content:
+            fail(f"{lab.relative_to(REPO)}: matriz de permissões/custos/teardown incompleta")
     if ERRORS:
         print(f"FALHA: {len(ERRORS)} problema(s) encontrado(s)")
         for error in ERRORS:
