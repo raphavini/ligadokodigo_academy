@@ -1,0 +1,30 @@
+name: Validate Databricks Academy
+
+on:
+  push:
+    paths:
+      - "cursos/databricks-academy/**"
+      - ".github/workflows/validate-databricks-academy.yml"
+  pull_request:
+    paths:
+      - "cursos/databricks-academy/**"
+      - ".github/workflows/validate-databricks-academy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    name: HTML and course integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate Databricks Academy
+        run: python cursos/databricks-academy/scripts/verify_course.py
