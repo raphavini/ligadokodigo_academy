@@ -24,7 +24,12 @@ raw = spark.createDataFrame([
  ("P003",1,"C03","PR03",20,-1,Decimal("30.00"),Decimal("0.00"),"APROVADO",datetime(2026,1,4,12),4),
  ("P004",1,None,"PR02",10,1,Decimal("80.00"),Decimal("0.00"),"APROVADO",datetime(2026,1,5,13),5),
  ("P005",1,"C01","PR03",10,3,Decimal("30.00"),Decimal("5.00"),"CANCELADO",datetime(2026,1,6,14),6)
-], schema)</code></pre><p>Acrescente metadados de origem, batch_id e ingestion_timestamp. Inclua intencionalmente um evento duplicado e um cadastro de cliente com alteração de região para testar o histórico.</p><h2>3. Parte A — Bronze: preservar e rastrear</h2><p>Grave os dados recebidos em uma tabela Delta Bronze com append. Não remova registros inválidos. Inclua metadados técnicos e preserve uma cópia do payload ou colunas de origem. Registre quantidade recebida, lote, arquivo/sistema de origem e timestamp de ingestão.</p><pre><code>from pyspark.sql import functions as F
+], schema)</code></pre><p>Acrescente metadados de origem, batch_id e ingestion_timestamp. Inclua intencionalmente um evento duplicado e um cadastro de cliente com alteração de região para testar o histórico.</p><h2>3. Parte A — Bronze: preservar e rastrear</h2><p>Grave os dados recebidos em uma tabela Delta Bronze com append. Antes, confirme o catálogo atual e crie o schema de destino; o exemplo cria <code>bronze</code> no catálogo selecionado. Em produção, prefira um nome totalmente qualificado e um catálogo/schema dedicado ao ambiente. Não remova registros inválidos. Inclua metadados técnicos e preserve uma cópia do payload ou colunas de origem. Registre quantidade recebida, lote, arquivo/sistema de origem e timestamp de ingestão.</p><pre><code>from pyspark.sql import functions as F
+
+# Garanta que o schema de destino exista no catálogo atual.
+# Em workspace com catálogo dedicado, selecione-o antes ou use nome
+# totalmente qualificado: catalog.schema.table.
+spark.sql("CREATE SCHEMA IF NOT EXISTS bronze")
 
 bronze = (raw
  .withColumn("_ingested_at", F.current_timestamp())
