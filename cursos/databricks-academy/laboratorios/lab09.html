@@ -40,7 +40,7 @@ SELECT DATE(order_ts) AS order_date, status,
        SUM(amount) AS gross_amount
 FROM orders_silver
 GROUP BY DATE(order_ts), status;</code></pre><p>Defina granularidade, moeda e timezone. Compare com consulta SQL independente e explique por que agregação pode ser materialized view enquanto ingestão append-oriented é streaming table.</p>
-<h2>7. Parte D — CDC com AUTO CDC</h2><pre><code>from pyspark import pipelines as dp
+<h2>7. Parte D — CDC com AUTO CDC</h2><div class="callout"><strong>Compatibilidade:</strong> AUTO CDC é uma capacidade do Lakeflow Pipelines, não do Apache Spark Declarative Pipelines aberto. O pipeline precisa estar em Serverless Lakeflow Pipelines ou nas edições Pro/Advanced. A tabela de origem deve ter CDF habilitado e a identidade de execução precisa de acesso de leitura; confirme disponibilidade, região e permissões antes de provisionar.</div><pre><code>from pyspark import pipelines as dp
 from pyspark.sql.functions import col, expr
 
 # A origem deve ser uma tabela Delta com CDF habilitado e conter
