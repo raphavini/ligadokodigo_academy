@@ -7,7 +7,13 @@
                   → Delta sink
                   → métricas e reconciliação</code></pre>
 <h2>2. Contrato de evento</h2><pre><code>{"event_id":"evt-0001","order_id":"O-1001","store_id":"S-01","event_type":"ORDER_PAID","event_ts":"2026-12-25T10:02:00Z","amount":149.90,"source":"store-app","schema_version":1}</code></pre><p>Campos obrigatórios: event_id, order_id, store_id, event_type, event_ts, amount, source e schema_version. event_id deve ser estável e único na origem. Preserve ingestion_ts e metadados de origem na Bronze.</p>
-<h2>3. Preparação do ambiente</h2><ul><li>Use Spark compatível com Structured Streaming e Delta Lake, ou Databricks Runtime suportado.</li><li>Crie diretórios de entrada, saída e checkpoint separados.</li><li>Defina um checkpoint exclusivo para cada query.</li><li>Em workspace Databricks, prefira armazenamento durável autorizado, como volume/catalogo ou cloud storage governado.</li><li>Não use /tmp local como checkpoint de produção.</li></ul>
+<h2>3. Preparação do ambiente</h2><ul><li>Use Spark compatível com Structured Streaming e Delta Lake, ou Databricks Runtime suportado.</li><li>Crie diretórios de entrada, saída e checkpoint separados.</li><li>Defina um checkpoint exclusivo para cada query.</li><li>Em workspace Databricks, prefira armazenamento durável autorizado, como volume/catalogo ou cloud storage governado.</li><li>Não use /tmp local como checkpoint de produção.</li></ul><pre><code># Ajuste para um Volume UC ou diretório durável autorizado.
+base_path = "/Volumes/&lt;catalog&gt;/&lt;schema&gt;/&lt;volume&gt;/lab10"
+checkpoint_path = f"{base_path}/checkpoints/sales_5min"
+checkpoint_batch = f"{base_path}/checkpoints/sales_batches"
+
+# O sink em tabela usa este schema no catálogo atual.
+spark.sql("CREATE SCHEMA IF NOT EXISTS analytics")</code></pre><p>Os caminhos são placeholders: substitua por paths existentes e conceda acesso de leitura/escrita à identidade de execução. Cada query deve manter checkpoint próprio; não reutilize checkpoints entre sinks.</p>
 <h2>4. Parte A — Gerar e ler eventos</h2><p>Comece pelo rate source para exercitar a API sem broker:</p><pre><code>from pyspark.sql.functions import col, current_timestamp, expr
 
 raw = (spark.readStream
@@ -29,7 +35,7 @@ valid = (events
   .filter(col("event_ts").isNotNull())
   .filter(col("amount") >= 0)
   .withWatermark("event_ts", "15 minutes")
-  .dropDuplicatesWithinWatermark(["event_id"]))</code></pre><p>Se a versão não oferecer dropDuplicatesWithinWatermark, use a API de deduplicação com watermark suportada pelo Runtime e documente o horizonte. Gere IDs repetidos dentro e fora da tolerância e observe o resultado.</p>
+   .dropDuplicatesWithinWatermark(["event_id"]))</code></pre><p><code>dropDuplicatesWithinWatermark</code> requer Spark 3.5 ou superior. Se o Runtime for anterior, use <code>withWatermark(...).dropDuplicates([...])</code> e documente que a semântica de retenção/deduplicação pode diferir; não afirme equivalência sem testar. Gere IDs repetidos dentro e fora da tolerância e observe o resultado.</p>
 <h2>7. Parte D — Agregação por janela</h2><pre><code>from pyspark.sql.functions import window, sum, count
 
 sales = (valid
