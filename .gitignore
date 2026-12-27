@@ -16,3 +16,5 @@ Thumbs.db
 # Narrações geradas localmente e enviadas em pacote separado à hospedagem.
 /cursos/airflow-academy/assets/**/*.mp3
 /desenvolvimento/airflow-academy/portal/assets/**/*.mp3
+# Databricks: os MP4 ficam no YouTube; podcasts acompanham o deploy do site.
+/cursos/databricks-academy/assets/videos/*.mp4
