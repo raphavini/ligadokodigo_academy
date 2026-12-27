@@ -1,0 +1,5 @@
+Miniatura da aula 04 criada com a ferramenta integrada imagegen, sem alterar o infográfico original. Arquivo: `aula04-databricks-github-labs.png`.
+
+Prompt final:
+
+Use case: ads-marketing. Create one finished YouTube thumbnail landscape 16:9 for Liga do Kódigo Databricks Academy technical course. Premium high contrast editorial composition, dark navy #07111f, vivid orange #ff6b35, restrained cyan and off-white. Huge exceptionally readable bold sans-serif typography in left two-thirds, few polished sculptural 3D data-engineering objects on right: Git branching graph, organized folder, code notebook and small shield to convey reproducible safe labs. Brand label upper-left exactly 'LIGA DO KÓDIGO'. Orange capsule upper-right exactly 'AULA 04'. Main white text exactly 'DATABRICKS'. Dominant orange hook exactly 'GITHUB E LABS'. Supporting line exactly 'ORGANIZE. VERSIONE. REPRODUZA.'. Generous margins, leave bottom-right clear for duration badge, subtle technical grid background, coherent professional course cover. No people, no face, no watermark, no tiny paragraphs, no fake screenshots. Accurate Portuguese accents.

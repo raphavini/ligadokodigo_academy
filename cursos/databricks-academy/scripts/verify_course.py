@@ -103,6 +103,7 @@ def check_support_materials() -> None:
     navigation = {
         "aula01": ("../modulos/modulo00.html", "aula02.html"),
         "aula02": ("aula01.html", "aula03.html"),
+        "aula04": ("aula03.html", "aula05.html"),
     }
     for lesson, records in manifest["aulas"].items():
         page = ROOT / "aulas" / f"{lesson}.html"

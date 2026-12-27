@@ -67,6 +67,10 @@ O podcast da aula 02 é um complemento opcional que antecipa streaming e cluster
 esses tópicos serão aprofundados nos módulos técnicos. Ele não substitui a
 revisão de pré-requisitos apresentada no texto da aula.
 
+## Materiais de apoio da aula 04
+
+A aula 04 segue o mesmo padrão de atalhos, menu lateral e players das aulas 01 e 02. O vídeo [GitHub e laboratórios](https://www.youtube.com/watch?v=y2RkcS89gp8) fica na playlist Databricks Academy. O podcast original **Erros no Git que custam milhões** (30 min 31 s) e o infográfico **Organização do GitHub e padrão dos laboratórios** acompanham o artefato publicado após o merge. Os arquivos são preservados e registrados em `assets/midias.json`. A navegação liga as aulas 03, 04 e 05, mantendo o acesso ao Laboratório 00.
+
 ## Cuidados com cloud
 
 Cada laboratório deve identificar provedor, região, permissões, recursos que podem gerar custos, procedimento de limpeza e limitações da edição/workspace. Não é obrigatório manter contas pagas nos três provedores. Nunca versionar credenciais, tokens ou secrets.
