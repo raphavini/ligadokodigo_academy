@@ -7,7 +7,7 @@ Miniaturas criadas com o imagegen integrado, preservadas no formato PNG original
 
 Identidade: fundo azul-escuro, títulos grandes brancos e laranja, destaques ciano e número da aula. Os infográficos de estudo fornecidos pelo usuário permanecem inalterados.
 
-A miniatura da aula 01 fica pronta para aplicação quando o vídeo for publicado. A aplicação da miniatura da aula 02 é registrada em `../midias.json`.
+As duas miniaturas foram aplicadas aos vídeos públicos no YouTube. Os arquivos e os respectivos vídeos estão registrados em `../midias.json`.
 
 ## Prompts usados
 

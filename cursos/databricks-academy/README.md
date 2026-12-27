@@ -57,12 +57,11 @@ baixar e consultar uma descrição textual. Os M4A ficam em `assets/podcasts/` e
 acompanham o artefato de publicação do site: o merge do PR envia os áudios para
 a HostGator pela automação existente. Seus arquivos originais foram preservados.
 
-A playlist pública [Databricks Academy](https://www.youtube.com/playlist?list=PLN2ReAYDkPn4) foi criada no canal @ligadokodigo. O [vídeo da aula 02](https://www.youtube.com/watch?v=CCis_emRjdk) está público, processado e com incorporação permitida. O envio da aula 01 permanece pendente pelo limite do plano gratuito do Upload-Post (um vídeo no YouTube a cada 30 dias). Os MP4
-originais ficam fora do Git. O manifesto `assets/midias.json` registra nomes
+A playlist pública [Databricks Academy](https://www.youtube.com/playlist?list=PLN2ReAYDkPn4), no canal @ligadokodigo, reúne os vídeos públicos da [aula 01](https://www.youtube.com/watch?v=6w2pRIm6lkM) e da [aula 02](https://www.youtube.com/watch?v=CCis_emRjdk), ambos com miniaturas personalizadas. As duas páginas incluem o player do YouTube e links para assistir diretamente e acessar a playlist.
+
+Os MP4 originais ficam fora do Git. O manifesto `assets/midias.json` registra nomes
 originais, durações, tamanhos e hashes SHA-256 dos seis materiais, além das URLs
-dos podcasts e dos IDs do YouTube. Enquanto `youtube_id` estiver vazio, a seção
-de vídeo mostra uma indicação de disponibilidade futura. O PR permanece em
-rascunho até a publicação do vídeo restante e a inserção do embed da aula 01. A aula 02 já inclui o player do YouTube.
+dos podcasts, dos IDs do YouTube e dos metadados das miniaturas.
 
 O podcast da aula 02 é um complemento opcional que antecipa streaming e clusters;
 esses tópicos serão aprofundados nos módulos técnicos. Ele não substitui a

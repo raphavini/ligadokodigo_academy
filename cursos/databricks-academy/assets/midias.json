@@ -8,16 +8,16 @@
         "duracao_segundos": 433,
         "bytes": 36756449,
         "sha256": "246e3c3eeb0353a7979c62acaecb58a64ec159b5ce5950a1626ad6775638c024",
-        "youtube_id": null,
-        "youtube_url": null,
-        "publicacao": "pendente: limite de envio do plano gratuito do Upload-Post",
+        "youtube_id": "6w2pRIm6lkM",
+        "youtube_url": "https://www.youtube.com/watch?v=6w2pRIm6lkM",
+        "publicacao": "publico; processado e verificacoes concluidas no YouTube Studio",
         "miniatura": {
           "caminho": "assets/miniaturas/aula01-databricks-comece-aqui.png",
           "largura": 1672,
           "altura": 941,
           "bytes": 1632029,
           "sha256": "323df064fbbf9b3c1c0f1365d3fd870c02bb577c4f710cf6ed45683f36717235",
-          "youtube_aplicada": false
+          "youtube_aplicada": true
         }
       },
       "podcast": {

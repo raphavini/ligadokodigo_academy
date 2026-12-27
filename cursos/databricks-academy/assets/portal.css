@@ -38,6 +38,3 @@
 @media(max-width:650px){.resource-links{grid-template-columns:1fr}.lesson-pagination{flex-direction:column;align-items:stretch}.lesson-pagination .button{justify-content:center;text-align:center}.lesson-complement{padding:18px}.lesson-complement>h2{font-size:22px}.lesson-complement .actions{flex-direction:column}.lesson-complement .button{justify-content:center;text-align:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.lesson-with-resources{display:block}.lesson-aside,.lesson-resources,.lesson-pagination,.resource-return,.lesson-video-player,.lesson-podcast-player{display:none}.lesson-complement{break-inside:avoid}}
-
-.lesson-video-pending{border:1px dashed var(--line);border-radius:11px;padding:28px;margin:20px 0;background:var(--panel2);text-align:center;color:var(--muted)}
-.lesson-video-pending p{margin-bottom:0}

@@ -32,7 +32,7 @@ class PageParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs) -> None:
         values = dict(attrs)
-        if tag in ("video", "audio", "source", "img", "a"):
+        if tag in ("video", "audio", "source", "img", "a", "iframe"):
             self.media_elements.append((tag, values))
         if "id" in values:
             self.ids.append(values["id"])
@@ -113,13 +113,14 @@ def check_support_materials() -> None:
             record = records[kind]
             if kind == "video" and "youtube_id" in record:
                 video_id = record["youtube_id"]
-                if video_id:
-                    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
-                        fail(f"{lesson}: ID de vídeo do YouTube inválido")
-                    if f"https://www.youtube-nocookie.com/embed/{video_id}" not in page.read_text(encoding="utf-8"):
-                        fail(f"{lesson}: embed do YouTube difere do manifesto")
-                else:
-                    print(f"PENDENTE: vídeo de {lesson} aguarda publicação no YouTube; PR deve permanecer em rascunho.")
+                if not isinstance(video_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+                    fail(f"{lesson}: ID de vídeo do YouTube ausente ou inválido")
+                frames = [attrs for element, attrs in elements if element == "iframe"]
+                expected = f"https://www.youtube-nocookie.com/embed/{video_id}"
+                if len(frames) != 1 or urlsplit(frames[0].get("src", ""))._replace(query="").geturl() != expected:
+                    fail(f"{lesson}: embed do YouTube difere do manifesto")
+                if any(attrs.get("loading") != "lazy" or not attrs.get("title") for attrs in frames):
+                    fail(f"{lesson}: player deve carregar sob demanda e ter título acessível")
                 continue
             players = [attrs for element, attrs in elements if element == tag]
             if len(players) != 1 or any("controls" not in attrs or "autoplay" in attrs or attrs.get("preload") != "none" for attrs in players):
