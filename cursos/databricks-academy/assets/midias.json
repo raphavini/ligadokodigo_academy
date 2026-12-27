@@ -10,7 +10,7 @@
         "sha256": "246e3c3eeb0353a7979c62acaecb58a64ec159b5ce5950a1626ad6775638c024",
         "youtube_id": null,
         "youtube_url": null,
-        "publicacao": "pendente de conexao com o canal YouTube"
+        "publicacao": "pendente: limite de envio do plano gratuito do Upload-Post"
       },
       "podcast": {
         "arquivo_original": "aula01-Do_notebook_à_produção_no_Databricks.m4a",
@@ -33,9 +33,9 @@
         "duracao_segundos": 486,
         "bytes": 46076935,
         "sha256": "b28c819171dc3f6017bcbeb21a21ad5b0028c013ff7e94ce41870366e26fb7dc",
-        "youtube_id": null,
-        "youtube_url": null,
-        "publicacao": "pendente de conexao com o canal YouTube"
+        "youtube_id": "CCis_emRjdk",
+        "youtube_url": "https://www.youtube.com/watch?v=CCis_emRjdk",
+        "publicacao": "publico; processado e incorporacao permitida"
       },
       "podcast": {
         "arquivo_original": "aula02-Estabilizando_Streaming_e_Clusters_no_Databricks.m4a",
@@ -51,5 +51,12 @@
         "sha256": "2b0f356666ec7ab2c0f2258e223fb0fdb69b6558150b9d9271251f698d0354ce"
       }
     }
+  },
+  "youtube_playlist": {
+    "id": "PLN2ReAYDkPn4",
+    "url": "https://www.youtube.com/playlist?list=PLN2ReAYDkPn4",
+    "titulo": "Databricks Academy",
+    "visibilidade": "public",
+    "canal": "@ligadokodigo"
   }
 }
