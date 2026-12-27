@@ -1,0 +1,20 @@
+# Miniaturas dos vídeos — Databricks Academy
+
+Miniaturas criadas com o imagegen integrado, preservadas no formato PNG original (1672 × 941 pixels, aproximadamente 16:9 e menos de 2 MB cada).
+
+- `aula01-databricks-comece-aqui.png`: introdução, do notebook à produção.
+- `aula02-databricks-pre-requisitos.png`: Python, SQL, cloud e Git.
+
+Identidade: fundo azul-escuro, títulos grandes brancos e laranja, destaques ciano e número da aula. Os infográficos de estudo fornecidos pelo usuário permanecem inalterados.
+
+A miniatura da aula 01 fica pronta para aplicação quando o vídeo for publicado. A aplicação da miniatura da aula 02 é registrada em `../midias.json`.
+
+## Prompts usados
+
+### Aula 01
+
+Use case: ads-marketing. Asset type: polished YouTube thumbnail for Liga do Kódigo's Databricks Academy technical course. Generate one finished landscape 16:9 image, ideally 3840x2160. Professional educational technology branding consistent with the existing Academy site: very dark navy #07111f, orange #ff6b35, restrained cyan #57c7d4 and off-white. Strong clean editorial composition, exceptionally legible heavy sans-serif text with generous spacing and clear hierarchy, readable on a small phone, crisp high quality edges. No photograph of a person, no face, no tiny paragraphs, no watermarks, no fake screenshot, no promotional claims. Keep key copy away from all edges and keep the bottom-right corner free for YouTube's duration badge. Brand label near the upper-left exactly 'LIGA DO KÓDIGO'. Consistent orange capsule near upper-right for lesson number. Use a few beautifully rendered three-dimensional data engineering objects on the right, while typography occupies the left two-thirds. Background subtle depth with a faint grid and restrained light; no visual clutter. Lesson number text exactly 'AULA 01'. Main text exactly 'DATABRICKS' in large white bold type. Under it, the hook exactly 'COMECE AQUI' in orange, slightly larger and dominant. Smaller supporting line exactly 'DO NOTEBOOK À PRODUÇÃO'. Right-side subject: a clean open laptop with a few abstract lines of code, connected by a subtle arrow to three red-orange stacked Lakehouse/data layers and a small cloud, illustrating the path from notebooks to production. All displayed Portuguese accents must be correct. Harmonious premium cover for an introductory Databricks video.
+
+### Aula 02
+
+Use case: ads-marketing. Asset type: polished YouTube thumbnail for Liga do Kódigo's Databricks Academy technical course. Generate one finished landscape 16:9 image, ideally 3840x2160. Professional educational technology branding consistent with the existing Academy site: very dark navy #07111f, orange #ff6b35, restrained cyan #57c7d4 and off-white. Strong clean editorial composition, exceptionally legible heavy sans-serif text with generous spacing and clear hierarchy, readable on a small phone, crisp high quality edges. No photograph of a person, no face, no tiny paragraphs, no watermarks, no fake screenshot, no promotional claims. Keep key copy away from all edges and keep the bottom-right corner free for YouTube's duration badge. Brand label near the upper-left exactly 'LIGA DO KÓDIGO'. Consistent orange capsule near upper-right for lesson number. Use a few beautifully rendered three-dimensional data engineering objects on the right, while typography occupies the left two-thirds. Background subtle depth with a faint grid and restrained light; no visual clutter. Lesson number text exactly 'AULA 02'. Main text exactly 'DATABRICKS' in large white bold type. Under it, the hook exactly 'PRÉ-REQUISITOS' in orange, large and dominant, cleanly split across two lines only if needed. Smaller supporting line exactly 'PYTHON · SQL · CLOUD · GIT'. Right-side subject: four clearly separated, elegant three-dimensional technical symbols arranged as a connected learning toolkit: a small code window with Python-style brackets, a database cylinder with the letters SQL, a cloud, and a branching Git graph. Give them the same sculpted material and warm orange/cyan highlights. All displayed Portuguese accents must be correct. Harmonious premium cover for a prerequisites Databricks video.

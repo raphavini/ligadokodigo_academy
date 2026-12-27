@@ -10,7 +10,15 @@
         "sha256": "246e3c3eeb0353a7979c62acaecb58a64ec159b5ce5950a1626ad6775638c024",
         "youtube_id": null,
         "youtube_url": null,
-        "publicacao": "pendente: limite de envio do plano gratuito do Upload-Post"
+        "publicacao": "pendente: limite de envio do plano gratuito do Upload-Post",
+        "miniatura": {
+          "caminho": "assets/miniaturas/aula01-databricks-comece-aqui.png",
+          "largura": 1672,
+          "altura": 941,
+          "bytes": 1632029,
+          "sha256": "323df064fbbf9b3c1c0f1365d3fd870c02bb577c4f710cf6ed45683f36717235",
+          "youtube_aplicada": false
+        }
       },
       "podcast": {
         "arquivo_original": "aula01-Do_notebook_à_produção_no_Databricks.m4a",
@@ -35,7 +43,15 @@
         "sha256": "b28c819171dc3f6017bcbeb21a21ad5b0028c013ff7e94ce41870366e26fb7dc",
         "youtube_id": "CCis_emRjdk",
         "youtube_url": "https://www.youtube.com/watch?v=CCis_emRjdk",
-        "publicacao": "publico; processado e incorporacao permitida"
+        "publicacao": "publico; processado e incorporacao permitida",
+        "miniatura": {
+          "caminho": "assets/miniaturas/aula02-databricks-pre-requisitos.png",
+          "largura": 1672,
+          "altura": 941,
+          "bytes": 1729713,
+          "sha256": "629456a9fd13626e7269632e037df7239fb213c0b19c04db23557bce8b051126",
+          "youtube_aplicada": false
+        }
       },
       "podcast": {
         "arquivo_original": "aula02-Estabilizando_Streaming_e_Clusters_no_Databricks.m4a",
