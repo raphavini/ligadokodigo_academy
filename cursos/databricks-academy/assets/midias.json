@@ -1,0 +1,55 @@
+{
+  "base_url": "https://academy.ligadokodigo.com.br/cursos/databricks-academy/assets/",
+  "aulas": {
+    "aula01": {
+      "video": {
+        "arquivo_original": "aula01-Dominando_Databricks.mp4",
+        "caminho": "assets/videos/aula01-dominando-databricks.mp4",
+        "duracao_segundos": 433,
+        "bytes": 36756449,
+        "sha256": "246e3c3eeb0353a7979c62acaecb58a64ec159b5ce5950a1626ad6775638c024",
+        "youtube_id": null,
+        "youtube_url": null,
+        "publicacao": "pendente de conexao com o canal YouTube"
+      },
+      "podcast": {
+        "arquivo_original": "aula01-Do_notebook_à_produção_no_Databricks.m4a",
+        "caminho": "assets/podcasts/aula01-do-notebook-a-producao-no-databricks.m4a",
+        "url": "https://academy.ligadokodigo.com.br/cursos/databricks-academy/assets/podcasts/aula01-do-notebook-a-producao-no-databricks.m4a",
+        "duracao_segundos": 1212,
+        "bytes": 14783307,
+        "sha256": "988be07a15099e3df043bcb428f1d4726ee9be5b8ba7c5a16c3d10b67d40da78"
+      },
+      "infografico": {
+        "caminho": "assets/ilustracoes/aula01-guia-formacao-em-dados.png",
+        "bytes": 4584551,
+        "sha256": "3a26716178b444eec54bc2f46ccfe7ce24dcfcac78f9de073ebe517f01ff3d75"
+      }
+    },
+    "aula02": {
+      "video": {
+        "arquivo_original": "aula02-Pré-requisitos_Técnicos.mp4",
+        "caminho": "assets/videos/aula02-pre-requisitos-tecnicos.mp4",
+        "duracao_segundos": 486,
+        "bytes": 46076935,
+        "sha256": "b28c819171dc3f6017bcbeb21a21ad5b0028c013ff7e94ce41870366e26fb7dc",
+        "youtube_id": null,
+        "youtube_url": null,
+        "publicacao": "pendente de conexao com o canal YouTube"
+      },
+      "podcast": {
+        "arquivo_original": "aula02-Estabilizando_Streaming_e_Clusters_no_Databricks.m4a",
+        "caminho": "assets/podcasts/aula02-estabilizando-streaming-e-clusters-no-databricks.m4a",
+        "url": "https://academy.ligadokodigo.com.br/cursos/databricks-academy/assets/podcasts/aula02-estabilizando-streaming-e-clusters-no-databricks.m4a",
+        "duracao_segundos": 764,
+        "bytes": 12381768,
+        "sha256": "d108f798f1bf160348277559096b6d62d44b6ab0d4142d61c7f07cfe547c1b68"
+      },
+      "infografico": {
+        "caminho": "assets/ilustracoes/aula02-mapa-conhecimentos-em-dados.png",
+        "bytes": 3459743,
+        "sha256": "2b0f356666ec7ab2c0f2258e223fb0fdb69b6558150b9d9271251f698d0354ce"
+      }
+    }
+  }
+}

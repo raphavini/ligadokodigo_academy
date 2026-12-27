@@ -6,6 +6,8 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urldefrag, urlsplit
+import hashlib
+import json
 import re
 import sys
 
@@ -22,6 +24,7 @@ class PageParser(HTMLParser):
         self.links: list[tuple[str, str]] = []
         self.title = False
         self.doctype = False
+        self.media_elements: list[tuple[str, dict]] = []
 
     def handle_decl(self, decl: str) -> None:
         if decl.lower().startswith("doctype html"):
@@ -29,6 +32,8 @@ class PageParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs) -> None:
         values = dict(attrs)
+        if tag in ("video", "audio", "source", "img", "a"):
+            self.media_elements.append((tag, values))
         if "id" in values:
             self.ids.append(values["id"])
         if tag == "title":
@@ -91,11 +96,57 @@ def check_sequence(pattern: str, expected: list[int], label: str) -> None:
     if found != expected:
         fail(f"{label}: sequência esperada {expected[0]}–{expected[-1]}, encontrada {found}")
 
+
+def check_support_materials() -> None:
+    """Confere os players sem baixar mídias externas durante o CI."""
+    manifest = json.loads((ROOT / "assets/midias.json").read_text(encoding="utf-8"))
+    navigation = {
+        "aula01": ("../modulos/modulo00.html", "aula02.html"),
+        "aula02": ("aula01.html", "aula03.html"),
+    }
+    for lesson, records in manifest["aulas"].items():
+        page = ROOT / "aulas" / f"{lesson}.html"
+        parser = PageParser(page)
+        parser.feed(page.read_text(encoding="utf-8"))
+        elements = parser.media_elements
+        for kind, tag, mime in (("video", "video", "video/mp4"), ("podcast", "audio", "audio/mp4")):
+            record = records[kind]
+            if kind == "video" and "youtube_id" in record:
+                video_id = record["youtube_id"]
+                if video_id:
+                    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+                        fail(f"{lesson}: ID de vídeo do YouTube inválido")
+                    if f"https://www.youtube-nocookie.com/embed/{video_id}" not in page.read_text(encoding="utf-8"):
+                        fail(f"{lesson}: embed do YouTube difere do manifesto")
+                else:
+                    print(f"PENDENTE: vídeo de {lesson} aguarda publicação no YouTube; PR deve permanecer em rascunho.")
+                continue
+            players = [attrs for element, attrs in elements if element == tag]
+            if len(players) != 1 or any("controls" not in attrs or "autoplay" in attrs or attrs.get("preload") != "none" for attrs in players):
+                fail(f"{lesson}: player de {kind} deve ter controles, preload=none e não iniciar automaticamente")
+            if not any(element == "source" and attrs.get("src") == record["url"] and attrs.get("type") == mime for element, attrs in elements):
+                fail(f"{lesson}: URL ou tipo de {kind} difere do manifesto")
+            if record["duracao_segundos"] <= 0 or record["bytes"] <= 0 or not re.fullmatch(r"[a-f0-9]{64}", record["sha256"]):
+                fail(f"{lesson}: metadados inválidos para {kind}")
+            local = ROOT / record["caminho"]
+            if not local.is_file() or hashlib.sha256(local.read_bytes()).hexdigest() != record["sha256"]:
+                fail(f"{lesson}: podcast ausente ou diferente do arquivo fornecido")
+        image = ROOT / records["infografico"]["caminho"]
+        if not image.is_file() or hashlib.sha256(image.read_bytes()).hexdigest() != records["infografico"]["sha256"]:
+            fail(f"{lesson}: infográfico ausente ou diferente do arquivo fornecido")
+        if not any(element == "img" and attrs.get("alt", "").strip() for element, attrs in elements):
+            fail(f"{lesson}: infográfico sem descrição alternativa")
+        for rel, target in zip(("prev", "next"), navigation[lesson]):
+            links = [attrs for element, attrs in elements if element == "a" and attrs.get("rel") == rel and attrs.get("href") == target]
+            if len(links) != 2:
+                fail(f"{lesson}: navegação {rel} deve aparecer no início e no fim da aula")
+
 def main() -> int:
     if not HTML_FILES:
         fail("Nenhum HTML encontrado")
     for page in HTML_FILES:
         check_page(page)
+    check_support_materials()
     check_sequence(r"modulo(\d+)\.html", list(range(20)), "Módulos")
     check_sequence(r"aula(\d+)\.html", list(range(1, 155)), "Aulas")
     check_sequence(r"lab(\d+)\.html", list(range(20)), "Laboratórios")

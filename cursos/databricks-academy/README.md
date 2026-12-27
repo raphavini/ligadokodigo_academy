@@ -40,6 +40,34 @@ A experiência de aprendizagem para os alunos começa em [Visão geral do curso]
 
 As páginas HTML são os arquivos finais consumidos diretamente pelo site estático da Academy. A documentação Markdown complementa o conteúdo para autoria, revisão e manutenção. Não criar uma segunda árvore de aulas em Markdown que concorra com as páginas publicadas.
 
+## Materiais de apoio das aulas 01 e 02
+
+As aulas incluem atalhos no início e no menu lateral para vídeo, podcast e
+infográfico, além de navegação anterior/próxima no início e no fim da página.
+Os players de podcast usam controles nativos, sem reprodução automática nem
+download antecipado das mídias. No celular, os atalhos permanecem no início da aula.
+
+| Aula | Vídeo | Podcast |
+| --- | --- | --- |
+| 01 | Dominando Databricks — 7 min 13 s | Do notebook à produção no Databricks — 20 min 12 s |
+| 02 | Pré-requisitos técnicos — 8 min 06 s | Estabilizando Streaming e Clusters no Databricks — 12 min 44 s |
+
+Os infográficos originais ficam em `assets/ilustracoes/`, com opção de ampliar,
+baixar e consultar uma descrição textual. Os M4A ficam em `assets/podcasts/` e
+acompanham o artefato de publicação do site: o merge do PR envia os áudios para
+a HostGator pela automação existente. Seus arquivos originais foram preservados.
+
+Os vídeos serão públicos na playlist **Databricks Academy**, no YouTube. Os MP4
+originais ficam fora do Git. O manifesto `assets/midias.json` registra nomes
+originais, durações, tamanhos e hashes SHA-256 dos seis materiais, além das URLs
+dos podcasts e dos IDs do YouTube. Enquanto `youtube_id` estiver vazio, a seção
+de vídeo mostra uma indicação de disponibilidade futura. O PR permanece em
+rascunho até a conexão do canal, a publicação dos vídeos e a inserção dos embeds.
+
+O podcast da aula 02 é um complemento opcional que antecipa streaming e clusters;
+esses tópicos serão aprofundados nos módulos técnicos. Ele não substitui a
+revisão de pré-requisitos apresentada no texto da aula.
+
 ## Cuidados com cloud
 
 Cada laboratório deve identificar provedor, região, permissões, recursos que podem gerar custos, procedimento de limpeza e limitações da edição/workspace. Não é obrigatório manter contas pagas nos três provedores. Nunca versionar credenciais, tokens ou secrets.
