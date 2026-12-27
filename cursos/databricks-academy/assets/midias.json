@@ -66,6 +66,40 @@
         "bytes": 3459743,
         "sha256": "2b0f356666ec7ab2c0f2258e223fb0fdb69b6558150b9d9271251f698d0354ce"
       }
+    },
+    "aula04": {
+      "video": {
+        "arquivo_original": "aula04-GitHub_e_laboratórios.mp4",
+        "caminho": "assets/videos/aula04-github-e-laboratorios.mp4",
+        "bytes": 63534528,
+        "sha256": "fb4c733442e40dbbdbc8d8f120f5e421943bd203330b714b70e0c450dc57893e",
+        "duracao_segundos": 524,
+        "youtube_id": "y2RkcS89gp8",
+        "youtube_url": "https://www.youtube.com/watch?v=y2RkcS89gp8",
+        "publicacao": "publico; enviado pelo YouTube Studio",
+        "miniatura": {
+          "caminho": "assets/miniaturas/aula04-databricks-github-labs.png",
+          "largura": 1672,
+          "altura": 941,
+          "bytes": 1671872,
+          "sha256": "a8e4ba8d3fa79265137993252baa351a60412b77d9eb16e5431a0a0c3c486acb",
+          "youtube_aplicada": true
+        }
+      },
+      "podcast": {
+        "arquivo_original": "aula04-Erros_no_Git_que_custam_milhões.m4a",
+        "caminho": "assets/podcasts/aula04-erros-no-git-que-custam-milhoes.m4a",
+        "bytes": 22325620,
+        "sha256": "03c7cf48fd14ddf3d9efce6b6ae344eda71ee0c49671a733f1589d5deb7e8e35",
+        "duracao_segundos": 1831,
+        "url": "https://academy.ligadokodigo.com.br/cursos/databricks-academy/assets/podcasts/aula04-erros-no-git-que-custam-milhoes.m4a"
+      },
+      "infografico": {
+        "arquivo_original": "aula04-Organização_de_Repositórios_e_Laboratórios.png",
+        "caminho": "assets/ilustracoes/aula04-organizacao-repositorios-laboratorios.png",
+        "bytes": 3682410,
+        "sha256": "4838c4a0ca883af06599148e84f1326b77cab8608b78b3e70f571e8218780761"
+      }
     }
   },
   "youtube_playlist": {
