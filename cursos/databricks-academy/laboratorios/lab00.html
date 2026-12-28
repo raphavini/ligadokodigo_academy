@@ -296,7 +296,77 @@ WHERE status = 'aprovado'
 GROUP BY estado
 ORDER BY valor_total DESC;</code></pre><p>Compare o resultado SQL com o resultado calculado em PySpark. Eles devem refletir o mesmo conjunto de pedidos aprovados, embora estejam agrupados de formas diferentes.</p>
 <h2>8. Etapa E — Registrar evidências</h2><p>Registre em seu README ou diário de estudos:</p><ul><li>Nome do workspace e tipo de edição utilizado (não inclua URL privada ou identificadores sensíveis).</li><li>Nome do notebook criado.</li><li>Versão do Python exibida.</li><li>Schema do DataFrame.</li><li>Resultado da agregação em PySpark e da consulta SQL.</li><li>Uma dificuldade encontrada e como você a resolveu.</li></ul>
-<h2>9. Desafio</h2><p>Altere os dados sintéticos para incluir pelo menos dois pedidos aprovados adicionais em estados diferentes. Depois:</p><ol><li>Calcule o ticket médio dos pedidos aprovados.</li><li>Encontre o estado com maior faturamento aprovado.</li><li>Reproduza os resultados com PySpark e SQL.</li><li>Explique por que o resultado muda quando pedidos pendentes e cancelados são excluídos.</li></ol>
+<section class="lesson-exercises" id="desafio">
+<h2>9. Desafio</h2><p>Altere os dados sintéticos para incluir pelo menos dois pedidos aprovados adicionais em estados diferentes. Depois, resolva os quatro itens abaixo. Use <strong>Saída esperada</strong> para conferir o resultado e <strong>Ver resposta</strong> para consultar uma solução comentada.</p>
+<div class="callout"><strong>Base de referência do gabarito:</strong> mantenha os cinco pedidos da Etapa B e acrescente <code>(1006, "Fabio", "SP", 300.00, "aprovado")</code> e <code>(1007, "Gabi", "MG", 200.00, "aprovado")</code>. Se você escolher outros estados ou valores, seus números poderão ser diferentes; confira as mesmas regras de cálculo.</div>
+<details class="exercise-answer"><summary>Como preparar a base de referência</summary><div class="answer-content"><p>Substitua a lista da Etapa B pela lista completa abaixo e execute esta célula Python. Ela recria o DataFrame e atualiza a view temporária para que Python e SQL usem os mesmos sete pedidos. Reexecutar a célula mantém sete linhas, sem duplicar os pedidos adicionais.</p><pre><code>from pyspark.sql import functions as F
+
+pedidos = [
+    (1001, "Ana", "RJ", 250.00, "aprovado"),
+    (1002, "Bruno", "SP", 180.50, "aprovado"),
+    (1003, "Carla", "RJ", 99.90, "pendente"),
+    (1004, "Diego", "MG", 420.00, "aprovado"),
+    (1005, "Eva", "SP", 75.00, "cancelado"),
+    (1006, "Fabio", "SP", 300.00, "aprovado"),
+    (1007, "Gabi", "MG", 200.00, "aprovado"),
+]
+colunas = ["pedido_id", "cliente", "estado", "valor", "status"]
+df_pedidos = spark.createDataFrame(pedidos, colunas)
+df_pedidos.createOrReplaceTempView("pedidos_lab00")</code></pre></div></details>
+<ol class="exercise-list">
+<li><p class="exercise-question">Calcule o ticket médio dos pedidos aprovados.</p>
+<details class="exercise-answer"><summary>Saída esperada</summary><div class="answer-content"><p>Na base de referência: <strong>5 pedidos aprovados</strong>, total de <strong>R$ 1.350,50</strong> e <strong>ticket médio de R$ 270,10</strong>. A coluna <code>ticket_medio</code> deve apresentar <code>270.10</code>.</p></div></details>
+<details class="exercise-answer"><summary>Ver resposta</summary><div class="answer-content"><p>Filtre os aprovados antes de calcular a média: ticket médio = soma dos valores aprovados ÷ quantidade de pedidos aprovados = 1.350,50 ÷ 5 = 270,10. Em uma célula Python, após preparar a base:</p><pre><code>aprovados = df_pedidos.filter(F.col("status") == "aprovado")
+ticket = aprovados.agg(
+    F.round(F.avg("valor"), 2).alias("ticket_medio")
+)
+display(ticket)</code></pre><p>O arredondamento é aplicado ao resultado para exibir duas casas decimais.</p></div></details>
+</li>
+<li><p class="exercise-question">Encontre o estado com maior faturamento aprovado.</p>
+<details class="exercise-answer"><summary>Saída esperada</summary><div class="answer-content"><p>Na base de referência, o estado vencedor é <strong>MG, com R$ 620,00</strong> (420,00 + 200,00). Para conferir o ranking completo: MG = 620,00; SP = 480,50; RJ = 250,00.</p></div></details>
+<details class="exercise-answer"><summary>Ver resposta</summary><div class="answer-content"><p>Some o valor dos pedidos aprovados por estado e ordene pelo faturamento decrescente. O segundo critério deixa a ordem previsível em caso de empate.</p><pre><code>ranking = (
+    df_pedidos
+    .filter(F.col("status") == "aprovado")
+    .groupBy("estado")
+    .agg(F.round(F.sum("valor"), 2).alias("faturamento_aprovado"))
+    .orderBy(F.desc("faturamento_aprovado"), F.asc("estado"))
+)
+display(ranking.limit(1))</code></pre><p>Para inspecionar todos os estados, execute <code>display(ranking)</code>.</p></div></details>
+</li>
+<li><p class="exercise-question">Reproduza os resultados com PySpark e SQL.</p>
+<details class="exercise-answer"><summary>Saída esperada</summary><div class="answer-content"><p>As duas abordagens devem retornar o mesmo ticket médio (<strong>270.10</strong>) e o mesmo estado com maior faturamento (<strong>MG, 620.00</strong>). Zeros à direita e a apresentação visual podem variar; compare os valores, os filtros e o agrupamento.</p></div></details>
+<details class="exercise-answer"><summary>Ver resposta</summary><div class="answer-content"><p>Execute as soluções PySpark dos itens 1 e 2. Em seguida, atualize a view na mesma sessão do notebook, em uma célula Python:</p><pre><code>df_pedidos.createOrReplaceTempView("pedidos_lab00")</code></pre><p>Em uma célula SQL, calcule o ticket médio:</p><pre><code>SELECT ROUND(AVG(valor), 2) AS ticket_medio
+FROM pedidos_lab00
+WHERE status = 'aprovado';</code></pre><p>Em outra célula SQL, encontre o estado com maior faturamento aprovado:</p><pre><code>SELECT
+    estado,
+    ROUND(SUM(valor), 2) AS faturamento_aprovado
+FROM pedidos_lab00
+WHERE status = 'aprovado'
+GROUP BY estado
+ORDER BY faturamento_aprovado DESC, estado ASC
+LIMIT 1;</code></pre><p>As duas linguagens consultam os mesmos dados e aplicam o filtro antes da agregação. Se os resultados divergirem, confira se você recriou o DataFrame e atualizou a view após adicionar os pedidos.</p></div></details>
+</li>
+<li><p class="exercise-question">Explique por que o resultado muda quando pedidos pendentes e cancelados são excluídos.</p>
+<details class="exercise-answer"><summary>Saída esperada</summary><div class="answer-content"><p>Sua explicação deve relacionar o filtro à mudança do conjunto analisado: a soma e a quantidade diminuem; a média depende dos valores excluídos. Na base de referência, todos os status somam <strong>R$ 1.525,40 em 7 pedidos</strong>, com média de <strong>R$ 217,91</strong>. Apenas os aprovados somam <strong>R$ 1.350,50 em 5 pedidos</strong>, com média de <strong>R$ 270,10</strong>. MG continua em primeiro lugar neste exemplo.</p></div></details>
+<details class="exercise-answer"><summary>Ver resposta</summary><div class="answer-content"><p>O pedido pendente de R$ 99,90 e o cancelado de R$ 75,00 não fazem parte do faturamento aprovado. Ao removê-los, saem R$ 174,90 da soma e dois pedidos da contagem. Como esses dois valores estão abaixo da média dos aprovados, incluí-los reduz a média; excluí-los aumenta o ticket médio neste exemplo. Em outras bases, o ticket pode subir, cair ou permanecer igual.</p><p>O ranking por estado também pode mudar, mas isso não é obrigatório. Aqui, RJ passa de R$ 349,90 para R$ 250,00, SP passa de R$ 555,50 para R$ 480,50 e MG permanece com R$ 620,00. Portanto, MG segue líder. Para conferir a comparação em uma célula Python:</p><pre><code>comparacao = (
+    df_pedidos.agg(
+        F.count("*").alias("quantidade"),
+        F.round(F.sum("valor"), 2).alias("total"),
+        F.round(F.avg("valor"), 2).alias("ticket_medio")
+    ).withColumn("recorte", F.lit("todos"))
+    .unionByName(
+        df_pedidos.filter(F.col("status") == "aprovado").agg(
+            F.count("*").alias("quantidade"),
+            F.round(F.sum("valor"), 2).alias("total"),
+            F.round(F.avg("valor"), 2).alias("ticket_medio")
+        ).withColumn("recorte", F.lit("aprovados"))
+    )
+    .orderBy("recorte")
+)
+display(comparacao)</code></pre></div></details>
+</li>
+</ol>
+</section>
 <h2>10. Critérios de conclusão</h2><ul><li>Notebook criado e salvo.</li><li>Células Python executadas com sucesso.</li><li>DataFrame criado e schema inspecionado.</li><li>Transformação PySpark executada.</li><li>Consulta SQL executada e interpretada.</li><li>README ou registro de evidências atualizado.</li></ul>
 <h2>11. Limpeza e cuidados</h2><p>Este laboratório não cria recursos em AWS, Azure ou GCP. Ao terminar, salve o notebook e encerre a sessão se a interface oferecer essa opção. A Free Edition aplica limites de uso e pode suspender temporariamente o compute quando as cotas forem atingidas. Não inclua dados pessoais ou credenciais nas células.</p>
 <h2>Referências oficiais</h2><ul><li><a href="https://docs.databricks.com/aws/pt/getting-started/free-edition" target="_blank" rel="noopener">Databricks Free Edition — inscrição e visão geral</a>.</li><li><a href="https://docs.databricks.com/aws/pt/getting-started/free-edition-limitations" target="_blank" rel="noopener">Databricks Free Edition — limitações</a>.</li><li><a href="https://docs.databricks.com/aws/pt/notebooks/notebooks-manage" target="_blank" rel="noopener">Gerenciar notebooks Databricks</a>.</li></ul>
