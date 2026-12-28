@@ -71,6 +71,12 @@ revisão de pré-requisitos apresentada no texto da aula.
 
 A aula 04 segue o mesmo padrão de atalhos, menu lateral e players das aulas 01 e 02. O vídeo [GitHub e laboratórios](https://www.youtube.com/watch?v=y2RkcS89gp8) fica na playlist Databricks Academy. O podcast original **Erros no Git que custam milhões** (30 min 31 s) e o infográfico **Organização do GitHub e padrão dos laboratórios** acompanham o artefato publicado após o merge. Os arquivos são preservados e registrados em `assets/midias.json`. A navegação liga as aulas 03, 04 e 05, mantendo o acesso ao Laboratório 00.
 
+## Exercícios com respostas
+
+Todas as 154 aulas incluem perguntas de fixação com respostas sugeridas. A aula 01 mantém suas seis perguntas originais; as demais oferecem cinco perguntas sobre seus respectivos temas. Cada resposta começa recolhida e pode ser aberta pelo controle **VER RESPOSTA**, por clique, toque ou teclado, e fechada por **OCULTAR RESPOSTA**. A interação usa os elementos nativos `details` e `summary`, sem JavaScript.
+
+Os exercícios são mantidos diretamente nas páginas HTML publicadas. Ao editar uma aula, preserve a seção `lesson-exercises`, os IDs das perguntas e a associação de cada controle à sua pergunta. O verificador do curso confere cobertura, quantidade, respostas preenchidas, atalhos e estado inicial recolhido. Os desafios e as atividades práticas continuam separados das respostas de fixação.
+
 ## Cuidados com cloud
 
 Cada laboratório deve identificar provedor, região, permissões, recursos que podem gerar custos, procedimento de limpeza e limitações da edição/workspace. Não é obrigatório manter contas pagas nos três provedores. Nunca versionar credenciais, tokens ou secrets.

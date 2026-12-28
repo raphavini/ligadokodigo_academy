@@ -25,6 +25,7 @@ class PageParser(HTMLParser):
         self.title = False
         self.doctype = False
         self.media_elements: list[tuple[str, dict]] = []
+        self.elements: list[tuple[str, dict]] = []
 
     def handle_decl(self, decl: str) -> None:
         if decl.lower().startswith("doctype html"):
@@ -32,6 +33,7 @@ class PageParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs) -> None:
         values = dict(attrs)
+        self.elements.append((tag, values))
         if tag in ("video", "audio", "source", "img", "a", "iframe"):
             self.media_elements.append((tag, values))
         if "id" in values:
@@ -143,12 +145,46 @@ def check_support_materials() -> None:
             if len(links) != 2:
                 fail(f"{lesson}: navegação {rel} deve aparecer no início e no fim da aula")
 
+def check_exercises() -> None:
+    """Impede regressões na cobertura e na exibição inicial dos gabaritos."""
+    for page in sorted((ROOT / "aulas").glob("aula*.html")):
+        raw = page.read_text(encoding="utf-8")
+        blocks = re.findall(r'<section class="lesson-exercises" aria-labelledby="([^"]+)">(.*?)</section>', raw, re.S)
+        if len(blocks) != 1:
+            fail(f"{page.name}: deve conter uma seção de exercícios com respostas")
+            continue
+        heading_id, body = blocks[0]
+        parser = PageParser(page)
+        parser.feed(body)
+        elements = parser.elements
+        expected = 6 if page.name == "aula01.html" else 5
+        questions = [attrs.get("id") for tag, attrs in elements if tag == "p" and attrs.get("class") == "exercise-question"]
+        answers = [attrs for tag, attrs in elements if tag == "details" and attrs.get("class") == "exercise-answer"]
+        summaries = [attrs for tag, attrs in elements if tag == "summary"]
+        if len(questions) != expected or len(answers) != expected or len(summaries) != expected:
+            fail(f"{page.name}: esperadas {expected} perguntas e respostas individuais")
+        if not all(questions) or len(set(questions)) != len(questions):
+            fail(f"{page.name}: cada pergunta deve ter um ID próprio")
+        if any("open" in attrs for attrs in answers):
+            fail(f"{page.name}: respostas devem iniciar recolhidas")
+        if [attrs.get("aria-describedby") for attrs in summaries] != questions:
+            fail(f"{page.name}: controles de resposta devem identificar a pergunta correspondente")
+        texts = re.findall(r'<div class="answer-content"><p>(.*?)</p></div>', body, re.S)
+        if len(texts) != expected or any(not text.strip() or text.strip().lower() in ("undefined", "todo", "em breve") for text in texts):
+            fail(f"{page.name}: há resposta ausente ou incompleta")
+        if body.count('class="answer-show">VER RESPOSTA</span>') != expected:
+            fail(f"{page.name}: controles devem apresentar VER RESPOSTA")
+        if heading_id not in parser.ids or f'href="#{heading_id}"' not in raw:
+            fail(f"{page.name}: exercícios devem ter título e atalho no sumário")
+
+
 def main() -> int:
     if not HTML_FILES:
         fail("Nenhum HTML encontrado")
     for page in HTML_FILES:
         check_page(page)
     check_support_materials()
+    check_exercises()
     check_sequence(r"modulo(\d+)\.html", list(range(20)), "Módulos")
     check_sequence(r"aula(\d+)\.html", list(range(1, 155)), "Aulas")
     check_sequence(r"lab(\d+)\.html", list(range(20)), "Laboratórios")
