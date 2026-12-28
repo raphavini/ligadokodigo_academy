@@ -88,3 +88,21 @@ Cada laboratório deve identificar provedor, região, permissões, recursos que 
 ## Atualização
 
 Registrar nas aulas as versões, recursos e datas de validação relevantes. A disponibilidade depende da edição, provedor, região, configuração do workspace e evolução dos serviços Databricks e cloud.
+
+## Menu de módulos e aulas
+
+As páginas do curso incluem navegação lateral com os 20 módulos, 154 aulas e
+20 laboratórios. O módulo atual fica aberto e a página atual é identificada por
+`aria-current="page"`. Em telas pequenas, o menu pode ser expandido no início
+da página. A aula 04 também destaca o acesso ao Laboratório 00 antes dos materiais.
+
+O menu acompanha o HTML pronto e funciona sem compilação. Ao alterar os planos
+dos módulos, atualize suas cópias estáticas com:
+
+```powershell
+python cursos/databricks-academy/scripts/update_navigation.py
+```
+
+Verifique os links com `scripts/verify_course.py`. O teste opcional
+`scripts/verify_navigation_browser.py` usa Playwright e Chrome para conferir o
+menu nas larguras 1440, 1024, 768 e 390 px.
