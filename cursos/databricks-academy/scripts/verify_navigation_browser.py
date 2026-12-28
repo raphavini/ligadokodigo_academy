@@ -12,6 +12,9 @@ with sync_playwright() as p:
         page.route('https://**/*', lambda route: route.abort())
         page.goto((ROOT / 'aulas/aula04.html').as_uri(), wait_until='load')
         page.wait_for_function('document.querySelector(".course-navigation").open === (innerWidth > 1000)')
+        assert page.evaluate('getComputedStyle(document.querySelector(".course-module>a")).display === "block"'), 'CSS do menu não carregou'
+        if width > 1000:
+            assert page.evaluate('getComputedStyle(document.querySelector(".course-layout")).display === "grid"'), 'Layout lateral ausente'
         assert page.locator('.course-module').count() == 20, 'Quantidade de módulos'
         assert page.locator('.course-module a[href*="aula"]').count() == 154, 'Quantidade de aulas'
         assert page.locator('.course-module a[href*="lab"]').count() == 20, 'Quantidade de laboratórios'
