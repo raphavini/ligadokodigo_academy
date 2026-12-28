@@ -1,0 +1,5 @@
+Miniatura da aula 03 criada com a ferramenta integrada imagegen. O infográfico original foi preservado. Arquivo: `aula03-databricks-tour-plataforma.png`.
+
+Prompt final:
+
+Use case: ads-marketing. Create one premium 16:9 landscape YouTube thumbnail for Liga do Kódigo Databricks Academy, visually consistent with dark navy #07111f and vivid orange #ff6b35 course covers. Bold exceptionally readable sans-serif typography occupying left two-thirds. Exact text: upper-left brand 'LIGA DO KÓDIGO', upper-right orange capsule 'AULA 03', large white main 'DATABRICKS', dominant orange hook 'TOUR PELA PLATAFORMA', supporting line 'WORKSPACE · NOTEBOOK · COMPUTE'. Right-side sculptural 3D objects: clean laptop with abstract code, orange data layers, small compute blocks and cloud, conveying exploration of a data workspace. Restrained cyan highlights and a subtle technical grid; professional, organized, no people, no watermark, no small paragraphs, no fake interface screenshot. Generous margins and clear bottom-right corner for YouTube duration badge. Portuguese accents correct. One finished polished thumbnail.

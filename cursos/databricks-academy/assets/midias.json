@@ -67,6 +67,40 @@
         "sha256": "2b0f356666ec7ab2c0f2258e223fb0fdb69b6558150b9d9271251f698d0354ce"
       }
     },
+    "aula03": {
+      "video": {
+        "arquivo_original": "aula3-Tour_pelo_Databricks.mp4",
+        "caminho": "assets/videos/aula03-tour-pelo-databricks.mp4",
+        "bytes": 24729309,
+        "sha256": "b91846a20c124e099ed5b77ff66c549f3e5680c0d48ad0821a336b7767576c19",
+        "duracao_segundos": 322,
+        "youtube_id": "qLhwSapnufU",
+        "youtube_url": "https://www.youtube.com/watch?v=qLhwSapnufU",
+        "publicacao": "publico; enviado pelo YouTube Studio",
+        "miniatura": {
+          "caminho": "assets/miniaturas/aula03-databricks-tour-plataforma.png",
+          "largura": 1672,
+          "altura": 941,
+          "bytes": 1641173,
+          "sha256": "316be57590ffaa2bb3e1f6a7537ca63656dc7b93b39f77e1b4141b5ff29a54c8",
+          "youtube_aplicada": true
+        }
+      },
+      "podcast": {
+        "arquivo_original": "aula03-Arquitetura_do_ambiente_de_desenvolvimento_no_Databricks.m4a",
+        "caminho": "assets/podcasts/aula03-arquitetura-ambiente-desenvolvimento-databricks.m4a",
+        "bytes": 18701697,
+        "sha256": "6c60fac24465220b5d9cbeed80b350690dbe91e7cb9c2355898f132b82134f27",
+        "duracao_segundos": 1534,
+        "url": "https://academy.ligadokodigo.com.br/cursos/databricks-academy/assets/podcasts/aula03-arquitetura-ambiente-desenvolvimento-databricks.m4a"
+      },
+      "infografico": {
+        "arquivo_original": "aula3-Guia_de_Plataforma_de_Dados.png",
+        "caminho": "assets/ilustracoes/aula03-guia-plataforma-de-dados.png",
+        "bytes": 3737528,
+        "sha256": "1baed35def2352996b9cf3bf40e4544c8b58b87bbe236204053525151e94871f"
+      }
+    },
     "aula04": {
       "video": {
         "arquivo_original": "aula04-GitHub_e_laboratórios.mp4",
