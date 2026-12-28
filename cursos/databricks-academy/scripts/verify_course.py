@@ -184,6 +184,11 @@ def main() -> int:
         fail("Nenhum HTML encontrado")
     for page in HTML_FILES:
         check_page(page)
+        raw = page.read_text(encoding='utf-8')
+        if 'class="course-navigation"' in raw:
+            version = hashlib.sha256((ROOT / 'assets/navigation.css').read_bytes()).hexdigest()[:12]
+            if f'assets/navigation.css?v={version}"' not in raw:
+                fail(f'{page.name}: CSS da navegação ausente ou com versão desatualizada')
     check_support_materials()
     check_exercises()
     check_sequence(r"modulo(\d+)\.html", list(range(20)), "Módulos")

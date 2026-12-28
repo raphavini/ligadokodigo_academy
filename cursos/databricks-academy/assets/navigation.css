@@ -1,0 +1,19 @@
+/* Navegação curricular: HTML estático em todas as páginas do curso. */
+.shell{max-width:1540px}
+.course-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:30px;align-items:start}
+.course-content{min-width:0}
+.course-navigation{position:sticky;top:20px;margin-top:38px;max-height:calc(100dvh - 40px);overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:13px}
+.course-navigation>summary{padding:16px;font-weight:800;color:var(--text);cursor:pointer}
+.course-navigation nav{padding:0 10px 14px}
+.course-navigation a{display:block;padding:9px 10px;border-radius:7px;overflow-wrap:anywhere;line-height:1.5}
+.course-navigation a:hover{background:var(--panel2)}
+.course-navigation a[aria-current="page"]{color:var(--text);background:#214057;border-left:3px solid var(--cyan);font-weight:750}
+.course-module{border-top:1px solid var(--line);margin-top:8px;padding-top:5px}
+.course-module>summary{cursor:pointer;padding:10px 6px;color:var(--text);font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.course-module>a{margin-left:8px}
+.course-navigation a:focus-visible,.course-navigation summary:focus-visible{outline:3px solid var(--cyan);outline-offset:-3px}
+.lab-access{margin:24px 0}
+.lab-access p{margin:8px 0 14px}
+@media(min-width:1001px) and (max-width:1250px){.lesson-with-resources{display:block}.lesson-aside{display:none}}
+@media(max-width:1000px){.course-layout{display:block}.course-navigation{position:static;max-height:none;margin-top:22px}.course-navigation[open]{max-height:65dvh;overflow:auto}.course-navigation>summary{min-height:48px}.course-module>summary,.course-navigation a{min-height:44px}}
+@media print{.course-layout{display:block}.course-navigation{display:none}}

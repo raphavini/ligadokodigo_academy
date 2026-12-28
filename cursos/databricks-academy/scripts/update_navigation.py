@@ -1,6 +1,7 @@
 """Atualiza o menu estático a partir dos planos dos módulos, sem etapa de build."""
 from html import escape, unescape
 from pathlib import Path
+import hashlib
 import os
 import re
 
@@ -10,6 +11,7 @@ END = '<!-- course-navigation:end -->'
 
 
 def update():
+    css_version = hashlib.sha256((ROOT / 'assets/navigation.css').read_bytes()).hexdigest()[:12]
     modules = []
     for page in sorted((ROOT / 'modulos').glob('modulo*.html')):
         raw = page.read_text(encoding='utf-8')
@@ -46,6 +48,10 @@ def update():
             raw = raw.replace('</header>', '</header>\n<div class="course-layout">' + menu + '<div class="course-content">', 1)
             raw = raw.replace('</body>', '</div></div></body>', 1)
         script = Path(os.path.relpath(ROOT / 'assets/navigation.js', page.parent)).as_posix()
+        stylesheet = Path(os.path.relpath(ROOT / 'assets/navigation.css', page.parent)).as_posix()
+        css_link = f'<link rel="stylesheet" href="{stylesheet}?v={css_version}">'
+        raw = re.sub(r'<link rel="stylesheet" href="[^"]*assets/navigation\.css(?:\?[^"]*)?">', '', raw)
+        raw = raw.replace('</head>', css_link + '</head>', 1)
         if 'assets/navigation.js' not in raw:
             raw = raw.replace('</head>', f'<script src="{script}" defer></script></head>', 1)
         page.write_text(raw, encoding='utf-8', newline='\n')

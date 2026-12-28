@@ -103,6 +103,11 @@ dos módulos, atualize suas cópias estáticas com:
 python cursos/databricks-academy/scripts/update_navigation.py
 ```
 
+Os estilos do menu ficam em `assets/navigation.css`, com versão pelo conteúdo
+no endereço usado pelo HTML. Isso evita que o CSS principal antigo, mantido
+em cache, deixe o menu sem formatação. Ao alterar esse CSS, execute também
+o atualizador para renovar a versão nas páginas.
+
 Verifique os links com `scripts/verify_course.py`. O teste opcional
 `scripts/verify_navigation_browser.py` usa Playwright e Chrome para conferir o
 menu nas larguras 1440, 1024, 768 e 390 px.
