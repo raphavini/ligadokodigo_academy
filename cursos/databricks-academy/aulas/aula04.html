@@ -4,12 +4,12 @@
 <main class="lesson lesson-with-resources"><article class="lesson-content"><span class="eyebrow">Módulo 00 · Aula 04</span><h1>Organização do GitHub e padrão dos laboratórios</h1><p class="meta">Nível: introdutório · Tempo estimado: 35–50 minutos · Tipo: aula prática de organização</p>
 <nav class="lesson-pagination" aria-label="Navegação entre aulas"><a class="button secondary" href="aula03.html" rel="prev">← Aula 03: Ambiente Databricks</a><a class="button" href="aula05.html" rel="next">Aula 05: Ecossistema Databricks →</a></nav>
 <nav class="lesson-resources" id="aula04-materiais" aria-label="Materiais de apoio da aula"><p><strong>Materiais de apoio</strong><span>Escolha um complemento para revisar ou aprofundar a aula.</span></p><div class="resource-links"><a href="#aula04-video"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 9 6-9 6Z"/></svg><span><strong>Vídeo</strong><small>8 min 44 s</small></span></a><a href="#aula04-podcast"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/></svg><span><strong>Podcast</strong><small>30 min 31 s</small></span></a><a href="#aula04-infografico"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg><span><strong>Infográfico</strong><small>Revisão visual da aula</small></span></a></div></nav>
-<div class="toc"><strong>Nesta aula</strong><a href="#objetivos">1. Objetivos</a><a href="#repositorio">2. Crie seu repositório no GitHub</a><a href="#estrutura">3. Organize seus arquivos</a><a href="#fluxo">4. Salve e envie suas alterações</a><a href="#padrao">5. Padrão de laboratório</a><a href="#nomenclatura">6. Convenções</a><a href="#entrega">7. Entrega</a><a href="#fixacao">Exercícios com respostas</a></div>
+<div class="toc"><strong>Nesta aula</strong><a href="#objetivos">1. Objetivos</a><a href="#repositorio">2. Crie seu repositório no GitHub</a><a href="#estrutura">3. Organize seus arquivos</a><a href="#fluxo">4. Salve e envie suas alterações</a><a href="#padrao">5. Padrão de laboratório</a><a href="#nomenclatura">6. Convenções</a><a href="#entrega">7. Entrega</a><a href="#fixacao">Exercícios com respostas</a><a href="#prompt-ia">Prompt opcional para IA</a></div>
 <h2 id="objetivos">1. Objetivos de aprendizagem</h2><ul><li>Criar um repositório pessoal no GitHub para acompanhar a formação.</li><li>Clonar seu repositório e conferir a conexão com sua conta.</li><li>Organizar notebooks, scripts, dados sintéticos e evidências dos seus laboratórios.</li><li>Revisar, registrar e enviar alterações sem publicar segredos ou dados inadequados.</li></ul>
 <h2 id="repositorio">2. Crie seu repositório no GitHub</h2><p>Nesta atividade, você vai criar sua própria área de estudos e usá-la nas próximas aulas e laboratórios. O nome sugerido é <code>databricks-estudos</code>. Tenha uma conta no GitHub e o Git instalado no computador; se precisar, revise os <a href="aula02.html#git">conceitos de Git da aula 02</a>.</p><ol><li>Entre na sua conta e abra a página <a href="https://github.com/new" target="_blank" rel="noopener">Criar repositório no GitHub</a>.</li><li>Em <strong>Owner</strong>, selecione sua própria conta.</li><li>Em <strong>Repository name</strong>, informe <code>databricks-estudos</code>.</li><li>Escolha a visibilidade: <strong>Private</strong> para restringir o acesso ou <strong>Public</strong> se desejar compartilhar seu portfólio. Em ambos os casos, proteja credenciais e dados sensíveis.</li><li>Ative a opção de adicionar um <strong>README</strong>, para iniciar o repositório com um arquivo.</li><li>Conclua em <strong>Create repository</strong>.</li><li>No repositório criado, abra <strong>Code → HTTPS</strong> e copie a URL do seu repositório.</li></ol><p>No terminal, escolha uma pasta onde guarda seus projetos e clone a URL copiada. O endereço abaixo é um <strong>modelo</strong>: substitua <code>SEU_USUARIO</code> pelo seu usuário e ajuste o nome caso tenha escolhido outro.</p><pre><code>git clone https://github.com/SEU_USUARIO/databricks-estudos.git
 cd databricks-estudos
 git remote -v</code></pre><p>Confira se o remoto <code>origin</code> aponta para <strong>sua conta</strong> e para <code>databricks-estudos</code>. É para esse destino que seus próximos envios irão. Se você já tem esse repositório, abra a cópia local existente e confira o remoto antes de continuar.</p>
-<h2 id="estrutura">3. Organize seus arquivos</h2><p>Dentro da pasta clonada, use seu editor ou explorador de arquivos para montar esta estrutura. Os arquivos <code>README.md</code> de cada pasta podem ter uma frase descrevendo sua finalidade.</p><pre><code>databricks-estudos/
+<h2 id="estrutura">3. Organize seus arquivos</h2><p>Dentro da pasta clonada, use seu editor ou explorador de arquivos para montar esta estrutura. Em seguida, preencha cada arquivo com os modelos abaixo.</p><pre><code>databricks-estudos/
 ├── README.md
 ├── .gitignore
 ├── notebooks/
@@ -20,7 +20,69 @@ git remote -v</code></pre><p>Confira se o remoto <code>origin</code> aponta para
 ├── dados/
 │   └── README.md
 └── evidencias/
-    └── README.md</code></pre><p>O Git versiona arquivos; pastas vazias não aparecem no histórico. No <code>README.md</code> da raiz, registre seu objetivo de aprendizagem e o ambiente utilizado. Crie o <code>.gitignore</code> usando o exemplo da seção de entrega antes de selecionar os arquivos para o commit.</p><p>Use <code>notebooks/</code> para seus notebooks, <code>scripts/</code> para código reutilizável, <code>dados/</code> para amostras autorizadas e <code>evidencias/</code> para resultados e registros de validação. Acrescente pastas dos próximos módulos conforme avançar. Para conjuntos grandes, documente a origem e utilize armazenamento apropriado.</p>
+    └── README.md</code></pre><p>O Git versiona arquivos; pastas vazias não aparecem no histórico. Os arquivos descritivos abaixo registram a finalidade das pastas e permitem incluí-las no primeiro commit. Todos os caminhos são relativos à pasta <code>databricks-estudos</code>.</p><div class="callout"><strong>O que fazer agora:</strong> nesta etapa, basta documentar a organização. Você ainda não precisa criar notebooks, scripts Python ou conjuntos de dados. Se já criou as pastas e os arquivos, abra-os e preencha o conteúdo. Os próximos laboratórios darão conteúdo a essas pastas.</div>
+<h3 id="readme-principal">3.1. README.md da raiz</h3><p>Crie ou abra <code>README.md</code>, copie o conteúdo abaixo e salve o arquivo. Ajuste o objetivo ao seu interesse e informe a edição Databricks utilizada; se ainda não definiu o ambiente, registre <em>A definir</em>.</p><pre><code># Meus estudos de Databricks
+
+Repositório pessoal para os exercícios e laboratórios da Databricks Academy.
+
+## Objetivo
+
+Aprender Engenharia de Dados com Python, SQL, Spark e Databricks,
+construindo um projeto com as camadas Bronze, Silver e Gold.
+
+## Ambiente
+
+- Ambiente Databricks: preencher com a edição utilizada.
+- Linguagens estudadas: Python e SQL.
+- Versionamento: Git e GitHub.
+
+## Organização
+
+- notebooks/: notebooks organizados por módulo.
+- scripts/: código reutilizável.
+- dados/: pequenas amostras sintéticas para exercícios.
+- evidencias/: resultados e registros de validação dos laboratórios.
+
+## Andamento
+
+Aula atual: 04 — GitHub e laboratórios.</code></pre>
+<h3 id="readme-notebooks">3.2. notebooks/modulo00/README.md</h3><p>Crie ou abra <code>notebooks/modulo00/README.md</code>, copie o conteúdo abaixo e salve o arquivo.</p><pre><code># Notebooks do Módulo 00
+
+Notebooks dos exercícios introdutórios do Módulo 00.
+Serão adicionados conforme os laboratórios forem realizados.</code></pre>
+<h3 id="readme-scripts">3.3. scripts/README.md</h3><p>Crie ou abra <code>scripts/README.md</code>, copie o conteúdo abaixo e salve o arquivo.</p><pre><code># Scripts
+
+Scripts e funções reutilizáveis desenvolvidos durante a formação.
+Os arquivos de código serão adicionados nos próximos laboratórios.</code></pre>
+<h3 id="readme-dados">3.4. dados/README.md</h3><p>Crie ou abra <code>dados/README.md</code>, copie o conteúdo abaixo e salve o arquivo.</p><pre><code># Dados de estudo
+
+Pequenas amostras sintéticas usadas nos exercícios.
+Cada conjunto terá sua finalidade e estrutura documentadas.
+
+Para conjuntos grandes, será documentada a origem dos dados
+e a forma de obtê-los em armazenamento apropriado.</code></pre>
+<h3 id="readme-evidencias">3.5. evidencias/README.md</h3><p>Crie ou abra <code>evidencias/README.md</code>, copie o conteúdo abaixo e salve o arquivo.</p><pre><code># Evidências dos laboratórios
+
+Resultados, capturas de tela e registros que demonstram
+a execução e a validação dos laboratórios.
+
+As evidências serão organizadas por módulo e laboratório,
+sem credenciais ou informações sensíveis.</code></pre>
+<h3 id="gitignore-inicial">3.6. .gitignore da raiz</h3><p>Crie ou abra <code>.gitignore</code>, copie o conteúdo abaixo e salve o arquivo. Confirme que o nome é exatamente <code>.gitignore</code>, sem a extensão <code>.txt</code>.</p><pre><code>.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+.DS_Store
+Thumbs.db</code></pre>
+<p>O <code>.env.example</code>, se for criado no futuro, deve conter apenas nomes e valores fictícios. O <code>.gitignore</code> não remove arquivos já rastreados nem substitui a revisão do que será enviado.</p><p><strong>Antes de continuar:</strong> salve os seis arquivos: o <code>README.md</code> principal, os quatro <code>README.md</code> das pastas e o <code>.gitignore</code>. Por enquanto, as pastas podem conter somente esses arquivos descritivos. Atualize a documentação conforme realizar os laboratórios.</p>
 <h2 id="fluxo">4. Salve e envie suas alterações</h2><p>Depois de criar e salvar os arquivos da seção anterior, execute os comandos <strong>dentro da pasta <code>databricks-estudos</code></strong>. Revise o conteúdo de cada arquivo novo no editor; <code>git diff</code> mostra alterações em arquivos já rastreados, e <code>git diff --cached</code> permite revisar tudo o que foi selecionado.</p><pre><code>git status
 git diff
 git add README.md .gitignore notebooks/ scripts/ dados/ evidencias/
@@ -34,14 +96,7 @@ git commit -m "chore: organizar estudos de Databricks"
 git push</code></pre><p>Abra seu repositório no navegador e confirme que os arquivos e o novo commit aparecem. Nos próximos laboratórios, repita o ciclo: implementar, executar, validar, revisar, selecionar arquivos, criar commit e enviar.</p><p class="meta">Documentação de apoio: <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository" target="_blank" rel="noopener">criar um repositório</a> e <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository" target="_blank" rel="noopener">clonar seu repositório</a>.</p>
 <h2 id="padrao">5. Padrão de laboratório</h2><p>Todos os laboratórios da formação seguirão uma estrutura consistente para facilitar reprodução, avaliação e comparação entre ambientes.</p><table><thead><tr><th>Seção</th><th>O que deve conter</th></tr></thead><tbody><tr><td>Contexto</td><td>Problema de negócio e cenário técnico.</td></tr><tr><td>Objetivos</td><td>Competências que serão demonstradas.</td></tr><tr><td>Ambiente</td><td>Edição, provedor, região e recursos necessários.</td></tr><tr><td>Custos e permissões</td><td>Recursos cobrados, permissões e limites conhecidos.</td></tr><tr><td>Execução</td><td>Passos, código, consultas e resultados esperados.</td></tr><tr><td>Validação</td><td>Testes e critérios objetivos de sucesso.</td></tr><tr><td>Limpeza</td><td>Como interromper compute e remover recursos criados.</td></tr><tr><td>Desafio</td><td>Variação para resolver sem copiar o passo a passo.</td></tr></tbody></table><p>Quando um laboratório depender de AWS, Azure ou GCP, o material identificará a implementação validada e suas limitações. Não será presumida equivalência entre serviços dos provedores.</p>
 <h2 id="nomenclatura">6. Convenções de nomenclatura e segurança</h2><ul><li>Use nomes curtos e descritivos, com módulo e objetivo: <code>m00_ambiente_databricks</code>.</li><li>Separe dados de entrada, dados produzidos e código.</li><li>Prefira dados sintéticos ou datasets públicos autorizados.</li><li>Não inclua tokens, senhas, chaves, certificados, arquivos <code>.env</code> ou configurações privadas.</li><li>Adicione regras ao <code>.gitignore</code> para arquivos locais e temporários.</li><li>Documente dependências e passos de reprodução no <code>README.md</code>.</li></ul>
-<h2 id="entrega">7. Entrega desta aula</h2><p>Ao concluir, confira estes resultados no seu repositório <code>databricks-estudos</code>:</p><ol><li>O repositório foi criado na sua conta do GitHub e o remoto <code>origin</code> da cópia local aponta para ele.</li><li>O <code>README.md</code> contém seu objetivo de aprendizagem e ambiente utilizado.</li><li>As pastas <code>notebooks/modulo00/</code>, <code>scripts/</code>, <code>dados/</code> e <code>evidencias/</code> contêm os arquivos descritivos criados.</li><li>O <code>.gitignore</code> protege arquivos locais e segredos.</li><li>O commit da estrutura aparece no GitHub após o <code>git push</code>.</li></ol><p>Exemplo mínimo de <code>.gitignore</code>:</p><pre><code>.env
-.env.*
-!.env.example
-*.pem
-*.key
-__pycache__/
-.ipynb_checkpoints/
-.DS_Store</code></pre>
+<h2 id="entrega">7. Entrega desta aula</h2><p>Ao concluir, confira estes resultados no seu repositório <code>databricks-estudos</code>:</p><ol><li>O repositório foi criado na sua conta do GitHub e o remoto <code>origin</code> da cópia local aponta para ele.</li><li>O <code>README.md</code> contém seu objetivo de aprendizagem e ambiente utilizado.</li><li>As pastas <code>notebooks/modulo00/</code>, <code>scripts/</code>, <code>dados/</code> e <code>evidencias/</code> contêm os arquivos descritivos criados.</li><li>O <code>.gitignore</code> protege arquivos locais e segredos.</li><li>O commit da estrutura aparece no GitHub após o <code>git push</code>.</li></ol><p>Confira o preenchimento dos seis arquivos pelos <a href="#readme-principal">modelos da seção 3</a>, incluindo as <a href="#gitignore-inicial">regras do .gitignore</a>. Os arquivos e o commit devem aparecer no seu GitHub depois do envio. Nesta entrega, as pastas podem conter apenas a documentação inicial.</p>
 <div class="callout"><strong>Conclusão:</strong> ao manter material didático, código, dados e evidências organizados, você consegue reproduzir experimentos, comparar resultados e apresentar seu trabalho com clareza.</div>
 <div class="actions"><a class="button" href="../laboratorios/lab00.html">Iniciar Laboratório 00 →</a></div>
 <section class="lesson-complement" id="aula04-infografico" aria-labelledby="aula04-infografico-titulo">
@@ -83,5 +138,55 @@ Seu navegador não oferece reprodução deste formato. Use o link abaixo para ab
 <div class="actions"><a class="button secondary" href="https://academy.ligadokodigo.com.br/cursos/databricks-academy/assets/podcasts/aula04-erros-no-git-que-custam-milhoes.m4a" target="_blank" rel="noopener">Abrir podcast em outra aba</a><a class="button secondary" href="https://academy.ligadokodigo.com.br/cursos/databricks-academy/assets/podcasts/aula04-erros-no-git-que-custam-milhoes.m4a" download>Baixar podcast (.m4a)</a></div>
 <p class="meta">A reprodução exige conexão com a internet. Baixe o arquivo para estudar offline.</p>
 <p class="resource-return"><a href="#aula04-materiais">↑ Voltar aos materiais de apoio</a></p>
+</section>
+<section aria-labelledby="prompt-ia">
+<h2 id="prompt-ia">9. Opcional: peça à IA para preparar a estrutura</h2><p>Se preferir ajuda de uma IA, copie o prompt abaixo e substitua <code>CAMINHO_DO_MEU_REPOSITORIO</code> pelo caminho absoluto da pasta que você criou ou clonou. Em uma ferramenta com acesso aos arquivos, ele orienta a preparação local; em um chat sem esse acesso, pede o conteúdo para você salvar manualmente.</p><pre><code>Estou fazendo a aula 04 da Databricks Academy e quero preparar a estrutura inicial do meu repositório pessoal.
+
+Pasta local do repositório: CAMINHO_DO_MEU_REPOSITORIO
+
+Use essa pasta existente. Antes de alterar, confira sua estrutura. Crie as pastas que faltam e preencha apenas os arquivos inexistentes ou vazios; preserve os arquivos que já têm conteúdo e informe o que foi preservado.
+
+Prepare estes seis arquivos:
+
+1. README.md
+   Título: Meus estudos de Databricks.
+   Apresentação: repositório pessoal dos exercícios e laboratórios da Databricks Academy.
+   Objetivo: aprender Engenharia de Dados com Python, SQL, Spark e Databricks e construir um projeto Bronze, Silver e Gold.
+   Ambiente: registrar a edição informada por mim; se não foi informada, escrever A definir.
+   Organização: explicar notebooks/, scripts/, dados/ e evidencias/.
+   Andamento: aula atual 04 — GitHub e laboratórios.
+
+2. notebooks/modulo00/README.md
+   Explicar que reunirá os notebooks introdutórios, adicionados conforme os laboratórios forem realizados.
+
+3. scripts/README.md
+   Explicar que reunirá scripts e funções reutilizáveis desenvolvidos durante a formação.
+
+4. dados/README.md
+   Explicar que reunirá pequenas amostras sintéticas, com finalidade e estrutura documentadas. Para conjuntos grandes, documentar a origem e como obtê-los em armazenamento apropriado.
+
+5. evidencias/README.md
+   Explicar que reunirá resultados, capturas de tela e registros de validação, organizados por módulo e laboratório, sem credenciais ou informações sensíveis.
+
+6. .gitignore
+   Incluir estas regras:
+   .env
+   .env.*
+   !.env.example
+   *.pem
+   *.key
+   .venv/
+   venv/
+   __pycache__/
+   *.pyc
+   .ipynb_checkpoints/
+   .DS_Store
+   Thumbs.db
+
+Escreva a documentação em português. Nesta etapa, não preciso de código Python, notebooks executáveis nem arquivos de dados. Não altere a configuração Git, o remoto ou a pasta .git. Não faça commit, push ou criação de repositório remoto.
+
+Ao terminar, mostre a árvore da estrutura e um resumo dos arquivos criados, preenchidos ou preservados. Sugira os comandos para eu revisar, criar o commit e enviar manualmente ao meu próprio GitHub.
+
+Se você não tiver acesso aos meus arquivos, entregue o caminho e o conteúdo completo de cada arquivo para eu criar manualmente. Não afirme que criou arquivos sem realmente criá-los.</code></pre><p>Depois, revise os arquivos gerados, confira se o ambiente informado está correto e siga a <a href="#fluxo">seção 4</a> para registrar e enviar as alterações. A ajuda da IA é opcional; o objetivo é que você compreenda a organização criada.</p>
 </section>
 <nav class="lesson-pagination" aria-label="Navegação entre aulas no fim da página"><a class="button secondary" href="aula03.html" rel="prev">← Aula 03: Ambiente Databricks</a><a class="button" href="aula05.html" rel="next">Aula 05: Ecossistema Databricks →</a></nav></article><aside class="lesson-aside"><nav class="lesson-resource-menu" aria-label="Atalhos de materiais de apoio"><h2>Materiais de apoio</h2><a href="#aula04-video"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 9 6-9 6Z"/></svg><span><strong>Vídeo</strong><small>8 min 44 s</small></span></a><a href="#aula04-podcast"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/></svg><span><strong>Podcast</strong><small>30 min 31 s</small></span></a><a href="#aula04-infografico"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg><span><strong>Infográfico</strong><small>Revisão visual da aula</small></span></a></nav><p class="meta">Os complementos são opcionais. Siga também a leitura e as atividades da aula.</p></aside></main><footer class="footer">Liga do Kódigo Academy · Databricks Academy · Aula 04</footer></div></body></html>
