@@ -75,6 +75,12 @@ A aula 03 inclui o vídeo [Tour pelo Databricks](https://www.youtube.com/watch?v
 
 A aula 04 segue o mesmo padrão de atalhos, menu lateral e players das aulas 01 e 02. O vídeo [GitHub e laboratórios](https://www.youtube.com/watch?v=y2RkcS89gp8) fica na playlist Databricks Academy. O podcast original **Erros no Git que custam milhões** (30 min 31 s) e o infográfico **Organização do GitHub e padrão dos laboratórios** acompanham o artefato publicado após o merge. Os arquivos são preservados e registrados em `assets/midias.json`. A navegação liga as aulas 03, 04 e 05, mantendo o acesso ao Laboratório 00.
 
+## Materiais de apoio da aula 05
+
+A aula 05 inclui o [vídeo completo sobre ecossistema e Lakehouse](https://www.youtube.com/watch?v=0ZaW_mVSu3w) (7 min 01 s) e o [Short O que é Lakehouse?](https://www.youtube.com/shorts/SDiAFsoSNPs) (1 min 01 s). O Short foi reconhecido pelo YouTube como vídeo vertical e tem a aula completa como vídeo relacionado. Na página, ele recebe uma seção própria e um player 9:16 de até 360 px, com atalho no início e no menu lateral.
+
+O podcast original **Arquitetura Databricks e o paradigma Lakehouse** (16 min 15 s) e o infográfico **O ecossistema Databricks e o paradigma Lakehouse** acompanham o artefato de publicação. Os quatro materiais estão registrados em `assets/midias.json`, com nomes, durações, tamanhos e hashes dos originais. A navegação conecta as aulas 04, 05 e 06; conteúdo e exercícios existentes foram preservados. Os dois MP4 ficam no YouTube e fora do Git.
+
 ## Exercícios com respostas
 
 Todas as 154 aulas incluem perguntas de fixação com respostas sugeridas. A aula 01 mantém suas seis perguntas originais; as demais oferecem cinco perguntas sobre seus respectivos temas. Cada resposta começa recolhida e pode ser aberta pelo controle **VER RESPOSTA**, por clique, toque ou teclado, e fechada por **OCULTAR RESPOSTA**. A interação usa os elementos nativos `details` e `summary`, sem JavaScript.

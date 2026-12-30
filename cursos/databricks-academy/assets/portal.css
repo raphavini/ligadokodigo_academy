@@ -53,3 +53,6 @@
 .answer-content{padding:2px 16px 4px;overflow-wrap:anywhere}
 .answer-content p{line-height:1.7}
 @media(max-width:650px){.exercise-list{padding-left:22px}.exercise-answer>summary{padding:12px}.answer-content{padding-left:12px;padding-right:12px}}
+
+/* YouTube Shorts: preserva o quadro vertical em telas grandes e pequenas. */
+.lesson-video-player.lesson-short-player{aspect-ratio:9/16;width:100%;max-width:360px;height:auto;margin:20px auto}
