@@ -107,6 +107,7 @@ def check_support_materials() -> None:
         "aula02": ("aula01.html", "aula03.html"),
         "aula03": ("aula02.html", "aula04.html"),
         "aula04": ("aula03.html", "aula05.html"),
+        "aula05": ("aula04.html", "aula06.html"),
     }
     for lesson, records in manifest["aulas"].items():
         page = ROOT / "aulas" / f"{lesson}.html"
@@ -121,9 +122,24 @@ def check_support_materials() -> None:
                     fail(f"{lesson}: ID de vídeo do YouTube ausente ou inválido")
                 frames = [attrs for element, attrs in elements if element == "iframe"]
                 expected = f"https://www.youtube-nocookie.com/embed/{video_id}"
-                if len(frames) != 1 or urlsplit(frames[0].get("src", ""))._replace(query="").geturl() != expected:
+                expected_urls = {expected}
+                if "short" in records:
+                    short = records["short"]
+                    short_id = short.get("youtube_id", "")
+                    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", short_id):
+                        fail(f"{lesson}: ID do Short inválido")
+                    expected_urls.add(f"https://www.youtube-nocookie.com/embed/{short_id}")
+                    if short.get("formato") != "short" or short.get("largura", 0) >= short.get("altura", 0) or not 0 < short.get("duracao_segundos", 0) <= 180:
+                        fail(f"{lesson}: metadados de vídeo vertical inválidos")
+                    short_frames = [attrs for attrs in frames if "lesson-short-player" in attrs.get("class", "").split()]
+                    if len(short_frames) != 1 or f"/embed/{short_id}?" not in short_frames[0].get("src", ""):
+                        fail(f"{lesson}: Short deve usar seu player vertical")
+                    if not any(element == "a" and attrs.get("href") == short.get("youtube_url") == f"https://www.youtube.com/shorts/{short_id}" for element, attrs in elements):
+                        fail(f"{lesson}: link direto para o Short ausente")
+                actual_urls = {urlsplit(attrs.get("src", ""))._replace(query="").geturl() for attrs in frames}
+                if len(frames) != len(expected_urls) or actual_urls != expected_urls:
                     fail(f"{lesson}: embed do YouTube difere do manifesto")
-                if any(attrs.get("loading") != "lazy" or not attrs.get("title") for attrs in frames):
+                if any(attrs.get("loading") != "lazy" or not attrs.get("title") or "autoplay=0" not in attrs.get("src", "") or attrs.get("referrerpolicy") != "strict-origin-when-cross-origin" for attrs in frames):
                     fail(f"{lesson}: player deve carregar sob demanda e ter título acessível")
                 continue
             players = [attrs for element, attrs in elements if element == tag]

@@ -134,6 +134,54 @@
         "bytes": 3682410,
         "sha256": "4838c4a0ca883af06599148e84f1326b77cab8608b78b3e70f571e8218780761"
       }
+    },
+    "aula05": {
+      "video": {
+        "arquivo_original": "aula_05_-_Vídeo__Ecossistema_e_Lakehouse.mp4",
+        "caminho": "assets/videos/aula05-ecossistema-e-lakehouse.mp4",
+        "bytes": 45374310,
+        "sha256": "fe522974e319f2e3b02db79c3ca074ad8968fd221503efcafd1a5aadddb92b86",
+        "duracao_segundos": 421,
+        "youtube_id": "0ZaW_mVSu3w",
+        "youtube_url": "https://www.youtube.com/watch?v=0ZaW_mVSu3w",
+        "publicacao": "publico; enviado pelo YouTube Studio",
+        "miniatura": {
+          "caminho": "assets/miniaturas/aula05-databricks-lakehouse.png",
+          "largura": 1672,
+          "altura": 941,
+          "bytes": 1650494,
+          "sha256": "5e9d42f8e0562bb44b635d2a45ef09602e7938ef090ac38955f18668f7ee366d",
+          "youtube_aplicada": true
+        }
+      },
+      "short": {
+        "arquivo_original": "Databricks-Lakehouse-Short-B.mp4",
+        "caminho": "assets/videos/aula05-lakehouse-short.mp4",
+        "bytes": 53536642,
+        "sha256": "92e017a5f9c9ebc9a40edfce65193804c4e0abd1d3ab1fcfe605e934ee501020",
+        "duracao_segundos": 61.166667,
+        "youtube_id": "SDiAFsoSNPs",
+        "youtube_url": "https://www.youtube.com/shorts/SDiAFsoSNPs",
+        "publicacao": "publico; enviado pelo YouTube Studio",
+        "formato": "short",
+        "largura": 1080,
+        "altura": 1920,
+        "youtube_video_relacionado": "0ZaW_mVSu3w"
+      },
+      "podcast": {
+        "arquivo_original": "aula05-Arquitetura_Databricks_e_o_paradigma_Lakehouse.m4a",
+        "caminho": "assets/podcasts/aula05-arquitetura-databricks-lakehouse.m4a",
+        "bytes": 11899605,
+        "sha256": "2ee89bad29408c0e6f0a4e0abc3d690cf9ff04adf82627d1ed78d61ac0383ee7",
+        "duracao_segundos": 975.493515,
+        "url": "https://academy.ligadokodigo.com.br/cursos/databricks-academy/assets/podcasts/aula05-arquitetura-databricks-lakehouse.m4a"
+      },
+      "infografico": {
+        "arquivo_original": "codex-clipboard-07fb2f1f-39af-4f93-b501-db365f5eba39.png",
+        "caminho": "assets/ilustracoes/aula05-ecossistema-databricks-lakehouse.png",
+        "bytes": 4601248,
+        "sha256": "ad868a8efb7c704ae9f750434702916dc6452f5fc9bedd069ab38c5c4cf15ead"
+      }
     }
   },
   "youtube_playlist": {
