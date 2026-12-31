@@ -32,8 +32,12 @@ def main():
     documents = {p.resolve(): Page(p.read_text(encoding="utf-8")) for p in public_files}
     catalog_path = ROOT / "desenvolvimento/airflow-academy/curso/curso.json"
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
-    expected_pages = len(catalog["aulas"]) + len(catalog["modulos"]) + len(catalog["paginas"]) + 4
-    assert len(documents) == expected_pages, (len(documents), expected_pages)
+    # O catálogo descreve apenas o Airflow; outros cursos também entram nas
+    # verificações de links abaixo, mas não nesta contagem de preservação.
+    airflow_site = SITE / "cursos/airflow-academy"
+    airflow_pages = sum(path.is_relative_to(airflow_site) for path in documents)
+    expected_airflow_pages = len(catalog["aulas"]) + len(catalog["modulos"]) + len(catalog["paginas"]) + 3
+    assert airflow_pages == expected_airflow_pages, ("airflow-academy", airflow_pages, expected_airflow_pages)
     for path, page in documents.items():
         assert all(n == 1 for n in Counter(page.ids).values()), (path, "IDs duplicados")
         for link in page.links:

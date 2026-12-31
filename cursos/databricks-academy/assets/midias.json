@@ -1,0 +1,194 @@
+{
+  "base_url": "https://academy.ligadokodigo.com.br/cursos/databricks-academy/assets/",
+  "aulas": {
+    "aula01": {
+      "video": {
+        "arquivo_original": "aula01-Dominando_Databricks.mp4",
+        "caminho": "assets/videos/aula01-dominando-databricks.mp4",
+        "duracao_segundos": 433,
+        "bytes": 36756449,
+        "sha256": "246e3c3eeb0353a7979c62acaecb58a64ec159b5ce5950a1626ad6775638c024",
+        "youtube_id": "6w2pRIm6lkM",
+        "youtube_url": "https://www.youtube.com/watch?v=6w2pRIm6lkM",
+        "publicacao": "publico; processado e verificacoes concluidas no YouTube Studio",
+        "miniatura": {
+          "caminho": "assets/miniaturas/aula01-databricks-comece-aqui.png",
+          "largura": 1672,
+          "altura": 941,
+          "bytes": 1632029,
+          "sha256": "323df064fbbf9b3c1c0f1365d3fd870c02bb577c4f710cf6ed45683f36717235",
+          "youtube_aplicada": true
+        }
+      },
+      "podcast": {
+        "arquivo_original": "aula01-Do_notebook_à_produção_no_Databricks.m4a",
+        "caminho": "assets/podcasts/aula01-do-notebook-a-producao-no-databricks.m4a",
+        "url": "https://academy.ligadokodigo.com.br/cursos/databricks-academy/assets/podcasts/aula01-do-notebook-a-producao-no-databricks.m4a",
+        "duracao_segundos": 1212,
+        "bytes": 14783307,
+        "sha256": "988be07a15099e3df043bcb428f1d4726ee9be5b8ba7c5a16c3d10b67d40da78"
+      },
+      "infografico": {
+        "caminho": "assets/ilustracoes/aula01-guia-formacao-em-dados.png",
+        "bytes": 4584551,
+        "sha256": "3a26716178b444eec54bc2f46ccfe7ce24dcfcac78f9de073ebe517f01ff3d75"
+      }
+    },
+    "aula02": {
+      "video": {
+        "arquivo_original": "aula02-Pré-requisitos_Técnicos.mp4",
+        "caminho": "assets/videos/aula02-pre-requisitos-tecnicos.mp4",
+        "duracao_segundos": 486,
+        "bytes": 46076935,
+        "sha256": "b28c819171dc3f6017bcbeb21a21ad5b0028c013ff7e94ce41870366e26fb7dc",
+        "youtube_id": "CCis_emRjdk",
+        "youtube_url": "https://www.youtube.com/watch?v=CCis_emRjdk",
+        "publicacao": "publico; processado e incorporacao permitida",
+        "miniatura": {
+          "caminho": "assets/miniaturas/aula02-databricks-pre-requisitos.png",
+          "largura": 1672,
+          "altura": 941,
+          "bytes": 1729713,
+          "sha256": "629456a9fd13626e7269632e037df7239fb213c0b19c04db23557bce8b051126",
+          "youtube_aplicada": true
+        }
+      },
+      "podcast": {
+        "arquivo_original": "aula02-Estabilizando_Streaming_e_Clusters_no_Databricks.m4a",
+        "caminho": "assets/podcasts/aula02-estabilizando-streaming-e-clusters-no-databricks.m4a",
+        "url": "https://academy.ligadokodigo.com.br/cursos/databricks-academy/assets/podcasts/aula02-estabilizando-streaming-e-clusters-no-databricks.m4a",
+        "duracao_segundos": 764,
+        "bytes": 12381768,
+        "sha256": "d108f798f1bf160348277559096b6d62d44b6ab0d4142d61c7f07cfe547c1b68"
+      },
+      "infografico": {
+        "caminho": "assets/ilustracoes/aula02-mapa-conhecimentos-em-dados.png",
+        "bytes": 3459743,
+        "sha256": "2b0f356666ec7ab2c0f2258e223fb0fdb69b6558150b9d9271251f698d0354ce"
+      }
+    },
+    "aula03": {
+      "video": {
+        "arquivo_original": "aula3-Tour_pelo_Databricks.mp4",
+        "caminho": "assets/videos/aula03-tour-pelo-databricks.mp4",
+        "bytes": 24729309,
+        "sha256": "b91846a20c124e099ed5b77ff66c549f3e5680c0d48ad0821a336b7767576c19",
+        "duracao_segundos": 322,
+        "youtube_id": "qLhwSapnufU",
+        "youtube_url": "https://www.youtube.com/watch?v=qLhwSapnufU",
+        "publicacao": "publico; enviado pelo YouTube Studio",
+        "miniatura": {
+          "caminho": "assets/miniaturas/aula03-databricks-tour-plataforma.png",
+          "largura": 1672,
+          "altura": 941,
+          "bytes": 1641173,
+          "sha256": "316be57590ffaa2bb3e1f6a7537ca63656dc7b93b39f77e1b4141b5ff29a54c8",
+          "youtube_aplicada": true
+        }
+      },
+      "podcast": {
+        "arquivo_original": "aula03-Arquitetura_do_ambiente_de_desenvolvimento_no_Databricks.m4a",
+        "caminho": "assets/podcasts/aula03-arquitetura-ambiente-desenvolvimento-databricks.m4a",
+        "bytes": 18701697,
+        "sha256": "6c60fac24465220b5d9cbeed80b350690dbe91e7cb9c2355898f132b82134f27",
+        "duracao_segundos": 1534,
+        "url": "https://academy.ligadokodigo.com.br/cursos/databricks-academy/assets/podcasts/aula03-arquitetura-ambiente-desenvolvimento-databricks.m4a"
+      },
+      "infografico": {
+        "arquivo_original": "aula3-Guia_de_Plataforma_de_Dados.png",
+        "caminho": "assets/ilustracoes/aula03-guia-plataforma-de-dados.png",
+        "bytes": 3737528,
+        "sha256": "1baed35def2352996b9cf3bf40e4544c8b58b87bbe236204053525151e94871f"
+      }
+    },
+    "aula04": {
+      "video": {
+        "arquivo_original": "aula04-GitHub_e_laboratórios.mp4",
+        "caminho": "assets/videos/aula04-github-e-laboratorios.mp4",
+        "bytes": 63534528,
+        "sha256": "fb4c733442e40dbbdbc8d8f120f5e421943bd203330b714b70e0c450dc57893e",
+        "duracao_segundos": 524,
+        "youtube_id": "y2RkcS89gp8",
+        "youtube_url": "https://www.youtube.com/watch?v=y2RkcS89gp8",
+        "publicacao": "publico; enviado pelo YouTube Studio",
+        "miniatura": {
+          "caminho": "assets/miniaturas/aula04-databricks-github-labs.png",
+          "largura": 1672,
+          "altura": 941,
+          "bytes": 1671872,
+          "sha256": "a8e4ba8d3fa79265137993252baa351a60412b77d9eb16e5431a0a0c3c486acb",
+          "youtube_aplicada": true
+        }
+      },
+      "podcast": {
+        "arquivo_original": "aula04-Erros_no_Git_que_custam_milhões.m4a",
+        "caminho": "assets/podcasts/aula04-erros-no-git-que-custam-milhoes.m4a",
+        "bytes": 22325620,
+        "sha256": "03c7cf48fd14ddf3d9efce6b6ae344eda71ee0c49671a733f1589d5deb7e8e35",
+        "duracao_segundos": 1831,
+        "url": "https://academy.ligadokodigo.com.br/cursos/databricks-academy/assets/podcasts/aula04-erros-no-git-que-custam-milhoes.m4a"
+      },
+      "infografico": {
+        "arquivo_original": "aula04-Organização_de_Repositórios_e_Laboratórios.png",
+        "caminho": "assets/ilustracoes/aula04-organizacao-repositorios-laboratorios.png",
+        "bytes": 3682410,
+        "sha256": "4838c4a0ca883af06599148e84f1326b77cab8608b78b3e70f571e8218780761"
+      }
+    },
+    "aula05": {
+      "video": {
+        "arquivo_original": "aula_05_-_Vídeo__Ecossistema_e_Lakehouse.mp4",
+        "caminho": "assets/videos/aula05-ecossistema-e-lakehouse.mp4",
+        "bytes": 45374310,
+        "sha256": "fe522974e319f2e3b02db79c3ca074ad8968fd221503efcafd1a5aadddb92b86",
+        "duracao_segundos": 421,
+        "youtube_id": "0ZaW_mVSu3w",
+        "youtube_url": "https://www.youtube.com/watch?v=0ZaW_mVSu3w",
+        "publicacao": "publico; enviado pelo YouTube Studio",
+        "miniatura": {
+          "caminho": "assets/miniaturas/aula05-databricks-lakehouse.png",
+          "largura": 1672,
+          "altura": 941,
+          "bytes": 1650494,
+          "sha256": "5e9d42f8e0562bb44b635d2a45ef09602e7938ef090ac38955f18668f7ee366d",
+          "youtube_aplicada": true
+        }
+      },
+      "short": {
+        "arquivo_original": "Databricks-Lakehouse-Short-B.mp4",
+        "caminho": "assets/videos/aula05-lakehouse-short.mp4",
+        "bytes": 53536642,
+        "sha256": "92e017a5f9c9ebc9a40edfce65193804c4e0abd1d3ab1fcfe605e934ee501020",
+        "duracao_segundos": 61.166667,
+        "youtube_id": "SDiAFsoSNPs",
+        "youtube_url": "https://www.youtube.com/shorts/SDiAFsoSNPs",
+        "publicacao": "publico; enviado pelo YouTube Studio",
+        "formato": "short",
+        "largura": 1080,
+        "altura": 1920,
+        "youtube_video_relacionado": "0ZaW_mVSu3w"
+      },
+      "podcast": {
+        "arquivo_original": "aula05-Arquitetura_Databricks_e_o_paradigma_Lakehouse.m4a",
+        "caminho": "assets/podcasts/aula05-arquitetura-databricks-lakehouse.m4a",
+        "bytes": 11899605,
+        "sha256": "2ee89bad29408c0e6f0a4e0abc3d690cf9ff04adf82627d1ed78d61ac0383ee7",
+        "duracao_segundos": 975.493515,
+        "url": "https://academy.ligadokodigo.com.br/cursos/databricks-academy/assets/podcasts/aula05-arquitetura-databricks-lakehouse.m4a"
+      },
+      "infografico": {
+        "arquivo_original": "codex-clipboard-07fb2f1f-39af-4f93-b501-db365f5eba39.png",
+        "caminho": "assets/ilustracoes/aula05-ecossistema-databricks-lakehouse.png",
+        "bytes": 4601248,
+        "sha256": "ad868a8efb7c704ae9f750434702916dc6452f5fc9bedd069ab38c5c4cf15ead"
+      }
+    }
+  },
+  "youtube_playlist": {
+    "id": "PLN2ReAYDkPn4",
+    "url": "https://www.youtube.com/playlist?list=PLN2ReAYDkPn4",
+    "titulo": "Databricks Academy",
+    "visibilidade": "public",
+    "canal": "@ligadokodigo"
+  }
+}
