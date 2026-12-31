@@ -1,6 +1,6 @@
 {
   "lesson": "aula05",
-  "source_sha256": "c6b77387c626bd08e8e53bace553d25f7baacb988eaaed32d9cdcca971ac10a8",
+  "source_sha256": "e087304b3db5766fd50afb522dbd9d6db0618ae3b0b55d2b8bf3ad047874f950",
   "blocks": [
     {
       "id": "aula05-voz-001",
@@ -116,14 +116,24 @@
       "id": "aula05-voz-012",
       "section": "2. O que vamos construir",
       "kind": "text",
-      "text": "Ambiente de aprendizagem, não produção O Compose oficial de quick-start não oferece, por si só, as garantias de segurança, alta disponibilidade, gestão de segredos, backup, escalabilidade e operação exigidas em produção. Não exponha esse ambiente diretamente à internet nem reutilize suas credenciais padrão em serviços reais.",
-      "tag": "div",
-      "offset": 1514,
-      "html_sha256": "2d935a153f47c9fa3edfbd7c497311142703c494a5e4a6b3ae85e83d99b9463d",
-      "spoken": "Ambiente de aprendizagem, não produção O Compose oficial de quíqui start não oferece, por si só, as garantias de segurança, alta disponibilidade, gestão de segredos, bécap, escalabilidade e operação exigidas em produção. Não exponha esse ambiente diretamente à internet nem reutilize suas credenciais padrão em serviços reais."
+      "text": "Ambiente de aprendizagem, não produção",
+      "tag": "b",
+      "offset": 1543,
+      "html_sha256": "17899c8a70473f5dd2ca05f94f7b8e3ec10b55ced8c06ca18aef743c556bdb1d",
+      "spoken": "Ambiente de aprendizagem, não produção"
     },
     {
       "id": "aula05-voz-013",
+      "section": "2. O que vamos construir",
+      "kind": "text",
+      "text": "O Compose oficial de quick-start não oferece, por si só, as garantias de segurança, alta disponibilidade, gestão de segredos, backup, escalabilidade e operação exigidas em produção. Não exponha esse ambiente diretamente à internet nem reutilize suas credenciais padrão em serviços reais.",
+      "tag": "p",
+      "offset": 1588,
+      "html_sha256": "0c58cb8662869fa084c77c0a3f88cfcb17e0e2ad596ef19a80bfbab7f15ebd6b",
+      "spoken": "O Compose oficial de quíqui start não oferece, por si só, as garantias de segurança, alta disponibilidade, gestão de segredos, bécap, escalabilidade e operação exigidas em produção. Não exponha esse ambiente diretamente à internet nem reutilize suas credenciais padrão em serviços reais."
+    },
+    {
+      "id": "aula05-voz-014",
       "section": "2. O que vamos construir",
       "kind": "text",
       "text": "Componentes Airflow",
@@ -133,7 +143,7 @@
       "spoken": "Componentes Érflou"
     },
     {
-      "id": "aula05-voz-014",
+      "id": "aula05-voz-015",
       "section": "2. O que vamos construir",
       "kind": "text",
       "text": "API Server, Scheduler, DAG Processor, Worker, Triggerer e serviço de inicialização.",
@@ -143,7 +153,7 @@
       "spoken": "a pê i sérver, esquéduler, dág prócessor, uôrquer, tríguerrer e serviço de inicialização."
     },
     {
-      "id": "aula05-voz-015",
+      "id": "aula05-voz-016",
       "section": "2. O que vamos construir",
       "kind": "text",
       "text": "Dependências",
@@ -153,7 +163,7 @@
       "spoken": "Dependências"
     },
     {
-      "id": "aula05-voz-016",
+      "id": "aula05-voz-017",
       "section": "2. O que vamos construir",
       "kind": "text",
       "text": "PostgreSQL para metadados e Redis como broker de mensagens do CeleryExecutor.",
@@ -163,7 +173,7 @@
       "spoken": "Póstgres para metadados e rédiss como brôuquer de mensagens do sélery execútor."
     },
     {
-      "id": "aula05-voz-017",
+      "id": "aula05-voz-018",
       "section": "3. Pré-requisitos da máquina",
       "kind": "text",
       "text": "3. Pré-requisitos da máquina",
@@ -173,7 +183,7 @@
       "spoken": "Pré-requisitos da máquina"
     },
     {
-      "id": "aula05-voz-018",
+      "id": "aula05-voz-019",
       "section": "3. Pré-requisitos da máquina",
       "kind": "text",
       "text": "Antes de começar, confirme:",
@@ -183,7 +193,7 @@
       "spoken": "Antes de começar, confirme:"
     },
     {
-      "id": "aula05-voz-019",
+      "id": "aula05-voz-020",
       "section": "3. Pré-requisitos da máquina",
       "kind": "text",
       "text": "Docker Desktop atualizado no Windows/macOS ou Docker Engine no Linux.",
@@ -193,7 +203,7 @@
       "spoken": "dóquer désquitóp atualizado no Windows ou méqui ó ésse ou dóquer éndjin no línux."
     },
     {
-      "id": "aula05-voz-020",
+      "id": "aula05-voz-021",
       "section": "3. Pré-requisitos da máquina",
       "kind": "text",
       "text": "Docker Compose v2.14.0 ou superior.",
@@ -203,7 +213,7 @@
       "spoken": "dóquer compôuz v2.14.0 ou superior."
     },
     {
-      "id": "aula05-voz-021",
+      "id": "aula05-voz-022",
       "section": "3. Pré-requisitos da máquina",
       "kind": "text",
       "text": "Virtualização habilitada quando exigida pelo sistema operacional.",
@@ -213,7 +223,7 @@
       "spoken": "Virtualização habilitada quando exigida pelo sistema operacional."
     },
     {
-      "id": "aula05-voz-022",
+      "id": "aula05-voz-023",
       "section": "3. Pré-requisitos da máquina",
       "kind": "text",
       "text": "Pelo menos 4 GB de memória disponíveis para Docker; 8 GB é uma configuração mais confortável para o laboratório.",
@@ -223,7 +233,7 @@
       "spoken": "Pelo menos 4 GB de memória disponíveis para dóquer; 8 GB é uma configuração mais confortável para o laboratório."
     },
     {
-      "id": "aula05-voz-023",
+      "id": "aula05-voz-024",
       "section": "3. Pré-requisitos da máquina",
       "kind": "text",
       "text": "Espaço em disco para imagens, containers, logs e volume do PostgreSQL.",
@@ -233,7 +243,7 @@
       "spoken": "Espaço em disco para imagens, contêiners, lógues e volume do Póstgres."
     },
     {
-      "id": "aula05-voz-024",
+      "id": "aula05-voz-025",
       "section": "3. Pré-requisitos da máquina",
       "kind": "text",
       "text": "Verifique as versões no terminal:",
@@ -243,624 +253,1344 @@
       "spoken": "Verifique as versões no terminal:"
     },
     {
-      "id": "aula05-voz-025",
+      "id": "aula05-voz-026",
       "section": "3. Pré-requisitos da máquina",
       "kind": "code",
       "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
       "tag": "pre",
       "offset": 2787,
-      "html_sha256": "e3a3061872884604f052baa235c4b50bec180be9f6f783d8ab83f8579065cc45",
+      "html_sha256": "c4fca17939754b96602bf24271e6a61f16ede655d39d14c660453887a7e23432",
       "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
-    },
-    {
-      "id": "aula05-voz-026",
-      "section": "3. Pré-requisitos da máquina",
-      "kind": "text",
-      "text": "O comando deve usar docker compose (Compose V2), com espaço. O antigo executável docker-compose pertence ao Compose V1 e não deve ser a base deste curso.",
-      "tag": "p",
-      "offset": 2866,
-      "html_sha256": "0dd7f4089df2b3294d1295c555a78a4ba412f9854adbe5a669540de8f811810e",
-      "spoken": "O comando deve usar dóquer compôuz (Compose V2), com espaço. O antigo executável dóquer hífen compôuz pertence ao Compose V1 e não deve ser a base deste curso."
     },
     {
       "id": "aula05-voz-027",
       "section": "3. Pré-requisitos da máquina",
-      "kind": "text",
-      "text": "Windows: recomendamos Docker Desktop com backend WSL 2 e executar os comandos dentro de uma distribuição Linux no WSL. Isso reduz diferenças de permissões e comportamento de volumes em relação a ambientes Linux.",
-      "tag": "p",
-      "offset": 3056,
-      "html_sha256": "b03a286ba3f32167e340f7df076988183f18efa3c9b526603d96b6bd5a10df2d",
-      "spoken": "Windows: recomendamos dóquer désquitóp com backend dáblio ésse éle dois e executar os comandos dentro de uma distribuição línux no dáblio ésse éle. Isso reduz diferenças de permissões e comportamento de volumes em relação a ambientes línux."
-    },
-    {
-      "id": "aula05-voz-028",
-      "section": "4. Estrutura do projeto",
-      "kind": "text",
-      "text": "4. Estrutura do projeto",
-      "tag": "h3",
-      "offset": 3286,
-      "html_sha256": "68320245bd86d84c1842df83fa1317e9eb9bf0526f4d88ed9002f20237dc1543",
-      "spoken": "Estrutura do projeto"
-    },
-    {
-      "id": "aula05-voz-029",
-      "section": "4. Estrutura do projeto",
-      "kind": "text",
-      "text": "Crie uma pasta de trabalho dedicada ao curso. A estrutura que usaremos é:",
-      "tag": "p",
-      "offset": 3322,
-      "html_sha256": "a29de47cef0e35d33f8c9f2e07b9c7fd79d64acc862363a783ac694beb8613dd",
-      "spoken": "Crie uma pasta de trabalho dedicada ao curso. A estrutura que usaremos é:"
-    },
-    {
-      "id": "aula05-voz-030",
-      "section": "4. Estrutura do projeto",
       "kind": "code",
       "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
       "tag": "pre",
-      "offset": 3406,
-      "html_sha256": "9507cf67903919db6822371953d9bd21079eae6c734826057ca999846f14f51c",
+      "offset": 2853,
+      "html_sha256": "9efaac8ed3d19c325a9dd82516ca54486e0ef76e9b512e9880844db3a734fad3",
       "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-028",
+      "section": "3. Pré-requisitos da máquina",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 2925,
+      "html_sha256": "89fb246469cf228f5677f0e68547126bac40f9060b42c33da049f0a14b5dbd54",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-029",
+      "section": "3. Pré-requisitos da máquina",
+      "kind": "text",
+      "text": "O comando deve usar docker compose (Compose V2), com espaço. O antigo executável docker-compose pertence ao Compose V1 e não deve ser a base deste curso.",
+      "tag": "p",
+      "offset": 2989,
+      "html_sha256": "0dd7f4089df2b3294d1295c555a78a4ba412f9854adbe5a669540de8f811810e",
+      "spoken": "O comando deve usar dóquer compôuz (Compose V2), com espaço. O antigo executável dóquer hífen compôuz pertence ao Compose V1 e não deve ser a base deste curso."
+    },
+    {
+      "id": "aula05-voz-030",
+      "section": "3. Pré-requisitos da máquina",
+      "kind": "text",
+      "text": "Windows: recomendamos Docker Desktop com backend WSL 2 e executar os comandos dentro de uma distribuição Linux no WSL. Isso reduz diferenças de permissões e comportamento de volumes em relação a ambientes Linux.",
+      "tag": "p",
+      "offset": 3179,
+      "html_sha256": "b03a286ba3f32167e340f7df076988183f18efa3c9b526603d96b6bd5a10df2d",
+      "spoken": "Windows: recomendamos dóquer désquitóp com backend dáblio ésse éle dois e executar os comandos dentro de uma distribuição línux no dáblio ésse éle. Isso reduz diferenças de permissões e comportamento de volumes em relação a ambientes línux."
     },
     {
       "id": "aula05-voz-031",
       "section": "4. Estrutura do projeto",
       "kind": "text",
-      "text": "Responsabilidade de cada diretório:",
-      "tag": "p",
-      "offset": 3578,
-      "html_sha256": "b0752bf37c8fcb96509f7c26709bd3f7a4a009a78d96982f89f1d1a829dc7514",
-      "spoken": "Responsabilidade de cada diretório:"
+      "text": "4. Estrutura do projeto",
+      "tag": "h3",
+      "offset": 3409,
+      "html_sha256": "68320245bd86d84c1842df83fa1317e9eb9bf0526f4d88ed9002f20237dc1543",
+      "spoken": "Estrutura do projeto"
     },
     {
       "id": "aula05-voz-032",
       "section": "4. Estrutura do projeto",
+      "kind": "text",
+      "text": "Crie uma pasta de trabalho dedicada ao curso. A estrutura que usaremos é:",
+      "tag": "p",
+      "offset": 3445,
+      "html_sha256": "a29de47cef0e35d33f8c9f2e07b9c7fd79d64acc862363a783ac694beb8613dd",
+      "spoken": "Crie uma pasta de trabalho dedicada ao curso. A estrutura que usaremos é:"
+    },
+    {
+      "id": "aula05-voz-033",
+      "section": "4. Estrutura do projeto",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 3529,
+      "html_sha256": "9507cf67903919db6822371953d9bd21079eae6c734826057ca999846f14f51c",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-034",
+      "section": "4. Estrutura do projeto",
+      "kind": "text",
+      "text": "Responsabilidade de cada diretório:",
+      "tag": "p",
+      "offset": 3701,
+      "html_sha256": "b0752bf37c8fcb96509f7c26709bd3f7a4a009a78d96982f89f1d1a829dc7514",
+      "spoken": "Responsabilidade de cada diretório:"
+    },
+    {
+      "id": "aula05-voz-035",
+      "section": "4. Estrutura do projeto",
       "kind": "table",
       "text": "Há uma tabela nesta seção. Consulte-a na página.",
       "tag": "table",
-      "offset": 3624,
+      "offset": 3747,
       "html_sha256": "77e1a052a135ba0638237f39b2abfcddfa92d9234a4eba29bd22649e13b6f00c",
       "spoken": "Há uma tabela nesta seção. Consulte-a na página."
     },
     {
-      "id": "aula05-voz-033",
-      "section": "5. Baixando o Compose oficial",
-      "kind": "text",
-      "text": "5. Baixando o Compose oficial",
-      "tag": "h3",
-      "offset": 4372,
-      "html_sha256": "ff1e232769cf981110df864d06b4f9c799846163003651f3c5d7320c33d03b45",
-      "spoken": "Baixando o Compose oficial"
-    },
-    {
-      "id": "aula05-voz-034",
-      "section": "5. Baixando o Compose oficial",
-      "kind": "text",
-      "text": "Para evitar copiar um YAML desatualizado ou omitir configurações importantes, vamos baixar o arquivo fornecido pela documentação oficial. Esta aula fixa a versão Airflow 3.4.1 como referência do laboratório; em um curso publicado, registre sempre a versão exata utilizada.",
-      "tag": "p",
-      "offset": 4414,
-      "html_sha256": "d7f88bd80287ed3f8bc516bcff36fbb8e630d64a8108c96f1ff3192641cad0a5",
-      "spoken": "Para evitar copiar um iámol desatualizado ou omitir configurações importantes, vamos baixar o arquivo fornecido pela documentação oficial. Esta aula fixa a versão Érflou 3.4.1 como referência do laboratório; em um curso publicado, registre sempre a versão exata utilizada."
-    },
-    {
-      "id": "aula05-voz-035",
-      "section": "5. Baixando o Compose oficial",
-      "kind": "text",
-      "text": "Linux, macOS ou terminal WSL:",
-      "tag": "p",
-      "offset": 4704,
-      "html_sha256": "fbfc380b42449bf141df90d809bb99e1a48d4b2b690902ba9fd3bac47f45530c",
-      "spoken": "línux, méqui ó ésse ou terminal dáblio ésse éle:"
-    },
-    {
       "id": "aula05-voz-036",
-      "section": "5. Baixando o Compose oficial",
-      "kind": "code",
-      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
-      "tag": "pre",
-      "offset": 4751,
-      "html_sha256": "7247fe734323389ba5dd0dd43096ad8de90c19140570e47f2180ac5cc500477d",
-      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+      "section": "5. Baixando o Compose oficial e preparando o .env",
+      "kind": "text",
+      "text": "5. Baixando o Compose oficial e preparando o .env",
+      "tag": "h3",
+      "offset": 4495,
+      "html_sha256": "d1dcec5ca5dc8138c313daca7933403573d4f4a3b76293e4571fc71601a49024",
+      "spoken": "Baixando o Compose oficial e preparando o ponto éne vê"
     },
     {
       "id": "aula05-voz-037",
-      "section": "5. Baixando o Compose oficial",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
       "kind": "text",
-      "text": "Windows PowerShell:",
+      "text": "Este laboratório usa Airflow 3.4.1 com o Compose oficial. Os comandos Linux desta aula são para Bash em Linux ou WSL ; cada bloco de terminal contém um comando completo em uma única linha. Execute na ordem indicada. Tenha curl e python3 instalados no host.",
       "tag": "p",
-      "offset": 4985,
-      "html_sha256": "137dde17f36ad32478593bdee4086ae5436dfcaa096253f5b2cab7d382604c03",
-      "spoken": "Windows PowerShell:"
+      "offset": 4557,
+      "html_sha256": "69b927a0f182333fcfa13840f1c6a22021158696579d5609f6c9cad830923b1e",
+      "spoken": "Este laboratório usa Érflou 3.4.1 com o Compose oficial. Os comandos línux desta aula são para bésh em línux ou dáblio ésse éle ; cada bloco de terminal contém um comando completo em uma única linha. Execute na ordem indicada. Tenha curl e python3 instalados no host."
     },
     {
       "id": "aula05-voz-038",
-      "section": "5. Baixando o Compose oficial",
-      "kind": "code",
-      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
-      "tag": "pre",
-      "offset": 5022,
-      "html_sha256": "f5cfe25819aaf715fc7828dd375b7737d7da11f0d9f517d09853ddcf5ca54a04",
-      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+      "section": "5. Baixando o Compose oficial e preparando o .env",
+      "kind": "text",
+      "text": "Dica Prática — estrutura em um único comando",
+      "tag": "b",
+      "offset": 4881,
+      "html_sha256": "bdbd6b699109df89cb2ba64083bb3296c98d6f24f406e083a81e0436b51c709b",
+      "spoken": "Dica Prática . estrutura em um único comando"
     },
     {
       "id": "aula05-voz-039",
-      "section": "5. Baixando o Compose oficial",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
       "kind": "text",
-      "text": "O arquivo oficial define os serviços, redes, volumes, healthchecks e dependências. Abra-o no editor e localize os blocos x-airflow-common e services . Não altere tudo de uma vez: primeiro compreenda a configuração fornecida.",
+      "text": "Crie as quatro pastas e os três arquivos da raiz, já entrando no projeto. touch preserva o conteúdo de arquivos existentes; o YAML ainda estará vazio até o download seguinte.",
       "tag": "p",
-      "offset": 5391,
-      "html_sha256": "1f397dcecdd7db6519f095c622bc25afaeb8431faf216758e8ba4d6dc12796f6",
-      "spoken": "O arquivo oficial define os serviços, redes, volumes, rélth chéques e dependências. Abra-o no editor e localize os blocos équis Érflou cómon e services . Não altere tudo de uma vez: primeiro compreenda a configuração fornecida."
+      "offset": 4932,
+      "html_sha256": "8a0547c67412677e7e909dcd453567fad57459b6e7cff6fe321c22271c2aec2a",
+      "spoken": "Crie as quatro pastas e os três arquivos da raiz, já entrando no projeto. tâtch preserva o conteúdo de arquivos existentes; o iámol ainda estará vazio até o download seguinte."
     },
     {
       "id": "aula05-voz-040",
-      "section": "6. Lendo o docker-compose.yaml",
-      "kind": "text",
-      "text": "6. Lendo o docker-compose.yaml",
-      "tag": "h3",
-      "offset": 5652,
-      "html_sha256": "e5a39f632007b67c820496f64959d604c79ab83987f86daf97cc9587e1fe798b",
-      "spoken": "Lendo o dóquer compôuz ponto iámol"
-    },
-    {
-      "id": "aula05-voz-041",
-      "section": "6. Lendo o docker-compose.yaml",
-      "kind": "text",
-      "text": "O Compose descreve o estado desejado do ambiente. Ele não é um script sequencial tradicional: define serviços e relações para que o Docker Compose crie e conecte os containers.",
-      "tag": "p",
-      "offset": 5695,
-      "html_sha256": "9731c835e1e946b87cd69e0f733e49d6103d871a4946755bf2db88f897b7da83",
-      "spoken": "O Compose descreve o estado desejado do ambiente. Ele não é um script sequencial tradicional: define serviços e relações para que o dóquer compôuz crie e conecte os contêiners."
-    },
-    {
-      "id": "aula05-voz-042",
-      "section": "6. Lendo o docker-compose.yaml",
-      "kind": "table",
-      "text": "Há uma tabela nesta seção. Consulte-a na página.",
-      "tag": "table",
-      "offset": 5882,
-      "html_sha256": "4e1a60c9aef828629bb65df5522c8fcf8b175fdf368d824437004cc393913beb",
-      "spoken": "Há uma tabela nesta seção. Consulte-a na página."
-    },
-    {
-      "id": "aula05-voz-043",
-      "section": "6. Lendo o docker-compose.yaml",
-      "kind": "text",
-      "text": "O YAML usa âncoras e aliases para reutilizar configuração comum. Por exemplo, x-airflow-common centraliza imagem, variáveis de ambiente, volumes e usuário. Isso evita repetir a mesma configuração em cada serviço Airflow.",
-      "tag": "p",
-      "offset": 6932,
-      "html_sha256": "3584e19248adc8940ef2b45121c381fa1b8ae6b43f5b98d3e5656458dd0caab4",
-      "spoken": "O iámol usa âncoras e aliases para reutilizar configuração comum. Por exemplo, équis Érflou cómon centraliza imagem, variáveis de ambiente, volumes e usuário. Isso evita repetir a mesma configuração em cada serviço Érflou."
-    },
-    {
-      "id": "aula05-voz-044",
-      "section": "6. Lendo o docker-compose.yaml",
-      "kind": "text",
-      "text": "Observe também:",
-      "tag": "p",
-      "offset": 7176,
-      "html_sha256": "399afdd8d1bc7e25432aab79b31f800afc68149a089aa2a2061fc98076801e8a",
-      "spoken": "Observe também:"
-    },
-    {
-      "id": "aula05-voz-045",
-      "section": "6. Lendo o docker-compose.yaml",
-      "kind": "text",
-      "text": "Volumes: sincronizam diretórios do host com os containers, permitindo editar DAGs sem reconstruir a imagem.",
-      "tag": "li",
-      "offset": 7211,
-      "html_sha256": "85a01be0dbd8235fa5160742f73d3bf23ec9da9ed03a976ceaba38bca8a5a211",
-      "spoken": "Volumes: sincronizam diretórios do host com os contêiners, permitindo editar dáguis sem reconstruir a imagem."
-    },
-    {
-      "id": "aula05-voz-046",
-      "section": "6. Lendo o docker-compose.yaml",
-      "kind": "text",
-      "text": "depends_on + healthcheck: ajudam a ordenar a inicialização, aguardando dependências saudáveis ou concluídas.",
-      "tag": "li",
-      "offset": 7339,
-      "html_sha256": "60439ef84edca730d26139ff302475d856d27b68f7fe1179e59ff20c1fae057b",
-      "spoken": "dipénds on + rélth chéqu: ajudam a ordenar a inicialização, aguardando dependências saudáveis ou concluídas."
-    },
-    {
-      "id": "aula05-voz-047",
-      "section": "6. Lendo o docker-compose.yaml",
-      "kind": "text",
-      "text": "Variáveis: configuram executor, conexão com PostgreSQL, broker Redis, autenticação e API de execução.",
-      "tag": "li",
-      "offset": 7468,
-      "html_sha256": "b31a1aec35c8b76204b370fc272277c47643e0f4fe1209b62f93f2916596b43c",
-      "spoken": "Variáveis: configuram executor, conexão com Póstgres, brôuquer rédiss, autenticação e a pê i de execução."
-    },
-    {
-      "id": "aula05-voz-048",
-      "section": "6. Lendo o docker-compose.yaml",
-      "kind": "text",
-      "text": "Portas: apenas a interface que precisamos acessar deve ser publicada no host.",
-      "tag": "li",
-      "offset": 7590,
-      "html_sha256": "ae25b18634b67bd492746b9338d60e9ac6632fd572f224265715ed8ad1871ec2",
-      "spoken": "Portas: apenas a interface que precisamos acessar deve ser publicada no host."
-    },
-    {
-      "id": "aula05-voz-049",
-      "section": "7. Inicializando o ambiente",
-      "kind": "text",
-      "text": "7. Inicializando o ambiente",
-      "tag": "h3",
-      "offset": 7697,
-      "html_sha256": "1b6597f518ca0add429a4253676ba18541692654da85f98430fcfacd056b6ef2",
-      "spoken": "Inicializando o ambiente"
-    },
-    {
-      "id": "aula05-voz-050",
-      "section": "7. Inicializando o ambiente",
-      "kind": "text",
-      "text": "Execute os comandos na pasta que contém o arquivo docker-compose.yaml .",
-      "tag": "p",
-      "offset": 7737,
-      "html_sha256": "9ec890fd8bdda025d62090edd130496f99c3c246f851231ee50543ab27bddf77",
-      "spoken": "Execute os comandos na pasta que contém o arquivo dóquer compôuz ponto iámol ."
-    },
-    {
-      "id": "aula05-voz-051",
-      "section": "7. Inicializando o ambiente",
-      "kind": "text",
-      "text": "Etapa 1 — validar a configuração:",
-      "tag": "p",
-      "offset": 7831,
-      "html_sha256": "4c0daeb0c5dcedbc7ea6a2061dcb452d7fd9f80cd25043ec54e857f71a557d7d",
-      "spoken": "Etapa 1 . validar a configuração:"
-    },
-    {
-      "id": "aula05-voz-052",
-      "section": "7. Inicializando o ambiente",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
       "kind": "code",
       "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
       "tag": "pre",
-      "offset": 7882,
-      "html_sha256": "ff916af993850ef8291e836a9d715352327a44ae303742cbcef3a4e8e0091ac9",
+      "offset": 5126,
+      "html_sha256": "3cae0944b9a6142f46c099b7508c4bb12f00d68604ffe4b2def86da3a4e4fcff",
       "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
     },
     {
-      "id": "aula05-voz-053",
-      "section": "7. Inicializando o ambiente",
+      "id": "aula05-voz-041",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
       "kind": "text",
-      "text": "Se o comando retornar sem erro, o Compose conseguiu interpretar o YAML e resolver as variáveis disponíveis.",
+      "text": "Baixe o arquivo da versão fixada. Se você já personalizou o YAML, guarde uma cópia antes: o download substitui o arquivo local.",
       "tag": "p",
-      "offset": 7939,
-      "html_sha256": "074d5e5f682795d1cb331c338f3820a5e37508afb26de495595036aca1dc1c86",
-      "spoken": "Se o comando retornar sem erro, o Compose conseguiu interpretar o iámol e resolver as variáveis disponíveis."
+      "offset": 5331,
+      "html_sha256": "e2471e77e61238e93f9fe7d79a820dbff94d3ba5427b46b08a0c3cd170877fad",
+      "spoken": "Baixe o arquivo da versão fixada. Se você já personalizou o iámol, guarde uma cópia antes: o download substitui o arquivo local."
     },
     {
-      "id": "aula05-voz-054",
-      "section": "7. Inicializando o ambiente",
-      "kind": "text",
-      "text": "Etapa 2 — inicializar o Airflow:",
-      "tag": "p",
-      "offset": 8057,
-      "html_sha256": "fd66ff95f5795a4c1eb6e093f72655dee2876635120e4741db6765e0b5883a25",
-      "spoken": "Etapa 2 . inicializar o Érflou:"
-    },
-    {
-      "id": "aula05-voz-055",
-      "section": "7. Inicializando o ambiente",
+      "id": "aula05-voz-042",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
       "kind": "code",
       "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
       "tag": "pre",
-      "offset": 8107,
-      "html_sha256": "fa8e009e8143a19368cd079d117170c3d40eb20e46e4bc8beb605eb4d8d706d3",
+      "offset": 5466,
+      "html_sha256": "b1db8b2e1d54ad7c4b2af9ca01834d8d4553a5428cf70248cee7012638e64d7b",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-043",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
+      "kind": "text",
+      "text": "Dica Prática — AIRFLOW_UID e FERNET_KEY",
+      "tag": "b",
+      "offset": 5641,
+      "html_sha256": "86751b24e2346a7ea8089010eb0ea26bd25f2ed9f5664c531b72ab6e5adc229d",
+      "spoken": "Dica Prática . Érflou u i dê e fêrnet quêi"
+    },
+    {
+      "id": "aula05-voz-044",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
+      "kind": "text",
+      "text": "No Linux/WSL, AIRFLOW_UID=$(id -u) faz o container usar o UID do seu usuário. O Compose usa o grupo 0. Execute como seu usuário habitual, sem sudo ; o UID não deve ser 0. A expressão Python abaixo gera 32 bytes aleatórios e os codifica em Base64 seguro para URL, formato de uma chave Fernet.",
+      "tag": "p",
+      "offset": 5687,
+      "html_sha256": "367a1a294805db2b9b33170d5fbbf6e3f5c970ff673ff91a7d86c27e670900e8",
+      "spoken": "No línux ou dáblio ésse éle, Érflou u i dê=$(id -u) faz o contêiner usar o u i dê do seu usuário. O Compose usa o grupo 0. Execute como seu usuário habitual, sem sudo ; o u i dê não deve ser 0. A expressão Páiton abaixo gera 32 bytes aleatórios e os codifica em bêise sessenta e quatro seguro para URL, formato de uma chave Fêrnet."
+    },
+    {
+      "id": "aula05-voz-045",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 6010,
+      "html_sha256": "08f533804ea682c75d79564e23d5ae5d0d37541ca74dd8202920f3bf5b20c8af",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-046",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
+      "kind": "text",
+      "text": "Esse comando acrescenta as variáveis ausentes e preserva uma chave existente. Não repita linhas manualmente com echo ... >> .env : chaves duplicadas confundem o diagnóstico. Se já houver duplicatas, edite o arquivo mantendo um único valor correto de cada variável.",
+      "tag": "p",
+      "offset": 6445,
+      "html_sha256": "7e0b9de53fcd9390452c1f258540ef0c8cfb4e566dd6a714cb9304f7afe8f555",
+      "spoken": "Esse comando acrescenta as variáveis ausentes e preserva uma chave existente. Não repita linhas manualmente com echo ... , depois, ponto éne vê : chaves duplicadas confundem o diagnóstico. Se já houver duplicatas, edite o arquivo mantendo um único valor correto de cada variável."
+    },
+    {
+      "id": "aula05-voz-047",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
+      "kind": "text",
+      "text": "Por que a chave Fernet é necessária?",
+      "tag": "b",
+      "offset": 6770,
+      "html_sha256": "6cb36fe25d3e8b70062245ba2aeb009e4cdd3b12447ab0fb00905b9a3767fbbc",
+      "spoken": "Por que a chave Fêrnet é necessária?"
+    },
+    {
+      "id": "aula05-voz-048",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
+      "kind": "text",
+      "text": "Na versão do Compose usada aqui, AIRFLOW__CORE__FERNET_KEY recebe ${FERNET_KEY} do .env . Sem ela, o Compose pode mostrar The \"FERNET_KEY\" variable is not set e substituir a variável por vazio, mesmo com --quiet . Criar a variável só tem efeito se o YAML realmente a encaminhar para o Airflow.",
+      "tag": "p",
+      "offset": 6813,
+      "html_sha256": "c618e6972501895c9814f821ba3dd44a5b65f211088dc829ffa756aa3f2c2e76",
+      "spoken": "Na versão do Compose usada aqui, AIRFLOW CORE FERNET KEY recebe ${fêrnet quêi} do ponto éne vê . Sem ela, o Compose pode mostrar The \"fêrnet quêi\" variable is not set e substituir a variável por vazio, mesmo com --quiet . Criar a variável só tem efeito se o iámol realmente a encaminhar para o Érflou."
+    },
+    {
+      "id": "aula05-voz-049",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
+      "kind": "text",
+      "text": "A Fernet protege campos sensíveis persistidos, como senhas e extras de Connections e valores de Variables no banco de metadados; ela não criptografa todo o banco. Todos os componentes precisam usar a mesma chave. Guarde o .env com segurança: trocar ou perder a chave pode impedir a leitura de segredos já gravados. Não gere outra chave a cada boot; uma rotação exige o procedimento documentado pelo Airflow.",
+      "tag": "p",
+      "offset": 7176,
+      "html_sha256": "5b572a8fa18e064682b3ad74f4ada431f6225b846cd1b9f41d68321efa15d665",
+      "spoken": "A Fêrnet protege campos sensíveis persistidos, como senhas e extras de Connections e valores de Variables no banco de metadados; ela não criptografa todo o banco. Todos os componentes precisam usar a mesma chave. Guarde o ponto éne vê com segurança: trocar ou perder a chave pode impedir a leitura de segredos já gravados. Não gere outra chave a cada boot; uma rotação exige o procedimento documentado pelo Érflou."
+    },
+    {
+      "id": "aula05-voz-050",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
+      "kind": "text",
+      "text": "Evite versionar os segredos e os logs locais. Em um projeto novo, acrescente as entradas abaixo e restrinja a leitura do arquivo de ambiente:",
+      "tag": "p",
+      "offset": 7613,
+      "html_sha256": "0710d2e5ce52229e86d3429ee98ea9f8a298a06b4faaf5807e9ce0b75e76e089",
+      "spoken": "Evite versionar os segredos e os lógues locais. Em um projeto novo, acrescente as entradas abaixo e restrinja a leitura do arquivo de ambiente:"
+    },
+    {
+      "id": "aula05-voz-051",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 7762,
+      "html_sha256": "c1d2a1363122e34768332ab53f422c740d06832393f326aad386fb88a44ee38e",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-052",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
+      "kind": "text",
+      "text": "Windows PowerShell nativo: prefira os comandos Bash no WSL para manter as mesmas regras de UID/permissões do laboratório. Se usar o terminal nativo, os comandos equivalentes abaixo criam apenas arquivos ausentes e usam UID 50000. Requerem Python disponível como python .",
+      "tag": "p",
+      "offset": 7906,
+      "html_sha256": "7d2b607c2850ebf3692af43c0d56c51a1d7fa238efaf67e848b7b299ad96d503",
+      "spoken": "Windows páuer chél nativo: prefira os comandos bésh no dáblio ésse éle para manter as mesmas regras de u i dê ou permissões do laboratório. Se usar o terminal nativo, os comandos equivalentes abaixo criam apenas arquivos ausentes e usam u i dê 50000. Requerem Páiton disponível como Páiton ."
+    },
+    {
+      "id": "aula05-voz-053",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 8203,
+      "html_sha256": "681e4f5f6f35c233334fc802ed8220263c20528119ab7a9ff51a33eab3bfe3a1",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-054",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 8576,
+      "html_sha256": "ffce97fba7b37e1b53cf136157fa1e461403786d5433743e333c299d1814d3fe",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-055",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 8754,
+      "html_sha256": "ec313679e7a6ab7c52fc2e5f5449e4cdda4438e5e2af90422b2e69b46f55a4f9",
       "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
     },
     {
       "id": "aula05-voz-056",
+      "section": "5. Baixando o Compose oficial e preparando o .env",
+      "kind": "text",
+      "text": "Abra o YAML e localize x-airflow-common , seu bloco environment e services . Confira o mapeamento Fernet antes de continuar. Não execute docker compose config sem cuidado ao compartilhar saídas: a configuração expandida pode revelar segredos.",
+      "tag": "p",
+      "offset": 9306,
+      "html_sha256": "ba066a713834fc1794c3aa67574e1c07e057e9479de96d2881a368fdbaeaea30",
+      "spoken": "Abra o iámol e localize équis Érflou cómon , seu bloco environment e services . Confira o mapeamento Fêrnet antes de continuar. Não execute dóquer compôuz config sem cuidado ao compartilhar saídas: a configuração expandida pode revelar segredos."
+    },
+    {
+      "id": "aula05-voz-057",
+      "section": "6. Lendo o docker-compose.yaml",
+      "kind": "text",
+      "text": "6. Lendo o docker-compose.yaml",
+      "tag": "h3",
+      "offset": 9610,
+      "html_sha256": "e5a39f632007b67c820496f64959d604c79ab83987f86daf97cc9587e1fe798b",
+      "spoken": "Lendo o dóquer compôuz ponto iámol"
+    },
+    {
+      "id": "aula05-voz-058",
+      "section": "6. Lendo o docker-compose.yaml",
+      "kind": "text",
+      "text": "O Compose descreve o estado desejado do ambiente. Ele não é um script sequencial tradicional: define serviços e relações para que o Docker Compose crie e conecte os containers.",
+      "tag": "p",
+      "offset": 9653,
+      "html_sha256": "9731c835e1e946b87cd69e0f733e49d6103d871a4946755bf2db88f897b7da83",
+      "spoken": "O Compose descreve o estado desejado do ambiente. Ele não é um script sequencial tradicional: define serviços e relações para que o dóquer compôuz crie e conecte os contêiners."
+    },
+    {
+      "id": "aula05-voz-059",
+      "section": "6. Lendo o docker-compose.yaml",
+      "kind": "table",
+      "text": "Há uma tabela nesta seção. Consulte-a na página.",
+      "tag": "table",
+      "offset": 9840,
+      "html_sha256": "4e1a60c9aef828629bb65df5522c8fcf8b175fdf368d824437004cc393913beb",
+      "spoken": "Há uma tabela nesta seção. Consulte-a na página."
+    },
+    {
+      "id": "aula05-voz-060",
+      "section": "6. Lendo o docker-compose.yaml",
+      "kind": "text",
+      "text": "O YAML usa âncoras e aliases para reutilizar configuração comum. Por exemplo, x-airflow-common centraliza imagem, variáveis de ambiente, volumes e usuário. Isso evita repetir a mesma configuração em cada serviço Airflow.",
+      "tag": "p",
+      "offset": 10890,
+      "html_sha256": "3584e19248adc8940ef2b45121c381fa1b8ae6b43f5b98d3e5656458dd0caab4",
+      "spoken": "O iámol usa âncoras e aliases para reutilizar configuração comum. Por exemplo, équis Érflou cómon centraliza imagem, variáveis de ambiente, volumes e usuário. Isso evita repetir a mesma configuração em cada serviço Érflou."
+    },
+    {
+      "id": "aula05-voz-061",
+      "section": "6. Lendo o docker-compose.yaml",
+      "kind": "text",
+      "text": "Observe também:",
+      "tag": "p",
+      "offset": 11134,
+      "html_sha256": "399afdd8d1bc7e25432aab79b31f800afc68149a089aa2a2061fc98076801e8a",
+      "spoken": "Observe também:"
+    },
+    {
+      "id": "aula05-voz-062",
+      "section": "6. Lendo o docker-compose.yaml",
+      "kind": "text",
+      "text": "Volumes: sincronizam diretórios do host com os containers, permitindo editar DAGs sem reconstruir a imagem.",
+      "tag": "li",
+      "offset": 11169,
+      "html_sha256": "85a01be0dbd8235fa5160742f73d3bf23ec9da9ed03a976ceaba38bca8a5a211",
+      "spoken": "Volumes: sincronizam diretórios do host com os contêiners, permitindo editar dáguis sem reconstruir a imagem."
+    },
+    {
+      "id": "aula05-voz-063",
+      "section": "6. Lendo o docker-compose.yaml",
+      "kind": "text",
+      "text": "depends_on + healthcheck: ajudam a ordenar a inicialização, aguardando dependências saudáveis ou concluídas.",
+      "tag": "li",
+      "offset": 11297,
+      "html_sha256": "60439ef84edca730d26139ff302475d856d27b68f7fe1179e59ff20c1fae057b",
+      "spoken": "dipénds on + rélth chéqu: ajudam a ordenar a inicialização, aguardando dependências saudáveis ou concluídas."
+    },
+    {
+      "id": "aula05-voz-064",
+      "section": "6. Lendo o docker-compose.yaml",
+      "kind": "text",
+      "text": "Variáveis: configuram executor, conexão com PostgreSQL, broker Redis, autenticação e API de execução.",
+      "tag": "li",
+      "offset": 11426,
+      "html_sha256": "b31a1aec35c8b76204b370fc272277c47643e0f4fe1209b62f93f2916596b43c",
+      "spoken": "Variáveis: configuram executor, conexão com Póstgres, brôuquer rédiss, autenticação e a pê i de execução."
+    },
+    {
+      "id": "aula05-voz-065",
+      "section": "6. Lendo o docker-compose.yaml",
+      "kind": "text",
+      "text": "Portas: apenas a interface que precisamos acessar deve ser publicada no host.",
+      "tag": "li",
+      "offset": 11548,
+      "html_sha256": "ae25b18634b67bd492746b9338d60e9ac6632fd572f224265715ed8ad1871ec2",
+      "spoken": "Portas: apenas a interface que precisamos acessar deve ser publicada no host."
+    },
+    {
+      "id": "aula05-voz-066",
+      "section": "7. Inicializando o ambiente",
+      "kind": "text",
+      "text": "7. Inicializando o ambiente",
+      "tag": "h3",
+      "offset": 11655,
+      "html_sha256": "1b6597f518ca0add429a4253676ba18541692654da85f98430fcfacd056b6ef2",
+      "spoken": "Inicializando o ambiente"
+    },
+    {
+      "id": "aula05-voz-067",
+      "section": "7. Inicializando o ambiente",
+      "kind": "text",
+      "text": "Execute os comandos na pasta que contém o arquivo docker-compose.yaml .",
+      "tag": "p",
+      "offset": 11695,
+      "html_sha256": "9ec890fd8bdda025d62090edd130496f99c3c246f851231ee50543ab27bddf77",
+      "spoken": "Execute os comandos na pasta que contém o arquivo dóquer compôuz ponto iámol ."
+    },
+    {
+      "id": "aula05-voz-068",
+      "section": "7. Inicializando o ambiente",
+      "kind": "text",
+      "text": "Etapa 1 — validar a configuração:",
+      "tag": "p",
+      "offset": 11789,
+      "html_sha256": "4c0daeb0c5dcedbc7ea6a2061dcb452d7fd9f80cd25043ec54e857f71a557d7d",
+      "spoken": "Etapa 1 . validar a configuração:"
+    },
+    {
+      "id": "aula05-voz-069",
+      "section": "7. Inicializando o ambiente",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 11840,
+      "html_sha256": "b4e65e129226792418895cf314299478cc30d9e4c9c60922fdae22f04216494a",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-070",
+      "section": "7. Inicializando o ambiente",
+      "kind": "text",
+      "text": "Sem saída e com código de saída zero é o resultado esperado. Isso valida a configuração do Compose, não a saúde dos serviços. Avisos de variável ausente ainda exigem correção no .env ; --quiet não os transforma em configuração válida para o laboratório.",
+      "tag": "p",
+      "offset": 11922,
+      "html_sha256": "d596c9d2a68c2d4b153ccb9734477a4315ee99902c0a0c06e621c5bc79da5dfb",
+      "spoken": "Sem saída e com código de saída zero é o resultado esperado. Isso valida a configuração do Compose, não a saúde dos serviços. Avisos de variável ausente ainda exigem correção no ponto éne vê ; --quiet não os transforma em configuração válida para o laboratório."
+    },
+    {
+      "id": "aula05-voz-071",
+      "section": "7. Inicializando o ambiente",
+      "kind": "text",
+      "text": "Etapa 2 — inicializar o Airflow:",
+      "tag": "p",
+      "offset": 12211,
+      "html_sha256": "fd66ff95f5795a4c1eb6e093f72655dee2876635120e4741db6765e0b5883a25",
+      "spoken": "Etapa 2 . inicializar o Érflou:"
+    },
+    {
+      "id": "aula05-voz-072",
+      "section": "7. Inicializando o ambiente",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 12261,
+      "html_sha256": "7a4b936071edfb1b0d01c20fe17748d239f788efda1d106198b75c3d7ec5e044",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-073",
       "section": "7. Inicializando o ambiente",
       "kind": "text",
       "text": "Esse serviço executa a preparação inicial, incluindo as migrações necessárias do metadata database e a criação do usuário de acesso prevista pelo quick-start. Aguarde o processo terminar com código de saída zero. Não inicie o cluster ignorando falhas nessa etapa.",
       "tag": "p",
-      "offset": 8165,
+      "offset": 12344,
       "html_sha256": "5f11fbdccf3ab610165e87273c02860579b743d6c097837e17031bde52a4cae9",
       "spoken": "Esse serviço executa a preparação inicial, incluindo as migrações necessárias do méta dêita dêita bêise e a criação do usuário de acesso prevista pelo quíqui start. Aguarde o processo terminar com código de saída zero. Não inicie o cluster ignorando falhas nessa etapa."
     },
     {
-      "id": "aula05-voz-057",
+      "id": "aula05-voz-074",
       "section": "7. Inicializando o ambiente",
       "kind": "text",
       "text": "Etapa 3 — subir os serviços:",
       "tag": "p",
-      "offset": 8439,
+      "offset": 12618,
       "html_sha256": "4eebf7a7778df007d3a523390bc3df028c24a891efc0492dc7072e25101b328b",
       "spoken": "Etapa 3 . subir os serviços:"
     },
     {
-      "id": "aula05-voz-058",
-      "section": "7. Inicializando o ambiente",
-      "kind": "code",
-      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
-      "tag": "pre",
-      "offset": 8485,
-      "html_sha256": "ee92ce4a111c160ed157c500ddb86936cdaed8665564e08bbb93be1d07f8824a",
-      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
-    },
-    {
-      "id": "aula05-voz-059",
-      "section": "7. Inicializando o ambiente",
-      "kind": "text",
-      "text": "O modo -d mantém os containers em segundo plano. Na primeira execução, o Docker pode precisar baixar imagens, portanto o tempo de espera depende da conexão e da máquina.",
-      "tag": "p",
-      "offset": 8533,
-      "html_sha256": "97054148ab8b01e751ec7786054673a2eaeb140f5dc655de4b8b1f445b64f2b2",
-      "spoken": "O modo -d mantém os contêiners em segundo plano. Na primeira execução, o dóquer pode precisar baixar imagens, portanto o tempo de espera depende da conexão e da máquina."
-    },
-    {
-      "id": "aula05-voz-060",
-      "section": "8. Conferindo a saúde dos containers",
-      "kind": "text",
-      "text": "8. Conferindo a saúde dos containers",
-      "tag": "h3",
-      "offset": 8727,
-      "html_sha256": "77c047133985aa594fa55d67af7215ebb440a202a2a8f91d36f148f4af08a272",
-      "spoken": "Conferindo a saúde dos contêiners"
-    },
-    {
-      "id": "aula05-voz-061",
-      "section": "8. Conferindo a saúde dos containers",
-      "kind": "code",
-      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
-      "tag": "pre",
-      "offset": 8776,
-      "html_sha256": "ecda3523330b00c5b7730879c5fbff226e0a515d1c2923e4409f3d78b28c9ea9",
-      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
-    },
-    {
-      "id": "aula05-voz-062",
-      "section": "8. Conferindo a saúde dos containers",
-      "kind": "text",
-      "text": "Procure estados healthy nos serviços que possuem healthcheck. Um container em execução ( Up ) não significa necessariamente que a aplicação dentro dele está pronta para receber requisições.",
-      "tag": "p",
-      "offset": 9127,
-      "html_sha256": "5897c8dc56c221a41ed4df0fd0065dcbbce27c3bebf227e89ec41c8fd4612dfe",
-      "spoken": "Procure estados rélthi nos serviços que possuem rélth chéqu. Um contêiner em execução ( Up ) não significa necessariamente que a aplicação dentro dele está pronta para receber requisições."
-    },
-    {
-      "id": "aula05-voz-063",
-      "section": "8. Conferindo a saúde dos containers",
-      "kind": "text",
-      "text": "Abra http://localhost:8080 no navegador. No quick-start oficial, o usuário e a senha iniciais são airflow e airflow . São credenciais didáticas; não as use fora do laboratório.",
-      "tag": "p",
-      "offset": 9351,
-      "html_sha256": "3e3b26f980bfce35cb2ae872573d6a67af55aa34e9b6d5d606a188f540ff7101",
-      "spoken": "Abra endereço local, porta oito mil e oitenta no navegador. No quíqui start oficial, o usuário e a senha iniciais são Érflou e Érflou . São credenciais didáticas; não as use fora do laboratório."
-    },
-    {
-      "id": "aula05-voz-064",
-      "section": "9. Publicando a primeira DAG",
-      "kind": "text",
-      "text": "9. Publicando a primeira DAG",
-      "tag": "h3",
-      "offset": 9577,
-      "html_sha256": "da842100b3801caaa6de6b639c73d3bb6d574799fc856193fef3373195f9e6f4",
-      "spoken": "Publicando a primeira dág"
-    },
-    {
-      "id": "aula05-voz-065",
-      "section": "9. Publicando a primeira DAG",
-      "kind": "text",
-      "text": "Crie o arquivo dags/aula05_primeira_dag.py com o conteúdo abaixo. O exemplo utiliza a interface pública airflow.sdk do Airflow 3.x:",
-      "tag": "p",
-      "offset": 9618,
-      "html_sha256": "96668c25da2ddb3a40f8ae888b334a5398f0253c54ab23981018e40f1d41f9dd",
-      "spoken": "Crie o arquivo pasta dáguis, arquivo aula zero cinco primeira dág ponto pai com o conteúdo abaixo. O exemplo utiliza a interface pública Érflou ponto ésse dê cá do Érflou 3 ponto xis:"
-    },
-    {
-      "id": "aula05-voz-066",
-      "section": "9. Publicando a primeira DAG",
-      "kind": "code",
-      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
-      "tag": "pre",
-      "offset": 9786,
-      "html_sha256": "3f0737a05746cc44a2c159213b3f8e44ce2ffac447aa2f3886ca24fb14bafb6d",
-      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
-    },
-    {
-      "id": "aula05-voz-067",
-      "section": "9. Publicando a primeira DAG",
-      "kind": "text",
-      "text": "Como schedule=None , a DAG não será executada automaticamente por calendário. Depois que o DAG Processor identificar o arquivo e a DAG aparecer na interface, ative-a se necessário e dispare uma execução manual.",
-      "tag": "p",
-      "offset": 10549,
-      "html_sha256": "59a32f8e629b9fb9fa52889a27471dbe620b1e8f857a6332a6897e88a10a427d",
-      "spoken": "Como esquédul igual a nân , a dág não será executada automaticamente por calendário. Depois que o dág prócessor identificar o arquivo e a dág aparecer na interface, ative-a se necessário e dispare uma execução manual."
-    },
-    {
-      "id": "aula05-voz-068",
-      "section": "9. Publicando a primeira DAG",
-      "kind": "text",
-      "text": "Na interface:",
-      "tag": "p",
-      "offset": 10782,
-      "html_sha256": "a254536ed9cb97cef9d8b6acf3612aa926db34f35fa3092a801a913b629a7874",
-      "spoken": "Na interface:"
-    },
-    {
-      "id": "aula05-voz-069",
-      "section": "9. Publicando a primeira DAG",
-      "kind": "text",
-      "text": "Localize aula05_primeira_dag .",
-      "tag": "li",
-      "offset": 10815,
-      "html_sha256": "d39fe6d08115aebeaf6fe76880d4cd76d614c862803579bf0607ec90c3fc3de7",
-      "spoken": "Localize aula zero cinco primeira dág ."
-    },
-    {
-      "id": "aula05-voz-070",
-      "section": "9. Publicando a primeira DAG",
-      "kind": "text",
-      "text": "Abra os detalhes da DAG.",
-      "tag": "li",
-      "offset": 10871,
-      "html_sha256": "0b2dc604751ac36a2528c986ce57fd47b9ca31a3211f9911d6a3b4711a81fda8",
-      "spoken": "Abra os detalhes da dág."
-    },
-    {
-      "id": "aula05-voz-071",
-      "section": "9. Publicando a primeira DAG",
-      "kind": "text",
-      "text": "Acione o disparo manual de uma execução.",
-      "tag": "li",
-      "offset": 10909,
-      "html_sha256": "5102d7d8b4456527d5908509fd69bc1bd0584a22a204bb3b343e6e2464d10ba9",
-      "spoken": "Acione o disparo manual de uma execução."
-    },
-    {
-      "id": "aula05-voz-072",
-      "section": "9. Publicando a primeira DAG",
-      "kind": "text",
-      "text": "Observe o Graph ou Grid e confirme a sequência das três tarefas.",
-      "tag": "li",
-      "offset": 10963,
-      "html_sha256": "b845af93c4a1ff6c2919f8d2b7a31c0aa1fbfe47a6a129e62ed8a5c5d7c4f7d9",
-      "spoken": "Observe o gréf ou gríd e confirme a sequência das três tarefas."
-    },
-    {
-      "id": "aula05-voz-073",
-      "section": "9. Publicando a primeira DAG",
-      "kind": "text",
-      "text": "Abra os logs de cada tarefa e identifique as mensagens impressas.",
-      "tag": "li",
-      "offset": 11041,
-      "html_sha256": "4901c62e79246d77847591695e20f807dd137bc27ea92652b80c328a890de9ae",
-      "spoken": "Abra os lógues de cada tarefa e identifique as mensagens impressas."
-    },
-    {
-      "id": "aula05-voz-074",
-      "section": "10. Comandos úteis para o dia a dia",
-      "kind": "text",
-      "text": "10. Comandos úteis para o dia a dia",
-      "tag": "h3",
-      "offset": 11129,
-      "html_sha256": "0947c623c327c5106a5bdf9a08237375b72607a760648f0220ca9c60c6612606",
-      "spoken": "Comandos úteis para o dia a dia"
-    },
-    {
       "id": "aula05-voz-075",
-      "section": "10. Comandos úteis para o dia a dia",
+      "section": "7. Inicializando o ambiente",
       "kind": "code",
       "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
       "tag": "pre",
-      "offset": 11177,
-      "html_sha256": "d353ba25f1d8a8451a48daca5621c464d5606ea1d473744da4032ee821522cd4",
+      "offset": 12664,
+      "html_sha256": "9cf383733aaced01b5089da6e6d02641035081f340ef39e76124ed894ce1033d",
       "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
     },
     {
       "id": "aula05-voz-076",
-      "section": "10. Comandos úteis para o dia a dia",
+      "section": "7. Inicializando o ambiente",
       "kind": "text",
-      "text": "Cuidado com volumes docker compose down remove containers e redes do projeto, mas preserva os volumes nomeados. Já docker compose down --volumes remove também os volumes, incluindo o volume do PostgreSQL. Isso apaga o banco local e o histórico do laboratório. Use apenas quando quiser realmente recomeçar do zero.",
-      "tag": "div",
-      "offset": 11627,
-      "html_sha256": "2c026106cb557dbbcdf9aed6a761a8695fb9b02b63f2ad1195d813943feaf7e0",
-      "spoken": "Cuidado com volumes dóquer compôuz down remove contêiners e redes do projeto, mas preserva os volumes nomeados. Já dóquer compôuz down opção volumes remove também os volumes, incluindo o volume do Póstgres. Isso apaga o banco local e o histórico do laboratório. Use apenas quando quiser realmente recomeçar do zero."
+      "text": "O modo -d mantém os containers em segundo plano. Na primeira execução, o Docker pode precisar baixar imagens, portanto o tempo de espera depende da conexão e da máquina.",
+      "tag": "p",
+      "offset": 12737,
+      "html_sha256": "97054148ab8b01e751ec7786054673a2eaeb140f5dc655de4b8b1f445b64f2b2",
+      "spoken": "O modo -d mantém os contêiners em segundo plano. Na primeira execução, o dóquer pode precisar baixar imagens, portanto o tempo de espera depende da conexão e da máquina."
     },
     {
       "id": "aula05-voz-077",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "text",
+      "text": "8. Conferindo a saúde dos containers",
+      "tag": "h3",
+      "offset": 12931,
+      "html_sha256": "77c047133985aa594fa55d67af7215ebb440a202a2a8f91d36f148f4af08a272",
+      "spoken": "Conferindo a saúde dos contêiners"
+    },
+    {
+      "id": "aula05-voz-078",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 12980,
+      "html_sha256": "92489abfea297fddf85d2ed23c0bb714b72551e38be3d7e2e5a881c6a5afd9d2",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-079",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 13047,
+      "html_sha256": "dd8b95cc7df13d3f058f721b8e562c946102e2149f553118d9a8be73b021211a",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-080",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 13119,
+      "html_sha256": "5faa89eeffa66d62a8ce466ae109ff20d92cc8457bf22a971e3ccfba60f23b92",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-081",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 13209,
+      "html_sha256": "f753e49726c4b95dc0c508720e26e2c73872b2532479c8bb4c9771d1bb60ac18",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-082",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 13303,
+      "html_sha256": "70c1f405813195e41439b97b21de16b9f7302f63a479b16bb21cebdb3b72fcf8",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-083",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "text",
+      "text": "Procure estados healthy nos serviços que possuem healthcheck. Um container em execução ( Up ) não significa necessariamente que a aplicação dentro dele está pronta para receber requisições.",
+      "tag": "p",
+      "offset": 13396,
+      "html_sha256": "5897c8dc56c221a41ed4df0fd0065dcbbce27c3bebf227e89ec41c8fd4612dfe",
+      "spoken": "Procure estados rélthi nos serviços que possuem rélth chéqu. Um contêiner em execução ( Up ) não significa necessariamente que a aplicação dentro dele está pronta para receber requisições."
+    },
+    {
+      "id": "aula05-voz-084",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "text",
+      "text": "Abra http://localhost:8080 no navegador. No quick-start oficial, o usuário e a senha iniciais são airflow e airflow . São credenciais didáticas; não as use fora do laboratório.",
+      "tag": "p",
+      "offset": 13620,
+      "html_sha256": "3e3b26f980bfce35cb2ae872573d6a67af55aa34e9b6d5d606a188f540ff7101",
+      "spoken": "Abra endereço local, porta oito mil e oitenta no navegador. No quíqui start oficial, o usuário e a senha iniciais são Érflou e Érflou . São credenciais didáticas; não as use fora do laboratório."
+    },
+    {
+      "id": "aula05-voz-085",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "text",
+      "text": "Resolução de Problemas — primeiro boot e healthchecks",
+      "tag": "b",
+      "offset": 13872,
+      "html_sha256": "dc276a2e8f752fe7d4d6cc7b1eb87d54a98d548173a422d872c7bdbd1567b2fa",
+      "spoken": "Resolução de Problemas . primeiro boot e rélth chéques"
+    },
+    {
+      "id": "aula05-voz-086",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "text",
+      "text": "No laboratório relatado, o airflow-apiserver levou perto de dois minutos para iniciar o Uvicorn. Esse tempo varia conforme CPU, memória, disco e inicialização. Se o healthcheck esgotar suas tentativas antes de o serviço responder, o Compose pode mostrar dependency failed to start: container ... is unhealthy e deixar o airflow-worker sem iniciar, pois ele depende de um API Server saudável.",
+      "tag": "p",
+      "offset": 13932,
+      "html_sha256": "969c4218b8434f1f9c895352f477182f6ddb397c5a251d271624c4dab965852c",
+      "spoken": "No laboratório relatado, o Érflou a pê i sérver levou perto de dois minutos para iniciar o iúvicórn. Esse tempo varia conforme CPU, memória, disco e inicialização. Se o rélth chéqu esgotar suas tentativas antes de o serviço responder, o Compose pode mostrar dependency failed to start: contêiner ... is an rélthi e deixar o Érflou uôrquer sem iniciar, pois ele depende de um a pê i sérver saudável."
+    },
+    {
+      "id": "aula05-voz-087",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "text",
+      "text": "Também é possível ver Scheduler, Triggerer ou DAG Processor como (unhealthy) no Docker e, depois, encontrar seus heartbeats como healthy no endpoint. O Docker executa um comando local com seu próprio timeout; o endpoint consulta o estado informado ao Airflow. Confira os horários e o resultado da sonda antes de concluir que é um falso negativo.",
+      "tag": "p",
+      "offset": 14369,
+      "html_sha256": "a3f9661031ee03d67d7d3e55756986ed232baa2ada5aca94684c27aad2a6b767",
+      "spoken": "Também é possível ver esquéduler, tríguerrer ou dág prócessor como (an rélthi) no dóquer e, depois, encontrar seus hárt bits como rélthi no endpoint. O dóquer executa um comando local com seu próprio táim áut; o endpoint consulta o estado informado ao Érflou. Confira os horários e o resultado da sonda antes de concluir que é um falso negativo."
+    },
+    {
+      "id": "aula05-voz-088",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 14747,
+      "html_sha256": "2983a684852b51c0fb39bce756027c28af0246db17196fd3cd3ce0f3525cb562",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-089",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 14816,
+      "html_sha256": "ec75f755113a19bddb14fa34921af8613f03762a2548353f46a150ee2dc47e55",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-090",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 14913,
+      "html_sha256": "e45e627d0d642928383d3aea416de2fc0c38590a8bb9ab77556300a1f0389469",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-091",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 15010,
+      "html_sha256": "81e99fdb20d44e006a77f72f5def6d4b92c346be0a35b6f765dbae9288f78cb3",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-092",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "text",
+      "text": "Leia os campos status do JSON e os heartbeats recentes. Um HTTP 200 apenas confirma que a requisição foi atendida; não garante que todos os componentes estão saudáveis. Esse endpoint não verifica se o worker Celery está aceitando tarefas. Se houver timeout nas sondas, confira recursos, logs e o healthcheck.test ; não desative os checks para esconder uma falha real.",
+      "tag": "p",
+      "offset": 15151,
+      "html_sha256": "aa23603e4e82bc747a129eaf4bf668e472f5de1a4328049bedb7f581d7be1436",
+      "spoken": "Leia os campos status do JSON e os hárt bits recentes. Um HTTP 200 apenas confirma que a requisição foi atendida; não garante que todos os componentes estão saudáveis. Esse endpoint não verifica se o uôrquer sélery está aceitando tarefas. Se houver táim áut nas sondas, confira recursos, lógues e o rélth chéqu ponto tést ; não desative os checks para esconder uma falha real."
+    },
+    {
+      "id": "aula05-voz-093",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "text",
+      "text": "Se o serviço estiver funcional e a sonda for curta para sua máquina, ajuste no YAML apenas os serviços afetados, por exemplo start_period: 120s , timeout: 30s e retries: 5 , mantendo o teste original. Esses valores são um ponto de partida, não uma garantia. Valide e recrie o serviço para aplicar mudanças no Compose; restart não aplica a configuração alterada.",
+      "tag": "p",
+      "offset": 15550,
+      "html_sha256": "5886f4fa99ac355594f2f37d8c3750fd1126e157c242d0b265203846a7bc53a6",
+      "spoken": "Se o serviço estiver funcional e a sonda for curta para sua máquina, ajuste no iámol apenas os serviços afetados, por exemplo start period: 120s , táim áut: 30s e ritràis: 5 , mantendo o teste original. Esses valores são um ponto de partida, não uma garantia. Valide e recrie o serviço para aplicar mudanças no Compose; restart não aplica a configuração alterada."
+    },
+    {
+      "id": "aula05-voz-094",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 15968,
+      "html_sha256": "f47e7926a25b364acc9aa139c6346701b746c6660f0971a724c32fed9e92e09f",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-095",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "text",
+      "text": "Dica Prática — iniciar somente o worker após validar as dependências",
+      "tag": "b",
+      "offset": 16124,
+      "html_sha256": "839eadf3a54f7a3bcc86e99e54c687a0548cb038942246a9fb8b1bf7ab470dcb",
+      "spoken": "Dica Prática . iniciar somente o uôrquer após validar as dependências"
+    },
+    {
+      "id": "aula05-voz-096",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "text",
+      "text": "Confirme que airflow-init terminou com Exited (0) e que PostgreSQL, Redis e API Server já estão prontos. O init é um serviço de execução única; não deve ficar rodando. Primeiro tente a inicialização normal do worker:",
+      "tag": "p",
+      "offset": 16199,
+      "html_sha256": "d564dd32b6d005065a9e8614d2e6c80d2bef880889ebc94a4f211a9ea5377d2b",
+      "spoken": "Confirme que Érflou inít terminou com équisited (0) e que Póstgres, rédiss e a pê i sérver já estão prontos. O init é um serviço de execução única; não deve ficar rodando. Primeiro tente a inicialização normal do uôrquer:"
+    },
+    {
+      "id": "aula05-voz-097",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 16442,
+      "html_sha256": "a6bb7618b9027ce9d5e68df1f3c99a5f96f7a689b7cb514cb5ae276349343da9",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-098",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 16572,
+      "html_sha256": "458ab41c47b4053ca1f075d971433b1faf5f4a3ace71d9e1b43b50c070ef18ab",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-099",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "text",
+      "text": "Se o Compose insistir em aguardar/reprocessar dependências apesar de o init já ter concluído com sucesso, e você tiver confirmado que elas estão operacionais, inicie só o worker:",
+      "tag": "p",
+      "offset": 16656,
+      "html_sha256": "73d09c1c38049beec0ff0f37d2b8338361abe81c9a741c08b9934852726414f8",
+      "spoken": "Se o Compose insistir em aguardar ou reprocessar dependências apesar de o init já ter concluído com sucesso, e você tiver confirmado que elas estão operacionais, inicie só o uôrquer:"
+    },
+    {
+      "id": "aula05-voz-100",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 16841,
+      "html_sha256": "7c664c25f3414016157f403817d7771f94b295e88c6f1cc99e611bbe2ff1942f",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-101",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 16935,
+      "html_sha256": "0d0020594d0a05d2b73c2d8025f7ab5200d16301ab487e0d4e1b289d0678176e",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-102",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 17016,
+      "html_sha256": "b403c658a9a08f10f53edf65936d887c67fe8cba5b538d000e0481c7fe02eec4",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-103",
+      "section": "8. Conferindo a saúde dos containers",
+      "kind": "text",
+      "text": "--no-deps pula as dependências do Compose: não inicializa o banco nem corrige um API Server indisponível. Use apenas para essa recuperação pontual. Se o init falhou, resolva a falha primeiro.",
+      "tag": "p",
+      "offset": 17110,
+      "html_sha256": "f15ec9156e9ee2c3637affd280554cf591cabc6e2ac94f7ab97bdb023d62617e",
+      "spoken": "--no-deps pula as dependências do Compose: não inicializa o banco nem corrige um a pê i sérver indisponível. Use apenas para essa recuperação pontual. Se o init falhou, resolva a falha primeiro."
+    },
+    {
+      "id": "aula05-voz-104",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "9. Publicando a primeira DAG",
+      "tag": "h3",
+      "offset": 17332,
+      "html_sha256": "da842100b3801caaa6de6b639c73d3bb6d574799fc856193fef3373195f9e6f4",
+      "spoken": "Publicando a primeira dág"
+    },
+    {
+      "id": "aula05-voz-105",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "Crie o arquivo dags/aula05_primeira_dag.py com o conteúdo abaixo. O exemplo utiliza a interface pública airflow.sdk do Airflow 3.x:",
+      "tag": "p",
+      "offset": 17373,
+      "html_sha256": "96668c25da2ddb3a40f8ae888b334a5398f0253c54ab23981018e40f1d41f9dd",
+      "spoken": "Crie o arquivo pasta dáguis, arquivo aula zero cinco primeira dág ponto pai com o conteúdo abaixo. O exemplo utiliza a interface pública Érflou ponto ésse dê cá do Érflou 3 ponto xis:"
+    },
+    {
+      "id": "aula05-voz-106",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 17541,
+      "html_sha256": "3f0737a05746cc44a2c159213b3f8e44ce2ffac447aa2f3886ca24fb14bafb6d",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-107",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "Como schedule=None , a DAG não será executada automaticamente por calendário. Depois que o DAG Processor identificar o arquivo e a DAG aparecer na interface, ative-a se necessário e dispare uma execução manual.",
+      "tag": "p",
+      "offset": 18304,
+      "html_sha256": "59a32f8e629b9fb9fa52889a27471dbe620b1e8f857a6332a6897e88a10a427d",
+      "spoken": "Como esquédul igual a nân , a dág não será executada automaticamente por calendário. Depois que o dág prócessor identificar o arquivo e a dág aparecer na interface, ative-a se necessário e dispare uma execução manual."
+    },
+    {
+      "id": "aula05-voz-108",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "Na interface:",
+      "tag": "p",
+      "offset": 18537,
+      "html_sha256": "a254536ed9cb97cef9d8b6acf3612aa926db34f35fa3092a801a913b629a7874",
+      "spoken": "Na interface:"
+    },
+    {
+      "id": "aula05-voz-109",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "Localize aula05_primeira_dag .",
+      "tag": "li",
+      "offset": 18570,
+      "html_sha256": "d39fe6d08115aebeaf6fe76880d4cd76d614c862803579bf0607ec90c3fc3de7",
+      "spoken": "Localize aula zero cinco primeira dág ."
+    },
+    {
+      "id": "aula05-voz-110",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "Abra os detalhes da DAG.",
+      "tag": "li",
+      "offset": 18626,
+      "html_sha256": "0b2dc604751ac36a2528c986ce57fd47b9ca31a3211f9911d6a3b4711a81fda8",
+      "spoken": "Abra os detalhes da dág."
+    },
+    {
+      "id": "aula05-voz-111",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "Acione o disparo manual de uma execução.",
+      "tag": "li",
+      "offset": 18664,
+      "html_sha256": "5102d7d8b4456527d5908509fd69bc1bd0584a22a204bb3b343e6e2464d10ba9",
+      "spoken": "Acione o disparo manual de uma execução."
+    },
+    {
+      "id": "aula05-voz-112",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "Observe o Graph ou Grid e confirme a sequência das três tarefas.",
+      "tag": "li",
+      "offset": 18718,
+      "html_sha256": "b845af93c4a1ff6c2919f8d2b7a31c0aa1fbfe47a6a129e62ed8a5c5d7c4f7d9",
+      "spoken": "Observe o gréf ou gríd e confirme a sequência das três tarefas."
+    },
+    {
+      "id": "aula05-voz-113",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "Abra os logs de cada tarefa e identifique as mensagens impressas.",
+      "tag": "li",
+      "offset": 18796,
+      "html_sha256": "4901c62e79246d77847591695e20f807dd137bc27ea92652b80c328a890de9ae",
+      "spoken": "Abra os lógues de cada tarefa e identifique as mensagens impressas."
+    },
+    {
+      "id": "aula05-voz-114",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "Dica Prática — bind mount, permissões e importação",
+      "tag": "b",
+      "offset": 18902,
+      "html_sha256": "3531f3186d5a9924d88452d5bc57098861aa09a4d203df2d2258ea96414b93eb",
+      "spoken": "Dica Prática . báind máunt, permissões e importação"
+    },
+    {
+      "id": "aula05-voz-115",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "A pasta dags/ é um bind mount: salvar um arquivo no host o disponibiliza no container sem rebuild nem reinício do Airflow. A descoberta e o parsing são periódicos; a DAG pode levar algum tempo para aparecer na interface. Confira o caminho dentro do DAG Processor:",
+      "tag": "p",
+      "offset": 18959,
+      "html_sha256": "eebe4399656651a1a0d628b6deeb091c931d01d453496692de149da49ef3f8c5",
+      "spoken": "A pasta dáguis ou é um báind máunt: salvar um arquivo no host o disponibiliza no contêiner sem rebuild nem reinício do Érflou. A descoberta e o párssing são periódicos; a dág pode levar algum tempo para aparecer na interface. Confira o caminho dentro do dág prócessor:"
+    },
+    {
+      "id": "aula05-voz-116",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 19242,
+      "html_sha256": "129f63968d4d64f06d33016670f7ac5b2814d7b91b9a7e9db9ffc5a19835e4b4",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-117",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 19379,
+      "html_sha256": "212af5ccf39dd68d722feebbdbb5b68479ea95872c35e1f675f283f92c726a93",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-118",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 19586,
+      "html_sha256": "3fd9a60cf22a9b1cc6a98b518b28bf9016bd4d3e0e4979ac8f90207e8ac7aac3",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-119",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "Um arquivo criado com sudo pode ficar como root:root . Isso não é suficiente, sozinho, para bloquear o Airflow: o problema aparece quando as permissões do arquivo ou dos diretórios impedem leitura/travessia pelo usuário do container. No Linux/WSL, corrija o dono e o grupo do arquivo conhecido:",
+      "tag": "p",
+      "offset": 19708,
+      "html_sha256": "770765dd7d3d2aaaf1eb9076db40aed81d8487824995852be621bb23b834d755",
+      "spoken": "Um arquivo criado com sudo pode ficar como rúti dois pontos rúti . Isso não é suficiente, sozinho, para bloquear o Érflou: o problema aparece quando as permissões do arquivo ou dos diretórios impedem leitura ou travessia pelo usuário do contêiner. No línux ou dáblio ésse éle, corrija o dono e o grupo do arquivo conhecido:"
+    },
+    {
+      "id": "aula05-voz-120",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 20034,
+      "html_sha256": "893c0f90d868a9ef32fb698b521546843181f1de9de12246d39a5cf8994379f8",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-121",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 20156,
+      "html_sha256": "2b53e7b74a1cf3e5ff7bc04da23cfc5bb0fd95601be6f75b9c277ea083b4f6d7",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-122",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "Se vários arquivos do seu laboratório estiverem afetados, revise o caminho antes da correção recursiva; use somente a pasta dags/ deste projeto:",
+      "tag": "p",
+      "offset": 20269,
+      "html_sha256": "0360e0f12b62c7c78b2a5bd5ef265c71f1a9be96177a91eff3de7db29f0e1da8",
+      "spoken": "Se vários arquivos do seu laboratório estiverem afetados, revise o caminho antes da correção recursiva; use somente a pasta dáguis ou deste projeto:"
+    },
+    {
+      "id": "aula05-voz-123",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 20433,
+      "html_sha256": "7ee136afd8fba81a655cae51087f3812c2293969ad1232849a06ad3e687fdfc6",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-124",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "Garanta também permissão de travessia nos diretórios. Não use chmod 777 como solução geral. Se o arquivo estiver legível mas a DAG não aparecer, verifique os erros de importação e os logs do DAG Processor; ausência de erros ainda não comprova que um arquivo ignorado ou montado no local errado foi descoberto.",
+      "tag": "p",
+      "offset": 20536,
+      "html_sha256": "f2b4c461e25b5b7581b6291dd8ad04b43b12fa76537cf395f4eab655a1ab23a8",
+      "spoken": "Garanta também permissão de travessia nos diretórios. Não use chmod 777 como solução geral. Se o arquivo estiver legível mas a dág não aparecer, verifique os erros de importação e os lógues do dág prócessor; ausência de erros ainda não comprova que um arquivo ignorado ou montado no local errado foi descoberto."
+    },
+    {
+      "id": "aula05-voz-125",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "Dica Prática — Log de Auditoria não é Log de Tarefa",
+      "tag": "b",
+      "offset": 20893,
+      "html_sha256": "836544acd6616333556f3926f964cf905286f353c91e80417bc98242981b96ae",
+      "spoken": "Dica Prática . Log de Auditoria não é Log de Tarefa"
+    },
+    {
+      "id": "aula05-voz-126",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "O Log de Auditoria registra ações e eventos operacionais, como trigger_dag_run , patch_dag e stuck in queued reschedule . Ele ajuda a entender quem alterou o quê e quando; não é a saída dos print() da tarefa. A aba Events de uma DAG também pode reunir outros tipos de eventos: confira o contexto da tela.",
+      "tag": "p",
+      "offset": 20951,
+      "html_sha256": "65dc0896fdfe909c8a8c4cb249ef055b69039b713772af1f60c191fadfd5ef8b",
+      "spoken": "O Log de Auditoria registra ações e eventos operacionais, como tríguer dág rân , pétch dág e stâk in quiúd ri esquédul . Ele ajuda a entender quem alterou o quê e quando; não é a saída dos print() da tarefa. A aba ivénts de uma dág também pode reunir outros tipos de eventos: confira o contexto da tela."
+    },
+    {
+      "id": "aula05-voz-127",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "Para abrir os logs de execução , entre na DAG, escolha uma execução e clique no quadradinho de status da tarefa na grade (verde se terminou com sucesso; outras cores indicam outros estados). Nos detalhes dessa Task Instance , abra Logs . Como alternativa, use Instâncias de Tarefa / Task Instances , selecione a tarefa de uma execução específica e então a aba Logs . Confira o run ID e a tentativa exibida.",
+      "tag": "p",
+      "offset": 21319,
+      "html_sha256": "4c6cbe9e6f107e0c637c8550c832dab830125e1b06059da0a0e51cac6018b443",
+      "spoken": "Para abrir os lógues de execução , entre na dág, escolha uma execução e clique no quadradinho de status da tarefa na grade (verde se terminou com sucesso; outras cores indicam outros estados). Nos detalhes dessa tásqui ínstans , abra lógues . Como alternativa, use Instâncias de Tarefa ou tásqui ínstansis , selecione a tarefa de uma execução específica e então a aba lógues . Confira o rân ai dê e a tentativa exibida."
+    },
+    {
+      "id": "aula05-voz-128",
+      "section": "9. Publicando a primeira DAG",
+      "kind": "text",
+      "text": "Caminho de navegação: DAG → execução específica → célula da tarefa → Logs. No exemplo, procure “Ambiente Airflow pronto!”, “Resultado:” e “Pipeline finalizado:”. Se a tarefa nunca chegou ao worker, pode não haver log de execução; nesse caso, investigue Scheduler e Worker pelo terminal.",
+      "tag": "p",
+      "offset": 21762,
+      "html_sha256": "faf67fc8d3e36dafa8260a3cae80f2a3897f56087628c9fd10a2383444b5febb",
+      "spoken": "Caminho de navegação: dág , depois, execução específica , depois, célula da tarefa , depois, lógues. No exemplo, procure “Ambiente Érflou pronto!”, “Resultado:” e “páiplaine finalizado:”. Se a tarefa nunca chegou ao uôrquer, pode não haver log de execução; nesse caso, investigue esquéduler e uôrquer pelo terminal."
+    },
+    {
+      "id": "aula05-voz-129",
+      "section": "10. Comandos úteis para o dia a dia",
+      "kind": "text",
+      "text": "10. Comandos úteis para o dia a dia",
+      "tag": "h3",
+      "offset": 22073,
+      "html_sha256": "0947c623c327c5106a5bdf9a08237375b72607a760648f0220ca9c60c6612606",
+      "spoken": "Comandos úteis para o dia a dia"
+    },
+    {
+      "id": "aula05-voz-130",
+      "section": "10. Comandos úteis para o dia a dia",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 22121,
+      "html_sha256": "6a398e5c1da1e3333ff278a9e1c9a25aa29a02fd1f1fa9fb4130020968517234",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-131",
+      "section": "10. Comandos úteis para o dia a dia",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 22226,
+      "html_sha256": "58122d6263ff202a7150bc1aac221c293e1eb51bff734f088fe815d2bd3991db",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-132",
+      "section": "10. Comandos úteis para o dia a dia",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 22326,
+      "html_sha256": "fa66fca091600925e6a4445638eabeb8deb2bfb62cdef0b226c04437b93d5112",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-133",
+      "section": "10. Comandos úteis para o dia a dia",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 22424,
+      "html_sha256": "692c362fa8ab01d42cde3234e571e828a27e94b2e30f0bb199844f537f5c8845",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-134",
+      "section": "10. Comandos úteis para o dia a dia",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 22514,
+      "html_sha256": "eb1118cc8829473bac4ffc599400b265e32b7ffac31e17d90470211e2e71baf8",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-135",
+      "section": "10. Comandos úteis para o dia a dia",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 22583,
+      "html_sha256": "9cf383733aaced01b5089da6e6d02641035081f340ef39e76124ed894ce1033d",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-136",
+      "section": "10. Comandos úteis para o dia a dia",
+      "kind": "text",
+      "text": "Cuidado com volumes",
+      "tag": "b",
+      "offset": 22685,
+      "html_sha256": "5ca22c49d1a164002253c3fd3848add503b5a201b05466b5fb764f168095e0a1",
+      "spoken": "Cuidado com volumes"
+    },
+    {
+      "id": "aula05-voz-137",
+      "section": "10. Comandos úteis para o dia a dia",
+      "kind": "text",
+      "text": "docker compose down remove containers e redes do projeto, mas preserva os volumes nomeados. Já docker compose down --volumes remove também os volumes, incluindo o volume do PostgreSQL. Isso apaga o banco local e o histórico do laboratório. Use apenas quando quiser realmente recomeçar do zero.",
+      "tag": "p",
+      "offset": 22711,
+      "html_sha256": "2601303cb84717a4e1867f5f084b9d819df155c2028aee31f82e832d0bec688b",
+      "spoken": "dóquer compôuz down remove contêiners e redes do projeto, mas preserva os volumes nomeados. Já dóquer compôuz down opção volumes remove também os volumes, incluindo o volume do Póstgres. Isso apaga o banco local e o histórico do laboratório. Use apenas quando quiser realmente recomeçar do zero."
+    },
+    {
+      "id": "aula05-voz-138",
       "section": "11. Solução de problemas comuns",
       "kind": "text",
       "text": "11. Solução de problemas comuns",
       "tag": "h3",
-      "offset": 12019,
+      "offset": 23048,
       "html_sha256": "a138379de3fd90c469445206f81fa751fc5afe7ff1d49408df2c63539e177f9b",
       "spoken": "Solução de problemas comuns"
     },
     {
-      "id": "aula05-voz-078",
+      "id": "aula05-voz-139",
       "section": "11. Solução de problemas comuns",
       "kind": "table",
       "text": "Há uma tabela nesta seção. Consulte-a na página.",
       "tag": "table",
-      "offset": 12063,
+      "offset": 23092,
       "html_sha256": "1c8f9647a81cfabb56ea2e68f96d71a03802d4a1f0ff903f9c23441ff7167e40",
       "spoken": "Há uma tabela nesta seção. Consulte-a na página."
     },
     {
-      "id": "aula05-voz-079",
+      "id": "aula05-voz-140",
       "section": "11. Solução de problemas comuns",
       "kind": "text",
       "text": "Diagnostique antes de apagar volumes. A exclusão do volume pode eliminar evidências úteis e o histórico do banco.",
       "tag": "p",
-      "offset": 13321,
+      "offset": 24350,
       "html_sha256": "c420173f42a2ce30ee118d70b3e2af4a45a358c232f5781dd879bc7548f2c4a5",
       "spoken": "Diagnostique antes de apagar volumes. A exclusão do volume pode eliminar evidências úteis e o histórico do banco."
     },
     {
-      "id": "aula05-voz-080",
+      "id": "aula05-voz-141",
+      "section": "11. Solução de problemas comuns",
+      "kind": "text",
+      "text": "Resolução de Problemas — tarefa travada em queued",
+      "tag": "b",
+      "offset": 24501,
+      "html_sha256": "ebae0b0ab322066588fc721688850c7eb044269c581aa1204a657c375ce7d5d1",
+      "spoken": "Resolução de Problemas . tarefa travada em quiúd"
+    },
+    {
+      "id": "aula05-voz-142",
+      "section": "11. Solução de problemas comuns",
+      "kind": "text",
+      "text": "Neste laboratório com CeleryExecutor, um dos primeiros suspeitos é o airflow-worker que não iniciou após a falha de healthcheck do API Server. A tarefa pode permanecer na fila sem gerar logs. O timeout padrão scheduler.task_queued_timeout é 600 segundos (10 minutos); depois disso, pode haver reagendamento ou falha. stuck in queued reschedule é um sintoma desse caminho de recuperação, não a causa.",
+      "tag": "p",
+      "offset": 24557,
+      "html_sha256": "41b88f9e7abb8dba2dc88c6f79bc4b074b4154e659002534d8d43d460c6f492e",
+      "spoken": "Neste laboratório com sélery execútor, um dos primeiros suspeitos é o Érflou uôrquer que não iniciou após a falha de rélth chéqu do a pê i sérver. A tarefa pode permanecer na fila sem gerar lógues. O táim áut padrão esquéduler ponto tásqui quiúd táim áut é 600 segundos (10 minutos); depois disso, pode haver reagendamento ou falha. stâk in quiúd ri esquédul é um sintoma desse caminho de recuperação, não a causa."
+    },
+    {
+      "id": "aula05-voz-143",
+      "section": "11. Solução de problemas comuns",
+      "kind": "text",
+      "text": "A mensagem finished with state failed, but the task instance's state attribute is queued também indica divergência de estado; ela não comprova, sozinha, que o worker parou. Confira:",
+      "tag": "p",
+      "offset": 25002,
+      "html_sha256": "ad530fa1755bd91e74d4a5409c3bb3945b942fa34bbac71e18acdf0d0d0431d8",
+      "spoken": "A mensagem finished with state failed, but the tásqui ínstans's state attribute is quiúd também indica divergência de estado; ela não comprova, sozinha, que o uôrquer parou. Confira:"
+    },
+    {
+      "id": "aula05-voz-144",
+      "section": "11. Solução de problemas comuns",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 25203,
+      "html_sha256": "0d0020594d0a05d2b73c2d8025f7ab5200d16301ab487e0d4e1b289d0678176e",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-145",
+      "section": "11. Solução de problemas comuns",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 25284,
+      "html_sha256": "b403c658a9a08f10f53edf65936d887c67fe8cba5b538d000e0481c7fe02eec4",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-146",
+      "section": "11. Solução de problemas comuns",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 25378,
+      "html_sha256": "fa66fca091600925e6a4445638eabeb8deb2bfb62cdef0b226c04437b93d5112",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-147",
+      "section": "11. Solução de problemas comuns",
+      "kind": "code",
+      "text": "Esta seção contém um exemplo de código. Consulte-o na página.",
+      "tag": "pre",
+      "offset": 25475,
+      "html_sha256": "b14802435d6379b87dd6e5ec672ace251f782e956fc77ae492cd39827a923d77",
+      "spoken": "Esta seção contém um exemplo de código. Consulte-o na página."
+    },
+    {
+      "id": "aula05-voz-148",
+      "section": "11. Solução de problemas comuns",
+      "kind": "text",
+      "text": "Se o worker não estiver rodando, inicie-o pelo procedimento da seção 8 e espere ficar pronto. Se ele estiver ativo, investigue a conexão com Redis, filas Celery, capacidade do executor/worker, falta de memória e reinícios. Não aumente o timeout antes de entender por que nenhuma tarefa é consumida.",
+      "tag": "p",
+      "offset": 25547,
+      "html_sha256": "9da980197b7bf4f211c0274ab99acabce5021801e90ca3d070f9b8e751ff4bae",
+      "spoken": "Se o uôrquer não estiver rodando, inicie-o pelo procedimento da seção 8 e espere ficar pronto. Se ele estiver ativo, investigue a conexão com rédiss, filas sélery, capacidade do executor ou uôrquer, falta de memória e reinícios. Não aumente o táim áut antes de entender por que nenhuma tarefa é consumida."
+    },
+    {
+      "id": "aula05-voz-149",
+      "section": "11. Solução de problemas comuns",
+      "kind": "text",
+      "text": "Após corrigir a causa, examine a execução antiga para evitar duplicidade: ela ainda pode ser consumida pelo worker recém-iniciado. Quando ela estiver encerrada e não houver tarefa ativa, dispare uma nova execução manual da DAG didática e confira o novo run ID. Ela deve sair de queued, passar por running e produzir os logs de cada etapa. Não marque tarefas como sucesso só para liberar a tela.",
+      "tag": "p",
+      "offset": 25852,
+      "html_sha256": "7b133939bf1ddda570a42bca7fce1a3f6c8439cfe4747df257e82951cfde79a2",
+      "spoken": "Após corrigir a causa, examine a execução antiga para evitar duplicidade: ela ainda pode ser consumida pelo uôrquer recém-iniciado. Quando ela estiver encerrada e não houver tarefa ativa, dispare uma nova execução manual da dág didática e confira o novo rân ai dê. Ela deve sair de quiúd, passar por râning e produzir os lógues de cada etapa. Não marque tarefas como sucesso só para liberar a tela."
+    },
+    {
+      "id": "aula05-voz-150",
       "section": "14. Resumo e referências",
       "kind": "text",
       "text": "14. Resumo e referências",
       "tag": "h3",
-      "offset": 16176,
+      "offset": 29001,
       "html_sha256": "c81fd82063366c6ff6ba123ab84ce203806359c67b6bc300c21460d968d041e7",
       "spoken": "Resumo e referências"
     },
     {
-      "id": "aula05-voz-081",
+      "id": "aula05-voz-151",
       "section": "14. Resumo e referências",
       "kind": "text",
       "text": "Docker Compose descreve e executa um conjunto de serviços relacionados.",
       "tag": "li",
-      "offset": 16222,
+      "offset": 29047,
       "html_sha256": "15f99fd9229cbcec617522eaac0cd7e36dcd608929a7bece51aba02efc6e3f69",
       "spoken": "dóquer compôuz descreve e executa um conjunto de serviços relacionados."
     },
     {
-      "id": "aula05-voz-082",
+      "id": "aula05-voz-152",
       "section": "14. Resumo e referências",
       "kind": "text",
       "text": "O ambiente oficial de quick-start demonstra uma arquitetura Celery com Redis e PostgreSQL.",
       "tag": "li",
-      "offset": 16307,
+      "offset": 29132,
       "html_sha256": "0d02eefeb0847c4feb39946ff00f660c8586ee56be7a2bfb4f997e36f6f0678a",
       "spoken": "O ambiente oficial de quíqui start demonstra uma arquitetura sélery com rédiss e Póstgres."
     },
     {
-      "id": "aula05-voz-083",
+      "id": "aula05-voz-153",
       "section": "14. Resumo e referências",
       "kind": "text",
       "text": "Airflow 3.x precisa do API Server e do DAG Processor como componentes separados.",
       "tag": "li",
-      "offset": 16411,
+      "offset": 29236,
       "html_sha256": "263ab31108fded8b5fb569e3b1ef84c3b7b32a5480902b44a10bc6a4dbc95880",
       "spoken": "Érflou 3 ponto xis precisa do a pê i sérver e do dág prócessor como componentes separados."
     },
     {
-      "id": "aula05-voz-084",
+      "id": "aula05-voz-154",
+      "section": "14. Resumo e referências",
+      "kind": "text",
+      "text": "Fernet e UID devem ser configurados antes do primeiro boot; preserve a chave entre reinicializações.",
+      "tag": "li",
+      "offset": 29330,
+      "html_sha256": "d01ed601dbd075082c37501891aac46d632ce12731e9bdb20dcbd4b8732cbfaa",
+      "spoken": "Fêrnet e u i dê devem ser configurados antes do primeiro boot; preserve a chave entre reinicializações."
+    },
+    {
+      "id": "aula05-voz-155",
+      "section": "14. Resumo e referências",
+      "kind": "text",
+      "text": "Healthcheck, heartbeat e consumo de tarefas pelo worker são verificações diferentes.",
+      "tag": "li",
+      "offset": 29444,
+      "html_sha256": "46f2da7f304e72b316b8c93b619018a74baed1c53db90485271eb283f07e45eb",
+      "spoken": "rélth chéqu, hárt bit e consumo de tarefas pelo uôrquer são verificações diferentes."
+    },
+    {
+      "id": "aula05-voz-156",
+      "section": "14. Resumo e referências",
+      "kind": "text",
+      "text": "Logs de tarefa pertencem a uma execução e tentativa específicas; auditoria registra eventos.",
+      "tag": "li",
+      "offset": 29542,
+      "html_sha256": "0bf8d59ed6502cab645c68391231644829741057ac5edc2b6ac5299bb94b0b62",
+      "spoken": "lógues de tarefa pertencem a uma execução e tentativa específicas; auditoria registra eventos."
+    },
+    {
+      "id": "aula05-voz-157",
       "section": "14. Resumo e referências",
       "kind": "text",
       "text": "Volumes mantêm dados entre reinicializações; removê-los pode apagar o metadata database.",
       "tag": "li",
-      "offset": 16505,
+      "offset": 29648,
       "html_sha256": "966e8c871dde264869b544165a828b0e4f0c602d9d9cc2504671d656f2b9f866",
       "spoken": "Volumes mantêm dados entre reinicializações; removê-los pode apagar o méta dêita dêita bêise."
     },
     {
-      "id": "aula05-voz-085",
+      "id": "aula05-voz-158",
       "section": "14. Resumo e referências",
       "kind": "text",
       "text": "O ambiente local serve para aprender e testar, não para ser promovido diretamente a produção.",
       "tag": "li",
-      "offset": 16607,
+      "offset": 29750,
       "html_sha256": "f8d8c672a9a15746dc9a7970d822eb6047cf6fe2ff432cb1c295080f58781113",
       "spoken": "O ambiente local serve para aprender e testar, não para ser promovido diretamente a produção."
     },
     {
-      "id": "aula05-voz-086",
+      "id": "aula05-voz-159",
       "section": "Revisão visual: ambiente local com Docker Compose",
       "kind": "figure",
       "text": "Como ler o resumo: A arquitetura com Celery e Redis corresponde ao quick-start desta aula; outros Executors usam topologias diferentes. Reserve ao menos 4 GB para o Docker, idealmente 8 GB. A remoção de dados citada na imagem refere-se a docker compose down --volumes: ele remove volumes nomeados do projeto e anônimos, mas não apaga diretórios do host montados por bind mount nem volumes externos. Prepare Docker Compose v2, memória disponível e as pastas dags, logs, plugins e config, com o arquivo .env na raiz. Inicialize o banco com airflow-init antes de subir os serviços. API Server, Scheduler, DAG Processor e workers têm funções diferentes; PostgreSQL guarda metadados e Redis atua como broker na topologia Celery. Confira a saúde dos serviços, coloque a DAG na pasta configurada e acompanhe a execução pela interface e pelos logs. Revise a configuração dos volumes antes de remover o ambiente: o banco local pode ser perdido.",
       "tag": "figure",
-      "offset": 18283,
+      "offset": 32170,
       "html_sha256": "39c63a3a46777fce80f844896bf569dd4a59a9c49be0748aa26a11fdd39abecf",
-      "spoken": "Como ler o resumo: A arquitetura com sélery e rédiss corresponde ao quíqui start desta aula; outros Executors usam topologias diferentes. Reserve ao menos 4 GB para o dóquer, idealmente 8 GB. A remoção de dados citada na imagem refere-se a dóquer compôuz down opção volumes: ele remove volumes nomeados do projeto e anônimos, mas não apaga diretórios do host montados por báind máunt nem volumes externos. Prepare dóquer compôuz v2, memória disponível e as pastas dáguis, lógues, plâguins e config, com o arquivo ponto éne vê na raiz. Inicialize o banco com Érflou-init antes de subir os serviços. a pê i sérver, esquéduler, dág prócessor e uôrquers têm funções diferentes; Póstgres guarda metadados e rédiss atua como brôuquer na topologia sélery. Confira a saúde dos serviços, coloque a dág na pasta configurada e acompanhe a execução pela interface e pelos lógues. Revise a configuração dos volumes antes de remover o ambiente: o banco local pode ser perdido."
+      "spoken": "Como ler o resumo: A arquitetura com sélery e rédiss corresponde ao quíqui start desta aula; outros Executors usam topologias diferentes. Reserve ao menos 4 GB para o dóquer, idealmente 8 GB. A remoção de dados citada na imagem refere-se a dóquer compôuz down opção volumes: ele remove volumes nomeados do projeto e anônimos, mas não apaga diretórios do host montados por báind máunt nem volumes externos. Prepare dóquer compôuz v2, memória disponível e as pastas dáguis, lógues, plâguins e config, com o arquivo ponto éne vê na raiz. Inicialize o banco com Érflou inít antes de subir os serviços. a pê i sérver, esquéduler, dág prócessor e uôrquers têm funções diferentes; Póstgres guarda metadados e rédiss atua como brôuquer na topologia sélery. Confira a saúde dos serviços, coloque a dág na pasta configurada e acompanhe a execução pela interface e pelos lógues. Revise a configuração dos volumes antes de remover o ambiente: o banco local pode ser perdido."
     }
   ],
   "glossary": {
@@ -1038,6 +1768,35 @@
     "--volumes": "opção volumes",
     "Graph": "gréf",
     "Grid": "gríd",
-    "bind mount": "báind máunt"
+    "bind mount": "báind máunt",
+    "FERNET_KEY": "fêrnet quêi",
+    "Fernet": "Fêrnet",
+    "Uvicorn": "iúvicórn",
+    "Base64": "bêise sessenta e quatro",
+    "UID": "u i dê",
+    "GID": "gê i dê",
+    "root:root": "rúti dois pontos rúti",
+    "root": "rúti",
+    "Bash": "bésh",
+    "PowerShell": "páuer chél",
+    "touch": "tâtch",
+    "unhealthy": "an rélthi",
+    "heartbeats": "hárt bits",
+    "healthcheck.test": "rélth chéqu ponto tést",
+    "timeout": "táim áut",
+    "queued": "quiúd",
+    "running": "râning",
+    "run ID": "rân ai dê",
+    "Exited": "équisited",
+    "Logs": "lógues",
+    "Events": "ivénts",
+    "trigger_dag_run": "tríguer dág rân",
+    "patch_dag": "pétch dág",
+    "stuck in queued reschedule": "stâk in quiúd ri esquédul",
+    "scheduler.task_queued_timeout": "esquéduler ponto tásqui quiúd táim áut",
+    "airflow-apiserver": "Érflou a pê i sérver",
+    "airflow-worker": "Érflou uôrquer",
+    "airflow-dag-processor": "Érflou dág prócessor",
+    "airflow-init": "Érflou inít"
   }
 }

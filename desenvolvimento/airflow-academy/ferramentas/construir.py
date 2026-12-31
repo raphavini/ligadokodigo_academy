@@ -299,7 +299,7 @@ def build(output, plataforma=None):
     catalog = json.loads((ROOT / "curso/curso.json").read_text(encoding="utf-8"))
     pages = create_pages(catalog)
     narrations = {lesson: json.loads(path.read_text(encoding="utf-8"))
-                  for lesson in ('aula01', 'aula02', 'aula03', 'aula04', 'aula05', 'aula06')
+                  for lesson in ('aula01', 'aula02', 'aula03', 'aula04', 'aula05', 'aula06', 'aula07', 'aula08')
                   if (path := ROOT / f"curso/narracoes/{lesson}.json").exists()}
     for page in pages:
         if page['id'] in narrations:
@@ -320,6 +320,7 @@ def build(output, plataforma=None):
     css = "\n".join((ROOT / f"portal/assets/{name}").read_text(encoding="utf-8") for name in ("original.css", "portal.css", "brand.css"))
     logo_data = "data:image/png;base64," + base64.b64encode((ROOT / "portal/assets/logo-liga-do-kodigo.png").read_bytes()).decode("ascii")
     js = (ROOT / "portal/assets/app.js").read_text(encoding="utf-8")
+    portal_version = hashlib.sha256((js + css).encode("utf-8")).hexdigest()[:12]
     narration_version = hashlib.sha256(b''.join((ROOT / ('portal/assets/' + name)).read_bytes() for name in ('narracao.js', 'narracao.css'))).hexdigest()[:12]
     progress_catalog = {
         "topics": [dict(t, module=m["numero"]) for m in catalog["modulos"] for t in m["topicos"]],
@@ -341,8 +342,8 @@ def build(output, plataforma=None):
         data = dict(progress_catalog, pageId=page["id"], book=book)
         rendered = template.substitute(
             title=esc(page["titulo"]), sidebar=nav, body=body,
-            styles=f'<style>{css}</style>' if book else f'<link rel="stylesheet" href="{prefix}assets/original.css"><link rel="stylesheet" href="{prefix}assets/portal.css"><link rel="stylesheet" href="{prefix}assets/brand.css">' + (f'<link rel="stylesheet" href="{prefix}assets/narracao.css?v={narration_version}">' if page['id'] in narrations else ''),
-            script=f'<script>{js}</script>' if book else f'<script src="{prefix}assets/app.js" defer></script>' + (f'<script src="{prefix}assets/narracao.js?v={narration_version}" defer></script>' if page['id'] in narrations else ''),
+            styles=f'<style>{css}</style>' if book else f'<link rel="stylesheet" href="{prefix}assets/original.css"><link rel="stylesheet" href="{prefix}assets/portal.css?v={portal_version}"><link rel="stylesheet" href="{prefix}assets/brand.css">' + (f'<link rel="stylesheet" href="{prefix}assets/narracao.css?v={narration_version}">' if page['id'] in narrations else ''),
+            script=f'<script>{js}</script>' if book else f'<script src="{prefix}assets/app.js?v={portal_version}" defer></script>' + (f'<script src="{prefix}assets/narracao.js?v={narration_version}" defer></script>' if page['id'] in narrations else ''),
             analytics="" if book else f'  <script src="{prefix}assets/analytics.js" defer></script>\n',
             data=json_script(data), home="#pagina-inicio" if book else prefix + "index.html",
             breadcrumb=esc(page["titulo"]), body_class="book" if book else "", page_id=esc(page["id"]),

@@ -10,7 +10,7 @@ test('tempo do player flutuante permanece legível em pausas e durações longas
   assert.equal(formatTime(-1), '0:00');
   assert.equal(formatTime(NaN), '0:00');
 });
-for (const lesson of ['aula01', 'aula02', 'aula03', 'aula04', 'aula05', 'aula06']) {
+for (const lesson of ['aula01', 'aula02', 'aula03', 'aula04', 'aula05', 'aula06', 'aula07', 'aula08']) {
 const spec = JSON.parse(fs.readFileSync(path.join(__dirname, `../curso/narracoes/${lesson}.json`)));
 
 test(lesson + ': sincronização seleciona o trecho correto nas transições e na retomada', () => {

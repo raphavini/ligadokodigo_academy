@@ -12,7 +12,7 @@ from servir_narracao import server
 from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--aula', choices=('aula01', 'aula02', 'aula03', 'aula04', 'aula05', 'aula06'), default='aula01')
+parser.add_argument('--aula', choices=('aula01', 'aula02', 'aula03', 'aula04', 'aula05', 'aula06', 'aula07', 'aula08'), default='aula01')
 lesson = parser.parse_args().aula
 spec = json.loads((ROOT / f'airflow-academy/curso/narracoes/{lesson}.json').read_text(encoding='utf-8'))
 httpd = server(0, lesson=lesson)
@@ -89,7 +89,7 @@ try:
             page.locator('[data-narration-action="continue"]').click()
             page.wait_for_function('(time)=>document.querySelector(".lesson-narration audio").currentTime>=time', arg=target)
             assert page.locator('.narration-active').get_attribute('data-narration-block') == spec['blocks'][12]['id']
-            if lesson in ('aula05', 'aula06'):
+            if lesson in ('aula05', 'aula06', 'aula07', 'aula08'):
                 page.locator('#' + lesson + '-narrationFollow').check()
                 page.evaluate('(time)=>{document.querySelector(".lesson-narration audio").currentTime=time}', spec['blocks'][-1]['start'])
                 page.wait_for_function('(lesson)=>document.getElementById(lesson+"-revisao-visual").classList.contains("narration-active")', arg=lesson)

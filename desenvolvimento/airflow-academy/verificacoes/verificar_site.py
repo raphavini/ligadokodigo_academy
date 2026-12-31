@@ -18,6 +18,8 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "ferramentas"))
 from migrar import Sections  # noqa: E402
+from construir import read_markdown
+from narracao import Tree
 
 
 class Document(HTMLParser):
@@ -116,7 +118,7 @@ def main(output=None):
     original_count = new_count = 0
     for lesson in catalog["aulas"]:
         source = (output / lesson["url"]).read_text(encoding="utf-8")
-        if lesson['id'] in ('aula01', 'aula02', 'aula03', 'aula04', 'aula05', 'aula06'):
+        if lesson['id'] in ('aula01', 'aula02', 'aula03', 'aula04', 'aula05', 'aula06', 'aula07', 'aula08'):
             assert source.count(f'id="{lesson["id"]}-narrationAudio"') == 1, 'Narração ausente ou duplicada: ' + lesson['id']
             assert source.count('src="../assets/narracao.js?') == 1, 'Inicialização da narração ausente ou duplicada'
         else:
@@ -167,6 +169,19 @@ def main(output=None):
                 figure = re.search(r'<figure class="lesson-figure" id="aula04-revisao-visual"[^>]*>.*?</figure>', sections[lesson["id"]], re.S)
                 assert figure, "Revisão visual da aula 04 ausente"
                 preserved = Document(sections[lesson["id"]].replace(figure[0], "", 1))
+            elif lesson["id"] == "aula05":
+                # Revisão técnica autorizada: preparação do .env e diagnóstico do laboratório.
+                # Compara página pronta à fonte atual, preservando a DAG didática original.
+                source = read_markdown(lesson["fonte"], lesson["id"])
+                unit = Tree(source).root.find(id=lesson["id"])
+                revised = Document(source[unit.start:unit.end])
+                assert actual.normalized() == revised.normalized(), "Aula05 publicada difere da fonte revisada"
+                assert actual.code == revised.code, "Comandos da aula05 diferem da fonte revisada"
+                original_dag = [code for code in expected.code if 'from datetime import datetime' in code]
+                assert len(original_dag) == 1 and original_dag[0] in actual.code, "DAG original da aula05 alterada"
+                preserved_code += len(expected.code)
+                original_count += 1
+                continue
             assert preserved.normalized() == expected.normalized(), (lesson["id"], "Texto original alterado fora das substituições autorizadas")
             assert actual.code == expected.code, (lesson["id"], "Código original alterado")
             preserved_code += len(actual.code)
@@ -342,7 +357,7 @@ def main(output=None):
     for path in (ROOT / "laboratorios").rglob("*.json"):
         json.loads(path.read_text(encoding="utf-8"))
     print(f"OK: {len(files)} HTMLs, links/âncoras locais, IDs, quizzes e scripts.")
-    print(f"OK: {original_count} aulas originais e {preserved_code} blocos preservados; {new_count} aulas novas verificadas.")
+    print(f"OK: {original_count} aulas originais e {preserved_code} blocos históricos conferidos (aula05 com revisão autorizada); {new_count} aulas novas verificadas.")
     print(f"OK: {sum(len(figures) for _, figures in illustrations)} ilustrações das aulas 01 a 08 incorporadas ao livro; grafo SVG, players e links externos conferidos.")
     print(f"OK: sintaxe de {len(python_files)} arquivos Python; downloads correspondem às fontes.")
     print("OK: hash do v27 original inalterado. Não foram executados laboratórios Airflow/GCP.")

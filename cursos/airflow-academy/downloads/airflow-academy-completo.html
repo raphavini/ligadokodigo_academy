@@ -94,6 +94,10 @@ pre,.codebox,.code-block{background:#0c1728;color:#d6e4ff;border-radius:12px;pad
 @media(max-width:1100px){.lesson-layout{grid-template-columns:minmax(0,1fr)}.lesson-aside{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding-left:28px;padding-right:28px}}
 @media(max-width:650px){.lesson-pagination,.compare-grid,.lesson-aside{grid-template-columns:1fr}.content{padding:24px 16px 50px}.lesson-content{padding:18px}.lesson-hero{padding:22px}.lesson-toolbar{align-items:flex-start}.top .pill{display:none}.lesson-link{padding:14px;gap:9px}.historical .lesson-row{grid-template-columns:50px 1fr}.historical .lesson-row span:last-child{grid-column:2}.hero{padding:28px 23px}.panel{padding:18px}.arch{font-size:10px}}
 @media print{.skip-link,.lesson-toolbar,.lesson-pagination,.completion,.app-status{display:none!important}#sidebar,.top{display:none!important}.content{padding:0!important;max-width:none}.book-page{break-before:page}.lesson-content,.panel{break-inside:auto}.lesson-aside{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere}.historical:not([open]){display:none}}
+.lesson-content .checklist>label{display:block;box-sizing:border-box;min-height:44px;padding:8px 0;line-height:1.7;white-space:normal;overflow-wrap:anywhere;cursor:pointer}.lesson-content .checklist>label>input[type="checkbox"]{width:16px;height:16px;margin:0 8px 0 0;vertical-align:text-bottom;accent-color:#38bdf8}
+/* Ícone no canto da caixa, com espaço reservado para preservar a leitura do código. */
+.code-sample{position:relative;min-width:0;max-width:100%;margin:16px 0}.code-tools{position:absolute;top:5px;right:5px;z-index:1}.code-copy{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;color:#9fb4ce;cursor:pointer}.code-copy:hover{background:#193652;color:#d6eaff}.code-copy:focus-visible{outline:3px solid #63b3ff;outline-offset:1px}.code-copy[aria-busy="true"]{opacity:.65;cursor:wait}.code-copy svg{grid-area:1/1;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.code-copy .copy-check{display:none}.code-copy[data-state="copied"]{color:#77dbac}.code-copy[data-state="copied"] .copy-icon{display:none}.code-copy[data-state="copied"] .copy-check{display:block}.code-sample>pre,.code-sample>.codebox,.code-sample>.code-block{margin:0;max-width:100%;box-sizing:border-box;padding-top:54px}
+@media print{.code-tools{display:none!important}.code-sample>pre,.code-sample>.codebox,.code-sample>.code-block{padding-top:16px}}
 
 /* Identidade Liga do Kódigo; mantém as dimensões e o conteúdo das aulas. */
 :root {
@@ -1498,7 +1502,7 @@ dados = Asset(
   <p data-narration-block="aula05-voz-002">Monte um ambiente de desenvolvimento do Apache Airflow 3.x, entenda os serviços do Compose, prepare os diretórios, inicialize o banco de metadados e execute sua primeira DAG localmente.</p>
   <div class="lesson-meta"><span>90 minutos</span><span>Nível: iniciante</span><span>Laboratório prático</span><span>Airflow 3.x • Docker Compose</span></div>
  </div>
- <section class="lesson-narration-download" id="aula05-narracao"><h2>Ouvir o texto da aula 05</h2><p><a href="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/narracoes/aula05-narracao-pf-dora-fd27524a1222.mp3" download target="_blank" rel="noopener">Ouvir ou baixar a narração (.mp3)</a>. A reprodução exige conexão; o áudio não está incorporado a este arquivo.</p></section>
+ <section class="lesson-narration-download" id="aula05-narracao"><h2>Ouvir o texto da aula 05</h2><p><a href="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/narracoes/aula05-narracao-pf-dora-1a4373c8cf59.mp3" download target="_blank" rel="noopener">Ouvir ou baixar a narração (.mp3)</a>. A reprodução exige conexão; o áudio não está incorporado a este arquivo.</p></section>
  <nav class="lesson-resources" id="aula05-materiais" aria-label="Materiais de apoio da aula"><p><b>Materiais de apoio</b><span>Escolha um complemento para revisar ou aprofundar a aula.</span></p><div class="resource-links"><a href="#aula05-narracao"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/></svg><span><strong>Narração</strong><small>Complemento da aula</small></span></a><a href="#aula05-video"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 9 6-9 6Z"/></svg><span><strong>Vídeo</strong><small>7 min</small></span></a><a href="#aula05-podcast"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/></svg><span><strong>Podcast</strong><small>16 min 13 s</small></span></a><a href="#aula05-revisao-visual"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg><span><strong>Infográfico</strong><small>Ambiente local com Docker Compose</small></span></a></div></nav>
  <div class="lesson-layout">
   <article class="lesson-content">
@@ -1514,31 +1518,31 @@ dados = Asset(
 
    <h3 data-narration-block="aula05-voz-010">2. O que vamos construir</h3>
    <p data-narration-block="aula05-voz-011">Neste laboratório vamos utilizar o quick-start oficial do Apache Airflow com <b>CeleryExecutor</b>. Ele é apropriado para aprendizagem e exploração local, pois demonstra uma arquitetura distribuída com Scheduler, DAG Processor, API Server, Worker, Triggerer, PostgreSQL e Redis.</p>
-   <div class="callout warning" data-narration-block="aula05-voz-012"><b>Ambiente de aprendizagem, não produção</b><p>O Compose oficial de quick-start não oferece, por si só, as garantias de segurança, alta disponibilidade, gestão de segredos, backup, escalabilidade e operação exigidas em produção. Não exponha esse ambiente diretamente à internet nem reutilize suas credenciais padrão em serviços reais.</p></div>
+   <div class="callout warning"><b data-narration-block="aula05-voz-012">Ambiente de aprendizagem, não produção</b><p data-narration-block="aula05-voz-013">O Compose oficial de quick-start não oferece, por si só, as garantias de segurança, alta disponibilidade, gestão de segredos, backup, escalabilidade e operação exigidas em produção. Não exponha esse ambiente diretamente à internet nem reutilize suas credenciais padrão em serviços reais.</p></div>
    <div class="compare-grid">
-    <div class="compare-card"><b data-narration-block="aula05-voz-013">Componentes Airflow</b><p data-narration-block="aula05-voz-014">API Server, Scheduler, DAG Processor, Worker, Triggerer e serviço de inicialização.</p></div>
-    <div class="compare-card"><b data-narration-block="aula05-voz-015">Dependências</b><p data-narration-block="aula05-voz-016">PostgreSQL para metadados e Redis como broker de mensagens do CeleryExecutor.</p></div>
+    <div class="compare-card"><b data-narration-block="aula05-voz-014">Componentes Airflow</b><p data-narration-block="aula05-voz-015">API Server, Scheduler, DAG Processor, Worker, Triggerer e serviço de inicialização.</p></div>
+    <div class="compare-card"><b data-narration-block="aula05-voz-016">Dependências</b><p data-narration-block="aula05-voz-017">PostgreSQL para metadados e Redis como broker de mensagens do CeleryExecutor.</p></div>
    </div>
 
-   <h3 data-narration-block="aula05-voz-017">3. Pré-requisitos da máquina</h3>
-   <p data-narration-block="aula05-voz-018">Antes de começar, confirme:</p>
+   <h3 data-narration-block="aula05-voz-018">3. Pré-requisitos da máquina</h3>
+   <p data-narration-block="aula05-voz-019">Antes de começar, confirme:</p>
    <ul>
-    <li data-narration-block="aula05-voz-019">Docker Desktop atualizado no Windows/macOS ou Docker Engine no Linux.</li>
-    <li data-narration-block="aula05-voz-020">Docker Compose v2.14.0 ou superior.</li>
-    <li data-narration-block="aula05-voz-021">Virtualização habilitada quando exigida pelo sistema operacional.</li>
-    <li data-narration-block="aula05-voz-022">Pelo menos 4 GB de memória disponíveis para Docker; 8 GB é uma configuração mais confortável para o laboratório.</li>
-    <li data-narration-block="aula05-voz-023">Espaço em disco para imagens, containers, logs e volume do PostgreSQL.</li>
+    <li data-narration-block="aula05-voz-020">Docker Desktop atualizado no Windows/macOS ou Docker Engine no Linux.</li>
+    <li data-narration-block="aula05-voz-021">Docker Compose v2.14.0 ou superior.</li>
+    <li data-narration-block="aula05-voz-022">Virtualização habilitada quando exigida pelo sistema operacional.</li>
+    <li data-narration-block="aula05-voz-023">Pelo menos 4 GB de memória disponíveis para Docker; 8 GB é uma configuração mais confortável para o laboratório.</li>
+    <li data-narration-block="aula05-voz-024">Espaço em disco para imagens, containers, logs e volume do PostgreSQL.</li>
    </ul>
-   <p data-narration-block="aula05-voz-024">Verifique as versões no terminal:</p>
-<pre data-narration-block="aula05-voz-025"><code>docker --version
-docker compose version
-docker info</code></pre>
-   <p data-narration-block="aula05-voz-026">O comando deve usar <code>docker compose</code> (Compose V2), com espaço. O antigo executável <code>docker-compose</code> pertence ao Compose V1 e não deve ser a base deste curso.</p>
-   <p data-narration-block="aula05-voz-027"><b>Windows:</b> recomendamos Docker Desktop com backend WSL 2 e executar os comandos dentro de uma distribuição Linux no WSL. Isso reduz diferenças de permissões e comportamento de volumes em relação a ambientes Linux.</p>
+   <p data-narration-block="aula05-voz-025">Verifique as versões no terminal:</p>
+<pre class="terminal-command" data-narration-block="aula05-voz-026"><code>docker --version</code></pre>
+<pre class="terminal-command" data-narration-block="aula05-voz-027"><code>docker compose version</code></pre>
+<pre class="terminal-command" data-narration-block="aula05-voz-028"><code>docker info</code></pre>
+   <p data-narration-block="aula05-voz-029">O comando deve usar <code>docker compose</code> (Compose V2), com espaço. O antigo executável <code>docker-compose</code> pertence ao Compose V1 e não deve ser a base deste curso.</p>
+   <p data-narration-block="aula05-voz-030"><b>Windows:</b> recomendamos Docker Desktop com backend WSL 2 e executar os comandos dentro de uma distribuição Linux no WSL. Isso reduz diferenças de permissões e comportamento de volumes em relação a ambientes Linux.</p>
 
-   <h3 data-narration-block="aula05-voz-028">4. Estrutura do projeto</h3>
-   <p data-narration-block="aula05-voz-029">Crie uma pasta de trabalho dedicada ao curso. A estrutura que usaremos é:</p>
-<pre data-narration-block="aula05-voz-030"><code>airflow-academy-lab/
+   <h3 data-narration-block="aula05-voz-031">4. Estrutura do projeto</h3>
+   <p data-narration-block="aula05-voz-032">Crie uma pasta de trabalho dedicada ao curso. A estrutura que usaremos é:</p>
+<pre data-narration-block="aula05-voz-033"><code>airflow-academy-lab/
 ├── dags/
 │   └── aula05_primeira_dag.py
 ├── logs/
@@ -1547,8 +1551,8 @@ docker info</code></pre>
 ├── docker-compose.yaml
 ├── .env
 └── .gitignore</code></pre>
-   <p data-narration-block="aula05-voz-031">Responsabilidade de cada diretório:</p>
-   <table data-narration-block="aula05-voz-032">
+   <p data-narration-block="aula05-voz-034">Responsabilidade de cada diretório:</p>
+   <table data-narration-block="aula05-voz-035">
     <thead><tr><th>Caminho</th><th>Finalidade</th><th>Versionar?</th></tr></thead>
     <tbody>
      <tr><td><code>dags/</code></td><td>Código Python das DAGs.</td><td>Sim</td></tr>
@@ -1560,31 +1564,24 @@ docker info</code></pre>
     </tbody>
    </table>
 
-   <h3 data-narration-block="aula05-voz-033">5. Baixando o Compose oficial</h3>
-   <p data-narration-block="aula05-voz-034">Para evitar copiar um YAML desatualizado ou omitir configurações importantes, vamos baixar o arquivo fornecido pela documentação oficial. Esta aula fixa a versão <b>Airflow 3.4.1</b> como referência do laboratório; em um curso publicado, registre sempre a versão exata utilizada.</p>
-   <p data-narration-block="aula05-voz-035"><b>Linux, macOS ou terminal WSL:</b></p>
-<pre data-narration-block="aula05-voz-036"><code>mkdir -p airflow-academy-lab
-cd airflow-academy-lab
+   <h3 data-narration-block="aula05-voz-036">5. Baixando o Compose oficial e preparando o .env</h3>
+   <p data-narration-block="aula05-voz-037">Este laboratório usa <b>Airflow 3.4.1</b> com o Compose oficial. Os comandos Linux desta aula são para <b>Bash em Linux ou WSL</b>; cada bloco de terminal contém um comando completo em uma única linha. Execute na ordem indicada. Tenha <code>curl</code> e <code>python3</code> instalados no host.</p>
+<div class="callout"><b data-narration-block="aula05-voz-038">Dica Prática — estrutura em um único comando</b><p data-narration-block="aula05-voz-039">Crie as quatro pastas e os três arquivos da raiz, já entrando no projeto. <code>touch</code> preserva o conteúdo de arquivos existentes; o YAML ainda estará vazio até o download seguinte.</p><pre class="terminal-command" data-narration-block="aula05-voz-040"><code>mkdir -p ~/airflow-academy-lab/{dags,logs,plugins,config} &amp;&amp; cd ~/airflow-academy-lab &amp;&amp; touch docker-compose.yaml .env .gitignore</code></pre></div>
+   <p data-narration-block="aula05-voz-041">Baixe o arquivo da versão fixada. Se você já personalizou o YAML, guarde uma cópia antes: o download substitui o arquivo local.</p>
+<pre class="terminal-command" data-narration-block="aula05-voz-042"><code>curl -Lf https://airflow.apache.org/docs/apache-airflow/3.4.1/docker-compose.yaml -o docker-compose.yaml</code></pre>
+<div class="callout"><b data-narration-block="aula05-voz-043">Dica Prática — AIRFLOW_UID e FERNET_KEY</b><p data-narration-block="aula05-voz-044">No Linux/WSL, <code>AIRFLOW_UID=$(id -u)</code> faz o container usar o UID do seu usuário. O Compose usa o grupo 0. Execute como seu usuário habitual, sem <code>sudo</code>; o UID não deve ser 0. A expressão Python abaixo gera 32 bytes aleatórios e os codifica em Base64 seguro para URL, formato de uma chave Fernet.</p><pre class="terminal-command" data-narration-block="aula05-voz-045"><code>if ! grep -q '^AIRFLOW_UID=' .env; then printf 'AIRFLOW_UID=%s\n' "$(id -u)" &gt;&gt; .env; fi; if ! grep -q '^FERNET_KEY=.' .env; then fernet_value=$(python3 -c 'import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())') &amp;&amp; test -n "$fernet_value" &amp;&amp; sed -i '/^FERNET_KEY=/d' .env &amp;&amp; printf 'FERNET_KEY=%s\n' "$fernet_value" &gt;&gt; .env; fi</code></pre><p data-narration-block="aula05-voz-046">Esse comando acrescenta as variáveis ausentes e preserva uma chave existente. Não repita linhas manualmente com <code>echo ... &gt;&gt; .env</code>: chaves duplicadas confundem o diagnóstico. Se já houver duplicatas, edite o arquivo mantendo um único valor correto de cada variável.</p></div>
+<div class="callout warning"><b data-narration-block="aula05-voz-047">Por que a chave Fernet é necessária?</b><p data-narration-block="aula05-voz-048">Na versão do Compose usada aqui, <code>AIRFLOW__CORE__FERNET_KEY</code> recebe <code>${FERNET_KEY}</code> do <code>.env</code>. Sem ela, o Compose pode mostrar <code>The "FERNET_KEY" variable is not set</code> e substituir a variável por vazio, mesmo com <code>--quiet</code>. Criar a variável só tem efeito se o YAML realmente a encaminhar para o Airflow.</p><p data-narration-block="aula05-voz-049">A Fernet protege campos sensíveis persistidos, como senhas e extras de Connections e valores de Variables no banco de metadados; ela não criptografa todo o banco. Todos os componentes precisam usar a mesma chave. Guarde o <code>.env</code> com segurança: trocar ou perder a chave pode impedir a leitura de segredos já gravados. Não gere outra chave a cada boot; uma rotação exige o procedimento documentado pelo Airflow.</p></div>
+   <p data-narration-block="aula05-voz-050">Evite versionar os segredos e os logs locais. Em um projeto novo, acrescente as entradas abaixo e restrinja a leitura do arquivo de ambiente:</p>
+<pre class="terminal-command" data-narration-block="aula05-voz-051"><code>printf '\n.env\nlogs/\n__pycache__/\n*.pyc\n' &gt;&gt; .gitignore &amp;&amp; chmod 600 .env</code></pre>
+   <p data-narration-block="aula05-voz-052"><b>Windows PowerShell nativo:</b> prefira os comandos Bash no WSL para manter as mesmas regras de UID/permissões do laboratório. Se usar o terminal nativo, os comandos equivalentes abaixo criam apenas arquivos ausentes e usam UID 50000. Requerem Python disponível como <code>python</code>.</p>
+<pre class="terminal-command" data-narration-block="aula05-voz-053"><code>New-Item -ItemType Directory -Force airflow-academy-lab | Out-Null; Set-Location airflow-academy-lab; New-Item -ItemType Directory -Force dags,logs,plugins,config | Out-Null; 'docker-compose.yaml','.env','.gitignore' | ForEach-Object { if (-not (Test-Path -LiteralPath $_)) { New-Item -ItemType File -Path $_ | Out-Null } }</code></pre>
+<pre class="terminal-command" data-narration-block="aula05-voz-054"><code>Invoke-WebRequest -Uri "https://airflow.apache.org/docs/apache-airflow/3.4.1/docker-compose.yaml" -OutFile "docker-compose.yaml"</code></pre>
+<pre class="terminal-command" data-narration-block="aula05-voz-055"><code>if (-not (Select-String -Path .env -Pattern '^AIRFLOW_UID=' -Quiet)) { Add-Content -Path .env -Value 'AIRFLOW_UID=50000' }; if (-not (Select-String -Path .env -Pattern '^FERNET_KEY=' -Quiet)) { $fernetValue = python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"; if ($LASTEXITCODE -ne 0) { throw 'Falha ao gerar a chave Fernet' }; Add-Content -Path .env -Value "FERNET_KEY=$fernetValue" }; Add-Content -Path .gitignore -Value '.env','logs/','__pycache__/','*.pyc' </code></pre>
+   <p data-narration-block="aula05-voz-056">Abra o YAML e localize <code>x-airflow-common</code>, seu bloco <code>environment</code> e <code>services</code>. Confira o mapeamento Fernet antes de continuar. Não execute <code>docker compose config</code> sem cuidado ao compartilhar saídas: a configuração expandida pode revelar segredos.</p>
 
-curl -LfO https://airflow.apache.org/docs/apache-airflow/3.4.1/docker-compose.yaml
-
-mkdir -p dags logs plugins config
-printf "AIRFLOW_UID=50000\n" > .env</code></pre>
-   <p data-narration-block="aula05-voz-037"><b>Windows PowerShell:</b></p>
-<pre data-narration-block="aula05-voz-038"><code>New-Item -ItemType Directory -Force airflow-academy-lab
-Set-Location airflow-academy-lab
-
-Invoke-WebRequest `
-  -Uri "https://airflow.apache.org/docs/apache-airflow/3.4.1/docker-compose.yaml" `
-  -OutFile "docker-compose.yaml"
-
-New-Item -ItemType Directory -Force dags, logs, plugins, config
-Set-Content -Path .env -Value "AIRFLOW_UID=50000"</code></pre>
-   <p data-narration-block="aula05-voz-039">O arquivo oficial define os serviços, redes, volumes, healthchecks e dependências. Abra-o no editor e localize os blocos <code>x-airflow-common</code> e <code>services</code>. Não altere tudo de uma vez: primeiro compreenda a configuração fornecida.</p>
-
-   <h3 data-narration-block="aula05-voz-040">6. Lendo o docker-compose.yaml</h3>
-   <p data-narration-block="aula05-voz-041">O Compose descreve o estado desejado do ambiente. Ele não é um script sequencial tradicional: define serviços e relações para que o Docker Compose crie e conecte os containers.</p>
-   <table data-narration-block="aula05-voz-042">
+   <h3 data-narration-block="aula05-voz-057">6. Lendo o docker-compose.yaml</h3>
+   <p data-narration-block="aula05-voz-058">O Compose descreve o estado desejado do ambiente. Ele não é um script sequencial tradicional: define serviços e relações para que o Docker Compose crie e conecte os containers.</p>
+   <table data-narration-block="aula05-voz-059">
     <thead><tr><th>Serviço</th><th>Comando / função</th></tr></thead>
     <tbody>
      <tr><td><code>postgres</code></td><td>Armazena o metadata database do Airflow.</td></tr>
@@ -1597,48 +1594,42 @@ Set-Content -Path .env -Value "AIRFLOW_UID=50000"</code></pre>
      <tr><td><code>airflow-init</code></td><td>Prepara diretórios e executa inicialização/migrações do banco.</td></tr>
     </tbody>
    </table>
-   <p data-narration-block="aula05-voz-043">O YAML usa âncoras e aliases para reutilizar configuração comum. Por exemplo, <code>x-airflow-common</code> centraliza imagem, variáveis de ambiente, volumes e usuário. Isso evita repetir a mesma configuração em cada serviço Airflow.</p>
-   <p data-narration-block="aula05-voz-044">Observe também:</p>
+   <p data-narration-block="aula05-voz-060">O YAML usa âncoras e aliases para reutilizar configuração comum. Por exemplo, <code>x-airflow-common</code> centraliza imagem, variáveis de ambiente, volumes e usuário. Isso evita repetir a mesma configuração em cada serviço Airflow.</p>
+   <p data-narration-block="aula05-voz-061">Observe também:</p>
    <ul>
-    <li data-narration-block="aula05-voz-045"><b>Volumes:</b> sincronizam diretórios do host com os containers, permitindo editar DAGs sem reconstruir a imagem.</li>
-    <li data-narration-block="aula05-voz-046"><b>depends_on + healthcheck:</b> ajudam a ordenar a inicialização, aguardando dependências saudáveis ou concluídas.</li>
-    <li data-narration-block="aula05-voz-047"><b>Variáveis:</b> configuram executor, conexão com PostgreSQL, broker Redis, autenticação e API de execução.</li>
-    <li data-narration-block="aula05-voz-048"><b>Portas:</b> apenas a interface que precisamos acessar deve ser publicada no host.</li>
+    <li data-narration-block="aula05-voz-062"><b>Volumes:</b> sincronizam diretórios do host com os containers, permitindo editar DAGs sem reconstruir a imagem.</li>
+    <li data-narration-block="aula05-voz-063"><b>depends_on + healthcheck:</b> ajudam a ordenar a inicialização, aguardando dependências saudáveis ou concluídas.</li>
+    <li data-narration-block="aula05-voz-064"><b>Variáveis:</b> configuram executor, conexão com PostgreSQL, broker Redis, autenticação e API de execução.</li>
+    <li data-narration-block="aula05-voz-065"><b>Portas:</b> apenas a interface que precisamos acessar deve ser publicada no host.</li>
    </ul>
 
-   <h3 data-narration-block="aula05-voz-049">7. Inicializando o ambiente</h3>
-   <p data-narration-block="aula05-voz-050">Execute os comandos na pasta que contém o arquivo <code>docker-compose.yaml</code>.</p>
-   <p data-narration-block="aula05-voz-051"><b>Etapa 1 — validar a configuração:</b></p>
-<pre data-narration-block="aula05-voz-052"><code>docker compose config --quiet</code></pre>
-   <p data-narration-block="aula05-voz-053">Se o comando retornar sem erro, o Compose conseguiu interpretar o YAML e resolver as variáveis disponíveis.</p>
-   <p data-narration-block="aula05-voz-054"><b>Etapa 2 — inicializar o Airflow:</b></p>
-<pre data-narration-block="aula05-voz-055"><code>docker compose up airflow-init</code></pre>
-   <p data-narration-block="aula05-voz-056">Esse serviço executa a preparação inicial, incluindo as migrações necessárias do metadata database e a criação do usuário de acesso prevista pelo quick-start. Aguarde o processo terminar com código de saída zero. Não inicie o cluster ignorando falhas nessa etapa.</p>
-   <p data-narration-block="aula05-voz-057"><b>Etapa 3 — subir os serviços:</b></p>
-<pre data-narration-block="aula05-voz-058"><code>docker compose up -d</code></pre>
-   <p data-narration-block="aula05-voz-059">O modo <code>-d</code> mantém os containers em segundo plano. Na primeira execução, o Docker pode precisar baixar imagens, portanto o tempo de espera depende da conexão e da máquina.</p>
+   <h3 data-narration-block="aula05-voz-066">7. Inicializando o ambiente</h3>
+   <p data-narration-block="aula05-voz-067">Execute os comandos na pasta que contém o arquivo <code>docker-compose.yaml</code>.</p>
+   <p data-narration-block="aula05-voz-068"><b>Etapa 1 — validar a configuração:</b></p>
+<pre class="terminal-command" data-narration-block="aula05-voz-069"><code>docker compose config --quiet</code></pre>
+   <p data-narration-block="aula05-voz-070">Sem saída e com código de saída zero é o resultado esperado. Isso valida a configuração do Compose, não a saúde dos serviços. Avisos de variável ausente ainda exigem correção no <code>.env</code>; <code>--quiet</code> não os transforma em configuração válida para o laboratório.</p>
+   <p data-narration-block="aula05-voz-071"><b>Etapa 2 — inicializar o Airflow:</b></p>
+<pre class="terminal-command" data-narration-block="aula05-voz-072"><code>docker compose up airflow-init</code></pre>
+   <p data-narration-block="aula05-voz-073">Esse serviço executa a preparação inicial, incluindo as migrações necessárias do metadata database e a criação do usuário de acesso prevista pelo quick-start. Aguarde o processo terminar com código de saída zero. Não inicie o cluster ignorando falhas nessa etapa.</p>
+   <p data-narration-block="aula05-voz-074"><b>Etapa 3 — subir os serviços:</b></p>
+<pre class="terminal-command" data-narration-block="aula05-voz-075"><code>docker compose up -d</code></pre>
+   <p data-narration-block="aula05-voz-076">O modo <code>-d</code> mantém os containers em segundo plano. Na primeira execução, o Docker pode precisar baixar imagens, portanto o tempo de espera depende da conexão e da máquina.</p>
 
-   <h3 data-narration-block="aula05-voz-060">8. Conferindo a saúde dos containers</h3>
-<pre data-narration-block="aula05-voz-061"><code># Lista containers do projeto
-docker compose ps
+   <h3 data-narration-block="aula05-voz-077">8. Conferindo a saúde dos containers</h3>
+<pre class="terminal-command" data-narration-block="aula05-voz-078"><code>docker compose ps</code></pre>
+<pre class="terminal-command" data-narration-block="aula05-voz-079"><code>docker compose logs -f</code></pre>
+<pre class="terminal-command" data-narration-block="aula05-voz-080"><code>docker compose logs -f airflow-scheduler</code></pre>
+<pre class="terminal-command" data-narration-block="aula05-voz-081"><code>docker compose logs -f airflow-dag-processor</code></pre>
+<pre class="terminal-command" data-narration-block="aula05-voz-082"><code>docker compose logs -f airflow-apiserver</code></pre>
+   <p data-narration-block="aula05-voz-083">Procure estados <code>healthy</code> nos serviços que possuem healthcheck. Um container em execução (<code>Up</code>) não significa necessariamente que a aplicação dentro dele está pronta para receber requisições.</p>
+   <p data-narration-block="aula05-voz-084">Abra <code>http://localhost:8080</code> no navegador. No quick-start oficial, o usuário e a senha iniciais são <code>airflow</code> e <code>airflow</code>. São credenciais didáticas; não as use fora do laboratório.</p>
 
-# Acompanha logs de todos os serviços
-docker compose logs -f
+<div class="callout warning"><b data-narration-block="aula05-voz-085">Resolução de Problemas — primeiro boot e healthchecks</b><p data-narration-block="aula05-voz-086">No laboratório relatado, o <code>airflow-apiserver</code> levou perto de dois minutos para iniciar o Uvicorn. Esse tempo varia conforme CPU, memória, disco e inicialização. Se o healthcheck esgotar suas tentativas antes de o serviço responder, o Compose pode mostrar <code>dependency failed to start: container ... is unhealthy</code> e deixar o <code>airflow-worker</code> sem iniciar, pois ele depende de um API Server saudável.</p><p data-narration-block="aula05-voz-087">Também é possível ver Scheduler, Triggerer ou DAG Processor como <code>(unhealthy)</code> no Docker e, depois, encontrar seus heartbeats como <code>healthy</code> no endpoint. O Docker executa um comando local com seu próprio timeout; o endpoint consulta o estado informado ao Airflow. Confira os horários e o resultado da sonda antes de concluir que é um falso negativo.</p><pre class="terminal-command" data-narration-block="aula05-voz-088"><code>docker compose ps -a</code></pre><pre class="terminal-command" data-narration-block="aula05-voz-089"><code>curl http://localhost:8080/api/v2/monitor/health</code></pre><pre class="terminal-command" data-narration-block="aula05-voz-090"><code>docker compose logs --tail=100 airflow-apiserver</code></pre><pre class="terminal-command" data-narration-block="aula05-voz-091"><code>docker inspect --format '{{json .State.Health}}' "$(docker compose ps -q airflow-scheduler)"</code></pre><p data-narration-block="aula05-voz-092">Leia os campos <code>status</code> do JSON e os heartbeats recentes. Um HTTP 200 apenas confirma que a requisição foi atendida; não garante que todos os componentes estão saudáveis. Esse endpoint não verifica se o worker Celery está aceitando tarefas. Se houver timeout nas sondas, confira recursos, logs e o <code>healthcheck.test</code>; não desative os checks para esconder uma falha real.</p><p data-narration-block="aula05-voz-093">Se o serviço estiver funcional e a sonda for curta para sua máquina, ajuste no YAML apenas os serviços afetados, por exemplo <code>start_period: 120s</code>, <code>timeout: 30s</code> e <code>retries: 5</code>, mantendo o teste original. Esses valores são um ponto de partida, não uma garantia. Valide e recrie o serviço para aplicar mudanças no Compose; <code>restart</code> não aplica a configuração alterada.</p><pre class="terminal-command" data-narration-block="aula05-voz-094"><code>docker compose config --quiet &amp;&amp; docker compose up -d airflow-apiserver</code></pre></div>
+<div class="callout"><b data-narration-block="aula05-voz-095">Dica Prática — iniciar somente o worker após validar as dependências</b><p data-narration-block="aula05-voz-096">Confirme que <code>airflow-init</code> terminou com <b>Exited (0)</b> e que PostgreSQL, Redis e API Server já estão prontos. O init é um serviço de execução única; não deve ficar rodando. Primeiro tente a inicialização normal do worker:</p><pre class="terminal-command" data-narration-block="aula05-voz-097"><code>docker compose ps -a airflow-init postgres redis airflow-apiserver airflow-worker</code></pre><pre class="terminal-command" data-narration-block="aula05-voz-098"><code>docker compose up -d airflow-worker</code></pre><p data-narration-block="aula05-voz-099">Se o Compose insistir em aguardar/reprocessar dependências apesar de o init já ter concluído com sucesso, e você tiver confirmado que elas estão operacionais, inicie só o worker:</p><pre class="terminal-command" data-narration-block="aula05-voz-100"><code>docker compose up -d --no-deps airflow-worker</code></pre><pre class="terminal-command" data-narration-block="aula05-voz-101"><code>docker compose ps airflow-worker</code></pre><pre class="terminal-command" data-narration-block="aula05-voz-102"><code>docker compose logs --tail=100 airflow-worker</code></pre><p data-narration-block="aula05-voz-103"><code>--no-deps</code> pula as dependências do Compose: não inicializa o banco nem corrige um API Server indisponível. Use apenas para essa recuperação pontual. Se o init falhou, resolva a falha primeiro.</p></div>
 
-# Acompanha apenas o Scheduler
-docker compose logs -f airflow-scheduler
-
-# Acompanha o DAG Processor
-docker compose logs -f airflow-dag-processor
-
-# Acompanha o API Server
-docker compose logs -f airflow-apiserver</code></pre>
-   <p data-narration-block="aula05-voz-062">Procure estados <code>healthy</code> nos serviços que possuem healthcheck. Um container em execução (<code>Up</code>) não significa necessariamente que a aplicação dentro dele está pronta para receber requisições.</p>
-   <p data-narration-block="aula05-voz-063">Abra <code>http://localhost:8080</code> no navegador. No quick-start oficial, o usuário e a senha iniciais são <code>airflow</code> e <code>airflow</code>. São credenciais didáticas; não as use fora do laboratório.</p>
-
-   <h3 data-narration-block="aula05-voz-064">9. Publicando a primeira DAG</h3>
-   <p data-narration-block="aula05-voz-065">Crie o arquivo <code>dags/aula05_primeira_dag.py</code> com o conteúdo abaixo. O exemplo utiliza a interface pública <code>airflow.sdk</code> do Airflow 3.x:</p>
-<pre data-narration-block="aula05-voz-066"><code>from datetime import datetime
+   <h3 data-narration-block="aula05-voz-104">9. Publicando a primeira DAG</h3>
+   <p data-narration-block="aula05-voz-105">Crie o arquivo <code>dags/aula05_primeira_dag.py</code> com o conteúdo abaixo. O exemplo utiliza a interface pública <code>airflow.sdk</code> do Airflow 3.x:</p>
+<pre data-narration-block="aula05-voz-106"><code>from datetime import datetime
 
 from airflow.sdk import dag, task
 
@@ -1672,38 +1663,30 @@ def primeira_dag():
 
 
 primeira_dag()</code></pre>
-   <p data-narration-block="aula05-voz-067">Como <code>schedule=None</code>, a DAG não será executada automaticamente por calendário. Depois que o DAG Processor identificar o arquivo e a DAG aparecer na interface, ative-a se necessário e dispare uma execução manual.</p>
-   <p data-narration-block="aula05-voz-068">Na interface:</p>
+   <p data-narration-block="aula05-voz-107">Como <code>schedule=None</code>, a DAG não será executada automaticamente por calendário. Depois que o DAG Processor identificar o arquivo e a DAG aparecer na interface, ative-a se necessário e dispare uma execução manual.</p>
+   <p data-narration-block="aula05-voz-108">Na interface:</p>
    <ol>
-    <li data-narration-block="aula05-voz-069">Localize <code>aula05_primeira_dag</code>.</li>
-    <li data-narration-block="aula05-voz-070">Abra os detalhes da DAG.</li>
-    <li data-narration-block="aula05-voz-071">Acione o disparo manual de uma execução.</li>
-    <li data-narration-block="aula05-voz-072">Observe o Graph ou Grid e confirme a sequência das três tarefas.</li>
-    <li data-narration-block="aula05-voz-073">Abra os logs de cada tarefa e identifique as mensagens impressas.</li>
+    <li data-narration-block="aula05-voz-109">Localize <code>aula05_primeira_dag</code>.</li>
+    <li data-narration-block="aula05-voz-110">Abra os detalhes da DAG.</li>
+    <li data-narration-block="aula05-voz-111">Acione o disparo manual de uma execução.</li>
+    <li data-narration-block="aula05-voz-112">Observe o Graph ou Grid e confirme a sequência das três tarefas.</li>
+    <li data-narration-block="aula05-voz-113">Abra os logs de cada tarefa e identifique as mensagens impressas.</li>
    </ol>
 
-   <h3 data-narration-block="aula05-voz-074">10. Comandos úteis para o dia a dia</h3>
-<pre data-narration-block="aula05-voz-075"><code># Listar DAGs reconhecidas
-docker compose exec airflow-scheduler airflow dags list
+<div class="callout"><b data-narration-block="aula05-voz-114">Dica Prática — bind mount, permissões e importação</b><p data-narration-block="aula05-voz-115">A pasta <code>dags/</code> é um bind mount: salvar um arquivo no host o disponibiliza no container sem rebuild nem reinício do Airflow. A descoberta e o parsing são periódicos; a DAG pode levar algum tempo para aparecer na interface. Confira o caminho dentro do DAG Processor:</p><pre class="terminal-command" data-narration-block="aula05-voz-116"><code>docker compose exec airflow-dag-processor ls -l /opt/airflow/dags/aula05_primeira_dag.py</code></pre><pre class="terminal-command" data-narration-block="aula05-voz-117"><code>docker compose exec airflow-dag-processor sh -c 'test -r /opt/airflow/dags/aula05_primeira_dag.py &amp;&amp; echo "Arquivo legivel pelo usuario do container"'</code></pre><pre class="terminal-command" data-narration-block="aula05-voz-118"><code>docker compose exec airflow-dag-processor airflow dags list-import-errors</code></pre><p data-narration-block="aula05-voz-119">Um arquivo criado com <code>sudo</code> pode ficar como <code>root:root</code>. Isso não é suficiente, sozinho, para bloquear o Airflow: o problema aparece quando as permissões do arquivo ou dos diretórios impedem leitura/travessia pelo usuário do container. No Linux/WSL, corrija o dono e o grupo do arquivo conhecido:</p><pre class="terminal-command" data-narration-block="aula05-voz-120"><code>sudo chown "$(id -u):0" ~/airflow-academy-lab/dags/aula05_primeira_dag.py</code></pre><pre class="terminal-command" data-narration-block="aula05-voz-121"><code>chmod u+rw,g+r ~/airflow-academy-lab/dags/aula05_primeira_dag.py</code></pre><p data-narration-block="aula05-voz-122">Se vários arquivos do seu laboratório estiverem afetados, revise o caminho antes da correção recursiva; use somente a pasta <code>dags/</code> deste projeto:</p><pre class="terminal-command" data-narration-block="aula05-voz-123"><code>sudo chown -R "$(id -u):0" ~/airflow-academy-lab/dags/</code></pre><p data-narration-block="aula05-voz-124">Garanta também permissão de travessia nos diretórios. Não use <code>chmod 777</code> como solução geral. Se o arquivo estiver legível mas a DAG não aparecer, verifique os erros de importação e os logs do DAG Processor; ausência de erros ainda não comprova que um arquivo ignorado ou montado no local errado foi descoberto.</p></div>
+<div class="callout"><b data-narration-block="aula05-voz-125">Dica Prática — Log de Auditoria não é Log de Tarefa</b><p data-narration-block="aula05-voz-126">O <b>Log de Auditoria</b> registra ações e eventos operacionais, como <code>trigger_dag_run</code>, <code>patch_dag</code> e <code>stuck in queued reschedule</code>. Ele ajuda a entender quem alterou o quê e quando; não é a saída dos <code>print()</code> da tarefa. A aba Events de uma DAG também pode reunir outros tipos de eventos: confira o contexto da tela.</p><p data-narration-block="aula05-voz-127">Para abrir os <b>logs de execução</b>, entre na DAG, escolha uma execução e clique no quadradinho de status da tarefa na grade (verde se terminou com sucesso; outras cores indicam outros estados). Nos detalhes dessa <b>Task Instance</b>, abra <b>Logs</b>. Como alternativa, use <b>Instâncias de Tarefa / Task Instances</b>, selecione a tarefa de uma execução específica e então a aba <b>Logs</b>. Confira o run ID e a tentativa exibida.</p><p data-narration-block="aula05-voz-128"><b>Caminho de navegação:</b> DAG → execução específica → célula da tarefa → Logs. No exemplo, procure “Ambiente Airflow pronto!”, “Resultado:” e “Pipeline finalizado:”. Se a tarefa nunca chegou ao worker, pode não haver log de execução; nesse caso, investigue Scheduler e Worker pelo terminal.</p></div>
 
-# Verificar informações da instalação
-docker compose exec airflow-scheduler airflow info
+   <h3 data-narration-block="aula05-voz-129">10. Comandos úteis para o dia a dia</h3>
+<pre class="terminal-command" data-narration-block="aula05-voz-130"><code>docker compose exec airflow-scheduler airflow dags list</code></pre>
+<pre class="terminal-command" data-narration-block="aula05-voz-131"><code>docker compose exec airflow-scheduler airflow info</code></pre>
+<pre class="terminal-command" data-narration-block="aula05-voz-132"><code>docker compose logs --tail=100 airflow-scheduler</code></pre>
+<pre class="terminal-command" data-narration-block="aula05-voz-133"><code>docker compose restart airflow-scheduler</code></pre>
+<pre class="terminal-command" data-narration-block="aula05-voz-134"><code>docker compose down</code></pre>
+<pre class="terminal-command" data-narration-block="aula05-voz-135"><code>docker compose up -d</code></pre>
+   <div class="callout warning"><b data-narration-block="aula05-voz-136">Cuidado com volumes</b><p data-narration-block="aula05-voz-137"><code>docker compose down</code> remove containers e redes do projeto, mas preserva os volumes nomeados. Já <code>docker compose down --volumes</code> remove também os volumes, incluindo o volume do PostgreSQL. Isso apaga o banco local e o histórico do laboratório. Use apenas quando quiser realmente recomeçar do zero.</p></div>
 
-# Ver logs recentes de um serviço
-docker compose logs --tail=100 airflow-scheduler
-
-# Reiniciar um serviço
-docker compose restart airflow-scheduler
-
-# Parar containers, preservando volumes
-docker compose down
-
-# Subir novamente
-docker compose up -d</code></pre>
-   <div class="callout warning" data-narration-block="aula05-voz-076"><b>Cuidado com volumes</b><p><code>docker compose down</code> remove containers e redes do projeto, mas preserva os volumes nomeados. Já <code>docker compose down --volumes</code> remove também os volumes, incluindo o volume do PostgreSQL. Isso apaga o banco local e o histórico do laboratório. Use apenas quando quiser realmente recomeçar do zero.</p></div>
-
-   <h3 data-narration-block="aula05-voz-077">11. Solução de problemas comuns</h3>
-   <table data-narration-block="aula05-voz-078">
+   <h3 data-narration-block="aula05-voz-138">11. Solução de problemas comuns</h3>
+   <table data-narration-block="aula05-voz-139">
     <thead><tr><th>Sintoma</th><th>Possível causa</th><th>Primeira investigação</th></tr></thead>
     <tbody>
      <tr><td>Containers reiniciando</td><td>Memória insuficiente, erro de configuração ou dependência indisponível.</td><td><code>docker compose logs --tail=200 nome-do-serviço</code></td></tr>
@@ -1714,7 +1697,9 @@ docker compose up -d</code></pre>
      <tr><td>Task fica queued</td><td>Worker indisponível, broker ou dependências com problema.</td><td>Verifique Worker, Redis, Scheduler e logs relacionados.</td></tr>
     </tbody>
    </table>
-   <p data-narration-block="aula05-voz-079">Diagnostique antes de apagar volumes. A exclusão do volume pode eliminar evidências úteis e o histórico do banco.</p>
+   <p data-narration-block="aula05-voz-140">Diagnostique antes de apagar volumes. A exclusão do volume pode eliminar evidências úteis e o histórico do banco.</p>
+
+<div class="callout warning"><b data-narration-block="aula05-voz-141">Resolução de Problemas — tarefa travada em queued</b><p data-narration-block="aula05-voz-142">Neste laboratório com CeleryExecutor, um dos primeiros suspeitos é o <code>airflow-worker</code> que não iniciou após a falha de healthcheck do API Server. A tarefa pode permanecer na fila sem gerar logs. O timeout padrão <code>scheduler.task_queued_timeout</code> é 600 segundos (10 minutos); depois disso, pode haver reagendamento ou falha. <code>stuck in queued reschedule</code> é um sintoma desse caminho de recuperação, não a causa.</p><p data-narration-block="aula05-voz-143">A mensagem <code>finished with state failed, but the task instance's state attribute is queued</code> também indica divergência de estado; ela não comprova, sozinha, que o worker parou. Confira:</p><pre class="terminal-command" data-narration-block="aula05-voz-144"><code>docker compose ps airflow-worker</code></pre><pre class="terminal-command" data-narration-block="aula05-voz-145"><code>docker compose logs --tail=100 airflow-worker</code></pre><pre class="terminal-command" data-narration-block="aula05-voz-146"><code>docker compose logs --tail=100 airflow-scheduler</code></pre><pre class="terminal-command" data-narration-block="aula05-voz-147"><code>docker compose ps redis</code></pre><p data-narration-block="aula05-voz-148">Se o worker não estiver rodando, inicie-o pelo procedimento da seção 8 e espere ficar pronto. Se ele estiver ativo, investigue a conexão com Redis, filas Celery, capacidade do executor/worker, falta de memória e reinícios. Não aumente o timeout antes de entender por que nenhuma tarefa é consumida.</p><p data-narration-block="aula05-voz-149">Após corrigir a causa, examine a execução antiga para evitar duplicidade: ela ainda pode ser consumida pelo worker recém-iniciado. Quando ela estiver encerrada e não houver tarefa ativa, dispare uma <b>nova execução manual</b> da DAG didática e confira o novo run ID. Ela deve sair de queued, passar por running e produzir os logs de cada etapa. Não marque tarefas como sucesso só para liberar a tela.</p></div>
 
    <h3>12. Exercício prático e critérios de conclusão</h3>
    <p>Execute o laboratório do início ao fim e marque cada etapa:</p>
@@ -1739,17 +1724,24 @@ docker compose up -d</code></pre>
    <details><summary><b>4. O que acontece ao executar <code>docker compose down --volumes</code>?</b></summary><p><b>Resposta:</b> Além dos containers e redes, os volumes nomeados do projeto são removidos. O volume do PostgreSQL pode ser apagado, eliminando o banco local e seu histórico.</p></details>
    <details><summary><b>5. O quick-start oficial com Docker Compose é adequado para produção?</b></summary><p><b>Resposta:</b> Não. É um ambiente de aprendizagem e exploração. Produção exige desenho de segurança, disponibilidade, segredos, backups, observabilidade, capacidade e operação adequados.</p></details>
 
-   <h3 data-narration-block="aula05-voz-080">14. Resumo e referências</h3>
+   <h3 data-narration-block="aula05-voz-150">14. Resumo e referências</h3>
    <ul>
-    <li data-narration-block="aula05-voz-081">Docker Compose descreve e executa um conjunto de serviços relacionados.</li>
-    <li data-narration-block="aula05-voz-082">O ambiente oficial de quick-start demonstra uma arquitetura Celery com Redis e PostgreSQL.</li>
-    <li data-narration-block="aula05-voz-083">Airflow 3.x precisa do API Server e do DAG Processor como componentes separados.</li>
-    <li data-narration-block="aula05-voz-084">Volumes mantêm dados entre reinicializações; removê-los pode apagar o metadata database.</li>
-    <li data-narration-block="aula05-voz-085">O ambiente local serve para aprender e testar, não para ser promovido diretamente a produção.</li>
+    <li data-narration-block="aula05-voz-151">Docker Compose descreve e executa um conjunto de serviços relacionados.</li>
+    <li data-narration-block="aula05-voz-152">O ambiente oficial de quick-start demonstra uma arquitetura Celery com Redis e PostgreSQL.</li>
+    <li data-narration-block="aula05-voz-153">Airflow 3.x precisa do API Server e do DAG Processor como componentes separados.</li>
+    <li data-narration-block="aula05-voz-154">Fernet e UID devem ser configurados antes do primeiro boot; preserve a chave entre reinicializações.</li>
+    <li data-narration-block="aula05-voz-155">Healthcheck, heartbeat e consumo de tarefas pelo worker são verificações diferentes.</li>
+    <li data-narration-block="aula05-voz-156">Logs de tarefa pertencem a uma execução e tentativa específicas; auditoria registra eventos.</li>
+    <li data-narration-block="aula05-voz-157">Volumes mantêm dados entre reinicializações; removê-los pode apagar o metadata database.</li>
+    <li data-narration-block="aula05-voz-158">O ambiente local serve para aprender e testar, não para ser promovido diretamente a produção.</li>
    </ul>
    <ul>
     <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/howto/docker-compose/" target="_blank" rel="noopener">Documentação oficial — Running Airflow in Docker (3.4.1)</a></li>
     <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/docker-compose.yaml" target="_blank" rel="noopener">Arquivo docker-compose.yaml oficial (3.4.1)</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/security/secrets/fernet.html" target="_blank" rel="noopener">Fernet e rotação de chaves — Airflow 3.4.1</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/administration-and-deployment/logging-monitoring/check-health.html" target="_blank" rel="noopener">Saúde dos componentes — Airflow 3.4.1</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/troubleshooting.html" target="_blank" rel="noopener">Queued e divergência de estado — Airflow 3.4.1</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/ui.html" target="_blank" rel="noopener">Interface e logs de instâncias — Airflow 3.4.1</a></li>
     <li><a href="https://docs.docker.com/compose/" target="_blank" rel="noopener">Documentação do Docker Compose</a></li>
     <li><a href="https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html" target="_blank" rel="noopener">Quick-start Docker da documentação estável</a></li>
    </ul>
@@ -1764,7 +1756,7 @@ docker compose up -d</code></pre>
 
 <section class="panel lesson-complement" id="aula05-infografico" aria-labelledby="aula05-revisao-visual-titulo">
  <div class="eyebrow">Revisão visual · Aula 05</div>
- <figure class="lesson-figure" id="aula05-revisao-visual" aria-labelledby="aula05-revisao-visual-titulo" data-narration-block="aula05-voz-086">
+ <figure class="lesson-figure" id="aula05-revisao-visual" aria-labelledby="aula05-revisao-visual-titulo" data-narration-block="aula05-voz-159">
   <h2 id="aula05-revisao-visual-titulo">Ambiente local com Docker Compose</h2>
   <p>Depois de estudar a aula, use este mapa para revisar os conceitos e relacioná-los ao laboratório.</p>
   <a href="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/ilustracoes/aula05-ambiente-docker-compose.png" target="_blank" rel="noopener" aria-label="Abrir infográfico da aula 05 em tamanho original, em nova aba">
@@ -2352,31 +2344,32 @@ def tarefa_com_falha_controlada():
 <section class="course-unit" id="aula07">
  <div class="lesson-hero">
   <div class="eyebrow">MÓDULO 2 • AULA 07</div>
-  <h2>Estrutura de projetos e definição de DAGs</h2>
-  <p>Organize um projeto Airflow de forma sustentável: separe DAGs, bibliotecas e configurações, entenda como o DAG Processor descobre workflows e aplique convenções que facilitam manutenção, testes e colaboração.</p>
+  <h2 data-narration-block="aula07-voz-001">Estrutura de projetos e definição de DAGs</h2>
+  <p data-narration-block="aula07-voz-002">Organize um projeto Airflow de forma sustentável: separe DAGs, bibliotecas e configurações, entenda como o DAG Processor descobre workflows e aplique convenções que facilitam manutenção, testes e colaboração.</p>
   <div class="lesson-meta"><span>50 minutos</span><span>Nível: essencial</span><span>Teoria + laboratório</span><span>Airflow 3.4.1</span></div>
  </div>
- <nav class="lesson-resources" id="aula07-materiais" aria-label="Materiais de apoio da aula"><p><b>Materiais de apoio</b><span>Escolha um complemento para revisar ou aprofundar a aula.</span></p><div class="resource-links"><a href="#aula07-video"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 9 6-9 6Z"/></svg><span><strong>Vídeo</strong><small>7 min 39 s</small></span></a><a href="#aula07-podcast"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/></svg><span><strong>Podcast</strong><small>21 min 58 s</small></span></a><a href="#aula07-revisao-visual"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg><span><strong>Infográfico</strong><small>Organização e arquitetura de projetos</small></span></a></div></nav>
+ <section class="lesson-narration-download" id="aula07-narracao"><h2>Ouvir o texto da aula 07</h2><p><a href="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/narracoes/aula07-narracao-pf-dora-25841c7c2181.mp3" download target="_blank" rel="noopener">Ouvir ou baixar a narração (.mp3)</a>. A reprodução exige conexão; o áudio não está incorporado a este arquivo.</p></section>
+ <nav class="lesson-resources" id="aula07-materiais" aria-label="Materiais de apoio da aula"><p><b>Materiais de apoio</b><span>Escolha um complemento para revisar ou aprofundar a aula.</span></p><div class="resource-links"><a href="#aula07-narracao"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/></svg><span><strong>Narração</strong><small>Complemento da aula</small></span></a><a href="#aula07-video"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 9 6-9 6Z"/></svg><span><strong>Vídeo</strong><small>7 min 39 s</small></span></a><a href="#aula07-podcast"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/></svg><span><strong>Podcast</strong><small>21 min 58 s</small></span></a><a href="#aula07-revisao-visual"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg><span><strong>Infográfico</strong><small>Organização e arquitetura de projetos</small></span></a></div></nav>
  <div class="lesson-layout">
   <article class="lesson-content">
-   <h3>1. Objetivos de aprendizagem</h3>
+   <h3 data-narration-block="aula07-voz-003">1. Objetivos de aprendizagem</h3>
    <ul>
-    <li>Entender a função do diretório de DAGs e como o Airflow descobre arquivos.</li>
-    <li>Organizar um repositório com DAGs, bibliotecas, testes e dependências.</li>
-    <li>Separar código de orquestração da lógica de negócio reutilizável.</li>
-    <li>Evitar efeitos colaterais durante o parsing.</li>
-    <li>Aplicar convenções de nomes, imports e configuração por ambiente.</li>
-    <li>Validar a estrutura localmente antes de publicar DAGs.</li>
+    <li data-narration-block="aula07-voz-004">Entender a função do diretório de DAGs e como o Airflow descobre arquivos.</li>
+    <li data-narration-block="aula07-voz-005">Organizar um repositório com DAGs, bibliotecas, testes e dependências.</li>
+    <li data-narration-block="aula07-voz-006">Separar código de orquestração da lógica de negócio reutilizável.</li>
+    <li data-narration-block="aula07-voz-007">Evitar efeitos colaterais durante o parsing.</li>
+    <li data-narration-block="aula07-voz-008">Aplicar convenções de nomes, imports e configuração por ambiente.</li>
+    <li data-narration-block="aula07-voz-009">Validar a estrutura localmente antes de publicar DAGs.</li>
    </ul>
 
-   <h3>2. O diretório de DAGs não é o projeto inteiro</h3>
-   <p>O diretório configurado em <code>dags_folder</code> é o ponto de descoberta dos arquivos de DAG. Ele não precisa conter toda a aplicação. Um projeto organizado mantém a definição dos workflows separada de bibliotecas, testes, documentação e arquivos de configuração.</p>
-   <p>Quando o projeto cresce, concentrar toda a lógica em um único arquivo Python torna difícil testar, reutilizar e revisar mudanças. A DAG deve descrever a orquestração; funções de negócio podem ficar em módulos próprios, com testes independentes.</p>
-   <div class="callout"><b>Princípio de engenharia</b><p>Uma DAG deve ser uma camada fina de orquestração. Ela conecta tarefas e define políticas operacionais. A lógica de domínio deve ficar em código Python reutilizável, testável e independente do runtime do Airflow sempre que possível.</p></div>
+   <h3 data-narration-block="aula07-voz-010">2. O diretório de DAGs não é o projeto inteiro</h3>
+   <p data-narration-block="aula07-voz-011">O diretório configurado em <code>dags_folder</code> é o ponto de descoberta dos arquivos de DAG. Ele não precisa conter toda a aplicação. Um projeto organizado mantém a definição dos workflows separada de bibliotecas, testes, documentação e arquivos de configuração.</p>
+   <p data-narration-block="aula07-voz-012">Quando o projeto cresce, concentrar toda a lógica em um único arquivo Python torna difícil testar, reutilizar e revisar mudanças. A DAG deve descrever a orquestração; funções de negócio podem ficar em módulos próprios, com testes independentes.</p>
+   <div class="callout" data-narration-block="aula07-voz-013"><b>Princípio de engenharia</b><p>Uma DAG deve ser uma camada fina de orquestração. Ela conecta tarefas e define políticas operacionais. A lógica de domínio deve ficar em código Python reutilizável, testável e independente do runtime do Airflow sempre que possível.</p></div>
 
-   <h3>3. Estrutura recomendada para o repositório</h3>
-   <p>Vamos evoluir o projeto criado na Aula 05 para uma estrutura que comporte mais DAGs e código compartilhado:</p>
-<pre><code>airflow-academy/
+   <h3 data-narration-block="aula07-voz-014">3. Estrutura recomendada para o repositório</h3>
+   <p data-narration-block="aula07-voz-015">Vamos evoluir o projeto criado na Aula 05 para uma estrutura que comporte mais DAGs e código compartilhado:</p>
+<pre data-narration-block="aula07-voz-016"><code>airflow-academy/
 ├── dags/
 │   ├── vendas/
 │   │   ├── __init__.py
@@ -2408,8 +2401,8 @@ def tarefa_com_falha_controlada():
 ├── docker-compose.yaml
 ├── .env
 └── .gitignore</code></pre>
-   <p>Essa é uma convenção didática, não uma estrutura obrigatória do Airflow. Em projetos maiores, o pacote Python pode ser instalado na imagem ou disponibilizado de forma versionada para garantir que DAG Processor e workers tenham as mesmas dependências.</p>
-   <table>
+   <p data-narration-block="aula07-voz-017">Essa é uma convenção didática, não uma estrutura obrigatória do Airflow. Em projetos maiores, o pacote Python pode ser instalado na imagem ou disponibilizado de forma versionada para garantir que DAG Processor e workers tenham as mesmas dependências.</p>
+   <table data-narration-block="aula07-voz-018">
     <thead><tr><th>Diretório</th><th>Responsabilidade</th></tr></thead>
     <tbody>
      <tr><td><code>dags/</code></td><td>Definições de DAGs e módulos auxiliares estritamente relacionados à autoria de workflows.</td></tr>
@@ -2421,21 +2414,21 @@ def tarefa_com_falha_controlada():
     </tbody>
    </table>
 
-   <h3>4. Como o Airflow descobre uma DAG</h3>
-   <p>O DAG Processor examina os arquivos configurados para descoberta, importa o código Python e registra os objetos DAG encontrados. Esse parsing é recorrente, portanto o arquivo deve ser rápido, determinístico e seguro para ser importado repetidamente.</p>
-   <p>Em termos simplificados:</p>
+   <h3 data-narration-block="aula07-voz-019">4. Como o Airflow descobre uma DAG</h3>
+   <p data-narration-block="aula07-voz-020">O DAG Processor examina os arquivos configurados para descoberta, importa o código Python e registra os objetos DAG encontrados. Esse parsing é recorrente, portanto o arquivo deve ser rápido, determinístico e seguro para ser importado repetidamente.</p>
+   <p data-narration-block="aula07-voz-021">Em termos simplificados:</p>
    <ol>
-    <li>O arquivo Python fica disponível no DAG Bundle/diretório configurado.</li>
-    <li>O DAG Processor identifica arquivos que podem conter DAGs.</li>
-    <li>O Python importa o módulo e executa o código no escopo global.</li>
-    <li>As definições decoradas e instanciadas são identificadas e registradas.</li>
-    <li>O Scheduler usa as informações serializadas para decidir quando criar DAG Runs e liberar tarefas.</li>
+    <li data-narration-block="aula07-voz-022">O arquivo Python fica disponível no DAG Bundle/diretório configurado.</li>
+    <li data-narration-block="aula07-voz-023">O DAG Processor identifica arquivos que podem conter DAGs.</li>
+    <li data-narration-block="aula07-voz-024">O Python importa o módulo e executa o código no escopo global.</li>
+    <li data-narration-block="aula07-voz-025">As definições decoradas e instanciadas são identificadas e registradas.</li>
+    <li data-narration-block="aula07-voz-026">O Scheduler usa as informações serializadas para decidir quando criar DAG Runs e liberar tarefas.</li>
    </ol>
-   <div class="callout warning"><b>Parsing não é execução de tarefa</b><p>O corpo de uma função decorada com <code>@task</code> não deve ser executado no momento de importação. A chamada da função dentro do construtor da DAG cria a representação da tarefa; o corpo é executado mais tarde, por uma Task Instance.</p></div>
+   <div class="callout warning" data-narration-block="aula07-voz-027"><b>Parsing não é execução de tarefa</b><p>O corpo de uma função decorada com <code>@task</code> não deve ser executado no momento de importação. A chamada da função dentro do construtor da DAG cria a representação da tarefa; o corpo é executado mais tarde, por uma Task Instance.</p></div>
 
-   <h3>5. O que evitar no escopo global</h3>
-   <p>O trecho abaixo é um anti-pattern: cada parsing pode disparar uma chamada externa, causando lentidão, indisponibilidade ou resultados inconsistentes na descoberta das DAGs.</p>
-<pre><code># NÃO faça isto no topo do arquivo da DAG
+   <h3 data-narration-block="aula07-voz-028">5. O que evitar no escopo global</h3>
+   <p data-narration-block="aula07-voz-029">O trecho abaixo é um anti-pattern: cada parsing pode disparar uma chamada externa, causando lentidão, indisponibilidade ou resultados inconsistentes na descoberta das DAGs.</p>
+<pre data-narration-block="aula07-voz-030"><code># NÃO faça isto no topo do arquivo da DAG
 import requests
 
 resposta = requests.get(
@@ -2443,8 +2436,8 @@ resposta = requests.get(
     timeout=30,
 )
 CONFIG = resposta.json()</code></pre>
-   <p>Prefira executar a chamada dentro de uma tarefa:</p>
-<pre><code>from airflow.sdk import task
+   <p data-narration-block="aula07-voz-031">Prefira executar a chamada dentro de uma tarefa:</p>
+<pre data-narration-block="aula07-voz-032"><code>from airflow.sdk import task
 
 @task
 def carregar_configuracao():
@@ -2456,19 +2449,19 @@ def carregar_configuracao():
     )
     resposta.raise_for_status()
     return resposta.json()</code></pre>
-   <p>Também evite:</p>
+   <p data-narration-block="aula07-voz-033">Também evite:</p>
    <ul>
-    <li>Conectar a bancos de dados no momento do import.</li>
-    <li>Ler arquivos grandes ou executar transformações no escopo global.</li>
-    <li>Usar valores aleatórios ou relógio atual para construir estrutura da DAG.</li>
-    <li>Consultar Airflow Variables repetidamente no topo do arquivo sem necessidade.</li>
-    <li>Executar subprocessos ou comandos shell durante parsing.</li>
+    <li data-narration-block="aula07-voz-034">Conectar a bancos de dados no momento do import.</li>
+    <li data-narration-block="aula07-voz-035">Ler arquivos grandes ou executar transformações no escopo global.</li>
+    <li data-narration-block="aula07-voz-036">Usar valores aleatórios ou relógio atual para construir estrutura da DAG.</li>
+    <li data-narration-block="aula07-voz-037">Consultar Airflow Variables repetidamente no topo do arquivo sem necessidade.</li>
+    <li data-narration-block="aula07-voz-038">Executar subprocessos ou comandos shell durante parsing.</li>
    </ul>
 
-   <h3>6. Separando lógica de negócio da DAG</h3>
-   <p>Imagine que a transformação de vendas será usada por uma DAG diária, um teste unitário e talvez um processo batch independente. A lógica não deve depender de objetos do Airflow.</p>
-   <p>Crie <code>src/academy/vendas/transform.py</code>:</p>
-<pre><code>def calcular_resumo(registros):
+   <h3 data-narration-block="aula07-voz-039">6. Separando lógica de negócio da DAG</h3>
+   <p data-narration-block="aula07-voz-040">Imagine que a transformação de vendas será usada por uma DAG diária, um teste unitário e talvez um processo batch independente. A lógica não deve depender de objetos do Airflow.</p>
+   <p data-narration-block="aula07-voz-041">Crie <code>src/academy/vendas/transform.py</code>:</p>
+<pre data-narration-block="aula07-voz-042"><code>def calcular_resumo(registros):
     if not registros:
         raise ValueError("Lista de vendas vazia")
 
@@ -2484,8 +2477,8 @@ def carregar_configuracao():
         "unidades": unidades,
         "faturamento": round(faturamento, 2),
     }</code></pre>
-   <p>A DAG importa essa função e define quando ela deve ser executada:</p>
-<pre><code>from airflow.sdk import dag, task
+   <p data-narration-block="aula07-voz-043">A DAG importa essa função e define quando ela deve ser executada:</p>
+<pre data-narration-block="aula07-voz-044"><code>from airflow.sdk import dag, task
 import pendulum
 
 from academy.vendas.transform import calcular_resumo
@@ -2512,11 +2505,11 @@ def vendas_resumo_diario():
 
 
 vendas_resumo_diario()</code></pre>
-   <p>Em ambiente Docker, garanta que o pacote <code>academy</code> esteja instalado ou disponível no <code>PYTHONPATH</code> de todos os componentes que precisam importar o código. Em produção, prefira empacotar e versionar a biblioteca, evitando depender de caminhos locais implícitos.</p>
+   <p data-narration-block="aula07-voz-045">Em ambiente Docker, garanta que o pacote <code>academy</code> esteja instalado ou disponível no <code>PYTHONPATH</code> de todos os componentes que precisam importar o código. Em produção, prefira empacotar e versionar a biblioteca, evitando depender de caminhos locais implícitos.</p>
 
-   <h3>7. Naming conventions e metadados</h3>
-   <p>IDs devem ser estáveis, legíveis e únicos no ambiente. Uma convenção pode incluir domínio, processo e frequência, sem codificar informações que mudam a cada execução.</p>
-   <table>
+   <h3 data-narration-block="aula07-voz-046">7. Naming conventions e metadados</h3>
+   <p data-narration-block="aula07-voz-047">IDs devem ser estáveis, legíveis e únicos no ambiente. Uma convenção pode incluir domínio, processo e frequência, sem codificar informações que mudam a cada execução.</p>
+   <table data-narration-block="aula07-voz-048">
     <thead><tr><th>Elemento</th><th>Exemplo</th><th>Recomendação</th></tr></thead>
     <tbody>
      <tr><td><code>dag_id</code></td><td><code>vendas_resumo_diario</code></td><td>snake_case, estável e descritivo.</td></tr>
@@ -2525,16 +2518,16 @@ vendas_resumo_diario()</code></pre>
      <tr><td>Descrição</td><td>“Atualiza resumo diário de vendas”</td><td>Explique objetivo, fonte e resultado.</td></tr>
     </tbody>
    </table>
-   <p>Não crie um <code>dag_id</code> diferente para cada data. O identificador representa o workflow; cada período de processamento é identificado pela DAG Run e seu intervalo temporal.</p>
+   <p data-narration-block="aula07-voz-049">Não crie um <code>dag_id</code> diferente para cada data. O identificador representa o workflow; cada período de processamento é identificado pela DAG Run e seu intervalo temporal.</p>
 
-   <h3>8. Configuração por ambiente e segredos</h3>
-   <p>O mesmo código de DAG deve poder ser promovido entre desenvolvimento, homologação e produção. Evite duplicar arquivos com pequenas diferenças de ambiente.</p>
+   <h3 data-narration-block="aula07-voz-050">8. Configuração por ambiente e segredos</h3>
+   <p data-narration-block="aula07-voz-051">O mesmo código de DAG deve poder ser promovido entre desenvolvimento, homologação e produção. Evite duplicar arquivos com pequenas diferenças de ambiente.</p>
    <ul>
-    <li>Use Connections para endpoints e autenticação de sistemas externos.</li>
-    <li>Use Secrets Backend para integração com cofres de segredos.</li>
-    <li>Use variáveis de ambiente ou configuração do deployment para parâmetros operacionais não secretos.</li>
-    <li>Use Params para valores de execução que precisam ser fornecidos ou validados no disparo.</li>
-    <li>Não grave senhas, tokens ou chaves privadas no Git, em DAGs ou em arquivos de exemplo.</li>
+    <li data-narration-block="aula07-voz-052">Use Connections para endpoints e autenticação de sistemas externos.</li>
+    <li data-narration-block="aula07-voz-053">Use Secrets Backend para integração com cofres de segredos.</li>
+    <li data-narration-block="aula07-voz-054">Use variáveis de ambiente ou configuração do deployment para parâmetros operacionais não secretos.</li>
+    <li data-narration-block="aula07-voz-055">Use Params para valores de execução que precisam ser fornecidos ou validados no disparo.</li>
+    <li data-narration-block="aula07-voz-056">Não grave senhas, tokens ou chaves privadas no Git, em DAGs ou em arquivos de exemplo.</li>
    </ul>
 
    <h3>9. Laboratório: criar a estrutura e validar uma DAG</h3>
@@ -2553,9 +2546,9 @@ vendas_resumo_diario()</code></pre>
 python -c "from academy.vendas.transform import calcular_resumo; print(calcular_resumo([{'quantidade': 2, 'preco': 10.0}]))"</code></pre>
    <p>Em um ambiente Docker, execute a validação no container apropriado ou construa a imagem com o pacote instalado. O Python do host pode ter versões e dependências diferentes do runtime Airflow.</p>
 
-   <h3>10. Teste unitário da lógica de domínio</h3>
-   <p>Como a função de transformação não depende do Airflow, podemos testá-la diretamente com pytest. Crie <code>tests/unit/test_transform.py</code>:</p>
-<pre><code>from academy.vendas.transform import calcular_resumo
+   <h3 data-narration-block="aula07-voz-057">10. Teste unitário da lógica de domínio</h3>
+   <p data-narration-block="aula07-voz-058">Como a função de transformação não depende do Airflow, podemos testá-la diretamente com pytest. Crie <code>tests/unit/test_transform.py</code>:</p>
+<pre data-narration-block="aula07-voz-059"><code>from academy.vendas.transform import calcular_resumo
 
 
 def test_calcular_resumo():
@@ -2579,9 +2572,9 @@ def test_lista_vazia():
         assert False, "Era esperado ValueError"
     except ValueError:
         pass</code></pre>
-   <p>Execute:</p>
-<pre><code>pytest -q tests/unit</code></pre>
-   <p>O teste unitário valida a regra de negócio sem precisar iniciar Scheduler, API Server ou banco de metadados. Em aulas futuras, ampliaremos a cobertura para testes de integridade das DAGs e testes de integração.</p>
+   <p data-narration-block="aula07-voz-060">Execute:</p>
+<pre data-narration-block="aula07-voz-061"><code>pytest -q tests/unit</code></pre>
+   <p data-narration-block="aula07-voz-062">O teste unitário valida a regra de negócio sem precisar iniciar Scheduler, API Server ou banco de metadados. Em aulas futuras, ampliaremos a cobertura para testes de integridade das DAGs e testes de integração.</p>
 
    <h3>11. Checklist de qualidade do projeto</h3>
    <div class="checklist">
@@ -2602,13 +2595,13 @@ def test_lista_vazia():
    <details><summary><b>4. Por que o dag_id não deve conter a data da execução?</b></summary><p><b>Resposta:</b> Porque o dag_id identifica o workflow de forma estável. Cada execução e período são representados por DAG Runs e seus intervalos.</p></details>
    <details><summary><b>5. O que precisa ser garantido ao usar um pacote em uma DAG?</b></summary><p><b>Resposta:</b> Que o pacote e suas dependências estejam disponíveis nos componentes que fazem parsing e executam as tarefas, com versões reproduzíveis.</p></details>
 
-   <h3>13. Resumo e referências</h3>
+   <h3 data-narration-block="aula07-voz-063">13. Resumo e referências</h3>
    <ul>
-    <li>O diretório de DAGs é uma entrada de descoberta, não o local obrigatório de toda a aplicação.</li>
-    <li>O DAG Processor importa arquivos repetidamente; parsing deve ser rápido e sem efeitos colaterais.</li>
-    <li>DAGs devem orquestrar; lógica de domínio deve ser modular e testável.</li>
-    <li>Pacotes e dependências precisam estar disponíveis de forma consistente nos componentes.</li>
-    <li>IDs estáveis e configuração externa facilitam promoção entre ambientes.</li>
+    <li data-narration-block="aula07-voz-064">O diretório de DAGs é uma entrada de descoberta, não o local obrigatório de toda a aplicação.</li>
+    <li data-narration-block="aula07-voz-065">O DAG Processor importa arquivos repetidamente; parsing deve ser rápido e sem efeitos colaterais.</li>
+    <li data-narration-block="aula07-voz-066">DAGs devem orquestrar; lógica de domínio deve ser modular e testável.</li>
+    <li data-narration-block="aula07-voz-067">Pacotes e dependências precisam estar disponíveis de forma consistente nos componentes.</li>
+    <li data-narration-block="aula07-voz-068">IDs estáveis e configuração externa facilitam promoção entre ambientes.</li>
    </ul>
    <ul>
     <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/core-concepts/dags.html" target="_blank" rel="noopener">DAGs — Airflow 3.4.1</a></li>
@@ -2618,7 +2611,7 @@ def test_lista_vazia():
     <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/administration-and-deployment/dag-bundles.html" target="_blank" rel="noopener">DAG Bundles</a></li>
    </ul>
   </article>
-  <aside class="lesson-aside"><nav class="lesson-resource-menu" aria-label="Atalhos de materiais de apoio"><h3>Materiais de apoio</h3><a href="#aula07-video"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 9 6-9 6Z"/></svg><span><strong>Vídeo</strong><small>7 min 39 s</small></span></a><a href="#aula07-podcast"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/></svg><span><strong>Podcast</strong><small>21 min 58 s</small></span></a><a href="#aula07-revisao-visual"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg><span><strong>Infográfico</strong><small>Organização e arquitetura de projetos</small></span></a></nav>
+  <aside class="lesson-aside"><nav class="lesson-resource-menu" aria-label="Atalhos de materiais de apoio"><h3>Materiais de apoio</h3><a href="#aula07-narracao"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/></svg><span><strong>Narração</strong><small>Complemento da aula</small></span></a><a href="#aula07-video"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 9 6-9 6Z"/></svg><span><strong>Vídeo</strong><small>7 min 39 s</small></span></a><a href="#aula07-podcast"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/></svg><span><strong>Podcast</strong><small>21 min 58 s</small></span></a><a href="#aula07-revisao-visual"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg><span><strong>Infográfico</strong><small>Organização e arquitetura de projetos</small></span></a></nav>
    <div class="aside-card"><b>Roteiro sugerido</b><p>5 min: objetivos e arquitetura do projeto.</p><p>10 min: estrutura de diretórios.</p><p>10 min: parsing e anti-patterns.</p><p>10 min: separação da lógica de domínio.</p><p>10 min: laboratório e testes.</p><p>5 min: revisão.</p></div>
    <div class="aside-card"><b>Artefato principal</b><p>Repositório com DAGs organizadas, pacote Python de domínio e testes unitários.</p></div>
    <div class="aside-card"><b>Critério de conclusão</b><p>Você consegue organizar um projeto, explicar como o Airflow descobre DAGs e manter a lógica de negócio testável fora do arquivo de orquestração.</p></div>
@@ -2628,7 +2621,7 @@ def test_lista_vazia():
 
 <section class="panel lesson-complement" id="aula07-infografico" aria-labelledby="aula07-revisao-visual-titulo">
  <div class="eyebrow">Revisão visual · Aula 07</div>
- <figure class="lesson-figure" id="aula07-revisao-visual" aria-labelledby="aula07-revisao-visual-titulo">
+ <figure class="lesson-figure" id="aula07-revisao-visual" aria-labelledby="aula07-revisao-visual-titulo" data-narration-block="aula07-voz-069">
   <h2 id="aula07-revisao-visual-titulo">Organização e arquitetura de projetos</h2>
   <p>Depois de estudar a aula, use este mapa para revisar os conceitos e relacioná-los ao laboratório.</p>
   <a href="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/ilustracoes/aula07-arquitetura-projetos.png" target="_blank" rel="noopener" aria-label="Abrir infográfico da aula 07 em tamanho original, em nova aba">
@@ -2673,32 +2666,33 @@ def test_lista_vazia():
 <section class="course-unit" id="aula08">
  <div class="lesson-hero">
   <div class="eyebrow">MÓDULO 2 • AULA 08</div>
-  <h2>TaskFlow API em profundidade</h2>
-  <p>Domine a forma declarativa de construir workflows com Python: entenda o papel dos decorators, a criação de dependências por argumentos, o contrato de dados via XCom, múltiplas saídas e a composição entre tarefas TaskFlow e Operators tradicionais.</p>
+  <h2 data-narration-block="aula08-voz-001">TaskFlow API em profundidade</h2>
+  <p data-narration-block="aula08-voz-002">Domine a forma declarativa de construir workflows com Python: entenda o papel dos decorators, a criação de dependências por argumentos, o contrato de dados via XCom, múltiplas saídas e a composição entre tarefas TaskFlow e Operators tradicionais.</p>
   <div class="lesson-meta"><span>75 minutos</span><span>Nível: intermediário</span><span>Teoria + laboratório</span><span>Airflow 3.4.1</span></div>
  </div>
- <nav class="lesson-resources" id="aula08-materiais" aria-label="Materiais de apoio da aula"><p><b>Materiais de apoio</b><span>Escolha um complemento para revisar ou aprofundar a aula.</span></p><div class="resource-links"><a href="#aula08-video"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 9 6-9 6Z"/></svg><span><strong>Vídeo</strong><small>7 min 09 s</small></span></a><a href="#aula08-podcast"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/></svg><span><strong>Podcast</strong><small>22 min 31 s</small></span></a><a href="#aula08-revisao-visual"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg><span><strong>Infográfico</strong><small>TaskFlow API em profundidade</small></span></a></div></nav>
+ <section class="lesson-narration-download" id="aula08-narracao"><h2>Ouvir o texto da aula 08</h2><p><a href="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/narracoes/aula08-narracao-pf-dora-dad24f15276e.mp3" download target="_blank" rel="noopener">Ouvir ou baixar a narração (.mp3)</a>. A reprodução exige conexão; o áudio não está incorporado a este arquivo.</p></section>
+ <nav class="lesson-resources" id="aula08-materiais" aria-label="Materiais de apoio da aula"><p><b>Materiais de apoio</b><span>Escolha um complemento para revisar ou aprofundar a aula.</span></p><div class="resource-links"><a href="#aula08-narracao"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/></svg><span><strong>Narração</strong><small>Complemento da aula</small></span></a><a href="#aula08-video"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 9 6-9 6Z"/></svg><span><strong>Vídeo</strong><small>7 min 09 s</small></span></a><a href="#aula08-podcast"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/></svg><span><strong>Podcast</strong><small>22 min 31 s</small></span></a><a href="#aula08-revisao-visual"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg><span><strong>Infográfico</strong><small>TaskFlow API em profundidade</small></span></a></div></nav>
  <div class="lesson-layout">
   <article class="lesson-content">
-   <h3>1. Objetivos de aprendizagem</h3>
+   <h3 data-narration-block="aula08-voz-003">1. Objetivos de aprendizagem</h3>
    <ul>
-    <li>Explicar a diferença entre uma função Python comum e uma função decorada com <code>@task</code>.</li>
-    <li>Definir uma DAG com <code>@dag</code> e tarefas com <code>@task</code>, usando a API pública do Airflow 3.</li>
-    <li>Entender por que chamar uma tarefa durante a definição da DAG não executa imediatamente seu corpo Python.</li>
-    <li>Usar argumentos e retornos para criar dependências implícitas por meio de <code>XComArg</code>.</li>
-    <li>Escolher entre retorno único, dicionário completo e <code>multiple_outputs=True</code>.</li>
-    <li>Combinar TaskFlow com Operators tradicionais e reutilizar tarefas com <code>.override()</code>.</li>
-    <li>Definir limites seguros para o conteúdo transportado por XCom.</li>
+    <li data-narration-block="aula08-voz-004">Explicar a diferença entre uma função Python comum e uma função decorada com <code>@task</code>.</li>
+    <li data-narration-block="aula08-voz-005">Definir uma DAG com <code>@dag</code> e tarefas com <code>@task</code>, usando a API pública do Airflow 3.</li>
+    <li data-narration-block="aula08-voz-006">Entender por que chamar uma tarefa durante a definição da DAG não executa imediatamente seu corpo Python.</li>
+    <li data-narration-block="aula08-voz-007">Usar argumentos e retornos para criar dependências implícitas por meio de <code>XComArg</code>.</li>
+    <li data-narration-block="aula08-voz-008">Escolher entre retorno único, dicionário completo e <code>multiple_outputs=True</code>.</li>
+    <li data-narration-block="aula08-voz-009">Combinar TaskFlow com Operators tradicionais e reutilizar tarefas com <code>.override()</code>.</li>
+    <li data-narration-block="aula08-voz-010">Definir limites seguros para o conteúdo transportado por XCom.</li>
    </ul>
 
-   <h3>2. O que a TaskFlow API resolve?</h3>
-   <p>Antes da TaskFlow API, era comum criar uma instância de <code>PythonOperator</code>, configurar <code>python_callable</code>, declarar parâmetros e conectar tarefas manualmente. A TaskFlow API reduz esse código repetitivo: uma função decorada representa uma tarefa e seus argumentos/retornos expressam o fluxo de dados.</p>
-   <p>Ela não elimina o modelo central do Airflow. O Scheduler continua agendando Task Instances, os estados continuam sendo controlados pelo Airflow e os valores retornados continuam sendo armazenados e recuperados por XCom. A diferença é a experiência de autoria.</p>
-   <div class="keybox"><b>Ideia central</b><p>TaskFlow é uma API declarativa de autoria. Você descreve tarefas como funções Python e conecta o fluxo usando os valores que uma tarefa produz e outra consome. O Airflow constrói o grafo; não transforma o pipeline em uma execução Python sequencial comum.</p></div>
+   <h3 data-narration-block="aula08-voz-011">2. O que a TaskFlow API resolve?</h3>
+   <p data-narration-block="aula08-voz-012">Antes da TaskFlow API, era comum criar uma instância de <code>PythonOperator</code>, configurar <code>python_callable</code>, declarar parâmetros e conectar tarefas manualmente. A TaskFlow API reduz esse código repetitivo: uma função decorada representa uma tarefa e seus argumentos/retornos expressam o fluxo de dados.</p>
+   <p data-narration-block="aula08-voz-013">Ela não elimina o modelo central do Airflow. O Scheduler continua agendando Task Instances, os estados continuam sendo controlados pelo Airflow e os valores retornados continuam sendo armazenados e recuperados por XCom. A diferença é a experiência de autoria.</p>
+   <div class="keybox" data-narration-block="aula08-voz-014"><b>Ideia central</b><p>TaskFlow é uma API declarativa de autoria. Você descreve tarefas como funções Python e conecta o fluxo usando os valores que uma tarefa produz e outra consome. O Airflow constrói o grafo; não transforma o pipeline em uma execução Python sequencial comum.</p></div>
 
-   <h3>3. Os dois decorators fundamentais: <code>@dag</code> e <code>@task</code></h3>
-   <p>Em Airflow 3.x, os exemplos atuais de autoria devem importar <code>dag</code> e <code>task</code> de <code>airflow.sdk</code>. O decorator <code>@dag</code> transforma uma função de fábrica em uma definição de DAG. O decorator <code>@task</code> transforma uma função Python em uma tarefa que será executada pelo Airflow.</p>
-<pre class="codebox"><code>import pendulum
+   <h3 data-narration-block="aula08-voz-015">3. Os dois decorators fundamentais: <code>@dag</code> e <code>@task</code></h3>
+   <p data-narration-block="aula08-voz-016">Em Airflow 3.x, os exemplos atuais de autoria devem importar <code>dag</code> e <code>task</code> de <code>airflow.sdk</code>. O decorator <code>@dag</code> transforma uma função de fábrica em uma definição de DAG. O decorator <code>@task</code> transforma uma função Python em uma tarefa que será executada pelo Airflow.</p>
+<pre class="codebox" data-narration-block="aula08-voz-017"><code>import pendulum
 from airflow.sdk import dag, task
 
 @dag(
@@ -2730,16 +2724,16 @@ def pipeline_taskflow():
     publicar(dados_validos)
 
 pipeline_taskflow()</code></pre>
-   <p>O decorator <code>@dag</code> recebe configurações da DAG. A função decorada é executada durante a construção do grafo para declarar tarefas e dependências. Já o corpo das funções <code>@task</code> será executado posteriormente, em runtime, por uma Task Instance.</p>
-   <div class="callout"><b>Atenção ao momento de execução</b><p>As chamadas <code>extrair()</code>, <code>validar(...)</code> e <code>publicar(...)</code> dentro da função da DAG constroem o grafo. Elas não executam imediatamente as instruções do corpo das tarefas. O resultado da chamada é uma referência ao valor que será produzido durante a execução.</p></div>
+   <p data-narration-block="aula08-voz-018">O decorator <code>@dag</code> recebe configurações da DAG. A função decorada é executada durante a construção do grafo para declarar tarefas e dependências. Já o corpo das funções <code>@task</code> será executado posteriormente, em runtime, por uma Task Instance.</p>
+   <div class="callout" data-narration-block="aula08-voz-019"><b>Atenção ao momento de execução</b><p>As chamadas <code>extrair()</code>, <code>validar(...)</code> e <code>publicar(...)</code> dentro da função da DAG constroem o grafo. Elas não executam imediatamente as instruções do corpo das tarefas. O resultado da chamada é uma referência ao valor que será produzido durante a execução.</p></div>
 
-   <h3>4. Dependências implícitas e o papel do XComArg</h3>
-   <p>Quando uma tarefa TaskFlow é chamada durante a definição da DAG, o Airflow retorna um objeto de referência, normalmente um <code>XComArg</code>. Esse objeto representa o resultado futuro da tarefa. Quando ele é passado como argumento para outra tarefa, o Airflow identifica a dependência e cria a aresta no grafo.</p>
-<pre class="codebox"><code>resultado_extracao = extrair()
+   <h3 data-narration-block="aula08-voz-020">4. Dependências implícitas e o papel do XComArg</h3>
+   <p data-narration-block="aula08-voz-021">Quando uma tarefa TaskFlow é chamada durante a definição da DAG, o Airflow retorna um objeto de referência, normalmente um <code>XComArg</code>. Esse objeto representa o resultado futuro da tarefa. Quando ele é passado como argumento para outra tarefa, o Airflow identifica a dependência e cria a aresta no grafo.</p>
+<pre class="codebox" data-narration-block="aula08-voz-022"><code>resultado_extracao = extrair()
 resultado_validacao = validar(resultado_extracao)
 publicar(resultado_validacao)</code></pre>
-   <p>O grafo resultante é <code>extrair → validar → publicar</code>. O Python não está passando o dicionário real entre funções nesse momento. Está passando referências que o Airflow resolverá quando as tarefas forem executadas.</p>
-   <table class="compare">
+   <p data-narration-block="aula08-voz-023">O grafo resultante é <code>extrair → validar → publicar</code>. O Python não está passando o dicionário real entre funções nesse momento. Está passando referências que o Airflow resolverá quando as tarefas forem executadas.</p>
+   <table class="compare" data-narration-block="aula08-voz-024">
     <thead><tr><th>Expressão no arquivo DAG</th><th>Significado durante a construção</th></tr></thead>
     <tbody>
      <tr><td><code>dados = extrair()</code></td><td>Cria/declara a tarefa e obtém uma referência ao seu retorno.</td></tr>
@@ -2747,22 +2741,22 @@ publicar(resultado_validacao)</code></pre>
      <tr><td><code>publicar(dados_validos)</code></td><td>Declara outra tarefa dependente do resultado da validação.</td></tr>
     </tbody>
    </table>
-   <p>Dependências também podem ser declaradas explicitamente com <code>&gt;&gt;</code> e <code>&lt;&lt;</code> quando necessário, mas a passagem de XComArgs costuma deixar o fluxo de dados mais legível.</p>
+   <p data-narration-block="aula08-voz-025">Dependências também podem ser declaradas explicitamente com <code>&gt;&gt;</code> e <code>&lt;&lt;</code> quando necessário, mas a passagem de XComArgs costuma deixar o fluxo de dados mais legível.</p>
 
-   <h3>5. XCom: transporte de pequenos resultados entre tarefas</h3>
-   <p>Tasks são isoladas: podem executar em processos, containers, workers ou máquinas diferentes. Uma variável Python em memória não é compartilhada automaticamente entre elas. XCom é o mecanismo do Airflow para comunicar pequenos valores serializáveis entre Task Instances, normalmente associados a uma execução específica da DAG.</p>
+   <h3 data-narration-block="aula08-voz-026">5. XCom: transporte de pequenos resultados entre tarefas</h3>
+   <p data-narration-block="aula08-voz-027">Tasks são isoladas: podem executar em processos, containers, workers ou máquinas diferentes. Uma variável Python em memória não é compartilhada automaticamente entre elas. XCom é o mecanismo do Airflow para comunicar pequenos valores serializáveis entre Task Instances, normalmente associados a uma execução específica da DAG.</p>
    <ul>
-    <li>Uma tarefa TaskFlow publica automaticamente seu valor de retorno na chave padrão <code>return_value</code>.</li>
-    <li>Uma tarefa downstream pode consumir esse valor por meio do argumento recebido como XComArg.</li>
-    <li>Os valores precisam ser serializáveis conforme as configurações e os serializers disponíveis.</li>
-    <li>XCom não é um mecanismo de transporte de grandes datasets nem um substituto para GCS, BigQuery, bancos ou armazenamento de objetos.</li>
+    <li data-narration-block="aula08-voz-028">Uma tarefa TaskFlow publica automaticamente seu valor de retorno na chave padrão <code>return_value</code>.</li>
+    <li data-narration-block="aula08-voz-029">Uma tarefa downstream pode consumir esse valor por meio do argumento recebido como XComArg.</li>
+    <li data-narration-block="aula08-voz-030">Os valores precisam ser serializáveis conforme as configurações e os serializers disponíveis.</li>
+    <li data-narration-block="aula08-voz-031">XCom não é um mecanismo de transporte de grandes datasets nem um substituto para GCS, BigQuery, bancos ou armazenamento de objetos.</li>
    </ul>
-   <div class="keybox"><b>Regra prática para engenharia de dados</b><p>Retorne metadados: caminho de um arquivo no GCS, nome de uma tabela, contagem de linhas, identificador de lote, status ou parâmetros de consulta. Não retorne DataFrames, arquivos, grandes listas de registros ou conteúdo de tabelas. Grave os dados no sistema apropriado e passe apenas a referência.</p></div>
-   <p><b>Nuance:</b> o Airflow oferece backend de XCom baseado em object storage para cenários específicos em que valores maiores precisam ser armazenados fora do banco de metadados. Isso não muda o princípio de arquitetura: datasets de produção devem residir em sistemas de armazenamento/processamento próprios, e o XCom deve continuar representando a comunicação operacional entre tarefas.</p>
+   <div class="keybox" data-narration-block="aula08-voz-032"><b>Regra prática para engenharia de dados</b><p>Retorne metadados: caminho de um arquivo no GCS, nome de uma tabela, contagem de linhas, identificador de lote, status ou parâmetros de consulta. Não retorne DataFrames, arquivos, grandes listas de registros ou conteúdo de tabelas. Grave os dados no sistema apropriado e passe apenas a referência.</p></div>
+   <p data-narration-block="aula08-voz-033"><b>Nuance:</b> o Airflow oferece backend de XCom baseado em object storage para cenários específicos em que valores maiores precisam ser armazenados fora do banco de metadados. Isso não muda o princípio de arquitetura: datasets de produção devem residir em sistemas de armazenamento/processamento próprios, e o XCom deve continuar representando a comunicação operacional entre tarefas.</p>
 
-   <h3>6. Dicionários e múltiplas saídas</h3>
-   <p>Por padrão, o retorno de um dicionário pode ser tratado como um único valor de retorno. Se você deseja que cada chave seja publicada como uma saída XCom separada, configure <code>multiple_outputs=True</code>.</p>
-<pre class="codebox"><code>@task(multiple_outputs=True)
+   <h3 data-narration-block="aula08-voz-034">6. Dicionários e múltiplas saídas</h3>
+   <p data-narration-block="aula08-voz-035">Por padrão, o retorno de um dicionário pode ser tratado como um único valor de retorno. Se você deseja que cada chave seja publicada como uma saída XCom separada, configure <code>multiple_outputs=True</code>.</p>
+<pre class="codebox" data-narration-block="aula08-voz-036"><code>@task(multiple_outputs=True)
 def coletar_metricas():
     return {
         "linhas_lidas": 15000,
@@ -2780,8 +2774,8 @@ registrar_resumo(
     linhas_lidas=metricas["linhas_lidas"],
     arquivo_uri=metricas["arquivo_uri"],
 )</code></pre>
-   <p>Com <code>multiple_outputs=True</code>, as chaves podem ser referenciadas individualmente. Sem essa opção, passe o dicionário inteiro para a próxima tarefa e acesse as chaves dentro dela. Escolha o formato que deixa o contrato entre tarefas mais claro; não fragmente saídas sem necessidade.</p>
-   <table class="compare">
+   <p data-narration-block="aula08-voz-037">Com <code>multiple_outputs=True</code>, as chaves podem ser referenciadas individualmente. Sem essa opção, passe o dicionário inteiro para a próxima tarefa e acesse as chaves dentro dela. Escolha o formato que deixa o contrato entre tarefas mais claro; não fragmente saídas sem necessidade.</p>
+   <table class="compare" data-narration-block="aula08-voz-038">
     <thead><tr><th>Estratégia</th><th>Quando usar</th><th>Trade-off</th></tr></thead>
     <tbody>
      <tr><td>Retorno simples</td><td>Uma informação pequena e bem definida.</td><td>Contrato simples e direto.</td></tr>
@@ -2790,9 +2784,9 @@ registrar_resumo(
     </tbody>
    </table>
 
-   <h3>7. Composição com Operators tradicionais</h3>
-   <p>TaskFlow e Operators não são abordagens mutuamente exclusivas. É comum usar TaskFlow para lógica Python própria e um Operator quando existe uma integração pronta ou quando o Operator oferece melhor abstração operacional. O atributo <code>.output</code> de um Operator pode ser consumido por uma tarefa TaskFlow, e um XComArg pode alimentar parâmetros templated de Operators compatíveis.</p>
-<pre class="codebox"><code>from airflow.sdk import dag, task
+   <h3 data-narration-block="aula08-voz-039">7. Composição com Operators tradicionais</h3>
+   <p data-narration-block="aula08-voz-040">TaskFlow e Operators não são abordagens mutuamente exclusivas. É comum usar TaskFlow para lógica Python própria e um Operator quando existe uma integração pronta ou quando o Operator oferece melhor abstração operacional. O atributo <code>.output</code> de um Operator pode ser consumido por uma tarefa TaskFlow, e um XComArg pode alimentar parâmetros templated de Operators compatíveis.</p>
+<pre class="codebox" data-narration-block="aula08-voz-041"><code>from airflow.sdk import dag, task
 from airflow.providers.standard.operators.bash import BashOperator
 import pendulum
 
@@ -2815,11 +2809,11 @@ def fluxo_hibrido():
     registrar_saida(preparar.output)
 
 fluxo_hibrido()</code></pre>
-   <p>O exemplo ilustra a composição usando a saída do Operator. Para que um Operator produza valor consumível, ele precisa publicar esse resultado em XCom — por exemplo, por meio do comportamento de retorno e de <code>do_xcom_push</code> suportado pelo Operator. Verifique a documentação do provider e do Operator específico.</p>
+   <p data-narration-block="aula08-voz-042">O exemplo ilustra a composição usando a saída do Operator. Para que um Operator produza valor consumível, ele precisa publicar esse resultado em XCom — por exemplo, por meio do comportamento de retorno e de <code>do_xcom_push</code> suportado pelo Operator. Verifique a documentação do provider e do Operator específico.</p>
 
-   <h3>8. Reutilização e personalização com <code>.override()</code></h3>
-   <p>Uma função decorada pode ser reutilizada em mais de um ponto da DAG ou em diferentes DAGs. O método <code>.override()</code> permite personalizar atributos da tarefa em uma chamada, como <code>task_id</code>, número de retries ou pool, sem duplicar a função Python.</p>
-<pre class="codebox"><code>@task(retries=1)
+   <h3 data-narration-block="aula08-voz-043">8. Reutilização e personalização com <code>.override()</code></h3>
+   <p data-narration-block="aula08-voz-044">Uma função decorada pode ser reutilizada em mais de um ponto da DAG ou em diferentes DAGs. O método <code>.override()</code> permite personalizar atributos da tarefa em uma chamada, como <code>task_id</code>, número de retries ou pool, sem duplicar a função Python.</p>
+<pre class="codebox" data-narration-block="aula08-voz-045"><code>@task(retries=1)
 def validar_arquivo(uri: str):
     print(f"Validando {uri}")
 
@@ -2832,11 +2826,11 @@ validar_arquivo.override(
     task_id="validar_silver",
     retries=2,
 )("gs://lake/silver/vendas/")</code></pre>
-   <p>Use IDs distintos e estáveis para cada instância. A reutilização deve simplificar a manutenção, não esconder diferenças relevantes entre etapas.</p>
+   <p data-narration-block="aula08-voz-046">Use IDs distintos e estáveis para cada instância. A reutilização deve simplificar a manutenção, não esconder diferenças relevantes entre etapas.</p>
 
-   <h3>9. Contexto de execução dentro de uma tarefa</h3>
-   <p>O contexto do Airflow só existe em runtime. No Airflow 3.x, você pode solicitar explicitamente argumentos de contexto suportados na assinatura da função ou obter o contexto corrente com a API apropriada. Prefira declarar apenas o que a tarefa realmente utiliza.</p>
-<pre class="codebox"><code>from airflow.sdk import task
+   <h3 data-narration-block="aula08-voz-047">9. Contexto de execução dentro de uma tarefa</h3>
+   <p data-narration-block="aula08-voz-048">O contexto do Airflow só existe em runtime. No Airflow 3.x, você pode solicitar explicitamente argumentos de contexto suportados na assinatura da função ou obter o contexto corrente com a API apropriada. Prefira declarar apenas o que a tarefa realmente utiliza.</p>
+<pre class="codebox" data-narration-block="aula08-voz-049"><code>from airflow.sdk import task
 from airflow.sdk.types import DagRunProtocol
 from airflow.sdk import TaskInstance
 
@@ -2845,18 +2839,18 @@ def logar_execucao(task_instance: TaskInstance, dag_run: DagRunProtocol):
     print(f"DAG run: {dag_run.run_id}")
     print(f"Task: {task_instance.task_id}")
     print(f"Tentativa: {task_instance.try_number}")</code></pre>
-   <p>Evite depender de variáveis globais mutáveis ou de valores calculados durante o parsing. Informações de execução devem ser lidas em runtime, dentro da tarefa. A Aula 09 aprofundará Params, templates e contexto.</p>
+   <p data-narration-block="aula08-voz-050">Evite depender de variáveis globais mutáveis ou de valores calculados durante o parsing. Informações de execução devem ser lidas em runtime, dentro da tarefa. A Aula 09 aprofundará Params, templates e contexto.</p>
 
-   <h3>10. Boas práticas e erros comuns</h3>
+   <h3 data-narration-block="aula08-voz-051">10. Boas práticas e erros comuns</h3>
    <ul>
-    <li><b>Não processe grandes volumes em XCom:</b> use GCS, BigQuery, bancos ou serviços de processamento e passe referências.</li>
-    <li><b>Não confunda declaração com execução:</b> chamar a função decorada no corpo da DAG constrói o grafo.</li>
-    <li><b>Evite lógica pesada no escopo global:</b> mantenha parsing rápido e determinístico.</li>
-    <li><b>Defina contratos claros:</b> documente tipo, significado e unidade dos valores retornados.</li>
-    <li><b>Prefira dados serializáveis:</b> não dependa de objetos arbitrários que o ambiente não consegue serializar.</li>
-    <li><b>Projete tarefas idempotentes:</b> retries podem executar novamente o corpo da tarefa.</li>
-    <li><b>Não use XCom como banco de estado:</b> XCom é comunicação entre tarefas de uma execução, não armazenamento durável de negócio.</li>
-    <li><b>Escolha a abstração certa:</b> TaskFlow para funções Python; Operators para integrações e operações já encapsuladas.</li>
+    <li data-narration-block="aula08-voz-052"><b>Não processe grandes volumes em XCom:</b> use GCS, BigQuery, bancos ou serviços de processamento e passe referências.</li>
+    <li data-narration-block="aula08-voz-053"><b>Não confunda declaração com execução:</b> chamar a função decorada no corpo da DAG constrói o grafo.</li>
+    <li data-narration-block="aula08-voz-054"><b>Evite lógica pesada no escopo global:</b> mantenha parsing rápido e determinístico.</li>
+    <li data-narration-block="aula08-voz-055"><b>Defina contratos claros:</b> documente tipo, significado e unidade dos valores retornados.</li>
+    <li data-narration-block="aula08-voz-056"><b>Prefira dados serializáveis:</b> não dependa de objetos arbitrários que o ambiente não consegue serializar.</li>
+    <li data-narration-block="aula08-voz-057"><b>Projete tarefas idempotentes:</b> retries podem executar novamente o corpo da tarefa.</li>
+    <li data-narration-block="aula08-voz-058"><b>Não use XCom como banco de estado:</b> XCom é comunicação entre tarefas de uma execução, não armazenamento durável de negócio.</li>
+    <li data-narration-block="aula08-voz-059"><b>Escolha a abstração certa:</b> TaskFlow para funções Python; Operators para integrações e operações já encapsuladas.</li>
    </ul>
 
    <h3>11. Laboratório prático — pipeline de vendas com TaskFlow</h3>
@@ -2941,14 +2935,14 @@ academy_taskflow_vendas()</code></pre>
    <details><summary><b>4. Por que não retornar um DataFrame grande por XCom?</b></summary><p><b>Resposta:</b> XCom foi projetado para pequenos valores serializáveis. Grandes objetos pressionam o banco/metadados e acoplam tarefas ao transporte de dados. Armazene o dataset em GCS/BigQuery e passe uma referência.</p></details>
    <details><summary><b>5. TaskFlow substitui todos os Operators?</b></summary><p><b>Resposta:</b> Não. As duas abordagens podem coexistir. TaskFlow é apropriada para funções Python; Operators encapsulam operações e integrações específicas.</p></details>
 
-   <h3>14. Resumo e referências oficiais</h3>
+   <h3 data-narration-block="aula08-voz-060">14. Resumo e referências oficiais</h3>
    <ul>
-    <li>TaskFlow simplifica a autoria sem alterar o modelo de execução distribuída do Airflow.</li>
-    <li><code>@dag</code> define a DAG; <code>@task</code> transforma funções em tarefas executáveis.</li>
-    <li>Chamadas TaskFlow durante a definição constroem o grafo; não executam o corpo da função.</li>
-    <li>XComArg representa valores futuros e permite dependências implícitas.</li>
-    <li>XCom deve transportar pequenos metadados e referências, nunca grandes datasets.</li>
-    <li>TaskFlow pode ser combinado com Operators tradicionais e tarefas reutilizadas com <code>.override()</code>.</li>
+    <li data-narration-block="aula08-voz-061">TaskFlow simplifica a autoria sem alterar o modelo de execução distribuída do Airflow.</li>
+    <li data-narration-block="aula08-voz-062"><code>@dag</code> define a DAG; <code>@task</code> transforma funções em tarefas executáveis.</li>
+    <li data-narration-block="aula08-voz-063">Chamadas TaskFlow durante a definição constroem o grafo; não executam o corpo da função.</li>
+    <li data-narration-block="aula08-voz-064">XComArg representa valores futuros e permite dependências implícitas.</li>
+    <li data-narration-block="aula08-voz-065">XCom deve transportar pequenos metadados e referências, nunca grandes datasets.</li>
+    <li data-narration-block="aula08-voz-066">TaskFlow pode ser combinado com Operators tradicionais e tarefas reutilizadas com <code>.override()</code>.</li>
    </ul>
    <ul>
     <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/core-concepts/taskflow.html" target="_blank" rel="noopener">TaskFlow — Airflow 3.4.1</a></li>
@@ -2956,7 +2950,7 @@ academy_taskflow_vendas()</code></pre>
     <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/tutorial/taskflow.html" target="_blank" rel="noopener">Tutorial oficial de TaskFlow API</a></li>
    </ul>
   </article>
-  <aside class="lesson-aside"><nav class="lesson-resource-menu" aria-label="Atalhos de materiais de apoio"><h3>Materiais de apoio</h3><a href="#aula08-video"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 9 6-9 6Z"/></svg><span><strong>Vídeo</strong><small>7 min 09 s</small></span></a><a href="#aula08-podcast"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/></svg><span><strong>Podcast</strong><small>22 min 31 s</small></span></a><a href="#aula08-revisao-visual"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg><span><strong>Infográfico</strong><small>TaskFlow API em profundidade</small></span></a></nav>
+  <aside class="lesson-aside"><nav class="lesson-resource-menu" aria-label="Atalhos de materiais de apoio"><h3>Materiais de apoio</h3><a href="#aula08-narracao"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/></svg><span><strong>Narração</strong><small>Complemento da aula</small></span></a><a href="#aula08-video"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 9 6-9 6Z"/></svg><span><strong>Vídeo</strong><small>7 min 09 s</small></span></a><a href="#aula08-podcast"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/></svg><span><strong>Podcast</strong><small>22 min 31 s</small></span></a><a href="#aula08-revisao-visual"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg><span><strong>Infográfico</strong><small>TaskFlow API em profundidade</small></span></a></nav>
    <div class="aside-card"><b>Roteiro sugerido</b><p>8 min: motivação e conceitos.</p><p>12 min: @dag, @task e XComArg.</p><p>12 min: XCom e múltiplas saídas.</p><p>10 min: composição com Operators e override.</p><p>25 min: laboratório.</p><p>8 min: avaliação e revisão.</p></div>
    <div class="aside-card"><b>Artefato principal</b><p>DAG TaskFlow de vendas com três tarefas, contrato de metadados, múltiplas saídas e validação local.</p></div>
    <div class="aside-card"><b>Conexão com GCP</b><p>Em pipelines reais, grave dados no GCS/BigQuery e use XCom para transmitir URI, partição, contagem e identificador de lote. O processamento pesado fica no serviço especializado.</p></div>
@@ -2967,7 +2961,7 @@ academy_taskflow_vendas()</code></pre>
 
 <section class="panel lesson-complement" id="aula08-infografico" aria-labelledby="aula08-revisao-visual-titulo">
  <div class="eyebrow">Revisão visual · Aula 08</div>
- <figure class="lesson-figure" id="aula08-revisao-visual" aria-labelledby="aula08-revisao-visual-titulo">
+ <figure class="lesson-figure" id="aula08-revisao-visual" aria-labelledby="aula08-revisao-visual-titulo" data-narration-block="aula08-voz-067">
   <h2 id="aula08-revisao-visual-titulo">TaskFlow API em profundidade</h2>
   <p>Depois de estudar a aula, use este mapa para revisar os conceitos e relacioná-los ao laboratório.</p>
   <a href="https://academy.ligadokodigo.com.br/cursos/airflow-academy/assets/ilustracoes/aula08-taskflow-api.png" target="_blank" rel="noopener" aria-label="Abrir infográfico da aula 08 em tamanho original, em nova aba">
@@ -12809,7 +12803,7 @@ def test_grafo_do_projeto():
   </main>
 </div>
 <p id="appStatus" class="app-status" role="status" aria-live="polite" hidden></p>
-<script id="course-data" type="application/json">{"topics": [{"id": "m01-t01", "texto": "Orquestração: workflows, ETL, ELT, batch e event-driven", "chaveAntiga": "0-0", "module": 1}, {"id": "m01-t02", "texto": "Quando usar Airflow — e quando não usar", "chaveAntiga": "0-1", "module": 1}, {"id": "m01-t03", "texto": "Arquitetura do Airflow 2.x: Scheduler, Webserver, Executor, Workers e Metadata DB", "chaveAntiga": "0-2", "module": 1}, {"id": "m01-t04", "texto": "Visão da arquitetura Airflow 3.x e principais mudanças conceituais", "chaveAntiga": "0-3", "module": 1}, {"id": "m01-t05", "texto": "DAG, DAG Run, Task Instance, Operator e estados de execução", "chaveAntiga": "0-4", "module": 1}, {"id": "m01-t06", "texto": "Instalação reproduzível com Docker Compose desde o primeiro laboratório", "chaveAntiga": "0-5", "module": 1}, {"id": "m01-t07", "texto": "Visão geral do Astro CLI como alternativa de ambiente de desenvolvimento", "chaveAntiga": "0-6", "module": 1}, {"id": "m01-t08", "texto": "Primeira DAG: executar, inspecionar logs e entender o ciclo de vida", "chaveAntiga": "0-7", "module": 1}, {"id": "m02-t01", "texto": "Estrutura de projeto e definição de DAGs", "chaveAntiga": "1-0", "module": 2}, {"id": "m02-t02", "texto": "TaskFlow API: decorators @dag e @task como abordagem principal", "chaveAntiga": "1-1", "module": 2}, {"id": "m02-t03", "texto": "Passagem de parâmetros e contexto de execução", "chaveAntiga": "1-2", "module": 2}, {"id": "m02-t04", "texto": "Operators tradicionais: PythonOperator, BashOperator e EmptyOperator — quando usar", "chaveAntiga": "1-3", "module": 2}, {"id": "m02-t05", "texto": "Dependências, tasks, pools e configurações básicas", "chaveAntiga": "1-4", "module": 2}, {"id": "m02-t06", "texto": "logical_date: significado e diferenças em relação ao antigo execution_date", "chaveAntiga": "1-5", "module": 2}, {"id": "m02-t07", "texto": "data_interval_start e data_interval_end: janelas de dados e processamento", "chaveAntiga": "1-6", "module": 2}, {"id": "m02-t08", "texto": "Schedule, cron expressions, presets e data intervals", "chaveAntiga": "1-7", "module": 2}, {"id": "m02-t09", "texto": "Catchup, Backfill, execução manual e reprocessamento", "chaveAntiga": "1-8", "module": 2}, {"id": "m02-t10", "texto": "Custom Timetables: cenários de calendários e janelas específicas", "chaveAntiga": "1-9", "module": 2}, {"id": "m03-t01", "texto": "XCom: comunicação entre tasks, serialização e limites de payload", "chaveAntiga": "2-0", "module": 3}, {"id": "m03-t02", "texto": "Templates Jinja e contexto de execução", "chaveAntiga": "2-1", "module": 3}, {"id": "m03-t03", "texto": "Branching, ShortCircuit e Trigger Rules", "chaveAntiga": "2-2", "module": 3}, {"id": "m03-t04", "texto": "Task Groups e organização de DAGs complexas", "chaveAntiga": "2-3", "module": 3}, {"id": "m03-t05", "texto": "Dynamic Task Mapping para listas de trabalho variáveis", "chaveAntiga": "2-4", "module": 3}, {"id": "m03-t06", "texto": "Sensors tradicionais, timeouts, modos poke/reschedule e deferrable operators", "chaveAntiga": "2-5", "module": 3}, {"id": "m03-t07", "texto": "Data-Aware Scheduling: conceito e eventos de atualização de dados", "chaveAntiga": "2-6", "module": 3}, {"id": "m03-t08", "texto": "Datasets no Airflow 2.x: produtores, consumidores e dependências", "chaveAntiga": "2-7", "module": 3}, {"id": "m03-t09", "texto": "Assets no Airflow 3.x: definição, atualização e agendamento orientado a assets", "chaveAntiga": "2-8", "module": 3}, {"id": "m03-t10", "texto": "Comparação prática de compatibilidade entre Datasets 2.x e Assets 3.x", "chaveAntiga": "2-9", "module": 3}, {"id": "m04-t01", "texto": "Providers, Hooks, Operators e Connections", "chaveAntiga": "3-0", "module": 4}, {"id": "m04-t02", "texto": "Consumo de APIs REST: paginação, autenticação, rate limit e retries", "chaveAntiga": "3-1", "module": 4}, {"id": "m04-t03", "texto": "Integração com PostgreSQL e bancos relacionais", "chaveAntiga": "3-2", "module": 4}, {"id": "m04-t04", "texto": "Google Cloud Storage: upload, download, objetos e organização de zonas", "chaveAntiga": "3-3", "module": 4}, {"id": "m04-t05", "texto": "BigQuery: jobs, consultas, carga e operadores do provider Google", "chaveAntiga": "3-4", "module": 4}, {"id": "m04-t06", "texto": "Dataproc tradicional: criação, execução de jobs e ciclo de vida de cluster", "chaveAntiga": "3-5", "module": 4}, {"id": "m04-t07", "texto": "Dataproc Serverless: batches PySpark e DataprocCreateBatchOperator", "chaveAntiga": "3-6", "module": 4}, {"id": "m04-t08", "texto": "Setup e Teardown Tasks: provisionar e liberar recursos temporários", "chaveAntiga": "3-7", "module": 4}, {"id": "m04-t09", "texto": "Garantia de limpeza em falhas e regras de trigger para teardown", "chaveAntiga": "3-8", "module": 4}, {"id": "m04-t10", "texto": "Segredos, credenciais e separação entre lógica de negócio e orquestração", "chaveAntiga": "3-9", "module": 4}, {"id": "m05-t01", "texto": "Retries, retry_delay, execution_timeout e timeouts de sensores", "chaveAntiga": "4-0", "module": 5}, {"id": "m05-t02", "texto": "Tratamento de exceções e falhas esperadas", "chaveAntiga": "4-1", "module": 5}, {"id": "m05-t03", "texto": "Callbacks de sucesso, falha e notificações", "chaveAntiga": "4-2", "module": 5}, {"id": "m05-t04", "texto": "Idempotência: chaves, partições, MERGE e escrita segura", "chaveAntiga": "4-3", "module": 5}, {"id": "m05-t05", "texto": "Reprocessamento, backfill e recuperação sem duplicidade", "chaveAntiga": "4-4", "module": 5}, {"id": "m05-t06", "texto": "Logs de tasks, contexto e correlação de execuções", "chaveAntiga": "4-5", "module": 5}, {"id": "m05-t07", "texto": "Métricas, alertas e monitoramento operacional", "chaveAntiga": "4-6", "module": 5}, {"id": "m05-t08", "texto": "SLAs, deadlines e expectativas de conclusão", "chaveAntiga": "4-7", "module": 5}, {"id": "m05-t09", "texto": "Pools, limites de concorrência e proteção de sistemas externos", "chaveAntiga": "4-8", "module": 5}, {"id": "m06-t01", "texto": "Topologias de implantação e componentes operacionais", "chaveAntiga": "5-0", "module": 6}, {"id": "m06-t02", "texto": "LocalExecutor, CeleryExecutor e KubernetesExecutor: diferenças e trade-offs", "chaveAntiga": "5-1", "module": 6}, {"id": "m06-t03", "texto": "Workers, filas, paralelismo, pools e capacidade", "chaveAntiga": "5-2", "module": 6}, {"id": "m06-t04", "texto": "Metadata Database: papel, conexão, backup e manutenção", "chaveAntiga": "5-3", "module": 6}, {"id": "m06-t05", "texto": "Docker Compose: volumes, redes, variáveis, health checks e tuning", "chaveAntiga": "5-4", "module": 6}, {"id": "m06-t06", "texto": "Separação de ambientes e configuração por variáveis", "chaveAntiga": "5-5", "module": 6}, {"id": "m06-t07", "texto": "Autenticação, autorização, RBAC e princípio do menor privilégio", "chaveAntiga": "5-6", "module": 6}, {"id": "m06-t08", "texto": "Segurança de conexões, secrets backend e gestão de credenciais", "chaveAntiga": "5-7", "module": 6}, {"id": "m06-t09", "texto": "Introdução a Kubernetes e padrões de execução distribuída", "chaveAntiga": "5-8", "module": 6}, {"id": "m07-t01", "texto": "Cloud Composer: arquitetura gerenciada e responsabilidades operacionais", "chaveAntiga": "6-0", "module": 7}, {"id": "m07-t02", "texto": "Composer 2 e Composer 3: diferenças de arquitetura e disponibilidade", "chaveAntiga": "6-1", "module": 7}, {"id": "m07-t03", "texto": "Deploy de DAGs e providers no Composer", "chaveAntiga": "6-2", "module": 7}, {"id": "m07-t04", "texto": "Airflow local com Application Default Credentials (ADC)", "chaveAntiga": "6-3", "module": 7}, {"id": "m07-t05", "texto": "Acesso do ambiente local a buckets GCS e datasets BigQuery", "chaveAntiga": "6-4", "module": 7}, {"id": "m07-t06", "texto": "Service Accounts, IAM e princípio do menor privilégio", "chaveAntiga": "6-5", "module": 7}, {"id": "m07-t07", "texto": "Secret Manager e gerenciamento de credenciais", "chaveAntiga": "6-6", "module": 7}, {"id": "m07-t08", "texto": "Terraform ou CLI para criar, atualizar e destruir ambientes de laboratório", "chaveAntiga": "6-7", "module": 7}, {"id": "m07-t09", "texto": "Estratégia de desligamento/destruição após testes e controle de custos", "chaveAntiga": "6-8", "module": 7}, {"id": "m07-t10", "texto": "CI/CD de DAGs com GitHub Actions e validações automatizadas", "chaveAntiga": "6-9", "module": 7}, {"id": "m08-t01", "texto": "Estrutura de repositório e organização de DAGs por domínio", "chaveAntiga": "7-0", "module": 8}, {"id": "m08-t02", "texto": "Separação de lógica de negócio, bibliotecas e código de orquestração", "chaveAntiga": "7-1", "module": 8}, {"id": "m08-t03", "texto": "Configuração por ambiente e reutilização segura", "chaveAntiga": "7-2", "module": 8}, {"id": "m08-t04", "texto": "Testes unitários de funções e validação de importação de DAGs", "chaveAntiga": "7-3", "module": 8}, {"id": "m08-t05", "texto": "Testes de integração e estratégia de ambientes", "chaveAntiga": "7-4", "module": 8}, {"id": "m08-t06", "texto": "CI/CD com GitHub Actions: lint, testes e publicação", "chaveAntiga": "7-5", "module": 8}, {"id": "m08-t07", "texto": "Observabilidade, documentação e runbooks", "chaveAntiga": "7-6", "module": 8}, {"id": "m08-t08", "texto": "Revisão de arquitetura, segurança, custos e escalabilidade", "chaveAntiga": "7-7", "module": 8}, {"id": "m08-t09", "texto": "Checklist de prontidão para produção e apresentação técnica", "chaveAntiga": "7-8", "module": 8}], "lessons": ["aula01", "aula02", "aula03", "aula04", "aula05", "aula06", "aula07", "aula08", "aula09", "aula10", "aula11", "aula12", "aula13", "aula14", "aula15", "aula16", "aula17", "aula18", "aula19", "m04-a01", "m04-a02", "m04-a03", "m04-a04", "m04-a05", "m04-a06", "aula20", "aula21", "aula22", "aula23", "aula24", "aula25", "aula26", "aula27", "aula28", "aula29", "aula30", "aula31", "aula32", "aula33", "aula34", "aula35", "aula36", "aula37", "aula38", "aula39", "aula40", "aula41", "aula42", "aula43", "aula44", "aula45"], "modules": [{"id": 1, "title": "Fundamentos, arquitetura e ambiente local", "url": "modulos/modulo01.html"}, {"id": 2, "title": "DAGs, TaskFlow API e semântica de tempo", "url": "modulos/modulo02.html"}, {"id": 3, "title": "Workflows avançados e orquestração orientada a dados", "url": "modulos/modulo03.html"}, {"id": 4, "title": "Integrações, providers e ciclo de vida de recursos", "url": "modulos/modulo04.html"}, {"id": 5, "title": "Confiabilidade, idempotência e observabilidade", "url": "modulos/modulo05.html"}, {"id": 6, "title": "Segurança, governança e ambientes", "url": "modulos/modulo06.html"}, {"id": 7, "title": "Airflow na Google Cloud: Composer e operação econômica", "url": "modulos/modulo07.html"}, {"id": 8, "title": "Arquitetura, qualidade, testes e preparação para produção", "url": "modulos/modulo08.html"}], "anchors": {"inicio": "index.html", "progressText": "index.html", "progressBar": "index.html", "trilha": "modulos.html", "projeto": "projeto.html", "recursos": "referencias.html", "resourceList": "referencias.html", "aberto": "curso-aberto.html", "mod1": "modulos/modulo01.html", "m01-t01": "modulos/modulo01.html", "m01-t02": "modulos/modulo01.html", "m01-t03": "modulos/modulo01.html", "m01-t04": "modulos/modulo01.html", "m01-t05": "modulos/modulo01.html", "m01-t06": "modulos/modulo01.html", "m01-t07": "modulos/modulo01.html", "m01-t08": "modulos/modulo01.html", "modulo1-aulas": "modulos/modulo01.html", "mod2": "modulos/modulo02.html", "m02-t01": "modulos/modulo02.html", "m02-t02": "modulos/modulo02.html", "m02-t03": "modulos/modulo02.html", "m02-t04": "modulos/modulo02.html", "m02-t05": "modulos/modulo02.html", "m02-t06": "modulos/modulo02.html", "m02-t07": "modulos/modulo02.html", "m02-t08": "modulos/modulo02.html", "m02-t09": "modulos/modulo02.html", "m02-t10": "modulos/modulo02.html", "modulo2-aulas": "modulos/modulo02.html", "mod3": "modulos/modulo03.html", "m03-t01": "modulos/modulo03.html", "m03-t02": "modulos/modulo03.html", "m03-t03": "modulos/modulo03.html", "m03-t04": "modulos/modulo03.html", "m03-t05": "modulos/modulo03.html", "m03-t06": "modulos/modulo03.html", "m03-t07": "modulos/modulo03.html", "m03-t08": "modulos/modulo03.html", "m03-t09": "modulos/modulo03.html", "m03-t10": "modulos/modulo03.html", "modulo3-aulas": "modulos/modulo03.html", "mod4": "modulos/modulo04.html", "m04-t01": "modulos/modulo04.html", "m04-t02": "modulos/modulo04.html", "m04-t03": "modulos/modulo04.html", "m04-t04": "modulos/modulo04.html", "m04-t05": "modulos/modulo04.html", "m04-t06": "modulos/modulo04.html", "m04-t07": "modulos/modulo04.html", "m04-t08": "modulos/modulo04.html", "m04-t09": "modulos/modulo04.html", "m04-t10": "modulos/modulo04.html", "mod5": "modulos/modulo05.html", "m05-t01": "modulos/modulo05.html", "m05-t02": "modulos/modulo05.html", "m05-t03": "modulos/modulo05.html", "m05-t04": "modulos/modulo05.html", "m05-t05": "modulos/modulo05.html", "m05-t06": "modulos/modulo05.html", "m05-t07": "modulos/modulo05.html", "m05-t08": "modulos/modulo05.html", "m05-t09": "modulos/modulo05.html", "mod6": "modulos/modulo06.html", "m06-t01": "modulos/modulo06.html", "m06-t02": "modulos/modulo06.html", "m06-t03": "modulos/modulo06.html", "m06-t04": "modulos/modulo06.html", "m06-t05": "modulos/modulo06.html", "m06-t06": "modulos/modulo06.html", "m06-t07": "modulos/modulo06.html", "m06-t08": "modulos/modulo06.html", "m06-t09": "modulos/modulo06.html", "mod7": "modulos/modulo07.html", "m07-t01": "modulos/modulo07.html", "m07-t02": "modulos/modulo07.html", "m07-t03": "modulos/modulo07.html", "m07-t04": "modulos/modulo07.html", "m07-t05": "modulos/modulo07.html", "m07-t06": "modulos/modulo07.html", "m07-t07": "modulos/modulo07.html", "m07-t08": "modulos/modulo07.html", "m07-t09": "modulos/modulo07.html", "m07-t10": "modulos/modulo07.html", "mod8": "modulos/modulo08.html", "m08-t01": "modulos/modulo08.html", "m08-t02": "modulos/modulo08.html", "m08-t03": "modulos/modulo08.html", "m08-t04": "modulos/modulo08.html", "m08-t05": "modulos/modulo08.html", "m08-t06": "modulos/modulo08.html", "m08-t07": "modulos/modulo08.html", "m08-t08": "modulos/modulo08.html", "m08-t09": "modulos/modulo08.html", "aula01": "aulas/aula01.html", "aula01-narracao": "aulas/aula01.html", "aula01-narracao-titulo": "aulas/aula01.html", "aula01-narrationAudio": "aulas/aula01.html", "aula01-narrationRate": "aulas/aula01.html", "aula01-narrationFollow": "aulas/aula01.html", "aula01-narrationSection": "aulas/aula01.html", "aula01-narrationStatus": "aulas/aula01.html", "aula01-narrationCurrentText": "aulas/aula01.html", "aula01-narration-data": "aulas/aula01.html", "aula01-materiais": "aulas/aula01.html", "aula01-pipeline": "aulas/aula01.html", "f1": "aulas/aula01.html", "f2": "aulas/aula01.html", "f3": "aulas/aula01.html", "aula01-revisao-visual": "aulas/aula01.html", "aula01-revisao-visual-titulo": "aulas/aula01.html", "aula01-podcast": "aulas/aula01.html", "aula01-podcast-titulo": "aulas/aula01.html", "aula01-video": "aulas/aula01.html", "aula01-video-titulo": "aulas/aula01.html", "concluida-aula01": "aulas/aula01.html", "aula02": "aulas/aula02.html", "aula02-narracao": "aulas/aula02.html", "aula02-narracao-titulo": "aulas/aula02.html", "aula02-narrationAudio": "aulas/aula02.html", "aula02-narrationRate": "aulas/aula02.html", "aula02-narrationFollow": "aulas/aula02.html", "aula02-narrationSection": "aulas/aula02.html", "aula02-narrationStatus": "aulas/aula02.html", "aula02-narrationCurrentText": "aulas/aula02.html", "aula02-narration-data": "aulas/aula02.html", "aula02-materiais": "aulas/aula02.html", "aula02-dag-exemplo": "aulas/aula02.html", "aula02-dag-exemplo-titulo": "aulas/aula02.html", "aula02-dependencias": "aulas/aula02.html", "aula02-dependencias-titulo": "aulas/aula02.html", "a2f1": "aulas/aula02.html", "a2f2": "aulas/aula02.html", "a2f3": "aulas/aula02.html", "a2f4": "aulas/aula02.html", "a2f5": "aulas/aula02.html", "aula02-revisao-visual": "aulas/aula02.html", "aula02-revisao-visual-titulo": "aulas/aula02.html", "aula02-podcast": "aulas/aula02.html", "aula02-podcast-titulo": "aulas/aula02.html", "aula02-video": "aulas/aula02.html", "aula02-video-titulo": "aulas/aula02.html", "concluida-aula02": "aulas/aula02.html", "aula03": "aulas/aula03.html", "aula03-narracao": "aulas/aula03.html", "aula03-narracao-titulo": "aulas/aula03.html", "aula03-narrationAudio": "aulas/aula03.html", "aula03-narrationRate": "aulas/aula03.html", "aula03-narrationFollow": "aulas/aula03.html", "aula03-narrationSection": "aulas/aula03.html", "aula03-narrationStatus": "aulas/aula03.html", "aula03-narrationCurrentText": "aulas/aula03.html", "aula03-narration-data": "aulas/aula03.html", "aula03-materiais": "aulas/aula03.html", "aula03-fluxo-componentes": "aulas/aula03.html", "aula03-fluxo-componentes-titulo": "aulas/aula03.html", "a3f1": "aulas/aula03.html", "a3f2": "aulas/aula03.html", "a3f3": "aulas/aula03.html", "a3f4": "aulas/aula03.html", "a3f5": "aulas/aula03.html", "aula03-revisao-visual": "aulas/aula03.html", "aula03-revisao-visual-titulo": "aulas/aula03.html", "aula03-podcast": "aulas/aula03.html", "aula03-podcast-titulo": "aulas/aula03.html", "aula03-video": "aulas/aula03.html", "aula03-video-titulo": "aulas/aula03.html", "concluida-aula03": "aulas/aula03.html", "aula04": "aulas/aula04.html", "aula04-narracao": "aulas/aula04.html", "aula04-narracao-titulo": "aulas/aula04.html", "aula04-narrationAudio": "aulas/aula04.html", "aula04-narrationRate": "aulas/aula04.html", "aula04-narrationFollow": "aulas/aula04.html", "aula04-narrationSection": "aulas/aula04.html", "aula04-narrationStatus": "aulas/aula04.html", "aula04-narrationCurrentText": "aulas/aula04.html", "aula04-narration-data": "aulas/aula04.html", "aula04-materiais": "aulas/aula04.html", "aula04-revisao-visual": "aulas/aula04.html", "aula04-revisao-visual-titulo": "aulas/aula04.html", "aula04-podcast": "aulas/aula04.html", "aula04-podcast-titulo": "aulas/aula04.html", "aula04-video": "aulas/aula04.html", "aula04-video-titulo": "aulas/aula04.html", "concluida-aula04": "aulas/aula04.html", "aula05": "aulas/aula05.html", "aula05-narracao": "aulas/aula05.html", "aula05-narracao-titulo": "aulas/aula05.html", "aula05-narrationAudio": "aulas/aula05.html", "aula05-narrationRate": "aulas/aula05.html", "aula05-narrationFollow": "aulas/aula05.html", "aula05-narrationSection": "aulas/aula05.html", "aula05-narrationStatus": "aulas/aula05.html", "aula05-narrationCurrentText": "aulas/aula05.html", "aula05-narration-data": "aulas/aula05.html", "aula05-materiais": "aulas/aula05.html", "aula05-infografico": "aulas/aula05.html", "aula05-revisao-visual": "aulas/aula05.html", "aula05-revisao-visual-titulo": "aulas/aula05.html", "aula05-video": "aulas/aula05.html", "aula05-video-titulo": "aulas/aula05.html", "aula05-podcast": "aulas/aula05.html", "aula05-podcast-titulo": "aulas/aula05.html", "concluida-aula05": "aulas/aula05.html", "aula06": "aulas/aula06.html", "aula06-narracao": "aulas/aula06.html", "aula06-narracao-titulo": "aulas/aula06.html", "aula06-narrationAudio": "aulas/aula06.html", "aula06-narrationRate": "aulas/aula06.html", "aula06-narrationFollow": "aulas/aula06.html", "aula06-narrationSection": "aulas/aula06.html", "aula06-narrationStatus": "aulas/aula06.html", "aula06-narrationCurrentText": "aulas/aula06.html", "aula06-narration-data": "aulas/aula06.html", "aula06-materiais": "aulas/aula06.html", "aula06-infografico": "aulas/aula06.html", "aula06-revisao-visual": "aulas/aula06.html", "aula06-revisao-visual-titulo": "aulas/aula06.html", "aula06-video": "aulas/aula06.html", "aula06-video-titulo": "aulas/aula06.html", "aula06-podcast": "aulas/aula06.html", "aula06-podcast-titulo": "aulas/aula06.html", "concluida-aula06": "aulas/aula06.html", "aula07": "aulas/aula07.html", "aula07-materiais": "aulas/aula07.html", "aula07-infografico": "aulas/aula07.html", "aula07-revisao-visual": "aulas/aula07.html", "aula07-revisao-visual-titulo": "aulas/aula07.html", "aula07-video": "aulas/aula07.html", "aula07-video-titulo": "aulas/aula07.html", "aula07-podcast": "aulas/aula07.html", "aula07-podcast-titulo": "aulas/aula07.html", "concluida-aula07": "aulas/aula07.html", "aula08": "aulas/aula08.html", "aula08-materiais": "aulas/aula08.html", "aula08-infografico": "aulas/aula08.html", "aula08-revisao-visual": "aulas/aula08.html", "aula08-revisao-visual-titulo": "aulas/aula08.html", "aula08-video": "aulas/aula08.html", "aula08-video-titulo": "aulas/aula08.html", "aula08-podcast": "aulas/aula08.html", "aula08-podcast-titulo": "aulas/aula08.html", "concluida-aula08": "aulas/aula08.html", "aula09": "aulas/aula09.html", "concluida-aula09": "aulas/aula09.html", "aula10": "aulas/aula10.html", "concluida-aula10": "aulas/aula10.html", "aula11": "aulas/aula11.html", "concluida-aula11": "aulas/aula11.html", "aula12": "aulas/aula12.html", "concluida-aula12": "aulas/aula12.html", "aula13": "aulas/aula13.html", "concluida-aula13": "aulas/aula13.html", "aula14": "aulas/aula14.html", "concluida-aula14": "aulas/aula14.html", "aula15": "aulas/aula15.html", "aula15-quiz-1-resultado": "aulas/aula15.html", "aula15-quiz-2-resultado": "aulas/aula15.html", "aula15-quiz-3-resultado": "aulas/aula15.html", "concluida-aula15": "aulas/aula15.html", "aula16": "aulas/aula16.html", "aula16-quiz-1-resultado": "aulas/aula16.html", "aula16-quiz-2-resultado": "aulas/aula16.html", "aula16-quiz-3-resultado": "aulas/aula16.html", "concluida-aula16": "aulas/aula16.html", "aula17": "aulas/aula17.html", "aula17-quiz-1-resultado": "aulas/aula17.html", "aula17-quiz-2-resultado": "aulas/aula17.html", "aula17-quiz-3-resultado": "aulas/aula17.html", "concluida-aula17": "aulas/aula17.html", "aula18": "aulas/aula18.html", "aula18-quiz-1-resultado": "aulas/aula18.html", "aula18-quiz-2-resultado": "aulas/aula18.html", "aula18-quiz-3-resultado": "aulas/aula18.html", "concluida-aula18": "aulas/aula18.html", "aula19": "aulas/aula19.html", "aula19-quiz-1-resultado": "aulas/aula19.html", "aula19-quiz-2-resultado": "aulas/aula19.html", "aula19-quiz-3-resultado": "aulas/aula19.html", "concluida-aula19": "aulas/aula19.html", "m04-a01": "aulas/m04-a01.html", "m04-a01-quiz-1-resultado": "aulas/m04-a01.html", "m04-a01-quiz-2-resultado": "aulas/m04-a01.html", "m04-a01-quiz-3-resultado": "aulas/m04-a01.html", "concluida-m04-a01": "aulas/m04-a01.html", "m04-a02": "aulas/m04-a02.html", "m04-a02-quiz-1-resultado": "aulas/m04-a02.html", "m04-a02-quiz-2-resultado": "aulas/m04-a02.html", "m04-a02-quiz-3-resultado": "aulas/m04-a02.html", "concluida-m04-a02": "aulas/m04-a02.html", "m04-a03": "aulas/m04-a03.html", "m04-a03-quiz-1-resultado": "aulas/m04-a03.html", "m04-a03-quiz-2-resultado": "aulas/m04-a03.html", "m04-a03-quiz-3-resultado": "aulas/m04-a03.html", "concluida-m04-a03": "aulas/m04-a03.html", "m04-a04": "aulas/m04-a04.html", "m04-a04-quiz-1-resultado": "aulas/m04-a04.html", "m04-a04-quiz-2-resultado": "aulas/m04-a04.html", "m04-a04-quiz-3-resultado": "aulas/m04-a04.html", "concluida-m04-a04": "aulas/m04-a04.html", "m04-a05": "aulas/m04-a05.html", "m04-a05-quiz-1-resultado": "aulas/m04-a05.html", "m04-a05-quiz-2-resultado": "aulas/m04-a05.html", "m04-a05-quiz-3-resultado": "aulas/m04-a05.html", "concluida-m04-a05": "aulas/m04-a05.html", "m04-a06": "aulas/m04-a06.html", "m04-a06-quiz-1-resultado": "aulas/m04-a06.html", "m04-a06-quiz-2-resultado": "aulas/m04-a06.html", "m04-a06-quiz-3-resultado": "aulas/m04-a06.html", "concluida-m04-a06": "aulas/m04-a06.html", "aula20": "aulas/aula20.html", "q20af": "aulas/aula20.html", "q20bf": "aulas/aula20.html", "concluida-aula20": "aulas/aula20.html", "aula21": "aulas/aula21.html", "q21af": "aulas/aula21.html", "q21bf": "aulas/aula21.html", "q21cf": "aulas/aula21.html", "concluida-aula21": "aulas/aula21.html", "aula22": "aulas/aula22.html", "q22af": "aulas/aula22.html", "q22bf": "aulas/aula22.html", "q22cf": "aulas/aula22.html", "concluida-aula22": "aulas/aula22.html", "aula23": "aulas/aula23.html", "a23r1": "aulas/aula23.html", "a23r2": "aulas/aula23.html", "concluida-aula23": "aulas/aula23.html", "aula24": "aulas/aula24.html", "a24r1": "aulas/aula24.html", "a24r2": "aulas/aula24.html", "a24r3": "aulas/aula24.html", "concluida-aula24": "aulas/aula24.html", "aula25": "aulas/aula25.html", "a25r1": "aulas/aula25.html", "a25r2": "aulas/aula25.html", "a25r3": "aulas/aula25.html", "concluida-aula25": "aulas/aula25.html", "aula26": "aulas/aula26.html", "r26a": "aulas/aula26.html", "r26b": "aulas/aula26.html", "r26c": "aulas/aula26.html", "r26d": "aulas/aula26.html", "r26e": "aulas/aula26.html", "concluida-aula26": "aulas/aula26.html", "aula27": "aulas/aula27.html", "r27a": "aulas/aula27.html", "r27b": "aulas/aula27.html", "r27c": "aulas/aula27.html", "r27d": "aulas/aula27.html", "r27e": "aulas/aula27.html", "concluida-aula27": "aulas/aula27.html", "aula28": "aulas/aula28.html", "r28a": "aulas/aula28.html", "r28b": "aulas/aula28.html", "r28c": "aulas/aula28.html", "r28d": "aulas/aula28.html", "r28e": "aulas/aula28.html", "concluida-aula28": "aulas/aula28.html", "aula29": "aulas/aula29.html", "r29a": "aulas/aula29.html", "r29b": "aulas/aula29.html", "r29c": "aulas/aula29.html", "r29d": "aulas/aula29.html", "r29e": "aulas/aula29.html", "concluida-aula29": "aulas/aula29.html", "aula30": "aulas/aula30.html", "r30a": "aulas/aula30.html", "r30b": "aulas/aula30.html", "r30c": "aulas/aula30.html", "r30d": "aulas/aula30.html", "r30e": "aulas/aula30.html", "r30f": "aulas/aula30.html", "r30g": "aulas/aula30.html", "concluida-aula30": "aulas/aula30.html", "aula31": "aulas/aula31.html", "r31a": "aulas/aula31.html", "r31b": "aulas/aula31.html", "r31c": "aulas/aula31.html", "r31d": "aulas/aula31.html", "r31e": "aulas/aula31.html", "r31f": "aulas/aula31.html", "r31g": "aulas/aula31.html", "concluida-aula31": "aulas/aula31.html", "aula32": "aulas/aula32.html", "aula32-quiz-1-resultado": "aulas/aula32.html", "aula32-quiz-2-resultado": "aulas/aula32.html", "aula32-quiz-3-resultado": "aulas/aula32.html", "concluida-aula32": "aulas/aula32.html", "aula33": "aulas/aula33.html", "aula33-quiz-1-resultado": "aulas/aula33.html", "aula33-quiz-2-resultado": "aulas/aula33.html", "aula33-quiz-3-resultado": "aulas/aula33.html", "concluida-aula33": "aulas/aula33.html", "aula34": "aulas/aula34.html", "aula34-quiz-1-resultado": "aulas/aula34.html", "aula34-quiz-2-resultado": "aulas/aula34.html", "aula34-quiz-3-resultado": "aulas/aula34.html", "concluida-aula34": "aulas/aula34.html", "aula35": "aulas/aula35.html", "aula35-quiz-1-resultado": "aulas/aula35.html", "aula35-quiz-2-resultado": "aulas/aula35.html", "aula35-quiz-3-resultado": "aulas/aula35.html", "concluida-aula35": "aulas/aula35.html", "aula36": "aulas/aula36.html", "aula36-quiz-1-resultado": "aulas/aula36.html", "aula36-quiz-2-resultado": "aulas/aula36.html", "aula36-quiz-3-resultado": "aulas/aula36.html", "concluida-aula36": "aulas/aula36.html", "aula37": "aulas/aula37.html", "aula37-quiz-1-resultado": "aulas/aula37.html", "aula37-quiz-2-resultado": "aulas/aula37.html", "aula37-quiz-3-resultado": "aulas/aula37.html", "concluida-aula37": "aulas/aula37.html", "aula38": "aulas/aula38.html", "aula38-quiz-1-resultado": "aulas/aula38.html", "aula38-quiz-2-resultado": "aulas/aula38.html", "aula38-quiz-3-resultado": "aulas/aula38.html", "concluida-aula38": "aulas/aula38.html", "aula39": "aulas/aula39.html", "aula39-quiz-1-resultado": "aulas/aula39.html", "aula39-quiz-2-resultado": "aulas/aula39.html", "aula39-quiz-3-resultado": "aulas/aula39.html", "concluida-aula39": "aulas/aula39.html", "aula40": "aulas/aula40.html", "aula40-quiz-1-resultado": "aulas/aula40.html", "aula40-quiz-2-resultado": "aulas/aula40.html", "aula40-quiz-3-resultado": "aulas/aula40.html", "concluida-aula40": "aulas/aula40.html", "aula41": "aulas/aula41.html", "aula41-quiz-1-resultado": "aulas/aula41.html", "aula41-quiz-2-resultado": "aulas/aula41.html", "aula41-quiz-3-resultado": "aulas/aula41.html", "concluida-aula41": "aulas/aula41.html", "aula42": "aulas/aula42.html", "aula42-quiz-1-resultado": "aulas/aula42.html", "aula42-quiz-2-resultado": "aulas/aula42.html", "aula42-quiz-3-resultado": "aulas/aula42.html", "concluida-aula42": "aulas/aula42.html", "aula43": "aulas/aula43.html", "aula43-quiz-1-resultado": "aulas/aula43.html", "aula43-quiz-2-resultado": "aulas/aula43.html", "aula43-quiz-3-resultado": "aulas/aula43.html", "concluida-aula43": "aulas/aula43.html", "aula44": "aulas/aula44.html", "aula44-quiz-1-resultado": "aulas/aula44.html", "aula44-quiz-2-resultado": "aulas/aula44.html", "aula44-quiz-3-resultado": "aulas/aula44.html", "concluida-aula44": "aulas/aula44.html", "aula45": "aulas/aula45.html", "aula45-quiz-1-resultado": "aulas/aula45.html", "aula45-quiz-2-resultado": "aulas/aula45.html", "aula45-quiz-3-resultado": "aulas/aula45.html", "concluida-aula45": "aulas/aula45.html", "progressFile": "progresso.html", "progressModules": "progresso.html", "moduleGrid": "modulos.html", "moduleDetails": "modulos.html"}, "pageId": "livro", "book": true}</script>
+<script id="course-data" type="application/json">{"topics": [{"id": "m01-t01", "texto": "Orquestração: workflows, ETL, ELT, batch e event-driven", "chaveAntiga": "0-0", "module": 1}, {"id": "m01-t02", "texto": "Quando usar Airflow — e quando não usar", "chaveAntiga": "0-1", "module": 1}, {"id": "m01-t03", "texto": "Arquitetura do Airflow 2.x: Scheduler, Webserver, Executor, Workers e Metadata DB", "chaveAntiga": "0-2", "module": 1}, {"id": "m01-t04", "texto": "Visão da arquitetura Airflow 3.x e principais mudanças conceituais", "chaveAntiga": "0-3", "module": 1}, {"id": "m01-t05", "texto": "DAG, DAG Run, Task Instance, Operator e estados de execução", "chaveAntiga": "0-4", "module": 1}, {"id": "m01-t06", "texto": "Instalação reproduzível com Docker Compose desde o primeiro laboratório", "chaveAntiga": "0-5", "module": 1}, {"id": "m01-t07", "texto": "Visão geral do Astro CLI como alternativa de ambiente de desenvolvimento", "chaveAntiga": "0-6", "module": 1}, {"id": "m01-t08", "texto": "Primeira DAG: executar, inspecionar logs e entender o ciclo de vida", "chaveAntiga": "0-7", "module": 1}, {"id": "m02-t01", "texto": "Estrutura de projeto e definição de DAGs", "chaveAntiga": "1-0", "module": 2}, {"id": "m02-t02", "texto": "TaskFlow API: decorators @dag e @task como abordagem principal", "chaveAntiga": "1-1", "module": 2}, {"id": "m02-t03", "texto": "Passagem de parâmetros e contexto de execução", "chaveAntiga": "1-2", "module": 2}, {"id": "m02-t04", "texto": "Operators tradicionais: PythonOperator, BashOperator e EmptyOperator — quando usar", "chaveAntiga": "1-3", "module": 2}, {"id": "m02-t05", "texto": "Dependências, tasks, pools e configurações básicas", "chaveAntiga": "1-4", "module": 2}, {"id": "m02-t06", "texto": "logical_date: significado e diferenças em relação ao antigo execution_date", "chaveAntiga": "1-5", "module": 2}, {"id": "m02-t07", "texto": "data_interval_start e data_interval_end: janelas de dados e processamento", "chaveAntiga": "1-6", "module": 2}, {"id": "m02-t08", "texto": "Schedule, cron expressions, presets e data intervals", "chaveAntiga": "1-7", "module": 2}, {"id": "m02-t09", "texto": "Catchup, Backfill, execução manual e reprocessamento", "chaveAntiga": "1-8", "module": 2}, {"id": "m02-t10", "texto": "Custom Timetables: cenários de calendários e janelas específicas", "chaveAntiga": "1-9", "module": 2}, {"id": "m03-t01", "texto": "XCom: comunicação entre tasks, serialização e limites de payload", "chaveAntiga": "2-0", "module": 3}, {"id": "m03-t02", "texto": "Templates Jinja e contexto de execução", "chaveAntiga": "2-1", "module": 3}, {"id": "m03-t03", "texto": "Branching, ShortCircuit e Trigger Rules", "chaveAntiga": "2-2", "module": 3}, {"id": "m03-t04", "texto": "Task Groups e organização de DAGs complexas", "chaveAntiga": "2-3", "module": 3}, {"id": "m03-t05", "texto": "Dynamic Task Mapping para listas de trabalho variáveis", "chaveAntiga": "2-4", "module": 3}, {"id": "m03-t06", "texto": "Sensors tradicionais, timeouts, modos poke/reschedule e deferrable operators", "chaveAntiga": "2-5", "module": 3}, {"id": "m03-t07", "texto": "Data-Aware Scheduling: conceito e eventos de atualização de dados", "chaveAntiga": "2-6", "module": 3}, {"id": "m03-t08", "texto": "Datasets no Airflow 2.x: produtores, consumidores e dependências", "chaveAntiga": "2-7", "module": 3}, {"id": "m03-t09", "texto": "Assets no Airflow 3.x: definição, atualização e agendamento orientado a assets", "chaveAntiga": "2-8", "module": 3}, {"id": "m03-t10", "texto": "Comparação prática de compatibilidade entre Datasets 2.x e Assets 3.x", "chaveAntiga": "2-9", "module": 3}, {"id": "m04-t01", "texto": "Providers, Hooks, Operators e Connections", "chaveAntiga": "3-0", "module": 4}, {"id": "m04-t02", "texto": "Consumo de APIs REST: paginação, autenticação, rate limit e retries", "chaveAntiga": "3-1", "module": 4}, {"id": "m04-t03", "texto": "Integração com PostgreSQL e bancos relacionais", "chaveAntiga": "3-2", "module": 4}, {"id": "m04-t04", "texto": "Google Cloud Storage: upload, download, objetos e organização de zonas", "chaveAntiga": "3-3", "module": 4}, {"id": "m04-t05", "texto": "BigQuery: jobs, consultas, carga e operadores do provider Google", "chaveAntiga": "3-4", "module": 4}, {"id": "m04-t06", "texto": "Dataproc tradicional: criação, execução de jobs e ciclo de vida de cluster", "chaveAntiga": "3-5", "module": 4}, {"id": "m04-t07", "texto": "Dataproc Serverless: batches PySpark e DataprocCreateBatchOperator", "chaveAntiga": "3-6", "module": 4}, {"id": "m04-t08", "texto": "Setup e Teardown Tasks: provisionar e liberar recursos temporários", "chaveAntiga": "3-7", "module": 4}, {"id": "m04-t09", "texto": "Garantia de limpeza em falhas e regras de trigger para teardown", "chaveAntiga": "3-8", "module": 4}, {"id": "m04-t10", "texto": "Segredos, credenciais e separação entre lógica de negócio e orquestração", "chaveAntiga": "3-9", "module": 4}, {"id": "m05-t01", "texto": "Retries, retry_delay, execution_timeout e timeouts de sensores", "chaveAntiga": "4-0", "module": 5}, {"id": "m05-t02", "texto": "Tratamento de exceções e falhas esperadas", "chaveAntiga": "4-1", "module": 5}, {"id": "m05-t03", "texto": "Callbacks de sucesso, falha e notificações", "chaveAntiga": "4-2", "module": 5}, {"id": "m05-t04", "texto": "Idempotência: chaves, partições, MERGE e escrita segura", "chaveAntiga": "4-3", "module": 5}, {"id": "m05-t05", "texto": "Reprocessamento, backfill e recuperação sem duplicidade", "chaveAntiga": "4-4", "module": 5}, {"id": "m05-t06", "texto": "Logs de tasks, contexto e correlação de execuções", "chaveAntiga": "4-5", "module": 5}, {"id": "m05-t07", "texto": "Métricas, alertas e monitoramento operacional", "chaveAntiga": "4-6", "module": 5}, {"id": "m05-t08", "texto": "SLAs, deadlines e expectativas de conclusão", "chaveAntiga": "4-7", "module": 5}, {"id": "m05-t09", "texto": "Pools, limites de concorrência e proteção de sistemas externos", "chaveAntiga": "4-8", "module": 5}, {"id": "m06-t01", "texto": "Topologias de implantação e componentes operacionais", "chaveAntiga": "5-0", "module": 6}, {"id": "m06-t02", "texto": "LocalExecutor, CeleryExecutor e KubernetesExecutor: diferenças e trade-offs", "chaveAntiga": "5-1", "module": 6}, {"id": "m06-t03", "texto": "Workers, filas, paralelismo, pools e capacidade", "chaveAntiga": "5-2", "module": 6}, {"id": "m06-t04", "texto": "Metadata Database: papel, conexão, backup e manutenção", "chaveAntiga": "5-3", "module": 6}, {"id": "m06-t05", "texto": "Docker Compose: volumes, redes, variáveis, health checks e tuning", "chaveAntiga": "5-4", "module": 6}, {"id": "m06-t06", "texto": "Separação de ambientes e configuração por variáveis", "chaveAntiga": "5-5", "module": 6}, {"id": "m06-t07", "texto": "Autenticação, autorização, RBAC e princípio do menor privilégio", "chaveAntiga": "5-6", "module": 6}, {"id": "m06-t08", "texto": "Segurança de conexões, secrets backend e gestão de credenciais", "chaveAntiga": "5-7", "module": 6}, {"id": "m06-t09", "texto": "Introdução a Kubernetes e padrões de execução distribuída", "chaveAntiga": "5-8", "module": 6}, {"id": "m07-t01", "texto": "Cloud Composer: arquitetura gerenciada e responsabilidades operacionais", "chaveAntiga": "6-0", "module": 7}, {"id": "m07-t02", "texto": "Composer 2 e Composer 3: diferenças de arquitetura e disponibilidade", "chaveAntiga": "6-1", "module": 7}, {"id": "m07-t03", "texto": "Deploy de DAGs e providers no Composer", "chaveAntiga": "6-2", "module": 7}, {"id": "m07-t04", "texto": "Airflow local com Application Default Credentials (ADC)", "chaveAntiga": "6-3", "module": 7}, {"id": "m07-t05", "texto": "Acesso do ambiente local a buckets GCS e datasets BigQuery", "chaveAntiga": "6-4", "module": 7}, {"id": "m07-t06", "texto": "Service Accounts, IAM e princípio do menor privilégio", "chaveAntiga": "6-5", "module": 7}, {"id": "m07-t07", "texto": "Secret Manager e gerenciamento de credenciais", "chaveAntiga": "6-6", "module": 7}, {"id": "m07-t08", "texto": "Terraform ou CLI para criar, atualizar e destruir ambientes de laboratório", "chaveAntiga": "6-7", "module": 7}, {"id": "m07-t09", "texto": "Estratégia de desligamento/destruição após testes e controle de custos", "chaveAntiga": "6-8", "module": 7}, {"id": "m07-t10", "texto": "CI/CD de DAGs com GitHub Actions e validações automatizadas", "chaveAntiga": "6-9", "module": 7}, {"id": "m08-t01", "texto": "Estrutura de repositório e organização de DAGs por domínio", "chaveAntiga": "7-0", "module": 8}, {"id": "m08-t02", "texto": "Separação de lógica de negócio, bibliotecas e código de orquestração", "chaveAntiga": "7-1", "module": 8}, {"id": "m08-t03", "texto": "Configuração por ambiente e reutilização segura", "chaveAntiga": "7-2", "module": 8}, {"id": "m08-t04", "texto": "Testes unitários de funções e validação de importação de DAGs", "chaveAntiga": "7-3", "module": 8}, {"id": "m08-t05", "texto": "Testes de integração e estratégia de ambientes", "chaveAntiga": "7-4", "module": 8}, {"id": "m08-t06", "texto": "CI/CD com GitHub Actions: lint, testes e publicação", "chaveAntiga": "7-5", "module": 8}, {"id": "m08-t07", "texto": "Observabilidade, documentação e runbooks", "chaveAntiga": "7-6", "module": 8}, {"id": "m08-t08", "texto": "Revisão de arquitetura, segurança, custos e escalabilidade", "chaveAntiga": "7-7", "module": 8}, {"id": "m08-t09", "texto": "Checklist de prontidão para produção e apresentação técnica", "chaveAntiga": "7-8", "module": 8}], "lessons": ["aula01", "aula02", "aula03", "aula04", "aula05", "aula06", "aula07", "aula08", "aula09", "aula10", "aula11", "aula12", "aula13", "aula14", "aula15", "aula16", "aula17", "aula18", "aula19", "m04-a01", "m04-a02", "m04-a03", "m04-a04", "m04-a05", "m04-a06", "aula20", "aula21", "aula22", "aula23", "aula24", "aula25", "aula26", "aula27", "aula28", "aula29", "aula30", "aula31", "aula32", "aula33", "aula34", "aula35", "aula36", "aula37", "aula38", "aula39", "aula40", "aula41", "aula42", "aula43", "aula44", "aula45"], "modules": [{"id": 1, "title": "Fundamentos, arquitetura e ambiente local", "url": "modulos/modulo01.html"}, {"id": 2, "title": "DAGs, TaskFlow API e semântica de tempo", "url": "modulos/modulo02.html"}, {"id": 3, "title": "Workflows avançados e orquestração orientada a dados", "url": "modulos/modulo03.html"}, {"id": 4, "title": "Integrações, providers e ciclo de vida de recursos", "url": "modulos/modulo04.html"}, {"id": 5, "title": "Confiabilidade, idempotência e observabilidade", "url": "modulos/modulo05.html"}, {"id": 6, "title": "Segurança, governança e ambientes", "url": "modulos/modulo06.html"}, {"id": 7, "title": "Airflow na Google Cloud: Composer e operação econômica", "url": "modulos/modulo07.html"}, {"id": 8, "title": "Arquitetura, qualidade, testes e preparação para produção", "url": "modulos/modulo08.html"}], "anchors": {"inicio": "index.html", "progressText": "index.html", "progressBar": "index.html", "trilha": "modulos.html", "projeto": "projeto.html", "recursos": "referencias.html", "resourceList": "referencias.html", "aberto": "curso-aberto.html", "mod1": "modulos/modulo01.html", "m01-t01": "modulos/modulo01.html", "m01-t02": "modulos/modulo01.html", "m01-t03": "modulos/modulo01.html", "m01-t04": "modulos/modulo01.html", "m01-t05": "modulos/modulo01.html", "m01-t06": "modulos/modulo01.html", "m01-t07": "modulos/modulo01.html", "m01-t08": "modulos/modulo01.html", "modulo1-aulas": "modulos/modulo01.html", "mod2": "modulos/modulo02.html", "m02-t01": "modulos/modulo02.html", "m02-t02": "modulos/modulo02.html", "m02-t03": "modulos/modulo02.html", "m02-t04": "modulos/modulo02.html", "m02-t05": "modulos/modulo02.html", "m02-t06": "modulos/modulo02.html", "m02-t07": "modulos/modulo02.html", "m02-t08": "modulos/modulo02.html", "m02-t09": "modulos/modulo02.html", "m02-t10": "modulos/modulo02.html", "modulo2-aulas": "modulos/modulo02.html", "mod3": "modulos/modulo03.html", "m03-t01": "modulos/modulo03.html", "m03-t02": "modulos/modulo03.html", "m03-t03": "modulos/modulo03.html", "m03-t04": "modulos/modulo03.html", "m03-t05": "modulos/modulo03.html", "m03-t06": "modulos/modulo03.html", "m03-t07": "modulos/modulo03.html", "m03-t08": "modulos/modulo03.html", "m03-t09": "modulos/modulo03.html", "m03-t10": "modulos/modulo03.html", "modulo3-aulas": "modulos/modulo03.html", "mod4": "modulos/modulo04.html", "m04-t01": "modulos/modulo04.html", "m04-t02": "modulos/modulo04.html", "m04-t03": "modulos/modulo04.html", "m04-t04": "modulos/modulo04.html", "m04-t05": "modulos/modulo04.html", "m04-t06": "modulos/modulo04.html", "m04-t07": "modulos/modulo04.html", "m04-t08": "modulos/modulo04.html", "m04-t09": "modulos/modulo04.html", "m04-t10": "modulos/modulo04.html", "mod5": "modulos/modulo05.html", "m05-t01": "modulos/modulo05.html", "m05-t02": "modulos/modulo05.html", "m05-t03": "modulos/modulo05.html", "m05-t04": "modulos/modulo05.html", "m05-t05": "modulos/modulo05.html", "m05-t06": "modulos/modulo05.html", "m05-t07": "modulos/modulo05.html", "m05-t08": "modulos/modulo05.html", "m05-t09": "modulos/modulo05.html", "mod6": "modulos/modulo06.html", "m06-t01": "modulos/modulo06.html", "m06-t02": "modulos/modulo06.html", "m06-t03": "modulos/modulo06.html", "m06-t04": "modulos/modulo06.html", "m06-t05": "modulos/modulo06.html", "m06-t06": "modulos/modulo06.html", "m06-t07": "modulos/modulo06.html", "m06-t08": "modulos/modulo06.html", "m06-t09": "modulos/modulo06.html", "mod7": "modulos/modulo07.html", "m07-t01": "modulos/modulo07.html", "m07-t02": "modulos/modulo07.html", "m07-t03": "modulos/modulo07.html", "m07-t04": "modulos/modulo07.html", "m07-t05": "modulos/modulo07.html", "m07-t06": "modulos/modulo07.html", "m07-t07": "modulos/modulo07.html", "m07-t08": "modulos/modulo07.html", "m07-t09": "modulos/modulo07.html", "m07-t10": "modulos/modulo07.html", "mod8": "modulos/modulo08.html", "m08-t01": "modulos/modulo08.html", "m08-t02": "modulos/modulo08.html", "m08-t03": "modulos/modulo08.html", "m08-t04": "modulos/modulo08.html", "m08-t05": "modulos/modulo08.html", "m08-t06": "modulos/modulo08.html", "m08-t07": "modulos/modulo08.html", "m08-t08": "modulos/modulo08.html", "m08-t09": "modulos/modulo08.html", "aula01": "aulas/aula01.html", "aula01-narracao": "aulas/aula01.html", "aula01-narracao-titulo": "aulas/aula01.html", "aula01-narrationAudio": "aulas/aula01.html", "aula01-narrationRate": "aulas/aula01.html", "aula01-narrationFollow": "aulas/aula01.html", "aula01-narrationSection": "aulas/aula01.html", "aula01-narrationStatus": "aulas/aula01.html", "aula01-narrationCurrentText": "aulas/aula01.html", "aula01-narration-data": "aulas/aula01.html", "aula01-materiais": "aulas/aula01.html", "aula01-pipeline": "aulas/aula01.html", "f1": "aulas/aula01.html", "f2": "aulas/aula01.html", "f3": "aulas/aula01.html", "aula01-revisao-visual": "aulas/aula01.html", "aula01-revisao-visual-titulo": "aulas/aula01.html", "aula01-podcast": "aulas/aula01.html", "aula01-podcast-titulo": "aulas/aula01.html", "aula01-video": "aulas/aula01.html", "aula01-video-titulo": "aulas/aula01.html", "concluida-aula01": "aulas/aula01.html", "aula02": "aulas/aula02.html", "aula02-narracao": "aulas/aula02.html", "aula02-narracao-titulo": "aulas/aula02.html", "aula02-narrationAudio": "aulas/aula02.html", "aula02-narrationRate": "aulas/aula02.html", "aula02-narrationFollow": "aulas/aula02.html", "aula02-narrationSection": "aulas/aula02.html", "aula02-narrationStatus": "aulas/aula02.html", "aula02-narrationCurrentText": "aulas/aula02.html", "aula02-narration-data": "aulas/aula02.html", "aula02-materiais": "aulas/aula02.html", "aula02-dag-exemplo": "aulas/aula02.html", "aula02-dag-exemplo-titulo": "aulas/aula02.html", "aula02-dependencias": "aulas/aula02.html", "aula02-dependencias-titulo": "aulas/aula02.html", "a2f1": "aulas/aula02.html", "a2f2": "aulas/aula02.html", "a2f3": "aulas/aula02.html", "a2f4": "aulas/aula02.html", "a2f5": "aulas/aula02.html", "aula02-revisao-visual": "aulas/aula02.html", "aula02-revisao-visual-titulo": "aulas/aula02.html", "aula02-podcast": "aulas/aula02.html", "aula02-podcast-titulo": "aulas/aula02.html", "aula02-video": "aulas/aula02.html", "aula02-video-titulo": "aulas/aula02.html", "concluida-aula02": "aulas/aula02.html", "aula03": "aulas/aula03.html", "aula03-narracao": "aulas/aula03.html", "aula03-narracao-titulo": "aulas/aula03.html", "aula03-narrationAudio": "aulas/aula03.html", "aula03-narrationRate": "aulas/aula03.html", "aula03-narrationFollow": "aulas/aula03.html", "aula03-narrationSection": "aulas/aula03.html", "aula03-narrationStatus": "aulas/aula03.html", "aula03-narrationCurrentText": "aulas/aula03.html", "aula03-narration-data": "aulas/aula03.html", "aula03-materiais": "aulas/aula03.html", "aula03-fluxo-componentes": "aulas/aula03.html", "aula03-fluxo-componentes-titulo": "aulas/aula03.html", "a3f1": "aulas/aula03.html", "a3f2": "aulas/aula03.html", "a3f3": "aulas/aula03.html", "a3f4": "aulas/aula03.html", "a3f5": "aulas/aula03.html", "aula03-revisao-visual": "aulas/aula03.html", "aula03-revisao-visual-titulo": "aulas/aula03.html", "aula03-podcast": "aulas/aula03.html", "aula03-podcast-titulo": "aulas/aula03.html", "aula03-video": "aulas/aula03.html", "aula03-video-titulo": "aulas/aula03.html", "concluida-aula03": "aulas/aula03.html", "aula04": "aulas/aula04.html", "aula04-narracao": "aulas/aula04.html", "aula04-narracao-titulo": "aulas/aula04.html", "aula04-narrationAudio": "aulas/aula04.html", "aula04-narrationRate": "aulas/aula04.html", "aula04-narrationFollow": "aulas/aula04.html", "aula04-narrationSection": "aulas/aula04.html", "aula04-narrationStatus": "aulas/aula04.html", "aula04-narrationCurrentText": "aulas/aula04.html", "aula04-narration-data": "aulas/aula04.html", "aula04-materiais": "aulas/aula04.html", "aula04-revisao-visual": "aulas/aula04.html", "aula04-revisao-visual-titulo": "aulas/aula04.html", "aula04-podcast": "aulas/aula04.html", "aula04-podcast-titulo": "aulas/aula04.html", "aula04-video": "aulas/aula04.html", "aula04-video-titulo": "aulas/aula04.html", "concluida-aula04": "aulas/aula04.html", "aula05": "aulas/aula05.html", "aula05-narracao": "aulas/aula05.html", "aula05-narracao-titulo": "aulas/aula05.html", "aula05-narrationAudio": "aulas/aula05.html", "aula05-narrationRate": "aulas/aula05.html", "aula05-narrationFollow": "aulas/aula05.html", "aula05-narrationSection": "aulas/aula05.html", "aula05-narrationStatus": "aulas/aula05.html", "aula05-narrationCurrentText": "aulas/aula05.html", "aula05-narration-data": "aulas/aula05.html", "aula05-materiais": "aulas/aula05.html", "aula05-infografico": "aulas/aula05.html", "aula05-revisao-visual": "aulas/aula05.html", "aula05-revisao-visual-titulo": "aulas/aula05.html", "aula05-video": "aulas/aula05.html", "aula05-video-titulo": "aulas/aula05.html", "aula05-podcast": "aulas/aula05.html", "aula05-podcast-titulo": "aulas/aula05.html", "concluida-aula05": "aulas/aula05.html", "aula06": "aulas/aula06.html", "aula06-narracao": "aulas/aula06.html", "aula06-narracao-titulo": "aulas/aula06.html", "aula06-narrationAudio": "aulas/aula06.html", "aula06-narrationRate": "aulas/aula06.html", "aula06-narrationFollow": "aulas/aula06.html", "aula06-narrationSection": "aulas/aula06.html", "aula06-narrationStatus": "aulas/aula06.html", "aula06-narrationCurrentText": "aulas/aula06.html", "aula06-narration-data": "aulas/aula06.html", "aula06-materiais": "aulas/aula06.html", "aula06-infografico": "aulas/aula06.html", "aula06-revisao-visual": "aulas/aula06.html", "aula06-revisao-visual-titulo": "aulas/aula06.html", "aula06-video": "aulas/aula06.html", "aula06-video-titulo": "aulas/aula06.html", "aula06-podcast": "aulas/aula06.html", "aula06-podcast-titulo": "aulas/aula06.html", "concluida-aula06": "aulas/aula06.html", "aula07": "aulas/aula07.html", "aula07-narracao": "aulas/aula07.html", "aula07-narracao-titulo": "aulas/aula07.html", "aula07-narrationAudio": "aulas/aula07.html", "aula07-narrationRate": "aulas/aula07.html", "aula07-narrationFollow": "aulas/aula07.html", "aula07-narrationSection": "aulas/aula07.html", "aula07-narrationStatus": "aulas/aula07.html", "aula07-narrationCurrentText": "aulas/aula07.html", "aula07-narration-data": "aulas/aula07.html", "aula07-materiais": "aulas/aula07.html", "aula07-infografico": "aulas/aula07.html", "aula07-revisao-visual": "aulas/aula07.html", "aula07-revisao-visual-titulo": "aulas/aula07.html", "aula07-video": "aulas/aula07.html", "aula07-video-titulo": "aulas/aula07.html", "aula07-podcast": "aulas/aula07.html", "aula07-podcast-titulo": "aulas/aula07.html", "concluida-aula07": "aulas/aula07.html", "aula08": "aulas/aula08.html", "aula08-narracao": "aulas/aula08.html", "aula08-narracao-titulo": "aulas/aula08.html", "aula08-narrationAudio": "aulas/aula08.html", "aula08-narrationRate": "aulas/aula08.html", "aula08-narrationFollow": "aulas/aula08.html", "aula08-narrationSection": "aulas/aula08.html", "aula08-narrationStatus": "aulas/aula08.html", "aula08-narrationCurrentText": "aulas/aula08.html", "aula08-narration-data": "aulas/aula08.html", "aula08-materiais": "aulas/aula08.html", "aula08-infografico": "aulas/aula08.html", "aula08-revisao-visual": "aulas/aula08.html", "aula08-revisao-visual-titulo": "aulas/aula08.html", "aula08-video": "aulas/aula08.html", "aula08-video-titulo": "aulas/aula08.html", "aula08-podcast": "aulas/aula08.html", "aula08-podcast-titulo": "aulas/aula08.html", "concluida-aula08": "aulas/aula08.html", "aula09": "aulas/aula09.html", "concluida-aula09": "aulas/aula09.html", "aula10": "aulas/aula10.html", "concluida-aula10": "aulas/aula10.html", "aula11": "aulas/aula11.html", "concluida-aula11": "aulas/aula11.html", "aula12": "aulas/aula12.html", "concluida-aula12": "aulas/aula12.html", "aula13": "aulas/aula13.html", "concluida-aula13": "aulas/aula13.html", "aula14": "aulas/aula14.html", "concluida-aula14": "aulas/aula14.html", "aula15": "aulas/aula15.html", "aula15-quiz-1-resultado": "aulas/aula15.html", "aula15-quiz-2-resultado": "aulas/aula15.html", "aula15-quiz-3-resultado": "aulas/aula15.html", "concluida-aula15": "aulas/aula15.html", "aula16": "aulas/aula16.html", "aula16-quiz-1-resultado": "aulas/aula16.html", "aula16-quiz-2-resultado": "aulas/aula16.html", "aula16-quiz-3-resultado": "aulas/aula16.html", "concluida-aula16": "aulas/aula16.html", "aula17": "aulas/aula17.html", "aula17-quiz-1-resultado": "aulas/aula17.html", "aula17-quiz-2-resultado": "aulas/aula17.html", "aula17-quiz-3-resultado": "aulas/aula17.html", "concluida-aula17": "aulas/aula17.html", "aula18": "aulas/aula18.html", "aula18-quiz-1-resultado": "aulas/aula18.html", "aula18-quiz-2-resultado": "aulas/aula18.html", "aula18-quiz-3-resultado": "aulas/aula18.html", "concluida-aula18": "aulas/aula18.html", "aula19": "aulas/aula19.html", "aula19-quiz-1-resultado": "aulas/aula19.html", "aula19-quiz-2-resultado": "aulas/aula19.html", "aula19-quiz-3-resultado": "aulas/aula19.html", "concluida-aula19": "aulas/aula19.html", "m04-a01": "aulas/m04-a01.html", "m04-a01-quiz-1-resultado": "aulas/m04-a01.html", "m04-a01-quiz-2-resultado": "aulas/m04-a01.html", "m04-a01-quiz-3-resultado": "aulas/m04-a01.html", "concluida-m04-a01": "aulas/m04-a01.html", "m04-a02": "aulas/m04-a02.html", "m04-a02-quiz-1-resultado": "aulas/m04-a02.html", "m04-a02-quiz-2-resultado": "aulas/m04-a02.html", "m04-a02-quiz-3-resultado": "aulas/m04-a02.html", "concluida-m04-a02": "aulas/m04-a02.html", "m04-a03": "aulas/m04-a03.html", "m04-a03-quiz-1-resultado": "aulas/m04-a03.html", "m04-a03-quiz-2-resultado": "aulas/m04-a03.html", "m04-a03-quiz-3-resultado": "aulas/m04-a03.html", "concluida-m04-a03": "aulas/m04-a03.html", "m04-a04": "aulas/m04-a04.html", "m04-a04-quiz-1-resultado": "aulas/m04-a04.html", "m04-a04-quiz-2-resultado": "aulas/m04-a04.html", "m04-a04-quiz-3-resultado": "aulas/m04-a04.html", "concluida-m04-a04": "aulas/m04-a04.html", "m04-a05": "aulas/m04-a05.html", "m04-a05-quiz-1-resultado": "aulas/m04-a05.html", "m04-a05-quiz-2-resultado": "aulas/m04-a05.html", "m04-a05-quiz-3-resultado": "aulas/m04-a05.html", "concluida-m04-a05": "aulas/m04-a05.html", "m04-a06": "aulas/m04-a06.html", "m04-a06-quiz-1-resultado": "aulas/m04-a06.html", "m04-a06-quiz-2-resultado": "aulas/m04-a06.html", "m04-a06-quiz-3-resultado": "aulas/m04-a06.html", "concluida-m04-a06": "aulas/m04-a06.html", "aula20": "aulas/aula20.html", "q20af": "aulas/aula20.html", "q20bf": "aulas/aula20.html", "concluida-aula20": "aulas/aula20.html", "aula21": "aulas/aula21.html", "q21af": "aulas/aula21.html", "q21bf": "aulas/aula21.html", "q21cf": "aulas/aula21.html", "concluida-aula21": "aulas/aula21.html", "aula22": "aulas/aula22.html", "q22af": "aulas/aula22.html", "q22bf": "aulas/aula22.html", "q22cf": "aulas/aula22.html", "concluida-aula22": "aulas/aula22.html", "aula23": "aulas/aula23.html", "a23r1": "aulas/aula23.html", "a23r2": "aulas/aula23.html", "concluida-aula23": "aulas/aula23.html", "aula24": "aulas/aula24.html", "a24r1": "aulas/aula24.html", "a24r2": "aulas/aula24.html", "a24r3": "aulas/aula24.html", "concluida-aula24": "aulas/aula24.html", "aula25": "aulas/aula25.html", "a25r1": "aulas/aula25.html", "a25r2": "aulas/aula25.html", "a25r3": "aulas/aula25.html", "concluida-aula25": "aulas/aula25.html", "aula26": "aulas/aula26.html", "r26a": "aulas/aula26.html", "r26b": "aulas/aula26.html", "r26c": "aulas/aula26.html", "r26d": "aulas/aula26.html", "r26e": "aulas/aula26.html", "concluida-aula26": "aulas/aula26.html", "aula27": "aulas/aula27.html", "r27a": "aulas/aula27.html", "r27b": "aulas/aula27.html", "r27c": "aulas/aula27.html", "r27d": "aulas/aula27.html", "r27e": "aulas/aula27.html", "concluida-aula27": "aulas/aula27.html", "aula28": "aulas/aula28.html", "r28a": "aulas/aula28.html", "r28b": "aulas/aula28.html", "r28c": "aulas/aula28.html", "r28d": "aulas/aula28.html", "r28e": "aulas/aula28.html", "concluida-aula28": "aulas/aula28.html", "aula29": "aulas/aula29.html", "r29a": "aulas/aula29.html", "r29b": "aulas/aula29.html", "r29c": "aulas/aula29.html", "r29d": "aulas/aula29.html", "r29e": "aulas/aula29.html", "concluida-aula29": "aulas/aula29.html", "aula30": "aulas/aula30.html", "r30a": "aulas/aula30.html", "r30b": "aulas/aula30.html", "r30c": "aulas/aula30.html", "r30d": "aulas/aula30.html", "r30e": "aulas/aula30.html", "r30f": "aulas/aula30.html", "r30g": "aulas/aula30.html", "concluida-aula30": "aulas/aula30.html", "aula31": "aulas/aula31.html", "r31a": "aulas/aula31.html", "r31b": "aulas/aula31.html", "r31c": "aulas/aula31.html", "r31d": "aulas/aula31.html", "r31e": "aulas/aula31.html", "r31f": "aulas/aula31.html", "r31g": "aulas/aula31.html", "concluida-aula31": "aulas/aula31.html", "aula32": "aulas/aula32.html", "aula32-quiz-1-resultado": "aulas/aula32.html", "aula32-quiz-2-resultado": "aulas/aula32.html", "aula32-quiz-3-resultado": "aulas/aula32.html", "concluida-aula32": "aulas/aula32.html", "aula33": "aulas/aula33.html", "aula33-quiz-1-resultado": "aulas/aula33.html", "aula33-quiz-2-resultado": "aulas/aula33.html", "aula33-quiz-3-resultado": "aulas/aula33.html", "concluida-aula33": "aulas/aula33.html", "aula34": "aulas/aula34.html", "aula34-quiz-1-resultado": "aulas/aula34.html", "aula34-quiz-2-resultado": "aulas/aula34.html", "aula34-quiz-3-resultado": "aulas/aula34.html", "concluida-aula34": "aulas/aula34.html", "aula35": "aulas/aula35.html", "aula35-quiz-1-resultado": "aulas/aula35.html", "aula35-quiz-2-resultado": "aulas/aula35.html", "aula35-quiz-3-resultado": "aulas/aula35.html", "concluida-aula35": "aulas/aula35.html", "aula36": "aulas/aula36.html", "aula36-quiz-1-resultado": "aulas/aula36.html", "aula36-quiz-2-resultado": "aulas/aula36.html", "aula36-quiz-3-resultado": "aulas/aula36.html", "concluida-aula36": "aulas/aula36.html", "aula37": "aulas/aula37.html", "aula37-quiz-1-resultado": "aulas/aula37.html", "aula37-quiz-2-resultado": "aulas/aula37.html", "aula37-quiz-3-resultado": "aulas/aula37.html", "concluida-aula37": "aulas/aula37.html", "aula38": "aulas/aula38.html", "aula38-quiz-1-resultado": "aulas/aula38.html", "aula38-quiz-2-resultado": "aulas/aula38.html", "aula38-quiz-3-resultado": "aulas/aula38.html", "concluida-aula38": "aulas/aula38.html", "aula39": "aulas/aula39.html", "aula39-quiz-1-resultado": "aulas/aula39.html", "aula39-quiz-2-resultado": "aulas/aula39.html", "aula39-quiz-3-resultado": "aulas/aula39.html", "concluida-aula39": "aulas/aula39.html", "aula40": "aulas/aula40.html", "aula40-quiz-1-resultado": "aulas/aula40.html", "aula40-quiz-2-resultado": "aulas/aula40.html", "aula40-quiz-3-resultado": "aulas/aula40.html", "concluida-aula40": "aulas/aula40.html", "aula41": "aulas/aula41.html", "aula41-quiz-1-resultado": "aulas/aula41.html", "aula41-quiz-2-resultado": "aulas/aula41.html", "aula41-quiz-3-resultado": "aulas/aula41.html", "concluida-aula41": "aulas/aula41.html", "aula42": "aulas/aula42.html", "aula42-quiz-1-resultado": "aulas/aula42.html", "aula42-quiz-2-resultado": "aulas/aula42.html", "aula42-quiz-3-resultado": "aulas/aula42.html", "concluida-aula42": "aulas/aula42.html", "aula43": "aulas/aula43.html", "aula43-quiz-1-resultado": "aulas/aula43.html", "aula43-quiz-2-resultado": "aulas/aula43.html", "aula43-quiz-3-resultado": "aulas/aula43.html", "concluida-aula43": "aulas/aula43.html", "aula44": "aulas/aula44.html", "aula44-quiz-1-resultado": "aulas/aula44.html", "aula44-quiz-2-resultado": "aulas/aula44.html", "aula44-quiz-3-resultado": "aulas/aula44.html", "concluida-aula44": "aulas/aula44.html", "aula45": "aulas/aula45.html", "aula45-quiz-1-resultado": "aulas/aula45.html", "aula45-quiz-2-resultado": "aulas/aula45.html", "aula45-quiz-3-resultado": "aulas/aula45.html", "concluida-aula45": "aulas/aula45.html", "progressFile": "progresso.html", "progressModules": "progresso.html", "moduleGrid": "modulos.html", "moduleDetails": "modulos.html"}, "pageId": "livro", "book": true}</script>
 <script>/* Portal estático: progresso local, quizzes e navegação acessível. */
 (function () {
   "use strict";
@@ -12877,6 +12871,85 @@ def test_grafo_do_projeto():
     status.hidden = false;
     clearTimeout(noticeTimer);
     noticeTimer = setTimeout(() => { status.hidden = true; }, 9000);
+  }
+
+  function enableCodeCopy() {
+    const selector = "pre, .codebox, .code-block";
+    document.querySelectorAll(".content pre, .content .codebox, .content .code-block").forEach((block, index) => {
+      if (block.parentElement.closest(selector) || block.closest(".code-sample")) return;
+      const wrapper = document.createElement("div");
+      wrapper.className = "code-sample";
+      const toolbar = document.createElement("div");
+      toolbar.className = "code-tools";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "code-copy";
+      button.innerHTML = '<svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg class="copy-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg>';
+      function copyState(copied) {
+        button.dataset.state = copied ? "copied" : "idle";
+        button.title = copied ? "Copiado!" : "Copiar código";
+        button.setAttribute("aria-label", copied ? `Código do bloco ${index + 1} copiado` : `Copiar código do bloco ${index + 1}`);
+      }
+      copyState(false);
+      block.before(wrapper);
+      toolbar.append(button);
+      wrapper.append(toolbar, block);
+      let timer;
+      let copying = false;
+
+      function legacyCopy(text) {
+        const field = document.createElement("textarea");
+        field.value = text;
+        field.setAttribute("readonly", "");
+        field.setAttribute("aria-label", "Código para copiar");
+        field.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px";
+        const selection = window.getSelection();
+        const previous = selection?.rangeCount ? selection.getRangeAt(0).cloneRange() : null;
+        document.body.append(field);
+        field.select();
+        let copied = false;
+        try { copied = document.execCommand("copy"); }
+        catch (_) { /* Seleção manual oferecida abaixo. */ }
+        finally {
+          field.remove();
+          button.focus({ preventScroll: true });
+          if (previous && selection) { selection.removeAllRanges(); selection.addRange(previous); }
+        }
+        return copied;
+      }
+
+      button.addEventListener("click", async () => {
+        if (copying) return;
+        // Lê somente o código, preservando seu texto literal e suas quebras.
+        const text = (block.querySelector("code") || block).textContent;
+        copying = true;
+        button.setAttribute("aria-busy", "true");
+        let copied = false;
+        try {
+          if (window.isSecureContext && navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          }
+        } catch (_) { /* HTTP, arquivo local e permissões variam entre navegadores. */ }
+        if (!copied) copied = legacyCopy(text);
+        copying = false;
+        button.removeAttribute("aria-busy");
+        clearTimeout(timer);
+        if (copied) {
+          copyState(true);
+          notify("Código copiado.");
+          timer = setTimeout(() => { copyState(false); }, 2500);
+        } else {
+          copyState(false);
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(block.querySelector("code") || block);
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          notify("Não foi possível copiar automaticamente. O código foi selecionado: use o comando Copiar do seu dispositivo.");
+        }
+      });
+    });
   }
 
   function load() {
@@ -13051,6 +13124,7 @@ def test_grafo_do_projeto():
   }
   window.addEventListener("hashchange", oldAnchor);
   window.addEventListener("storage", (event) => { if (event.key === storageKey || event.key === legacyKey) { load(); update(); } });
+  enableCodeCopy();
   load();
   update();
   setMenu(false);

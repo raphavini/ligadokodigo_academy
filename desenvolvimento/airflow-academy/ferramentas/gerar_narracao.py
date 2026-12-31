@@ -114,14 +114,55 @@ GLOSSARY_AULA06 = GLOSSARY_AULA05 | {
 }
 
 
+GLOSSARY_AULA07 = GLOSSARY_AULA06 | {
+    'Naming conventions': 'nêiming convênxions', 'anti-patterns': 'ânti péterns',
+    'anti-pattern': 'ânti pétern', 'PYTHONPATH': 'páiton péth', 'pytest': 'pái tést',
+    'dags_folder': 'dáguis fôulder', 'src/academy/vendas/transform.py': 'pasta ésse érre cê, pacote academy vendas, arquivo transform ponto pai',
+    'tests/unit/test_transform.py': 'pasta tésts unit, arquivo tést transform ponto pai',
+    'dags/': 'pasta dáguis', 'src/': 'pasta ésse érre cê', 'tests/': 'pasta tésts', 'include/': 'pasta inclúd',
+    'Variables': 'vériabous', 'Params': 'párams', 'HTTP': 'agá tê tê pê',
+}
+
+
+GLOSSARY_AULA08 = GLOSSARY_AULA07 | {
+    'multiple_outputs=True': 'múltipol áutputs igual a trú',
+    'multiple_outputs': 'múltipol áutputs', 'XComArgs': 'équis com árgs',
+    'PythonOperator': 'páiton óperêitor', 'python_callable': 'páiton cólabol',
+    'BashOperator': 'bésh óperêitor', 'do_xcom_push': 'du équis com púsh',
+    'return_value': 'ritârn váliu', '.override()': 'ponto ôuverráid',
+    '.output': 'ponto áutput', 'task_id': 'tásqui ai dê',
+    'decorators': 'décoreitors', 'serializers': 'sírialaizers',
+    'object storage': 'óbdject estórage', 'backend': 'béquend',
+    'templated': 'têmpleited', 'URIs': 'u érre is',
+    '@python()': 'arroba páiton', '<<': 'operador de dependência à esquerda',
+}
+
+
 def glossary_for(lesson):
-    extra = {'aula02': GLOSSARY_AULA02, 'aula03': GLOSSARY_AULA03, 'aula04': GLOSSARY_AULA04, 'aula05': GLOSSARY_AULA05, 'aula06': GLOSSARY_AULA06}.get(lesson, {})
+    extra = {'aula02': GLOSSARY_AULA02, 'aula03': GLOSSARY_AULA03, 'aula04': GLOSSARY_AULA04, 'aula05': GLOSSARY_AULA05, 'aula06': GLOSSARY_AULA06, 'aula07': GLOSSARY_AULA07, 'aula08': GLOSSARY_AULA08}.get(lesson, {})
+    if lesson == 'aula05':
+        extra = extra | {
+            'FERNET_KEY': 'fêrnet quêi', 'Fernet': 'Fêrnet', 'Uvicorn': 'iúvicórn',
+            'Base64': 'bêise sessenta e quatro', 'UID': 'u i dê', 'GID': 'gê i dê',
+            'root:root': 'rúti dois pontos rúti', 'root': 'rúti',
+            'Bash': 'bésh', 'PowerShell': 'páuer chél', 'touch': 'tâtch',
+            'healthy': 'rélthi', 'unhealthy': 'an rélthi', 'heartbeats': 'hárt bits',
+            'healthcheck.test': 'rélth chéqu ponto tést', 'timeout': 'táim áut',
+            'queued': 'quiúd', 'running': 'râning', 'run ID': 'rân ai dê',
+            'Exited': 'équisited', 'CeleryExecutor': 'sélery execútor',
+            'Task Instance': 'tásqui ínstans', 'Logs': 'lógues', 'Events': 'ivénts',
+            'trigger_dag_run': 'tríguer dág rân', 'patch_dag': 'pétch dág',
+            'stuck in queued reschedule': 'stâk in quiúd ri esquédul',
+            'scheduler.task_queued_timeout': 'esquéduler ponto tásqui quiúd táim áut',
+            'airflow-apiserver': 'Érflou a pê i sérver', 'airflow-worker': 'Érflou uôrquer',
+            'airflow-dag-processor': 'Érflou dág prócessor', 'airflow-init': 'Érflou inít',
+        }
     return GLOSSARY | extra
 
 
 def spoken(text, lesson='aula01'):
     text = re.sub(r'^\d+\.\s*', '', text)
-    if lesson in ('aula03', 'aula04', 'aula05', 'aula06'):
+    if lesson in ('aula03', 'aula04', 'aula05', 'aula06', 'aula07', 'aula08'):
         text = re.sub(r'^\d+\s+', '', text)
         text = re.sub(r'\b([23])\.x\b', r'\1 ponto xis', text)
     glossary = glossary_for(lesson)
@@ -129,14 +170,18 @@ def spoken(text, lesson='aula01'):
         text = re.sub(r'(?<!\w)' + re.escape(original) + r'(?!\w)', lambda _: pronunciation, text, flags=re.I)
     text = text.replace('→', ', depois, ').replace('—', '. ').replace('/', ' ou ')
     text = text.replace('_', ' ')
-    if lesson in ('aula02', 'aula03', 'aula04', 'aula05', 'aula06'):
+    if lesson in ('aula02', 'aula03', 'aula04', 'aula05', 'aula06', 'aula07', 'aula08'):
         text = text.replace('`', '').replace('>>', ', depois, ').replace('@', 'arroba ')
     text = re.sub(r'\b02h\b', 'duas horas', text)
     return re.sub(r'\s+', ' ', text).strip()
 
 
 def paths(lesson):
-    return (f'curso/modulos/modulo-01/{lesson}.md', ROOT / f'curso/narracoes/{lesson}-roteiro.json', ROOT / f'curso/narracoes/{lesson}.json')
+    catalog = json.loads((ROOT / 'curso/curso.json').read_text(encoding='utf-8'))
+    entry = next((item for item in catalog['aulas'] if item['id'] == lesson), None)
+    if lesson not in SECTIONS or entry is None:
+        raise ValueError('Aula sem narração autorizada: ' + lesson)
+    return (entry['fonte'], ROOT / f'curso/narracoes/{lesson}-roteiro.json', ROOT / f'curso/narracoes/{lesson}.json')
 
 
 def prepare(lesson='aula01'):

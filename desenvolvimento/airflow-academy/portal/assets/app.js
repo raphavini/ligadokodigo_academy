@@ -67,6 +67,85 @@
     noticeTimer = setTimeout(() => { status.hidden = true; }, 9000);
   }
 
+  function enableCodeCopy() {
+    const selector = "pre, .codebox, .code-block";
+    document.querySelectorAll(".content pre, .content .codebox, .content .code-block").forEach((block, index) => {
+      if (block.parentElement.closest(selector) || block.closest(".code-sample")) return;
+      const wrapper = document.createElement("div");
+      wrapper.className = "code-sample";
+      const toolbar = document.createElement("div");
+      toolbar.className = "code-tools";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "code-copy";
+      button.innerHTML = '<svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg class="copy-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg>';
+      function copyState(copied) {
+        button.dataset.state = copied ? "copied" : "idle";
+        button.title = copied ? "Copiado!" : "Copiar código";
+        button.setAttribute("aria-label", copied ? `Código do bloco ${index + 1} copiado` : `Copiar código do bloco ${index + 1}`);
+      }
+      copyState(false);
+      block.before(wrapper);
+      toolbar.append(button);
+      wrapper.append(toolbar, block);
+      let timer;
+      let copying = false;
+
+      function legacyCopy(text) {
+        const field = document.createElement("textarea");
+        field.value = text;
+        field.setAttribute("readonly", "");
+        field.setAttribute("aria-label", "Código para copiar");
+        field.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px";
+        const selection = window.getSelection();
+        const previous = selection?.rangeCount ? selection.getRangeAt(0).cloneRange() : null;
+        document.body.append(field);
+        field.select();
+        let copied = false;
+        try { copied = document.execCommand("copy"); }
+        catch (_) { /* Seleção manual oferecida abaixo. */ }
+        finally {
+          field.remove();
+          button.focus({ preventScroll: true });
+          if (previous && selection) { selection.removeAllRanges(); selection.addRange(previous); }
+        }
+        return copied;
+      }
+
+      button.addEventListener("click", async () => {
+        if (copying) return;
+        // Lê somente o código, preservando seu texto literal e suas quebras.
+        const text = (block.querySelector("code") || block).textContent;
+        copying = true;
+        button.setAttribute("aria-busy", "true");
+        let copied = false;
+        try {
+          if (window.isSecureContext && navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          }
+        } catch (_) { /* HTTP, arquivo local e permissões variam entre navegadores. */ }
+        if (!copied) copied = legacyCopy(text);
+        copying = false;
+        button.removeAttribute("aria-busy");
+        clearTimeout(timer);
+        if (copied) {
+          copyState(true);
+          notify("Código copiado.");
+          timer = setTimeout(() => { copyState(false); }, 2500);
+        } else {
+          copyState(false);
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(block.querySelector("code") || block);
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          notify("Não foi possível copiar automaticamente. O código foi selecionado: use o comando Copiar do seu dispositivo.");
+        }
+      });
+    });
+  }
+
   function load() {
     state = tools.empty();
     try {
@@ -239,6 +318,7 @@
   }
   window.addEventListener("hashchange", oldAnchor);
   window.addEventListener("storage", (event) => { if (event.key === storageKey || event.key === legacyKey) { load(); update(); } });
+  enableCodeCopy();
   load();
   update();
   setMenu(false);

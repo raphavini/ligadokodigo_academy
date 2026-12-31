@@ -37,9 +37,9 @@
     <li>Espaço em disco para imagens, containers, logs e volume do PostgreSQL.</li>
    </ul>
    <p>Verifique as versões no terminal:</p>
-   <pre><code>docker --version
-docker compose version
-docker info</code></pre>
+   <pre class="terminal-command"><code>docker --version</code></pre>
+<pre class="terminal-command"><code>docker compose version</code></pre>
+<pre class="terminal-command"><code>docker info</code></pre>
    <p>O comando deve usar <code>docker compose</code> (Compose V2), com espaço. O antigo executável <code>docker-compose</code> pertence ao Compose V1 e não deve ser a base deste curso.</p>
    <p><b>Windows:</b> recomendamos Docker Desktop com backend WSL 2 e executar os comandos dentro de uma distribuição Linux no WSL. Isso reduz diferenças de permissões e comportamento de volumes em relação a ambientes Linux.</p>
 
@@ -67,27 +67,20 @@ docker info</code></pre>
     </tbody>
    </table>
 
-   <h3>5. Baixando o Compose oficial</h3>
-   <p>Para evitar copiar um YAML desatualizado ou omitir configurações importantes, vamos baixar o arquivo fornecido pela documentação oficial. Esta aula fixa a versão <b>Airflow 3.4.1</b> como referência do laboratório; em um curso publicado, registre sempre a versão exata utilizada.</p>
-   <p><b>Linux, macOS ou terminal WSL:</b></p>
-   <pre><code>mkdir -p airflow-academy-lab
-cd airflow-academy-lab
-
-curl -LfO https://airflow.apache.org/docs/apache-airflow/3.4.1/docker-compose.yaml
-
-mkdir -p dags logs plugins config
-printf "AIRFLOW_UID=50000\n" > .env</code></pre>
-   <p><b>Windows PowerShell:</b></p>
-   <pre><code>New-Item -ItemType Directory -Force airflow-academy-lab
-Set-Location airflow-academy-lab
-
-Invoke-WebRequest `
-  -Uri "https://airflow.apache.org/docs/apache-airflow/3.4.1/docker-compose.yaml" `
-  -OutFile "docker-compose.yaml"
-
-New-Item -ItemType Directory -Force dags, logs, plugins, config
-Set-Content -Path .env -Value "AIRFLOW_UID=50000"</code></pre>
-   <p>O arquivo oficial define os serviços, redes, volumes, healthchecks e dependências. Abra-o no editor e localize os blocos <code>x-airflow-common</code> e <code>services</code>. Não altere tudo de uma vez: primeiro compreenda a configuração fornecida.</p>
+   <h3>5. Baixando o Compose oficial e preparando o .env</h3>
+   <p>Este laboratório usa <b>Airflow 3.4.1</b> com o Compose oficial. Os comandos Linux desta aula são para <b>Bash em Linux ou WSL</b>; cada bloco de terminal contém um comando completo em uma única linha. Execute na ordem indicada. Tenha <code>curl</code> e <code>python3</code> instalados no host.</p>
+<div class="callout"><b>Dica Prática — estrutura em um único comando</b><p>Crie as quatro pastas e os três arquivos da raiz, já entrando no projeto. <code>touch</code> preserva o conteúdo de arquivos existentes; o YAML ainda estará vazio até o download seguinte.</p><pre class="terminal-command"><code>mkdir -p ~/airflow-academy-lab/{dags,logs,plugins,config} &amp;&amp; cd ~/airflow-academy-lab &amp;&amp; touch docker-compose.yaml .env .gitignore</code></pre></div>
+   <p>Baixe o arquivo da versão fixada. Se você já personalizou o YAML, guarde uma cópia antes: o download substitui o arquivo local.</p>
+<pre class="terminal-command"><code>curl -Lf https://airflow.apache.org/docs/apache-airflow/3.4.1/docker-compose.yaml -o docker-compose.yaml</code></pre>
+<div class="callout"><b>Dica Prática — AIRFLOW_UID e FERNET_KEY</b><p>No Linux/WSL, <code>AIRFLOW_UID=$(id -u)</code> faz o container usar o UID do seu usuário. O Compose usa o grupo 0. Execute como seu usuário habitual, sem <code>sudo</code>; o UID não deve ser 0. A expressão Python abaixo gera 32 bytes aleatórios e os codifica em Base64 seguro para URL, formato de uma chave Fernet.</p><pre class="terminal-command"><code>if ! grep -q '^AIRFLOW_UID=' .env; then printf 'AIRFLOW_UID=%s\n' "$(id -u)" &gt;&gt; .env; fi; if ! grep -q '^FERNET_KEY=.' .env; then fernet_value=$(python3 -c 'import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())') &amp;&amp; test -n "$fernet_value" &amp;&amp; sed -i '/^FERNET_KEY=/d' .env &amp;&amp; printf 'FERNET_KEY=%s\n' "$fernet_value" &gt;&gt; .env; fi</code></pre><p>Esse comando acrescenta as variáveis ausentes e preserva uma chave existente. Não repita linhas manualmente com <code>echo ... &gt;&gt; .env</code>: chaves duplicadas confundem o diagnóstico. Se já houver duplicatas, edite o arquivo mantendo um único valor correto de cada variável.</p></div>
+<div class="callout warning"><b>Por que a chave Fernet é necessária?</b><p>Na versão do Compose usada aqui, <code>AIRFLOW__CORE__FERNET_KEY</code> recebe <code>${FERNET_KEY}</code> do <code>.env</code>. Sem ela, o Compose pode mostrar <code>The "FERNET_KEY" variable is not set</code> e substituir a variável por vazio, mesmo com <code>--quiet</code>. Criar a variável só tem efeito se o YAML realmente a encaminhar para o Airflow.</p><p>A Fernet protege campos sensíveis persistidos, como senhas e extras de Connections e valores de Variables no banco de metadados; ela não criptografa todo o banco. Todos os componentes precisam usar a mesma chave. Guarde o <code>.env</code> com segurança: trocar ou perder a chave pode impedir a leitura de segredos já gravados. Não gere outra chave a cada boot; uma rotação exige o procedimento documentado pelo Airflow.</p></div>
+   <p>Evite versionar os segredos e os logs locais. Em um projeto novo, acrescente as entradas abaixo e restrinja a leitura do arquivo de ambiente:</p>
+<pre class="terminal-command"><code>printf '\n.env\nlogs/\n__pycache__/\n*.pyc\n' &gt;&gt; .gitignore &amp;&amp; chmod 600 .env</code></pre>
+   <p><b>Windows PowerShell nativo:</b> prefira os comandos Bash no WSL para manter as mesmas regras de UID/permissões do laboratório. Se usar o terminal nativo, os comandos equivalentes abaixo criam apenas arquivos ausentes e usam UID 50000. Requerem Python disponível como <code>python</code>.</p>
+<pre class="terminal-command"><code>New-Item -ItemType Directory -Force airflow-academy-lab | Out-Null; Set-Location airflow-academy-lab; New-Item -ItemType Directory -Force dags,logs,plugins,config | Out-Null; 'docker-compose.yaml','.env','.gitignore' | ForEach-Object { if (-not (Test-Path -LiteralPath $_)) { New-Item -ItemType File -Path $_ | Out-Null } }</code></pre>
+<pre class="terminal-command"><code>Invoke-WebRequest -Uri "https://airflow.apache.org/docs/apache-airflow/3.4.1/docker-compose.yaml" -OutFile "docker-compose.yaml"</code></pre>
+<pre class="terminal-command"><code>if (-not (Select-String -Path .env -Pattern '^AIRFLOW_UID=' -Quiet)) { Add-Content -Path .env -Value 'AIRFLOW_UID=50000' }; if (-not (Select-String -Path .env -Pattern '^FERNET_KEY=' -Quiet)) { $fernetValue = python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"; if ($LASTEXITCODE -ne 0) { throw 'Falha ao gerar a chave Fernet' }; Add-Content -Path .env -Value "FERNET_KEY=$fernetValue" }; Add-Content -Path .gitignore -Value '.env','logs/','__pycache__/','*.pyc' </code></pre>
+   <p>Abra o YAML e localize <code>x-airflow-common</code>, seu bloco <code>environment</code> e <code>services</code>. Confira o mapeamento Fernet antes de continuar. Não execute <code>docker compose config</code> sem cuidado ao compartilhar saídas: a configuração expandida pode revelar segredos.</p>
 
    <h3>6. Lendo o docker-compose.yaml</h3>
    <p>O Compose descreve o estado desejado do ambiente. Ele não é um script sequencial tradicional: define serviços e relações para que o Docker Compose crie e conecte os containers.</p>
@@ -116,32 +109,26 @@ Set-Content -Path .env -Value "AIRFLOW_UID=50000"</code></pre>
    <h3>7. Inicializando o ambiente</h3>
    <p>Execute os comandos na pasta que contém o arquivo <code>docker-compose.yaml</code>.</p>
    <p><b>Etapa 1 — validar a configuração:</b></p>
-   <pre><code>docker compose config --quiet</code></pre>
-   <p>Se o comando retornar sem erro, o Compose conseguiu interpretar o YAML e resolver as variáveis disponíveis.</p>
+   <pre class="terminal-command"><code>docker compose config --quiet</code></pre>
+   <p>Sem saída e com código de saída zero é o resultado esperado. Isso valida a configuração do Compose, não a saúde dos serviços. Avisos de variável ausente ainda exigem correção no <code>.env</code>; <code>--quiet</code> não os transforma em configuração válida para o laboratório.</p>
    <p><b>Etapa 2 — inicializar o Airflow:</b></p>
-   <pre><code>docker compose up airflow-init</code></pre>
+   <pre class="terminal-command"><code>docker compose up airflow-init</code></pre>
    <p>Esse serviço executa a preparação inicial, incluindo as migrações necessárias do metadata database e a criação do usuário de acesso prevista pelo quick-start. Aguarde o processo terminar com código de saída zero. Não inicie o cluster ignorando falhas nessa etapa.</p>
    <p><b>Etapa 3 — subir os serviços:</b></p>
-   <pre><code>docker compose up -d</code></pre>
+   <pre class="terminal-command"><code>docker compose up -d</code></pre>
    <p>O modo <code>-d</code> mantém os containers em segundo plano. Na primeira execução, o Docker pode precisar baixar imagens, portanto o tempo de espera depende da conexão e da máquina.</p>
 
    <h3>8. Conferindo a saúde dos containers</h3>
-   <pre><code># Lista containers do projeto
-docker compose ps
-
-# Acompanha logs de todos os serviços
-docker compose logs -f
-
-# Acompanha apenas o Scheduler
-docker compose logs -f airflow-scheduler
-
-# Acompanha o DAG Processor
-docker compose logs -f airflow-dag-processor
-
-# Acompanha o API Server
-docker compose logs -f airflow-apiserver</code></pre>
+   <pre class="terminal-command"><code>docker compose ps</code></pre>
+<pre class="terminal-command"><code>docker compose logs -f</code></pre>
+<pre class="terminal-command"><code>docker compose logs -f airflow-scheduler</code></pre>
+<pre class="terminal-command"><code>docker compose logs -f airflow-dag-processor</code></pre>
+<pre class="terminal-command"><code>docker compose logs -f airflow-apiserver</code></pre>
    <p>Procure estados <code>healthy</code> nos serviços que possuem healthcheck. Um container em execução (<code>Up</code>) não significa necessariamente que a aplicação dentro dele está pronta para receber requisições.</p>
    <p>Abra <code>http://localhost:8080</code> no navegador. No quick-start oficial, o usuário e a senha iniciais são <code>airflow</code> e <code>airflow</code>. São credenciais didáticas; não as use fora do laboratório.</p>
+
+<div class="callout warning"><b>Resolução de Problemas — primeiro boot e healthchecks</b><p>No laboratório relatado, o <code>airflow-apiserver</code> levou perto de dois minutos para iniciar o Uvicorn. Esse tempo varia conforme CPU, memória, disco e inicialização. Se o healthcheck esgotar suas tentativas antes de o serviço responder, o Compose pode mostrar <code>dependency failed to start: container ... is unhealthy</code> e deixar o <code>airflow-worker</code> sem iniciar, pois ele depende de um API Server saudável.</p><p>Também é possível ver Scheduler, Triggerer ou DAG Processor como <code>(unhealthy)</code> no Docker e, depois, encontrar seus heartbeats como <code>healthy</code> no endpoint. O Docker executa um comando local com seu próprio timeout; o endpoint consulta o estado informado ao Airflow. Confira os horários e o resultado da sonda antes de concluir que é um falso negativo.</p><pre class="terminal-command"><code>docker compose ps -a</code></pre><pre class="terminal-command"><code>curl http://localhost:8080/api/v2/monitor/health</code></pre><pre class="terminal-command"><code>docker compose logs --tail=100 airflow-apiserver</code></pre><pre class="terminal-command"><code>docker inspect --format '{{json .State.Health}}' "$(docker compose ps -q airflow-scheduler)"</code></pre><p>Leia os campos <code>status</code> do JSON e os heartbeats recentes. Um HTTP 200 apenas confirma que a requisição foi atendida; não garante que todos os componentes estão saudáveis. Esse endpoint não verifica se o worker Celery está aceitando tarefas. Se houver timeout nas sondas, confira recursos, logs e o <code>healthcheck.test</code>; não desative os checks para esconder uma falha real.</p><p>Se o serviço estiver funcional e a sonda for curta para sua máquina, ajuste no YAML apenas os serviços afetados, por exemplo <code>start_period: 120s</code>, <code>timeout: 30s</code> e <code>retries: 5</code>, mantendo o teste original. Esses valores são um ponto de partida, não uma garantia. Valide e recrie o serviço para aplicar mudanças no Compose; <code>restart</code> não aplica a configuração alterada.</p><pre class="terminal-command"><code>docker compose config --quiet &amp;&amp; docker compose up -d airflow-apiserver</code></pre></div>
+<div class="callout"><b>Dica Prática — iniciar somente o worker após validar as dependências</b><p>Confirme que <code>airflow-init</code> terminou com <b>Exited (0)</b> e que PostgreSQL, Redis e API Server já estão prontos. O init é um serviço de execução única; não deve ficar rodando. Primeiro tente a inicialização normal do worker:</p><pre class="terminal-command"><code>docker compose ps -a airflow-init postgres redis airflow-apiserver airflow-worker</code></pre><pre class="terminal-command"><code>docker compose up -d airflow-worker</code></pre><p>Se o Compose insistir em aguardar/reprocessar dependências apesar de o init já ter concluído com sucesso, e você tiver confirmado que elas estão operacionais, inicie só o worker:</p><pre class="terminal-command"><code>docker compose up -d --no-deps airflow-worker</code></pre><pre class="terminal-command"><code>docker compose ps airflow-worker</code></pre><pre class="terminal-command"><code>docker compose logs --tail=100 airflow-worker</code></pre><p><code>--no-deps</code> pula as dependências do Compose: não inicializa o banco nem corrige um API Server indisponível. Use apenas para essa recuperação pontual. Se o init falhou, resolva a falha primeiro.</p></div>
 
    <h3>9. Publicando a primeira DAG</h3>
    <p>Crie o arquivo <code>dags/aula05_primeira_dag.py</code> com o conteúdo abaixo. O exemplo utiliza a interface pública <code>airflow.sdk</code> do Airflow 3.x:</p>
@@ -189,24 +176,16 @@ primeira_dag()</code></pre>
     <li>Abra os logs de cada tarefa e identifique as mensagens impressas.</li>
    </ol>
 
+<div class="callout"><b>Dica Prática — bind mount, permissões e importação</b><p>A pasta <code>dags/</code> é um bind mount: salvar um arquivo no host o disponibiliza no container sem rebuild nem reinício do Airflow. A descoberta e o parsing são periódicos; a DAG pode levar algum tempo para aparecer na interface. Confira o caminho dentro do DAG Processor:</p><pre class="terminal-command"><code>docker compose exec airflow-dag-processor ls -l /opt/airflow/dags/aula05_primeira_dag.py</code></pre><pre class="terminal-command"><code>docker compose exec airflow-dag-processor sh -c 'test -r /opt/airflow/dags/aula05_primeira_dag.py &amp;&amp; echo "Arquivo legivel pelo usuario do container"'</code></pre><pre class="terminal-command"><code>docker compose exec airflow-dag-processor airflow dags list-import-errors</code></pre><p>Um arquivo criado com <code>sudo</code> pode ficar como <code>root:root</code>. Isso não é suficiente, sozinho, para bloquear o Airflow: o problema aparece quando as permissões do arquivo ou dos diretórios impedem leitura/travessia pelo usuário do container. No Linux/WSL, corrija o dono e o grupo do arquivo conhecido:</p><pre class="terminal-command"><code>sudo chown "$(id -u):0" ~/airflow-academy-lab/dags/aula05_primeira_dag.py</code></pre><pre class="terminal-command"><code>chmod u+rw,g+r ~/airflow-academy-lab/dags/aula05_primeira_dag.py</code></pre><p>Se vários arquivos do seu laboratório estiverem afetados, revise o caminho antes da correção recursiva; use somente a pasta <code>dags/</code> deste projeto:</p><pre class="terminal-command"><code>sudo chown -R "$(id -u):0" ~/airflow-academy-lab/dags/</code></pre><p>Garanta também permissão de travessia nos diretórios. Não use <code>chmod 777</code> como solução geral. Se o arquivo estiver legível mas a DAG não aparecer, verifique os erros de importação e os logs do DAG Processor; ausência de erros ainda não comprova que um arquivo ignorado ou montado no local errado foi descoberto.</p></div>
+<div class="callout"><b>Dica Prática — Log de Auditoria não é Log de Tarefa</b><p>O <b>Log de Auditoria</b> registra ações e eventos operacionais, como <code>trigger_dag_run</code>, <code>patch_dag</code> e <code>stuck in queued reschedule</code>. Ele ajuda a entender quem alterou o quê e quando; não é a saída dos <code>print()</code> da tarefa. A aba Events de uma DAG também pode reunir outros tipos de eventos: confira o contexto da tela.</p><p>Para abrir os <b>logs de execução</b>, entre na DAG, escolha uma execução e clique no quadradinho de status da tarefa na grade (verde se terminou com sucesso; outras cores indicam outros estados). Nos detalhes dessa <b>Task Instance</b>, abra <b>Logs</b>. Como alternativa, use <b>Instâncias de Tarefa / Task Instances</b>, selecione a tarefa de uma execução específica e então a aba <b>Logs</b>. Confira o run ID e a tentativa exibida.</p><p><b>Caminho de navegação:</b> DAG → execução específica → célula da tarefa → Logs. No exemplo, procure “Ambiente Airflow pronto!”, “Resultado:” e “Pipeline finalizado:”. Se a tarefa nunca chegou ao worker, pode não haver log de execução; nesse caso, investigue Scheduler e Worker pelo terminal.</p></div>
+
    <h3>10. Comandos úteis para o dia a dia</h3>
-   <pre><code># Listar DAGs reconhecidas
-docker compose exec airflow-scheduler airflow dags list
-
-# Verificar informações da instalação
-docker compose exec airflow-scheduler airflow info
-
-# Ver logs recentes de um serviço
-docker compose logs --tail=100 airflow-scheduler
-
-# Reiniciar um serviço
-docker compose restart airflow-scheduler
-
-# Parar containers, preservando volumes
-docker compose down
-
-# Subir novamente
-docker compose up -d</code></pre>
+   <pre class="terminal-command"><code>docker compose exec airflow-scheduler airflow dags list</code></pre>
+<pre class="terminal-command"><code>docker compose exec airflow-scheduler airflow info</code></pre>
+<pre class="terminal-command"><code>docker compose logs --tail=100 airflow-scheduler</code></pre>
+<pre class="terminal-command"><code>docker compose restart airflow-scheduler</code></pre>
+<pre class="terminal-command"><code>docker compose down</code></pre>
+<pre class="terminal-command"><code>docker compose up -d</code></pre>
    <div class="callout warning"><b>Cuidado com volumes</b><p><code>docker compose down</code> remove containers e redes do projeto, mas preserva os volumes nomeados. Já <code>docker compose down --volumes</code> remove também os volumes, incluindo o volume do PostgreSQL. Isso apaga o banco local e o histórico do laboratório. Use apenas quando quiser realmente recomeçar do zero.</p></div>
 
    <h3>11. Solução de problemas comuns</h3>
@@ -222,6 +201,8 @@ docker compose up -d</code></pre>
     </tbody>
    </table>
    <p>Diagnostique antes de apagar volumes. A exclusão do volume pode eliminar evidências úteis e o histórico do banco.</p>
+
+<div class="callout warning"><b>Resolução de Problemas — tarefa travada em queued</b><p>Neste laboratório com CeleryExecutor, um dos primeiros suspeitos é o <code>airflow-worker</code> que não iniciou após a falha de healthcheck do API Server. A tarefa pode permanecer na fila sem gerar logs. O timeout padrão <code>scheduler.task_queued_timeout</code> é 600 segundos (10 minutos); depois disso, pode haver reagendamento ou falha. <code>stuck in queued reschedule</code> é um sintoma desse caminho de recuperação, não a causa.</p><p>A mensagem <code>finished with state failed, but the task instance's state attribute is queued</code> também indica divergência de estado; ela não comprova, sozinha, que o worker parou. Confira:</p><pre class="terminal-command"><code>docker compose ps airflow-worker</code></pre><pre class="terminal-command"><code>docker compose logs --tail=100 airflow-worker</code></pre><pre class="terminal-command"><code>docker compose logs --tail=100 airflow-scheduler</code></pre><pre class="terminal-command"><code>docker compose ps redis</code></pre><p>Se o worker não estiver rodando, inicie-o pelo procedimento da seção 8 e espere ficar pronto. Se ele estiver ativo, investigue a conexão com Redis, filas Celery, capacidade do executor/worker, falta de memória e reinícios. Não aumente o timeout antes de entender por que nenhuma tarefa é consumida.</p><p>Após corrigir a causa, examine a execução antiga para evitar duplicidade: ela ainda pode ser consumida pelo worker recém-iniciado. Quando ela estiver encerrada e não houver tarefa ativa, dispare uma <b>nova execução manual</b> da DAG didática e confira o novo run ID. Ela deve sair de queued, passar por running e produzir os logs de cada etapa. Não marque tarefas como sucesso só para liberar a tela.</p></div>
 
    <h3>12. Exercício prático e critérios de conclusão</h3>
    <p>Execute o laboratório do início ao fim e marque cada etapa:</p>
@@ -251,12 +232,19 @@ docker compose up -d</code></pre>
     <li>Docker Compose descreve e executa um conjunto de serviços relacionados.</li>
     <li>O ambiente oficial de quick-start demonstra uma arquitetura Celery com Redis e PostgreSQL.</li>
     <li>Airflow 3.x precisa do API Server e do DAG Processor como componentes separados.</li>
+    <li>Fernet e UID devem ser configurados antes do primeiro boot; preserve a chave entre reinicializações.</li>
+    <li>Healthcheck, heartbeat e consumo de tarefas pelo worker são verificações diferentes.</li>
+    <li>Logs de tarefa pertencem a uma execução e tentativa específicas; auditoria registra eventos.</li>
     <li>Volumes mantêm dados entre reinicializações; removê-los pode apagar o metadata database.</li>
     <li>O ambiente local serve para aprender e testar, não para ser promovido diretamente a produção.</li>
    </ul>
    <ul>
     <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/howto/docker-compose/" target="_blank" rel="noopener">Documentação oficial — Running Airflow in Docker (3.4.1)</a></li>
     <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/docker-compose.yaml" target="_blank" rel="noopener">Arquivo docker-compose.yaml oficial (3.4.1)</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/security/secrets/fernet.html" target="_blank" rel="noopener">Fernet e rotação de chaves — Airflow 3.4.1</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/administration-and-deployment/logging-monitoring/check-health.html" target="_blank" rel="noopener">Saúde dos componentes — Airflow 3.4.1</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/troubleshooting.html" target="_blank" rel="noopener">Queued e divergência de estado — Airflow 3.4.1</a></li>
+    <li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.1/ui.html" target="_blank" rel="noopener">Interface e logs de instâncias — Airflow 3.4.1</a></li>
     <li><a href="https://docs.docker.com/compose/" target="_blank" rel="noopener">Documentação do Docker Compose</a></li>
     <li><a href="https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html" target="_blank" rel="noopener">Quick-start Docker da documentação estável</a></li>
    </ul>

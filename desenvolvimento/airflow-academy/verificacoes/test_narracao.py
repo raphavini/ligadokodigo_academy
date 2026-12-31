@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'ferramentas'))
 from construir import read_markdown
 from narracao import select_aula01, select_lesson, annotate, enhance, book_link, Tree
-from gerar_narracao import chunks
+from gerar_narracao import chunks, paths
 
 
 class NarracaoTests(unittest.TestCase):
@@ -249,7 +249,11 @@ class Aula05Tests(unittest.TestCase):
         self.assertNotIn('Execute o laboratório do início ao fim', text)
         self.assertNotIn('Documentação oficial — Running Airflow', text)
         self.assertNotIn('Arquivo docker-compose.yaml oficial', text)
-        self.assertEqual(sum(b['kind'] == 'code' for b in fresh['blocks']), 10)
+        self.assertEqual(sum(b['kind'] == 'code' for b in fresh['blocks']), len(re.findall(r'<pre\b', self.source)))
+        self.assertIn('Fernet protege campos sensíveis persistidos', text)
+        self.assertIn('Esse endpoint não verifica se o worker Celery', text)
+        self.assertNotIn('base64.urlsafe_b64encode', text)
+        self.assertNotIn('sudo chown', text)
         self.assertEqual(sum(b['kind'] == 'table' for b in fresh['blocks']), 3)
         figures = [b for b in fresh['blocks'] if b['kind'] == 'figure']
         self.assertEqual(len(figures), 1)
@@ -342,6 +346,132 @@ class Aula06Tests(unittest.TestCase):
         self.assertEqual(blocks[-1]['end'], self.spec['duration'])
         for i, block in enumerate(blocks):
             self.assertEqual(block['id'], f'aula06-voz-{i+1:03d}')
+            self.assertLess(block['start'], block['end'])
+            if i:
+                self.assertAlmostEqual(blocks[i-1]['end'], block['start'], places=3)
+            pieces = chunks(block['spoken'])
+            self.assertTrue(all(len(p) <= 320 for p in pieces))
+            self.assertEqual(' '.join(pieces), re.sub(r'\s+', ' ', block['spoken']).strip())
+
+
+class Aula07Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = read_markdown(paths('aula07')[0], 'aula07')
+        cls.spec = json.loads((ROOT / 'curso/narracoes/aula07.json').read_text(encoding='utf-8'))
+
+    def test_modulo02_e_recorte_editorial(self):
+        self.assertEqual(paths('aula07')[0], 'curso/modulos/modulo-02/aula07.md')
+        self.assertEqual(paths('aula06')[0], 'curso/modulos/modulo-01/aula06.md')
+        with self.assertRaises(ValueError):
+            paths('aula99')
+        fresh = select_lesson(self.source, 'aula07')
+        self.assertEqual(fresh['source_sha256'], self.spec['source_sha256'])
+        self.assertEqual([b['text'] for b in fresh['blocks']], [b['text'] for b in self.spec['blocks']])
+        sections = {int(b['section'].split('.')[0]) for b in fresh['blocks'] if re.match(r'^\d+\.', b['section'])}
+        self.assertEqual(sections, {*range(1, 9), 10, 13})
+        text = ' '.join(b['text'] for b in fresh['blocks'])
+        self.assertIn('Princípio de engenharia', text)
+        self.assertIn('Parsing não é execução de tarefa', text)
+        self.assertIn('O teste unitário valida a regra de negócio', text)
+        self.assertNotIn('def calcular_resumo', text)
+        self.assertNotIn('import requests', text)
+        self.assertNotIn('Dentro do projeto Docker Compose da Aula 05:', text)
+        self.assertNotIn('Resposta:', text)
+        self.assertNotIn('Best Practices — parsing e estrutura de DAGs', text)
+        self.assertEqual(sum(b['kind'] == 'code' for b in fresh['blocks']), 7)
+        self.assertEqual(sum(b['kind'] == 'table' for b in fresh['blocks']), 2)
+        figures = [b for b in fresh['blocks'] if b['kind'] == 'figure']
+        self.assertEqual(len(figures), 1)
+        self.assertIn('Criar src/ não instala o pacote', figures[0]['text'])
+        self.assertIn('não há envio direto da DAG ao Scheduler', figures[0]['text'])
+
+    def test_preserva_html_e_verifica_figura_externa(self):
+        marked = annotate(self.source, self.spec)
+        self.assertEqual(re.sub(r' data-narration-block="[^"]+"', '', marked), self.source)
+        online = enhance(self.source, self.spec)
+        self.assertEqual(online.count('id="aula07-narrationAudio"'), 1)
+        book = book_link(online)
+        self.assertIn('id="aula07-narracao"', book)
+        self.assertIn(self.spec['audio_url'], book)
+        self.assertNotIn('-narrationAudio"', book)
+        self.assertNotIn('-narration-data"', book)
+        for changed in (self.source.replace('Airflow', 'Alteração', 1),
+                        self.source.replace('Criar src/ não instala o pacote', 'Descrição alterada'),
+                        self.source.replace('<section class="panel lesson-complement" id="aula07-infografico"', '<p>Texto novo.</p><section class="panel lesson-complement" id="aula07-infografico"')):
+            with self.assertRaises(ValueError):
+                annotate(changed, self.spec)
+
+    def test_timeline_e_texto_cobertos(self):
+        blocks = self.spec['blocks']
+        self.assertEqual(blocks[0]['start'], 0)
+        self.assertEqual(blocks[-1]['kind'], 'figure')
+        self.assertEqual(blocks[-1]['end'], self.spec['duration'])
+        for i, block in enumerate(blocks):
+            self.assertEqual(block['id'], f'aula07-voz-{i+1:03d}')
+            self.assertLess(block['start'], block['end'])
+            if i:
+                self.assertAlmostEqual(blocks[i-1]['end'], block['start'], places=3)
+            pieces = chunks(block['spoken'])
+            self.assertTrue(all(len(p) <= 320 for p in pieces))
+            self.assertEqual(' '.join(pieces), re.sub(r'\s+', ' ', block['spoken']).strip())
+
+
+class Aula08Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = read_markdown(paths('aula08')[0], 'aula08')
+        cls.spec = json.loads((ROOT / 'curso/narracoes/aula08.json').read_text(encoding='utf-8'))
+
+    def test_modulo02_e_recorte_editorial(self):
+        self.assertEqual(paths('aula08')[0], 'curso/modulos/modulo-02/aula08.md')
+        self.assertEqual(paths('aula06')[0], 'curso/modulos/modulo-01/aula06.md')
+        with self.assertRaises(ValueError):
+            paths('aula99')
+        fresh = select_lesson(self.source, 'aula08')
+        self.assertEqual(fresh['source_sha256'], self.spec['source_sha256'])
+        self.assertEqual([b['text'] for b in fresh['blocks']], [b['text'] for b in self.spec['blocks']])
+        sections = {int(b['section'].split('.')[0]) for b in fresh['blocks'] if re.match(r'^\d+\.', b['section'])}
+        self.assertEqual(sections, {*range(1, 11), 14})
+        text = ' '.join(b['text'] for b in fresh['blocks'])
+        self.assertIn('Ideia central', text)
+        self.assertIn('Atenção ao momento de execução', text)
+        self.assertIn('Regra prática para engenharia de dados', text)
+        self.assertNotIn('def pipeline_taskflow', text)
+        self.assertNotIn('import pendulum', text)
+        self.assertNotIn('Passo 1 — crie o arquivo', text)
+        self.assertNotIn('Resposta:', text)
+        self.assertNotIn('Tutorial oficial de TaskFlow API', text)
+        self.assertEqual(sum(b['kind'] == 'code' for b in fresh['blocks']), 6)
+        self.assertEqual(sum(b['kind'] == 'table' for b in fresh['blocks']), 2)
+        figures = [b for b in fresh['blocks'] if b['kind'] == 'figure']
+        self.assertEqual(len(figures), 1)
+        self.assertIn('Os desenhos de código com @python() são simbólicos', figures[0]['text'])
+        self.assertIn('multiple_outputs=True separa saídas de dicionário', figures[0]['text'])
+
+    def test_preserva_html_e_verifica_figura_externa(self):
+        marked = annotate(self.source, self.spec)
+        self.assertEqual(re.sub(r' data-narration-block="[^"]+"', '', marked), self.source)
+        online = enhance(self.source, self.spec)
+        self.assertEqual(online.count('id="aula08-narrationAudio"'), 1)
+        book = book_link(online)
+        self.assertIn('id="aula08-narracao"', book)
+        self.assertIn(self.spec['audio_url'], book)
+        self.assertNotIn('-narrationAudio"', book)
+        self.assertNotIn('-narration-data"', book)
+        for changed in (self.source.replace('Airflow', 'Alteração', 1),
+                        self.source.replace('Os desenhos de código com @python() são simbólicos', 'Descrição alterada'),
+                        self.source.replace('<section class="panel lesson-complement" id="aula08-infografico"', '<p>Texto novo.</p><section class="panel lesson-complement" id="aula08-infografico"')):
+            with self.assertRaises(ValueError):
+                annotate(changed, self.spec)
+
+    def test_timeline_e_texto_cobertos(self):
+        blocks = self.spec['blocks']
+        self.assertEqual(blocks[0]['start'], 0)
+        self.assertEqual(blocks[-1]['kind'], 'figure')
+        self.assertEqual(blocks[-1]['end'], self.spec['duration'])
+        for i, block in enumerate(blocks):
+            self.assertEqual(block['id'], f'aula08-voz-{i+1:03d}')
             self.assertLess(block['start'], block['end'])
             if i:
                 self.assertAlmostEqual(blocks[i-1]['end'], block['start'], places=3)

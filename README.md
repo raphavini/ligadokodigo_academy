@@ -11,7 +11,9 @@ Ao clonar, você recebe os arquivos HTML, CSS e JavaScript. Não é necessário 
 
 Os cursos estão dentro de `cursos/`, com uma página independente por aula e por seção do menu.
 
-As aulas 01 a 06 do Airflow também oferecem narração por IA com a voz Dora, acompanhamento do texto e retomada da posição por aula. Uma barra flutuante permite pausar e retomar a narração durante a leitura. Os MP3 são hospedados separadamente, como os podcasts. [Geração local e publicação da narração](desenvolvimento/airflow-academy/NARRACAO.md).
+Os blocos de código têm um **ícone de cópia no canto superior direito da própria caixa**, tanto nas páginas quanto no HTML único. Ao copiar, o ícone mostra uma confirmação. A cópia preserva comandos e quebras de linha originais; se o navegador bloquear as APIs de cópia, o código pode ser selecionado para cópia manual.
+
+As aulas 01 a 08 do Airflow também oferecem narração por IA com a voz Dora, acompanhamento do texto e retomada da posição por aula. Uma barra flutuante permite pausar e retomar a narração durante a leitura. Os MP3 são hospedados separadamente, como os podcasts. [Geração local e publicação da narração](desenvolvimento/airflow-academy/NARRACAO.md).
 
 ## Cursos
 
